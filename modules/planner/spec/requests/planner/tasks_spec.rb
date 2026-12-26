@@ -178,6 +178,78 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
     end
   end
 
+  describe "the details of a to-do", with_flag: { planner: true } do
+    let(:task) { Planner::CreateTaskService.new(user:, project: planner_project).call(subject: "Book train").result }
+    let(:headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
+    let(:reminders) { task.reminders.upcoming_and_visible_to(user) }
+
+    def save(**changes)
+      details = { subject: task.subject, description: "", due_date: "", remind_at_date: "", remind_at_time: "09:00" }
+      patch(details_planner_task_path(task), params: { task: details.merge(changes) }, headers:)
+    end
+
+    it "are a description, a due date and a reminder, all of which can be removed again", :aggregate_failures do
+      saturday = user.today.next_occurring(:saturday)
+      save(subject: "Book the train", description: "Window seat", due_date: saturday.iso8601,
+           remind_at_date: 1.week.from_now.to_date.iso8601, remind_at_time: "10:30")
+
+      expect(response.body).to include(%(action="closeDialog" target="#{Planner::EditTodoDialogComponent::DIALOG_ID}"))
+      expect(task.reload).to have_attributes(subject: "Book the train", description: "Window seat",
+                                             start_date: nil, due_date: saturday)
+      expect(reminders.sole.remind_at.in_time_zone(user.time_zone).strftime("%H:%M")).to eq("10:30")
+
+      get(edit_dialog_planner_task_path(task), headers:)
+      ["Book the train", "Window seat", saturday.iso8601, "10:30"].each { expect(response.body).to include(it) }
+
+      save(remind_at_date: 2.weeks.from_now.to_date.iso8601)
+      expect(task.reload).to have_attributes(description: "", due_date: nil)
+      expect(reminders.sole.remind_at.to_date).to eq(2.weeks.from_now.to_date)
+
+      save
+      expect(reminders).to be_empty
+    end
+
+    it "are saved all or not at all", :aggregate_failures do
+      save(subject: "Changed", remind_at_date: 1.week.ago.to_date.iso8601)
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(task.reload.subject).to eq("Book train")
+    end
+
+    it "can be given right away", :aggregate_failures do
+      date = 1.week.from_now.to_date.iso8601
+      post(planner_tasks_path, params: { task: { subject: "Pack", due_date: date, remind_at_date: date } }, headers:)
+      expect(WorkPackage.last).to have_attributes(subject: "Pack", due_date: Date.parse(date))
+      expect(WorkPackage.last.reminders.count).to eq(1)
+
+      expect do
+        post(planner_tasks_path, params: { task: { subject: "Pack", remind_at_date: 1.week.ago.to_date.iso8601 } }, headers:)
+      end.not_to change(WorkPackage, :count)
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+
+    it "do not include comments, not even for administrators", :aggregate_failures do
+      [user, user.tap { it.update!(admin: true) }].each do |writer|
+        expect(writer).not_to be_allowed_in_work_package(:add_work_package_comments, task)
+        call = AddWorkPackageNoteService.new(user: writer, work_package: task).call("A comment", send_notifications: false)
+        expect(call).to be_failure
+        expect(WorkPackages::UpdateService.new(user: writer, model: task).call(journal_notes: "A comment")).to be_failure
+        task.reload
+      end
+    end
+
+    it "do not remind of what is done", :aggregate_failures do
+      save(remind_at_date: 1.week.from_now.to_date.iso8601)
+      reminder = reminders.sole
+      task.reload.update_columns(status_id: closed_status.id)
+
+      expect { Reminders::ScheduleReminderJob.perform_now(reminder.reload) }.not_to change(Notification, :count)
+
+      task.update_columns(status_id: status.id)
+      expect { Reminders::ScheduleReminderJob.perform_now(Reminder.find(reminder.id)) }.to change(Notification, :count).by(1)
+    end
+  end
+
   describe "ticking a task off", with_flag: { planner: true } do
     let(:task) { Planner::CreateTaskService.new(user:, project: planner_project).call(subject: "Book train").result }
     let(:headers) { { "Accept" => "text/vnd.turbo-stream.html" } }

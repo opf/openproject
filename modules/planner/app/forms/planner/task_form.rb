@@ -36,12 +36,13 @@ module Planner
       f.text_field(
         name: :subject,
         label: I18n.t("planner.task_form.subject"),
+        value: @task&.subject,
         **subject_hints,
         autocomplete: "off",
         autofocus: true
       )
 
-      unless @work_package
+      unless @work_package || @task
         f.work_package_autocompleter(
           name: :work_package_id,
           label: I18n.t("planner.task_form.work_package"),
@@ -49,7 +50,7 @@ module Planner
           autocomplete_options: {
             focusDirectly: false,
             dropdownPosition: "bottom",
-            appendTo: "##{AddTodoDialogComponent::DIALOG_ID}",
+            appendTo: "##{@dialog_id}",
             filters: work_package_filters,
             data: { test_selector: "planner-work-package-autocompleter" }
           }
@@ -59,12 +60,41 @@ module Planner
       f.rich_text_area(
         name: :description,
         label: I18n.t("planner.task_form.description"),
+        value: @task&.description,
         rich_text_options: { showAttachments: false, primerized: true }
       )
+
+      f.single_date_picker(
+        name: :due_date,
+        label: I18n.t("planner.task_form.due_date"),
+        value: @task&.due_date.to_s,
+        leading_visual: { icon: :calendar },
+        datepicker_options: { inDialog: @dialog_id }
+      )
+
+      f.group(layout: :horizontal) do |reminder|
+        reminder.single_date_picker(
+          name: :remind_at_date,
+          label: I18n.t("planner.task_form.reminder"),
+          value: @remind_at&.to_date.to_s,
+          leading_visual: { icon: :bell },
+          datepicker_options: { inDialog: @dialog_id }
+        )
+
+        reminder.text_field(
+          name: :remind_at_time,
+          type: :time,
+          label: I18n.t("planner.task_form.reminder_time"),
+          value: @remind_at&.strftime("%H:%M") || RemindService::DEFAULT_TIME
+        )
+      end
     end
 
-    def initialize(planner_project:, work_package: nil)
+    def initialize(dialog_id:, planner_project: nil, work_package: nil, task: nil, reminder: nil)
       super()
+      @dialog_id = dialog_id
+      @task = task
+      @remind_at = reminder&.remind_at&.in_time_zone(User.current.time_zone)
       @planner_project = planner_project
       @work_package = work_package
     end

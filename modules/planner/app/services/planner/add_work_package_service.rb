@@ -37,14 +37,14 @@ module Planner
       @project = project
     end
 
-    def call(work_package:, note: nil, description: nil)
+    def call(work_package:, note: nil, **attributes)
       if note.blank? && added?(work_package)
         return ServiceResult.success(message: I18n.t("planner.already_added"))
       end
 
       CreateTaskService
         .new(user:, project:)
-        .call(work_package:, subject: note, description:)
+        .call(work_package:, subject: note, **attributes)
         .tap { |call| call.message = I18n.t("planner.added") if call.success? }
     end
 

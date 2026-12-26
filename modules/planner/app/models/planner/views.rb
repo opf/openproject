@@ -52,6 +52,7 @@ module Planner
 
     ALL = [
       Definition.new(name: "open", model: OpenTodos, component: OpenTodosComponent, icon: :checklist, sortable: true),
+      Definition.new(name: "planned", model: Planned, component: PlannedComponent, icon: :calendar, sortable: false),
       Definition.new(name: "completed", model: Completed, component: CompletedComponent, icon: :"check-circle",
                      sortable: false)
     ].freeze

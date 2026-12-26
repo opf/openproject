@@ -37,6 +37,8 @@ module Planner
       @user = user
     end
 
+    def overdue? = !closed? && work_package.due_date.present? && work_package.due_date < user.today
+
     def meeting_command
       return @meeting_command if defined?(@meeting_command)
 

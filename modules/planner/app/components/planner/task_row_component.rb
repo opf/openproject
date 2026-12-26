@@ -32,11 +32,12 @@ module Planner
   class TaskRowComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(work_package:, user:, view:, linked_work_package: nil, text_anchor: nil, bucket: nil)
+    def initialize(work_package:, user:, view:, linked_work_package: nil, text_anchor: nil, reminder: nil, bucket: nil)
       super()
       @work_package = work_package
       @linked_work_package = linked_work_package
       @text_anchor = text_anchor
+      @reminder = reminder
       @user = user
       @view = view
       @bucket = bucket
@@ -44,17 +45,13 @@ module Planner
 
     private
 
-    attr_reader :work_package, :linked_work_package, :text_anchor, :user, :view, :bucket
+    attr_reader :work_package, :linked_work_package, :text_anchor, :reminder, :user, :view, :bucket
 
-    delegate :meeting_command, :closed?, to: :task, private: true
+    delegate :meeting_command, :closed?, :overdue?, to: :task, private: true
 
     def task
       @task ||= Task.new(work_package, user:)
     end
-
-    def due_date = linked_work_package&.due_date
-
-    def due_date_color = due_date < user.today ? :severe : :muted
 
     def deferred_until = (work_package.todo_placement.deferred_until if bucket == Placement::DEFERRED)
 
@@ -88,14 +85,20 @@ module Planner
 
     def subject_link_arguments
       {
-        href: work_package_path(work_package),
-        target: "_blank",
-        scheme: closed? ? :secondary : :primary,
+        href: edit_dialog_planner_task_path(work_package, view: view.param),
+        **subject_color,
+        data: { controller: "async-dialog" },
         font_weight: :semibold
       }
     end
 
     # A to-do added without a text of its own is named after its work package.
+    def subject_color
+      return { color: :danger } if overdue?
+
+      { scheme: closed? ? :secondary : :primary }
+    end
+
     def linked_subject_shown? = linked_work_package.subject != work_package.subject
 
     def subject_text(text) = closed? ? helpers.content_tag(:s, text) : text

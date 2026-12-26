@@ -35,9 +35,10 @@ module Planner
     include WorkPackageTodosStreams
     include Undoable
 
-    authorization_checked! :new_dialog, :create, :update, :destroy, :move, :drop, :defer, :defer_dialog
+    authorization_checked! :new_dialog, :create, :update, :destroy, :move, :drop, :defer, :defer_dialog,
+                           :edit_dialog, :details
 
-    before_action :find_task, only: %i[update destroy move drop defer defer_dialog]
+    before_action :find_task, only: %i[update destroy move drop defer defer_dialog edit_dialog details]
 
     def new_dialog
       work_package = find_visible_work_package(params[:work_package_id]) if params.key?(:work_package_id)
@@ -47,7 +48,7 @@ module Planner
     end
 
     def create
-      call = task_params[:work_package_id].present? ? add_todo_about_work_package : create_todo
+      call = create_with_reminder
       if call.success?
         close_dialog_via_turbo_stream(Planner::AddTodoDialogComponent::DIALOG_ID)
         render_success_flash_message_via_turbo_stream(message: call.message) if call.message
@@ -56,11 +57,23 @@ module Planner
       respond_with_view(call)
     end
 
+    def edit_dialog
+      respond_with_dialog EditTodoDialogComponent.new(task: @task, user: current_user, view: current_view,
+                                                      from_work_package: params[:from_work_package])
+    end
+
+    def details
+      call = EditTaskService.new(user: current_user, task: @task).call(**details_params)
+      close_dialog_via_turbo_stream(EditTodoDialogComponent::DIALOG_ID) if call.success?
+
+      respond_with_view(call)
+    end
+
     def update
       call = Planner::CompleteTaskService
                .new(user: current_user, work_package: @task)
                .call(done: ActiveModel::Type::Boolean.new.cast(params[:done]))
-      update_undo_flash if call.success? && !on_work_package?
+      update_undo_flash if call.success?
 
       respond_with_view(call)
     end
@@ -103,7 +116,12 @@ module Planner
     end
 
     def task_params
-      params.expect(task: %i[subject bucket description work_package_id])
+      params.expect(task: %i[subject bucket description work_package_id due_date remind_at_date remind_at_time])
+    end
+
+    def details_params
+      names = %i[subject description due_date remind_at_date remind_at_time]
+      params.expect(task: names).to_h.symbolize_keys.reverse_merge(names.index_with { "" })
     end
 
     def find_visible_work_package(id) = WorkPackage.visible(current_user).find_by_display_id(id.to_s)
@@ -112,11 +130,31 @@ module Planner
       Planner::AddTodoDialogComponent.new(view: current_view, planner_project:, work_package:)
     end
 
+    def create_with_reminder
+      call = nil
+
+      ApplicationRecord.transaction do
+        call = task_params[:work_package_id].present? ? add_todo_about_work_package : create_todo
+        call = remind_about(call) if call.success? && call.result
+        raise ActiveRecord::Rollback if call.failure?
+      end
+
+      call
+    end
+
+    def remind_about(creation)
+      reminding = RemindService
+                    .new(user: current_user, task: creation.result)
+                    .call(date: task_params[:remind_at_date], time: task_params[:remind_at_time])
+
+      reminding.success? ? creation : reminding
+    end
+
     def create_todo
       Planner::CreateTaskService
         .new(user: current_user, project: planner_project)
         .call(subject: task_params[:subject], description: task_params[:description],
-              bucket: task_params[:bucket].presence_in(Placement::BUCKETS))
+              due_date: task_params[:due_date], bucket: task_params[:bucket].presence_in(Placement::BUCKETS))
     end
 
     def add_todo_about_work_package
@@ -125,7 +163,8 @@ module Planner
 
       Planner::AddWorkPackageService
         .new(user: current_user, project: planner_project)
-        .call(work_package:, note: task_params[:subject], description: task_params[:description])
+        .call(work_package:, note: task_params[:subject], description: task_params[:description],
+              due_date: task_params[:due_date])
     end
 
     def respond_with_view(call)
@@ -147,7 +186,11 @@ module Planner
 
     def update_undo_flash
       update_undo_flash_via_turbo_stream(done: @task.closed?, message: t("planner.done"),
-                                         undo_path: planner_task_path(@task, done: false, view: current_view.param))
+                                         undo_path: undo_path)
+    end
+
+    def undo_path
+      planner_task_path(@task, done: false, view: current_view.param, from_work_package: params[:from_work_package])
     end
 
     def refresh_view_via_turbo_stream

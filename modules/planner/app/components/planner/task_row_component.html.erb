@@ -65,10 +65,8 @@ See COPYRIGHT and LICENSE files for more details.
       <%= render(Primer::Beta::Octicon.new(:clock, color: :muted, mr: 1, "aria-label": t("planner.defer.until", date:))) %><%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { date } %>
     <% end %>
   <% end %>
-  <% if due_date %>
-    <% row.with_column(mr: 2, flex_shrink: 0, test_selector: "planner-task-date") do %>
-      <%= render(Primer::Beta::Octicon.new(:calendar, color: due_date_color, mr: 1)) %><%= render(Primer::Beta::Text.new(color: due_date_color, font_size: :small)) { helpers.format_date(due_date) } %>
-    <% end %>
+  <% row.with_column(flex_shrink: 0) do %>
+    <%= render(Planner::TaskScheduleComponent.new(task: work_package, user:, reminder:)) %>
   <% end %>
   <% if meeting_command %>
     <% row.with_column(mr: 2, flex_shrink: 0) do %>

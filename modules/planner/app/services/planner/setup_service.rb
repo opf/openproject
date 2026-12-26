@@ -42,8 +42,6 @@ module Planner
       edit_work_packages
       change_work_package_status
       delete_work_packages
-      add_work_package_comments
-      edit_own_work_package_comments
       add_work_package_attachments
       view_work_package_watchers
       export_work_packages
@@ -66,7 +64,9 @@ module Planner
       manage_wiki
     ].freeze
 
-    FORM_REVISION = 2
+    REMOVED_PERMISSIONS = %i[add_work_package_comments edit_own_work_package_comments].freeze
+
+    FORM_REVISION = 3
 
     def self.up_to_date? = BuiltIn.form_revision == FORM_REVISION
 
@@ -108,7 +108,9 @@ module Planner
       existing = ProjectRole.find_by(id: BuiltIn.role_id)
       return create_role unless existing
 
-      existing.tap { it.add_permission!(*(ROLE_PERMISSIONS - it.permissions)) }
+      existing.add_permission!(*(ROLE_PERMISSIONS - existing.permissions))
+      existing.remove_permission!(*REMOVED_PERMISSIONS)
+      existing
     end
 
     def create_role

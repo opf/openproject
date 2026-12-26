@@ -75,7 +75,8 @@ RSpec.describe "Discussions about the text of a work package",
 
       [colleague, reader].each do |other|
         login_as other
-        expect(listed).to contain_exactly(a_hash_including("id" => discussion.id, "title" => "When is it?", "restricted" => false,
+        expect(listed).to contain_exactly(a_hash_including("id" => discussion.id.to_s, "kind" => "thread",
+                                                           "title" => "When is it?", "restricted" => false,
                                                            "quote" => "launch date", "journalId" => nil))
       end
     end

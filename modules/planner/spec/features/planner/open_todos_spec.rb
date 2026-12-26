@@ -85,10 +85,36 @@ RSpec.describe "Open to-dos", :js, with_flag: { planner: true } do
     expect_order("next", "Call Maya", "Water plants")
   end
 
+  it "edits the details of a to-do", :aggregate_failures do
+    todo = add("Book train")
+    visit planner_path
+
+    click_on "Book train"
+    within("#planner-edit-todo-dialog") do
+      expect(page).to have_field("To-do", with: "Book train")
+      fill_in "To-do", with: "Book the train"
+      { "Due date" => 1.week.ago, "Reminder" => 1.week.from_now }.each do |label, date|
+        page.execute_script(<<~JS, page.find_field(label, exact: true), date.to_date.iso8601)
+          arguments[0].value = arguments[1];
+          arguments[0].dispatchEvent(new Event("input", { bubbles: true }));
+          arguments[0].dispatchEvent(new Event("change", { bubbles: true }));
+        JS
+      end
+      page.find_test_selector("planner-edit-todo-submit").click
+    end
+
+    expect(page).to have_no_css("#planner-edit-todo-dialog")
+    within(row(todo)) do
+      expect(page).to have_test_selector("planner-task-date", text: "Overdue: ")
+      expect(page).to have_test_selector("planner-task-reminder", text: "Reminder: ")
+    end
+    expect(todo.reload).to have_attributes(subject: "Book the train", due_date: 1.week.ago.to_date)
+  end
+
   it "defers to-dos until a later day", :aggregate_failures do
     todos = %w[Alpha Beta].map { add(it, bucket: "next") }
     visit planner_path
-    expect(page).to have_no_test_selector("planner-bucket-deferred")
+    expect(page).to have_test_selector("planner-deferred-empty")
 
     within(row(todos.first)) { page.find("action-menu").click_button }
     page.find_test_selector("planner-defer-pick").click

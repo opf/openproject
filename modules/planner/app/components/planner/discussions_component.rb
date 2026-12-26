@@ -34,11 +34,11 @@ module Planner
   class DiscussionsComponent < ApplicationComponent
     private
 
-    def composer_data
+    def composer_data(target, test_selector)
       {
-        "planner--discussions-target": "composer",
+        "planner--discussions-target": target,
         action: "planner--discussions#save toggle->planner--discussions#discardDraft",
-        test_selector: "planner-discussion-composer"
+        test_selector:
       }
     end
 

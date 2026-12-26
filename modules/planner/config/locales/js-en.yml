@@ -30,11 +30,14 @@
 en:
   js:
     planner:
-      discard_unsaved_discussions: "Threads on text that has not been saved will be discarded. Cancel editing anyway?"
+      discard_unsaved_discussions: "To-dos and threads on text that has not been saved will be discarded. Cancel editing anyway?"
+      create_todo: "Create to-do"
       discussion: "Thread: %{title}"
       private_discussion: "Private thread: %{title}"
       remove_image: "Remove image"
       start_discussion: "Start thread"
+      todo: "To-do: %{title}"
+      unsaved_todo: "This to-do is created when you save the text."
       unsaved_discussion: "This thread is started when you save the text."
     work_packages:
       tabs:

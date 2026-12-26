@@ -35,12 +35,12 @@ module Planner
       @project = project
     end
 
-    def call(subject:, work_package: nil, discussion: nil, bucket: nil, description: nil)
+    def call(subject:, work_package: nil, bucket: nil, description: nil, due_date: nil, **context)
       subject, work_package = take_over_reference(subject.to_s.strip) unless work_package
 
-      create_task(subject: subject_for(subject, work_package), description:)
+      create_task(subject: subject_for(subject, work_package), description:, due_date:, ignore_non_working_days: true)
         .on_success do |call|
-          TaskLink.create!(user:, task: call.result, work_package:, discussion:) if work_package
+          TaskLink.create!(user:, task: call.result, work_package:, **context) if work_package
           PlaceTaskService.new(work_package: call.result).call(to: bucket) if bucket
         end
     end

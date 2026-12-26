@@ -33,6 +33,16 @@ module Planner::Patches::WorkPackages::BaseContractPatch
 
   included do
     prepend BuiltInTodoWorkflow
+
+    validate :no_comments_on_todos
+  end
+
+  private
+
+  def no_comments_on_todos
+    return if model.new_record? || model.project_id_changed? || model.journal_notes.blank?
+
+    errors.add(:journal_notes, :error_unauthorized) if model.project&.personal_workspace?
   end
 
   module BuiltInTodoWorkflow

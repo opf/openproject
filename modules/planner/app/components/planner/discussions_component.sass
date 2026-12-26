@@ -186,7 +186,8 @@
   &:focus-within
     border-color: var(--borderColor-accent-emphasis)
 
-  textarea
+  textarea,
+  input[type="text"]
     display: block
     width: 100%
     min-height: 0
@@ -269,7 +270,9 @@
   &:not(:has(textarea:placeholder-shown)) textarea
     padding-right: 14px
 
-.planner-create-discussion
+.planner-selection-actions
+  display: flex
+  gap: 4px
   position: fixed
   z-index: 1000
   box-shadow: var(--shadow-floating-small)

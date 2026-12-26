@@ -31,6 +31,12 @@ import { TextAnchor, TextIndex } from './text-anchor';
 type ModelRange = ReturnType<ICKEditorInstance['model']['createRangeIn']>;
 
 const MARKER = 'planner-discussion';
+/** What is sent once the text is saved. */
+export interface Unsaved {
+  body:FormData;
+  url:string;
+}
+
 export const DRAFT = 'draft';
 
 /**
@@ -40,7 +46,7 @@ export const DRAFT = 'draft';
 export class TextEditing {
   /** The text as it was displayed before editing it. */
   readonly before:TextIndex|null;
-  readonly unsaved = new Map<string, FormData>();
+  readonly unsaved = new Map<string, Unsaved>();
   cancelled = false;
 
   private readonly anchors = new Map<string, TextAnchor>();
@@ -108,14 +114,14 @@ export class TextEditing {
     return this.follow(id);
   }
 
-  /** Turns the draft into a discussion that is created together with the text it belongs to. */
-  keepUntilSaved(discussion:FormData, pin:HTMLElement):void {
+  /** Turns the draft into a discussion or to-do that is created together with the text it belongs to. */
+  keepUntilSaved(unsaved:Unsaved, pin:HTMLElement):void {
     const range = this.modelRange(DRAFT);
     if (!range) { return; }
 
     this.unsavedCount += 1;
     const id = `unsaved-${this.unsavedCount}`;
-    this.unsaved.set(id, discussion);
+    this.unsaved.set(id, unsaved);
     this.pins.set(id, pin);
     this.place(id, range);
     this.follow(id);

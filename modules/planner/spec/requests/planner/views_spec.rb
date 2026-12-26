@@ -98,6 +98,24 @@ RSpec.describe "Planner views", type: :rails_request do
       expect(row).to have_css(".op-status-label.__hl_background.__hl_status_#{linked.status.id}")
     end
 
+    it "lists what is planned by due date, and shows what is overdue in red", :aggregate_failures do
+      get planner_view_path("planned")
+      expect(page).to have_test_selector("planner-planned-empty")
+
+      work_package.update_columns(due_date: user.today)
+      linked_task.update_columns(due_date: user.today - 1)
+      linked.update_columns(due_date: user.today - 1)
+
+      get planner_view_path("planned")
+      rows = page.all("[data-test-selector='planner-planned-todo']")
+      expect(rows.map(&:text)).to match([/Write down questions.*Overdue: /m, /Book train.*Planned: /m])
+      expect(rows.first).to have_css("a.color-fg-danger", text: "Write down questions")
+      expect(rows.last).to have_no_css(".color-fg-danger")
+
+      get planner_path
+      expect(subjects_in("backlog")).to contain_exactly("Write down questions", "Book train to the offsite")
+    end
+
     it "does not repeat the name of a to-do named after its work package" do
       linked_task.update_column(:subject, linked.subject)
 

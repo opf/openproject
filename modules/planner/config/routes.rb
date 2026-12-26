@@ -50,8 +50,12 @@ Rails.application.routes.draw do
       put :drop, on: :member
       patch :defer, on: :member
       get :defer_dialog, on: :member
+      get :edit_dialog, on: :member
+      patch :details, on: :member
       get :new_dialog, on: :collection
     end
+    resources :text_todos, only: %i[show create update]
+
     resources :discussions, only: %i[index show create update destroy] do
       get :mentionables, on: :collection
 

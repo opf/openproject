@@ -35,10 +35,14 @@ import { performTurboStreamRequest, withProgressBar } from 'core-stimulus/helper
 import { showErrorToast } from 'core-stimulus/helpers/toast-helpers';
 import type { ICKEditorInstance } from 'core-app/shared/components/editor/components/ckeditor/ckeditor.types';
 import { TextAnchor, TextIndex } from './text-anchor';
-import { DRAFT, TextEditing } from './text-editing';
+import { DRAFT, TextEditing, Unsaved } from './text-editing';
 
+type Kind = 'thread'|'todo';
+
+/** A thread or a to-do about a passage. */
 interface Discussion extends TextAnchor {
-  id:number;
+  id:string;
+  kind:Kind;
   title:string;
   restricted:boolean;
   resolved:boolean;
@@ -63,6 +67,8 @@ interface AnnotatedText {
 }
 
 interface Draft {
+  kind:Kind;
+  composer:HTMLFormElement;
   text:AnnotatedText;
   anchor:TextAnchor;
   range:Range;
@@ -81,18 +87,21 @@ const COMMENT_TEXT = '.work-packages-activities-tab-journals-item-component--jou
 const EDITED_TEXT = '.ck-editor__editable_inline';
 const CANCEL_EDITING = '.inplace-edit--control--cancel, a[href*="/cancel_edit"]';
 
+// "add_task" of the Material Symbols, which Octicons has no counterpart for.
+const CREATE_TODO_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="octicon" aria-hidden="true"><path d="M12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2q1.63,0 3.08,0.47T17.75,3.8L16.3,5.27q-0.95-0.6-2.03-0.94T12,4Q8.68,4 6.34,6.34T4,12t2.34,5.66T12,20q0.8,0 1.55-0.15T15,19.43l1.5,1.52q-1.02,0.5-2.15,0.78T12,22Zm7-2V17H16V15h3V12h2v3h3v2H21v3H19Zm-8.4-3.4L6.35,12.35l1.4-1.4L10.6,13.8l10-10.03L22,5.18L10.6,16.6Z"/></svg>';
+
 const keyOf = ({ workPackageId, place, journalId }:AnnotatedText) => [workPackageId, place, journalId].join(':');
 const samePassage = (a:Range, b:Range) => (
   a.compareBoundaryPoints(Range.START_TO_START, b) === 0 && a.compareBoundaryPoints(Range.END_TO_END, b) === 0
 );
 
 /**
- * Marks the passages of descriptions and comments that the user has discussions for, and offers to create a
- * discussion from selected text, also while the text is edited. Highlights are painted by the browser and the
+ * Marks the passages of descriptions and comments that have discussions or to-dos of the user, and offers to
+ * create either from selected text, also while the text is edited. Highlights are painted by the browser and the
  * markers contain no text, so neither ends up in the text itself.
  */
 export default class DiscussionsController extends Controller<HTMLElement> {
-  static targets = ['composer'];
+  static targets = ['composer', 'todoComposer'];
 
   static values = {
     listUrl: String,
@@ -101,41 +110,43 @@ export default class DiscussionsController extends Controller<HTMLElement> {
   };
 
   declare readonly composerTarget:HTMLFormElement;
+  declare readonly todoComposerTarget:HTMLFormElement;
   declare readonly listUrlValue:string;
   declare readonly maxLengthValue:number;
   declare readonly contextLengthValue:number;
 
-  // Null for work packages that can't have discussions, such as discussions.
+  // Null for work packages that can't have discussions, such as to-dos.
   private readonly loaded = new Map<string, WorkPackageDiscussions|null>();
   private readonly loading = new Set<string>();
   private readonly displayed = new Map<string, HTMLElement>();
   private readonly editings = new Map<string, TextEditing>();
+  private readonly markerContents = new WeakMap<HTMLElement, string>();
   private generation = 0;
   private requestedDiscussion:string|null = null;
   private abortController:AbortController;
   private observer:MutationObserver;
-  private createButton:HTMLButtonElement;
+  private actions:HTMLElement;
   private panel:HTMLElement;
   private preview:HTMLElement;
   private draft:Draft|null = null;
-  private openDiscussion:number|null = null;
+  private openDiscussion:string|null = null;
   private stopPositioning:(() => void)|null = null;
 
   private readonly scheduleMarking = debounce(() => this.markTexts(), 100);
-  private readonly schedulePreview = debounce((id:number, marker:HTMLElement) => this.showPreview(id, marker), 150);
+  private readonly schedulePreview = debounce((id:string, marker:HTMLElement) => this.showPreview(id, marker), 150);
   private readonly scheduleOffer = debounce(() => this.offerCreating(), 200);
 
   connect():void {
-    this.createButton = this.buildCreateButton();
+    this.actions = this.buildActions();
     this.panel = this.buildPanel();
     this.preview = this.buildPreview();
-    this.element.append(this.createButton, this.panel, this.preview);
+    this.element.append(this.actions, this.panel, this.preview);
 
     this.abortController = new AbortController();
     const { signal } = this.abortController;
     document.addEventListener('selectionchange', this.scheduleOffer, { signal });
     document.addEventListener('scroll', () => {
-      this.createButton.hidden = true;
+      this.actions.hidden = true;
       this.hidePreview();
     }, { signal, capture: true, passive: true });
     document.addEventListener(CHANGED_EVENT, () => this.reload(), { signal });
@@ -158,7 +169,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     this.draft = null;
     CSS.highlights?.delete(HIGHLIGHT);
     document.querySelectorAll('.planner-discussion-marker').forEach((marker) => marker.remove());
-    this.createButton.remove();
+    this.actions.remove();
     this.panel.remove();
     this.preview.remove();
   }
@@ -173,26 +184,26 @@ export default class DiscussionsController extends Controller<HTMLElement> {
 
   async save(event:SubmitEvent):Promise<void> {
     event.preventDefault();
-    if (!this.draft || this.composerTarget.ariaBusy === 'true') { return; }
+    if (!this.draft || this.draft.composer.ariaBusy === 'true') { return; }
 
-    const { text, editing } = this.draft;
+    const { text, editing, composer, kind } = this.draft;
     const anchor = editing?.anchorOf(DRAFT) ?? this.draft.anchor;
-    const discussion = new FormData(this.composerTarget);
+    const created = { body: new FormData(composer), url: composer.action };
 
     if (editing && !editing.before?.contains(anchor.quote)) {
-      editing.keepUntilSaved(discussion, this.buildDraftPin(I18n.t('js.planner.unsaved_discussion')));
-      this.closeComposer();
+      editing.keepUntilSaved(created, this.buildDraftPin(I18n.t(kind === 'todo' ? 'js.planner.unsaved_todo' : 'js.planner.unsaved_discussion')));
+      this.closeComposer(composer);
       return;
     }
 
-    this.composerTarget.ariaBusy = 'true';
-    if (await this.createDiscussion(discussion, text, anchor)) { this.closeComposer(); }
-    this.composerTarget.ariaBusy = null;
+    composer.ariaBusy = 'true';
+    if (await this.createDiscussion(created, text, anchor)) { this.closeComposer(composer); }
+    composer.ariaBusy = null;
   }
 
   /** What was typed is kept for the next time, as a click elsewhere closes the composer. */
   discardDraft(event:ToggleEvent):void {
-    if (event.newState !== 'closed' || !this.draft) { return; }
+    if (event.newState !== 'closed' || this.draft?.composer !== event.target) { return; }
 
     this.stopPositioning?.();
     this.stopPositioning = null;
@@ -202,16 +213,16 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     this.markTexts();
   }
 
-  private closeComposer():void {
-    this.composerTarget.reset();
-    this.composerTarget.hidePopover();
+  private closeComposer(composer:HTMLFormElement):void {
+    composer.reset();
+    composer.hidePopover();
   }
 
-  private createDiscussion(discussion:FormData, text:AnnotatedText, anchor:TextAnchor):Promise<boolean> {
-    discussion.append('work_package_id', text.workPackageId);
-    this.appendAnchor(discussion, { ...anchor, place: text.place, journal_id: text.journalId ?? '' });
+  private createDiscussion({ body, url }:Unsaved, text:AnnotatedText, anchor:TextAnchor):Promise<boolean> {
+    body.append('work_package_id', text.workPackageId);
+    this.appendAnchor(body, { ...anchor, place: text.place, journal_id: text.journalId ?? '' });
 
-    return this.submit('post', this.composerTarget.action, discussion);
+    return this.submit('post', url, body);
   }
 
   private appendAnchor(body:FormData, anchor:object):void {
@@ -309,11 +320,11 @@ export default class DiscussionsController extends Controller<HTMLElement> {
 
     const editing = this.editingOf(text, editor);
     const discussions = this.shownDiscussions(text);
-    const ids = [...discussions.map(({ id }) => String(id)), ...editing.unsaved.keys(), DRAFT];
+    const ids = [...discussions.map(({ id }) => id), ...editing.unsaved.keys(), DRAFT];
     editing.ids.filter((id) => !ids.includes(id)).forEach((id) => editing.remove(id));
 
     const ranges = discussions.map((discussion) => {
-      const id = String(discussion.id);
+      const { id } = discussion;
       const range = editing.mark(id, discussion, () => this.buildMarker(discussion));
       this.updateMarker(editing.pinOf(id)!, discussion);
       return range;
@@ -362,7 +373,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     };
 
     this.shownDiscussions(text).forEach((discussion) => {
-      const saved = savedAnchor(String(discussion.id));
+      const saved = savedAnchor(discussion.id);
       if (!saved) { return; }
 
       const found = index.find(discussion);
@@ -374,9 +385,9 @@ export default class DiscussionsController extends Controller<HTMLElement> {
       void this.submit('patch', discussion.url, body);
     });
 
-    editing.unsaved.forEach((discussion, id) => {
+    editing.unsaved.forEach((unsaved, id) => {
       const saved = savedAnchor(id);
-      if (saved) { void this.createDiscussion(discussion, text, saved.anchor); }
+      if (saved) { void this.createDiscussion(unsaved, text, saved.anchor); }
     });
   }
 
@@ -405,12 +416,12 @@ export default class DiscussionsController extends Controller<HTMLElement> {
   private shownDiscussions(text:AnnotatedText):Discussion[] {
     return (this.loaded.get(text.workPackageId)?.discussions ?? []).filter(({ id, resolved, place, journalId }) => (
       place === text.place && journalId === text.journalId
-        && (!resolved || id === this.openDiscussion || String(id) === this.requestedDiscussion)
+        && (!resolved || id === this.openDiscussion || id === this.requestedDiscussion)
     ));
   }
 
   private removeOutdatedMarkers(element:HTMLElement, discussions:Discussion[]):void {
-    const ids = new Set(discussions.map(({ id }) => String(id)));
+    const ids = new Set(discussions.map(({ id }) => id));
 
     element.querySelectorAll<HTMLElement>('.planner-discussion-marker').forEach((marker) => {
       if (!ids.has(marker.dataset.discussionId!)) { marker.remove(); }
@@ -430,7 +441,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
 
     if (marker) { this.updateMarker(marker, discussion); }
 
-    if (this.requestedDiscussion === String(discussion.id)) {
+    if (this.requestedDiscussion === discussion.id) {
       this.forgetRequestedDiscussion();
       (marker ?? element).scrollIntoView({ block: 'center' });
       this.openPanel(discussion, element);
@@ -455,7 +466,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     }
   }
 
-  private markerOf(id:number, within:ParentNode = document):HTMLElement|null {
+  private markerOf(id:string, within:ParentNode = document):HTMLElement|null {
     return within.querySelector<HTMLElement>(`.planner-discussion-marker[data-discussion-id="${id}"]`);
   }
 
@@ -463,7 +474,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     const marker = document.createElement('button');
     marker.type = 'button';
     marker.className = 'planner-discussion-marker';
-    marker.dataset.discussionId = String(discussion.id);
+    marker.dataset.discussionId = discussion.id;
     marker.dataset.testSelector = 'planner-discussion-marker';
     // The editor would otherwise move the cursor.
     marker.addEventListener('mousedown', (event) => {
@@ -483,15 +494,18 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     return marker;
   }
 
-  private updateMarker(marker:HTMLElement, { id, title, restricted, resolved, avatar }:Discussion):void {
+  private updateMarker(marker:HTMLElement, { id, kind, title, restricted, resolved, avatar }:Discussion):void {
     marker.toggleAttribute('data-open', id === this.openDiscussion);
 
-    const label = I18n.t(restricted ? 'js.planner.private_discussion' : 'js.planner.discussion', { title });
-    if (marker.dataset.resolved === String(resolved) && marker.ariaLabel === label) { return; }
+    const thread = restricted ? 'js.planner.private_discussion' : 'js.planner.discussion';
+    const label = I18n.t(kind === 'todo' ? 'js.planner.todo' : thread, { title });
+    const content = resolved ? this.icon(checkIconData) : avatar;
+    if (marker.ariaLabel === label && this.markerContents.get(marker) === content) { return; }
 
     marker.dataset.resolved = String(resolved);
     marker.ariaLabel = label;
-    marker.innerHTML = resolved ? this.icon(checkIconData) : avatar;
+    this.markerContents.set(marker, content);
+    marker.innerHTML = content;
     if (restricted) { marker.insertAdjacentHTML('beforeend', `<span class="planner-discussion-lock">${this.icon(lockIconData, 'xsmall')}</span>`); }
   }
 
@@ -538,31 +552,31 @@ export default class DiscussionsController extends Controller<HTMLElement> {
 
   private offerCreating():void {
     const selected = this.selectedText();
-    this.createButton.hidden = !selected || selected.range.toString().length > this.maxLengthValue;
-    if (!selected || this.createButton.hidden) { return; }
+    this.actions.hidden = !selected || selected.range.toString().length > this.maxLengthValue;
+    if (!selected || this.actions.hidden) { return; }
 
-    void computePosition(selected.range, this.createButton, {
+    void computePosition(selected.range, this.actions, {
       strategy: 'fixed',
       placement: 'top',
       middleware: [offset(6), flip(), shift({ padding: 8 })],
-    }).then(({ x, y }) => this.moveTo(this.createButton, x, y));
+    }).then(({ x, y }) => this.moveTo(this.actions, x, y));
   }
 
-  private create():void {
+  private create(kind:Kind):void {
     const selected = this.selectedText();
     if (!selected) { return; }
 
-    const draft = this.buildDraft(selected.text, selected.range.cloneRange());
+    const draft = this.buildDraft(kind, selected.text, selected.range.cloneRange());
     if (!draft) { return; }
 
     this.draft = draft;
-    this.createButton.hidden = true;
+    this.actions.hidden = true;
     this.markTexts();
 
-    this.prepareComposer(draft.text);
-    this.composerTarget.showPopover();
-    this.composerTarget.querySelector('textarea')!.focus();
-    this.position(this.composerTarget, draft.pin, 'right-start');
+    if (kind === 'thread') { this.prepareComposer(draft.text); }
+    draft.composer.showPopover();
+    draft.composer.querySelector<HTMLElement>('textarea, input[type="text"]')!.focus();
+    this.position(draft.composer, draft.pin, 'right-start');
   }
 
   private prepareComposer({ workPackageId, journalId }:AnnotatedText):void {
@@ -577,19 +591,21 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     restricted.onclick = () => commentable;
   }
 
-  private buildDraft(text:AnnotatedText, range:Range):Draft|null {
+  private buildDraft(kind:Kind, text:AnnotatedText, range:Range):Draft|null {
     const anchor = new TextIndex(text.element).anchorFor(range, this.contextLengthValue);
     if (!anchor) { return null; }
 
     const pin = this.buildDraftPin();
+    const composer = kind === 'todo' ? this.todoComposerTarget : this.composerTarget;
+    const draft = { kind, composer, text, anchor, range, pin };
     if (text.editor) {
       const editing = this.editingOf(text, text.editor);
-      return editing.markSelection(DRAFT, pin) && { text, anchor, range, pin, editing };
+      return editing.markSelection(DRAFT, pin) && { ...draft, editing };
     }
 
     window.getSelection()?.removeAllRanges();
     this.insertBehind(range.cloneRange(), pin);
-    return { text, anchor, range, pin };
+    return draft;
   }
 
   private buildDraftPin(title = ''):HTMLElement {
@@ -600,7 +616,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     return pin;
   }
 
-  private showPreview(id:number, marker:HTMLElement):void {
+  private showPreview(id:string, marker:HTMLElement):void {
     const discussion = this.findDiscussion(id);
     if (!discussion || !marker.isConnected || this.openDiscussion === id) { return; }
 
@@ -618,7 +634,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     });
   }
 
-  private findDiscussion(id:number):Discussion|undefined {
+  private findDiscussion(id:string):Discussion|undefined {
     return Array.from(this.loaded.values()).flatMap((loaded) => loaded?.discussions ?? []).find((discussion) => discussion.id === id);
   }
 
@@ -627,7 +643,7 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     this.preview.hidePopover();
   }
 
-  private showAsOpen(id:number|null):void {
+  private showAsOpen(id:string|null):void {
     if (this.openDiscussion !== null) { this.markerOf(this.openDiscussion)?.removeAttribute('data-open'); }
     if (id !== null) { this.markerOf(id)?.setAttribute('data-open', ''); }
     this.openDiscussion = id;
@@ -699,17 +715,28 @@ export default class DiscussionsController extends Controller<HTMLElement> {
     return preview;
   }
 
-  private buildCreateButton():HTMLButtonElement {
+  private buildActions():HTMLElement {
+    const actions = document.createElement('div');
+    actions.hidden = true;
+    actions.className = 'planner-selection-actions';
+    actions.append(
+      this.buildAction('thread', this.icon(commentIconData), I18n.t('js.planner.start_discussion'), 'planner-create-discussion'),
+      this.buildAction('todo', CREATE_TODO_ICON, I18n.t('js.planner.create_todo'), 'planner-create-todo'),
+    );
+
+    return actions;
+  }
+
+  private buildAction(kind:Kind, icon:string, label:string, testSelector:string):HTMLButtonElement {
     const button = document.createElement('button');
     button.type = 'button';
-    button.hidden = true;
-    button.className = 'planner-create-discussion Button Button--secondary Button--small';
-    button.dataset.testSelector = 'planner-create-discussion';
-    button.innerHTML = this.icon(commentIconData);
-    button.append(I18n.t('js.planner.start_discussion'));
+    button.className = 'Button Button--secondary Button--small';
+    button.dataset.testSelector = testSelector;
+    button.innerHTML = icon;
+    button.append(label);
     // Pressing the button would otherwise clear the selection.
     button.addEventListener('mousedown', (event) => event.preventDefault());
-    button.addEventListener('click', () => this.create());
+    button.addEventListener('click', () => this.create(kind));
 
     return button;
   }

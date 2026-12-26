@@ -37,7 +37,8 @@ module Planner
     MAX_QUOTE_LENGTH = 2000
     CONTEXT_LENGTH = 64
 
-    belongs_to :discussion
+    belongs_to :discussion, optional: true
+    belongs_to :task_link, optional: true
     belongs_to :journal, optional: true
 
     enum :place, { description: "description", comment: "comment" }, prefix: :in, validate: true
@@ -58,22 +59,29 @@ module Planner
 
     # By the id of the to-do.
     def self.by_task_id(user:, tasks:)
-      links = TaskLink.where(user:, task_id: tasks.map(&:id)).pluck(:discussion_id, :task_id).to_h
-      visible = Discussion.visible(user).where(id: links.keys)
+      links = TaskLink.where(user:, task_id: tasks.map(&:id))
+      anchors = visible_in(links, user:)
+                  .includes(:journal, discussion: { work_package: :project }, task_link: { work_package: :project })
+                  .index_by(&:key)
 
-      where(discussion_id: visible.select(:id))
-        .includes(:journal, discussion: { work_package: :project })
-        .index_by { links[it.discussion_id] }
+      links.to_h { [it.task_id, anchors["todo-#{it.id}"] || anchors[it.discussion_id]] }.compact
     end
 
-    # Those in internal comments the user may not see. Those of deleted comments can no longer be judged.
+    def self.visible_in(links, user:)
+      own = links.merge(TaskLink.with_visible_text(user))
+      discussions = Discussion.visible(user).where(id: links.select(:discussion_id))
+
+      where(task_link_id: own.select(:id)).or(where(discussion_id: discussions.select(:id)))
+    end
+    private_class_method :visible_in
+
     def self.hidden_from(user)
-      anchors = in_comment.left_joins(:journal, discussion: :work_package)
+      anchors = in_comment.left_joins(:journal)
+      readable = WorkPackage.where(project_id: projects_with_internal_comments(user).select(:id))
 
       anchors
         .where(journals: { id: nil })
-        .or(anchors.where(journals: { internal: true })
-                   .where.not(work_packages: { project_id: projects_with_internal_comments(user).select(:id) }))
+        .or(anchors.where(journals: { internal: true }).where.not(journals: { journable_id: readable.select(:id) }))
     end
 
     def self.projects_with_internal_comments(user)
@@ -85,11 +93,15 @@ module Planner
 
     def self.digest(text) = Digest::SHA256.hexdigest(text.to_s)
 
+    def work_package = (discussion || task_link).work_package
+
+    def key = discussion_id || "todo-#{task_link_id}"
+
     def commentable_by?(user)
       if journal&.internal?
-        user.allowed_in_project?(:add_internal_comments, discussion.work_package.project)
+        user.allowed_in_project?(:add_internal_comments, work_package.project)
       else
-        user.allowed_in_work_package?(:add_work_package_comments, discussion.work_package)
+        user.allowed_in_work_package?(:add_work_package_comments, work_package)
       end
     end
 
@@ -111,12 +123,11 @@ module Planner
 
     def quote_displayed? = without_spaces(displayed_source).include?(without_spaces(quote.to_s))
 
-    def source = in_comment? ? journal&.notes : discussion.work_package.description
+    def source = in_comment? ? journal&.notes : work_package.description
 
     def displayed_source
       return "" if source.blank?
 
-      work_package = discussion.work_package
       html = OpenProject::TextFormatting::Renderer.format_text(source, object: work_package, project: work_package.project)
 
       Nokogiri::HTML5.fragment(html).text

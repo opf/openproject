@@ -40,11 +40,19 @@ module Planner
     belongs_to :work_package
     belongs_to :discussion, optional: true
 
+    has_one :text_anchor, inverse_of: :task_link, dependent: :delete
+
     validates :task_id, uniqueness: true
 
     def self.accessible_to(user)
       where(user:)
         .where(task_id: WorkPackage.visible(user).where(project_id: Project.personal_workspaces.select(:id)).select(:id))
+    end
+
+    def self.with_visible_text(user)
+      accessible_to(user)
+        .where(work_package_id: WorkPackage.visible(user).select(:id))
+        .where(id: TextAnchor.where.not(id: TextAnchor.hidden_from(user).select(:id)).select(:task_link_id))
     end
 
     def self.open_count(user:, work_package:)

@@ -59,6 +59,13 @@ module Planner
 
     def text_anchors = @text_anchors ||= TextAnchor.by_task_id(user:, tasks: links.map(&:task))
 
+    def reminders
+      @reminders ||= Reminder
+                       .upcoming_and_visible_to(user)
+                       .where(remindable_id: links.map(&:task_id))
+                       .index_by(&:remindable_id)
+    end
+
     def discussions
       @discussions ||= Discussion
                          .visible(user)

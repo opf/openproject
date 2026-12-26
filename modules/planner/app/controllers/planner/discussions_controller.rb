@@ -47,7 +47,7 @@ module Planner
     def index
       render json: {
         commentable: current_user.allowed_in_work_package?(:add_work_package_comments, @work_package),
-        discussions: discussions_json
+        discussions: discussions_json + todos_json
       }
     end
 
@@ -190,15 +190,53 @@ module Planner
         .map { discussion_json(it) }
     end
 
+    def todos_json
+      links = TaskLink
+                .with_visible_text(current_user)
+                .where(work_package: @work_package)
+                .includes(:text_anchor, task: :status)
+                .order(:id)
+
+      links.map { todo_json(it) }
+    end
+
+    def todo_json(link)
+      task = link.task
+      reminder = task.reminders.upcoming_and_visible_to(current_user).last
+
+      {
+        kind: "todo",
+        title: task.subject,
+        restricted: false,
+        resolved: task.closed?,
+        url: planner_text_todo_path(link),
+        avatar: helpers.render(todo_icon(task)),
+        preview: render_to_string(TodoPreviewComponent.new(task:, user: current_user, reminder:), layout: false),
+        **anchor_json(link.text_anchor)
+      }
+    end
+
+    def todo_icon(task)
+      Primer::Beta::Octicon.new(:"check-circle", color: Task.new(task, user: current_user).overdue? ? :danger : :accent)
+    end
+
+    def anchor_json(text_anchor)
+      {
+        id: text_anchor.key.to_s,
+        **text_anchor.slice(:place, :quote, :prefix, :suffix, :position).symbolize_keys,
+        journalId: text_anchor.journal_id
+      }
+    end
+
     def discussion_json(discussion)
       {
-        **discussion.slice(:id, :title, :restricted).symbolize_keys,
+        kind: "thread",
+        **discussion.slice(:title, :restricted).symbolize_keys,
         resolved: discussion.resolved?,
         url: planner_discussion_path(discussion),
         avatar: render_to_string(DiscussionAvatarComponent.new(user: discussion.user), layout: false),
         preview: render_to_string(DiscussionPreviewComponent.new(discussion:, user: current_user), layout: false),
-        **discussion.text_anchor.slice(:place, :quote, :prefix, :suffix, :position).symbolize_keys,
-        journalId: discussion.text_anchor.journal_id
+        **anchor_json(discussion.text_anchor)
       }
     end
   end

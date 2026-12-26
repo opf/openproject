@@ -46,6 +46,7 @@ en:
       action: "Defer until…"
       caption: "It moves to the top of Next on that day."
       date: "Not before"
+      empty: "To-dos you defer wait here until their day."
       next_week: "Defer until next week"
       submit: "Defer"
       title: "Defer to-do"
@@ -79,6 +80,7 @@ en:
       visible_to_all: "Visible to everyone who can see this text."
     do_next: "Do next"
     done: "To-do closed"
+    edit_todo: "Edit to-do"
     errors:
       built_in: "This is part of the to-dos and can't be changed."
       cannot_close: "The workflow doesn't allow closing this task."
@@ -87,6 +89,8 @@ en:
       message_missing: "Write a message first."
       not_allowed: "You are not allowed to comment here."
       not_shareable: "You can only mention people who can see this work package."
+      todo_missing: "Write down what to do first."
+      todo_text_not_found: "A to-do can't be attached to the selected text."
       text_not_found: "A thread can't be started on the selected text."
       unavailable: "To-dos are not available for you."
       unknown_target: "This to-do can't be moved there."
@@ -100,10 +104,16 @@ en:
       image: "Insert image"
       mention: "Mention someone"
     move_to_backlog: "Move to backlog"
+    overdue_since: "Overdue: %{date}"
+    planned:
+      description: "To-dos with a due date show up here."
+      empty: "Nothing planned"
+    planned_for: "Planned: %{date}"
     project_name: "My space"
     quick_add:
       label: "New to-do"
       submit: "Add"
+    reminder_at: "Reminder: %{time}"
     role_name: "Planner owner"
     space:
       boards: "Boards"
@@ -112,10 +122,13 @@ en:
       wiki: "Wiki"
     task_actions: "To-do actions"
     task_form:
-      description: "Notes"
+      description: "Description"
+      due_date: "Due date"
       note_caption: "Leave it empty to name the to-do after the work package."
       note_placeholder: "For example: Write Maya about the docs"
       placeholder: "What do you want to do? Type # to attach a work package"
+      reminder: "Reminder"
+      reminder_time: "Reminder time"
       subject: "To-do"
       work_package: "Work package"
       work_package_caption: "Optional. Only you can see that your to-do is about it."
@@ -129,6 +142,7 @@ en:
     views:
       completed: "Completed"
       open: "Open"
+      planned: "Planned"
     work_package_discussions:
       empty: "No threads yet"
       empty_description: "Select text in the description or a comment to start one."

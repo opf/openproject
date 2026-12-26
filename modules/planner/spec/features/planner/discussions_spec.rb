@@ -152,6 +152,42 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
     expect(page).to have_no_css(".planner-discussion-marker")
   end
 
+  describe "creating a to-do instead" do
+    let(:panel) { "[data-test-selector='planner-discussion-panel']" }
+
+    def create_todo(subject)
+      page.find_test_selector("planner-create-todo").click
+      page.find_field("New to-do").send_keys(subject, :enter)
+    end
+
+    it "keeps it at the text until it is done", :aggregate_failures do
+      visit project_work_package_path(team_project, work_package, "todos")
+      select_text(description, "launch date")
+      create_todo("Ask Maya")
+
+      marker = "#{description} button[aria-label='To-do: Ask Maya']"
+      expect(page).to have_css(marker)
+      expect(page).to have_test_selector("planner-work-package-todos", text: "Ask Maya")
+      expect(Planner::Discussion.count).to eq(0)
+
+      page.find(marker).click
+      expect(page).to have_css(panel, text: "Only you can see this.")
+      expect(page).to have_no_field("Reply")
+      page.find_test_selector("planner-text-todo-edit").click
+      within("#planner-edit-todo-dialog") do
+        fill_in "To-do", with: "Ask Rosanna"
+        page.find_test_selector("planner-edit-todo-submit").click
+      end
+      expect(page).to have_no_css("#planner-edit-todo-dialog")
+
+      page.find("#{description} button[aria-label='To-do: Ask Rosanna']").click
+      page.find_test_selector("planner-text-todo-toggle").click
+      expect(page).to have_no_css("#{description} .planner-discussion-marker")
+      click_on "Undo"
+      expect(page).to have_css("#{description} button[aria-label='To-do: Ask Rosanna']")
+    end
+  end
+
   describe "while editing the description" do
     let(:field) { TextEditorField.new(page, "description") }
     let(:editable) { ".inline-edit--container.description .ck-editor__editable_inline" }

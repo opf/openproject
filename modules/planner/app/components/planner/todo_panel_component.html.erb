@@ -1,0 +1,62 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= helpers.turbo_frame_tag(Planner::DiscussionPanelComponent::FRAME_ID) do %>
+  <header class="planner-discussion-panel--header">
+    <div class="planner-discussion-panel--title">
+      <%= render(Primer::Beta::Text.new(font_weight: :bold)) { t("planner.type_name") } %>
+      <%= render(Primer::Beta::Text.new(tag: :div, color: :muted, font_size: :small)) do %>
+        <%= render(Primer::Beta::Octicon.new(:lock, size: :xsmall, mr: 1)) %><%= t("planner.discussion.private") %>
+      <% end %>
+    </div>
+    <%= render(Primer::Beta::IconButton.new(tag: :a, icon: :pencil, scheme: :invisible, size: :small, href: edit_path, aria: { label: t("planner.edit_todo") }, data: { controller: "async-dialog" }, test_selector: "planner-text-todo-edit")) %>
+    <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end)) do |menu| %>
+      <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.task_actions"), scheme: :invisible, size: :small) %>
+      <% menu.with_item(label: t(:button_delete), scheme: :danger, href: task_path, form_arguments: delete_form_arguments, test_selector: "planner-text-todo-delete") do |item| %>
+        <% item.with_leading_visual_icon(icon: :trash) %>
+      <% end %>
+    <% end %>
+    <%= form_with(**toggle_form_arguments) do %>
+      <%= hidden_field_tag :done, !closed?, id: nil %>
+      <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments)) %>
+    <% end %>
+    <%= render(Primer::Beta::IconButton.new(icon: :x, scheme: :invisible, size: :small, aria: { label: t(:button_close) }, data: { action: "planner--discussions#closePanel" })) %>
+  </header>
+  <%= render(Primer::Beta::Text.new(tag: :div, font_weight: :bold, color: (:danger if overdue?), mb: 1)) { task.subject } %>
+  <%= render(Planner::TaskScheduleComponent.new(task:, user:, reminder:)) %>
+  <% if task.description.present? %>
+    <%= render(Primer::Box.new(mt: 2)) { helpers.format_text(task, :description) } %>
+  <% end %>
+  <% if text_anchor.changed_since? %>
+    <%= render(Primer::Box.new(mt: 2)) do %>
+      <%= render(Primer::Beta::Label.new(scheme: :attention)) { t("planner.discussion.changed") } %>
+      <%= render(Primer::Beta::Text.new(tag: :blockquote, color: :muted, border: :left, border_color: :default, pl: 2, mt: 1, mb: 0)) { text_anchor.quote.truncate(300) } %>
+    <% end %>
+  <% end %>
+<% end %>

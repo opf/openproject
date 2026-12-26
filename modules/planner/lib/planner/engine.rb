@@ -114,7 +114,8 @@ module Planner
           .push(
             "planner/views/show",
             "planner/menus/show",
-            "planner/spaces/show"
+            "planner/spaces/show",
+            "planner/text_todos/show"
           )
 
         OpenProject::AccessControl.permission(:edit_work_packages)
@@ -126,7 +127,11 @@ module Planner
             "planner/tasks/move",
             "planner/tasks/drop",
             "planner/tasks/defer",
-            "planner/tasks/defer_dialog"
+            "planner/tasks/defer_dialog",
+            "planner/tasks/edit_dialog",
+            "planner/tasks/details",
+            "planner/text_todos/create",
+            "planner/text_todos/update"
           )
 
         OpenProject::AccessControl.permission(:delete_work_packages)
@@ -142,6 +147,8 @@ module Planner
     patches %i[FormConfiguration FormConfigurationGroup FormConfigurationAttribute]
     patch_with_namespace :Workflows, :StatusTransition
     patch_with_namespace :WorkPackages, :BaseContract
+    patch_with_namespace :WorkPackages, :CreateNoteContract
+    patch_with_namespace :Reminders, :ScheduleReminderJob
     patch_with_namespace :Header, :ProjectsController
     patch_with_namespace :Projects, :UnarchiveContract
     patch_with_namespace :Projects, :DeleteContract

@@ -44,6 +44,12 @@ module Planner
 
     attr_reader :view, :adding
 
-    delegate :user, :linked_work_packages, :text_anchors, to: :model, private: true
+    def row_component(work_package, bucket = nil)
+      TaskRowComponent.new(work_package:, linked_work_package: linked_work_packages[work_package.id],
+                           text_anchor: text_anchors[work_package.id], reminder: reminders[work_package.id],
+                           user:, view:, bucket:)
+    end
+
+    delegate :user, :linked_work_packages, :text_anchors, :reminders, to: :model, private: true
   end
 end

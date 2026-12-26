@@ -44,9 +44,7 @@ module Planner
 
     def text_path
       anchor = "comment-#{text_anchor.journal_id}" if text_anchor.journal_id
-      discussion = text_anchor.discussion
-
-      work_package_path(discussion.work_package, "activity", planner_discussion: discussion.id, anchor:)
+      work_package_path(text_anchor.work_package, "activity", planner_discussion: text_anchor.key, anchor:)
     end
   end
 end

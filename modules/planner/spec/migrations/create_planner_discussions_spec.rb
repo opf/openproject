@@ -30,6 +30,7 @@
 
 require "spec_helper"
 require Rails.root.join("modules/planner/db/migrate/20261226100000_create_planner_discussions.rb")
+require Rails.root.join("modules/planner/db/migrate/20261226150000_add_task_link_to_planner_text_anchors.rb")
 
 RSpec.describe CreatePlannerDiscussions, type: :model do
   let(:owner) { create(:user) }
@@ -37,7 +38,9 @@ RSpec.describe CreatePlannerDiscussions, type: :model do
   let(:work_package) { create(:work_package) }
 
   def migrate(direction)
-    ActiveRecord::Migration.suppress_messages { described_class.migrate(direction) }
+    steps = [described_class, AddTaskLinkToPlannerTextAnchors]
+    steps.reverse! if direction == :down
+    ActiveRecord::Migration.suppress_messages { steps.each { it.migrate(direction) } }
     [Planner::TaskLink, Planner::TextAnchor, Planner::Discussion, Planner::Message].each(&:reset_column_information)
   end
 
