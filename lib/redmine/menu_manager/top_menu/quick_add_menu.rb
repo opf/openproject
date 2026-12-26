@@ -28,6 +28,7 @@
 #++
 
 module Redmine::MenuManager::TopMenu::QuickAddMenu
+  include OpenProject::Common::MenuItemBuilder
   include OpenProject::StaticRouting::UrlHelpers
   include OpPrimer::ComponentHelpers
 
@@ -69,29 +70,25 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
     entry = quick_add_menu_items[name]
     return unless entry
 
-    item = entry.node
-    menu.with_item(
-      href: named_item_href(entry),
-      content_arguments: named_item_content_arguments(item),
-      label_arguments: { id: id_for_name(item.caption) },
-      label: item.caption,
-      test_selector: "op-menu--item-action"
-    ) do |menu_item|
-      menu_item.with_leading_visual_icon(icon: item.icon)
-    end
+    presentation = OpenProject::Menu::ItemPresentation.new(entry, project: @project)
+    arguments = presentation.arguments
+    label_id = id_for_name(entry.node.caption)
+
+    add_list_item(menu, **arguments,
+                  href: named_item_href(entry),
+                  content_arguments: named_item_content_arguments(arguments[:content_arguments], label_id),
+                  label_arguments: { id: label_id }) { presentation.add_trailing_visual(it) }
   end
 
   def named_item_href(entry)
     entry.href.presence || "#"
   end
 
-  def named_item_content_arguments(item)
-    html_options = item.html_options
-    html_options[:aria] = { labelledby: id_for_name(item.caption) } if html_options[:aria].blank?
-
+  def named_item_content_arguments(content_arguments, label_id)
     {
-      target: html_options.fetch(:target, "_top"),
-      **html_options,
+      target: "_top",
+      **content_arguments,
+      aria: content_arguments[:aria].presence || { labelledby: label_id },
       test_selector: "quick-add-menu-item"
     }
   end
@@ -107,7 +104,6 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
     menu.with_sub_menu_item(
       label_arguments: { id: id_for_name(item.caption) },
       label: item.caption,
-      test_selector: "op-menu--item-action",
       size: :medium
     ) do |sub_menu_item|
       sub_menu_item.with_leading_visual_icon(icon: item.icon)
@@ -133,8 +129,7 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
         aria: { labelledby: id_for_name(type_item[:caption]) },
         test_selector: "quick-add-menu-item"
       },
-      label_arguments: { id: id_for_name(type_item[:caption]) },
-      test_selector: "op-menu--item-action"
+      label_arguments: { id: id_for_name(type_item[:caption]) }
     ) do |menu_item|
       menu_item.with_description.with_content(type_item[:description])
     end
@@ -151,8 +146,7 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
         aria: { labelledby: id_for_name(label) },
         test_selector: "quick-add-menu-item"
       },
-      label_arguments: { id: id_for_name(label) },
-      test_selector: "op-menu--item-action"
+      label_arguments: { id: id_for_name(label) }
     ) do |sub_menu_item|
       sub_menu_item.with_leading_visual_icon(icon: :"op-view-list")
 
@@ -169,8 +163,7 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
         aria: { labelledby: id_for_name(item[:caption]) },
         test_selector: "quick-add-menu-item"
       },
-      label_arguments: { id: id_for_name(item[:caption]), classes: item[:classes] },
-      test_selector: "op-menu--item-action"
+      label_arguments: { id: id_for_name(item[:caption]), classes: item[:classes] }
     )
   end
 
