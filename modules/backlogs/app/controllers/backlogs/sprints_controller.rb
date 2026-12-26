@@ -149,10 +149,16 @@ module Backlogs
       # that navigate back via the browser's back button:
       update_sprint_component_via_turbo_stream(sprint:)
 
-      turbo_streams << turbo_stream.redirect_to(
-        project_work_package_board_path(@project, sprint.task_board_for(@project))
-      )
+      turbo_streams << turbo_stream.redirect_to(started_sprint_board_path(sprint))
       respond_with_turbo_streams
+    end
+
+    def started_sprint_board_path(sprint)
+      if active_sprint_board?(sprint)
+        active_sprint_board_path(sprint, @project)
+      else
+        project_work_package_board_path(@project, sprint.task_board_for(@project))
+      end
     end
 
     def update_sprint_component_via_turbo_stream(sprint:)

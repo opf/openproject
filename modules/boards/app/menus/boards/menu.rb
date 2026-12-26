@@ -38,6 +38,10 @@ module Boards
       super(view_type: nil, project:, params:)
     end
 
+    def menu_items
+      active_sprint_queries + super
+    end
+
     def global_queries
       Boards::Grid.includes(:project)
                   .references(:project)
@@ -51,6 +55,12 @@ module Boards
       []
     end
 
+    def active_sprint_queries
+      return [] unless active_sprint_board?
+
+      [menu_group(header: I18n.t("boards.label_active_queries"), children: active_sprint_items)]
+    end
+
     def default_queries
       []
     end
@@ -60,7 +70,7 @@ module Boards
     end
 
     def selected?(query_params)
-      query_params[:id].to_s == params[:id]
+      query_params.all? { |key, value| value.to_s == params[key] }
     end
 
     def query_params(id)
@@ -69,6 +79,36 @@ module Boards
 
     def query_path(query_params)
       project_work_package_board_path(project, query_params)
+    end
+
+    private
+
+    def active_sprint_board?
+      OpenProject::FeatureDecisions.server_sprint_board_active? &&
+        project.module_enabled?(:backlogs) &&
+        User.current.allowed_in_project?(:view_sprints, project)
+    end
+
+    def active_sprint_items
+      sprints = Sprint.for_project(project).visible.active.order_by_date
+
+      if project.allow_multiple_active_sprints?
+        sprints.map do |sprint|
+          active_sprint_item(sprint, { sprint_id: sprint.id }, active_sprints_project_work_package_boards_path(project, sprint))
+        end
+      else
+        [active_sprint_item(sprints.first, { active_sprint: true }, active_sprint_project_work_package_boards_path(project))]
+      end
+    end
+
+    def active_sprint_item(sprint, query_params, href)
+      menu_item(title: active_sprint_title(sprint), query_params:, href:)
+    end
+
+    def active_sprint_title(sprint)
+      return I18n.t("boards.label_active_sprint") unless sprint
+
+      I18n.t("boards.label_active_sprint_name", name: sprint.name)
     end
   end
 end

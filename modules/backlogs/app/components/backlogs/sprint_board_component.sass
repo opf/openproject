@@ -1,0 +1,82 @@
+.op-sprint-board
+  display: flex
+  align-items: flex-start
+  gap: var(--stack-gap-normal)
+  overflow-x: auto
+  min-height: 100%
+  margin-inline: calc(-1 * #{$content-horizontal-space})
+  padding: var(--stack-padding-normal) $content-horizontal-space
+  background-color: var(--bgColor-muted)
+  border-top: var(--borderWidth-thin) solid var(--borderColor-default)
+
+  &--column
+    flex: 0 0 320px
+    background-color: transparent
+    border: none
+
+    > .Box-header
+      margin: 0 0 var(--stack-gap-condensed)
+      padding-inline: 0
+      border: none
+
+    .op-border-box-list-header
+      grid-template-columns: minmax(0, max-content) 1fr auto auto auto
+      grid-template-areas: "heading description label actions menu"
+
+      &--description
+        margin-top: 0
+        margin-left: var(--stack-gap-condensed)
+
+    > ul
+      display: flex
+      flex-direction: column
+      gap: var(--stack-gap-condensed)
+
+      > .Box-row
+        border: none
+        background-color: transparent
+
+    .op-work-package-card
+      position: relative
+      grid-template-columns: minmax(0, 1fr)
+      grid-template-areas: "info_line" "subject" "actions"
+      background-color: var(--bgColor-default)
+      border-radius: var(--borderRadius-medium)
+      box-shadow: var(--shadow-resting-small)
+
+      &_with-footer
+        grid-template-areas: "info_line" "subject" "footer" "actions"
+
+      &_with-menu .op-work-package-card--actions
+        position: static
+        padding-right: 0
+
+      &--menu
+        top: var(--stack-padding-condensed)
+        right: var(--stack-padding-condensed)
+
+      &--subject .Link
+        color: var(--fgColor-default)
+
+      &--actions
+        display: grid
+        grid-template-columns: minmax(0, 1fr) minmax(var(--base-size-32), auto) var(--base-size-80)
+        margin-top: var(--base-size-4)
+        font-size: var(--text-body-size-small)
+
+      &--metric
+        grid-column: 2
+        text-align: start
+        @include text-shortener
+
+      &--priority
+        grid-column: 3
+        justify-self: end
+        max-width: 100%
+
+      .op-work-package-card--assignee-name
+        display: inline
+
+      .op-work-package-card--priority-name
+        display: inline-block
+        width: auto

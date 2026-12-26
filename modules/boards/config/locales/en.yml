@@ -34,6 +34,9 @@ en:
     board_types:
       action: "Action board (%{attribute})"
       free: Basic
+    label_active_queries: "Active"
+    label_active_sprint: "Active sprint"
+    label_active_sprint_name: "Active sprint: %{name}"
     label_board: "Board"
     label_board_type: "Board type"
     label_boards: "Boards"

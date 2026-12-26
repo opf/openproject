@@ -428,6 +428,36 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           expect(page).to have_css('li[role="presentation"]:nth-child(5)')
         end
 
+        it "links the sprint board menu item to the Angular task board" do
+          rendered_component
+
+          expect(page).to have_css(
+            "a[href='#{project_work_package_board_path(project, task_board)}']",
+            text: "Sprint board"
+          )
+        end
+
+        context "with the server_sprint_board feature flag", with_flag: :server_sprint_board do
+          it "links the sprint board menu item to the active sprint board" do
+            rendered_component
+
+            expect(page).to have_css("a[href='#{active_sprint_project_work_package_boards_path(project)}']", text: "Sprint board")
+          end
+
+          context "when the project allows multiple active sprints" do
+            before { project.update!(allow_multiple_active_sprints: true) }
+
+            it "links the sprint board menu item to the sprint's active sprint board" do
+              rendered_component
+
+              expect(page).to have_css(
+                "a[href='#{active_sprints_project_work_package_boards_path(project, sprint)}']",
+                text: "Sprint board"
+              )
+            end
+          end
+        end
+
         context "when the project estimation unit is none", with_flag: { project_settings_estimation_unit: true } do
           before { project.update!(estimation_unit: "none") }
 

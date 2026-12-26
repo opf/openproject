@@ -58,6 +58,29 @@ module Backlogs
       user_allowed?(:manage_sprint_items, project:)
     end
 
+    def estimate_total_text(work_packages)
+      case project.estimation_unit
+      when Project::BACKLOGS_UNIT_STORY_POINTS
+        points = work_packages.filter_map(&:story_points).sum
+        "#{points}\u00A0#{t(:"backlogs.points_label", count: points)}"
+      when Project::BACKLOGS_UNIT_TIME
+        hours = work_packages.filter_map(&:estimated_hours).sum
+        DurationConverter.output(hours) if hours.positive?
+      end
+    end
+
+    def active_sprint_board?(sprint)
+      OpenProject::FeatureDecisions.server_sprint_board_active? && sprint.active?
+    end
+
+    def active_sprint_board_path(sprint, project)
+      if project.allow_multiple_active_sprints?
+        active_sprints_project_work_package_boards_path(project, sprint)
+      else
+        active_sprint_project_work_package_boards_path(project)
+      end
+    end
+
     def backlog_filters
       RequestStore.fetch(:backlog_filters) do
         Backlogs::BacklogFilters.from_params(permitted_params.backlog_filters)

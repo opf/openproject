@@ -121,34 +121,6 @@ module Backlogs
       { aria: { describedby: sprint_goal_id } }
     end
 
-    def story_points_total
-      work_packages.filter_map(&:story_points).sum
-    end
-
-    def estimated_hours_total
-      @estimated_hours_total ||= work_packages.filter_map(&:estimated_hours).sum
-    end
-
-    def show_velocity?
-      case project.estimation_unit
-      when Project::BACKLOGS_UNIT_NONE
-        false
-      when Project::BACKLOGS_UNIT_TIME
-        estimated_hours_total.positive?
-      else
-        true
-      end
-    end
-
-    def velocity_text
-      case project.estimation_unit
-      when Project::BACKLOGS_UNIT_TIME
-        DurationConverter.output(estimated_hours_total)
-      else
-        "#{story_points_total} #{t(:"backlogs.points_label", count: story_points_total)}"
-      end
-    end
-
     # Starting a sprint can be blocked by three independent rules:
     # - `project` is set to receive shared sprints and `sprint` is one of its
     #   own (see StartContract) - unconditionally, regardless of
@@ -221,7 +193,15 @@ module Backlogs
     end
 
     def show_task_board_link?
-      sprint.task_board_for(project).present?
+      active_sprint_board?(sprint) || sprint.task_board_for(project).present?
+    end
+
+    def task_board_href
+      if active_sprint_board?(sprint)
+        active_sprint_board_path(sprint, project)
+      else
+        project_work_package_board_path(project, sprint.task_board_for(project))
+      end
     end
 
     def show_burndown_link?

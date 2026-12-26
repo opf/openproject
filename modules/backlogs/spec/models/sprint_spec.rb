@@ -551,4 +551,10 @@ RSpec.describe Sprint do
       expect(sprint.to_s).to eq("Sprint 1")
     end
   end
+
+  describe "#task_board_name" do
+    it "prefixes the sprint name with the project name" do
+      expect(sprint.task_board_name).to eq("#{project.name}: Sprint 1")
+    end
+  end
 end

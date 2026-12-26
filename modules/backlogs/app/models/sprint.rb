@@ -101,6 +101,10 @@ class Sprint < ApplicationRecord
     Day.working.from_range(from: start_date, to: finish_date).count
   end
 
+  def task_board_name
+    "#{project.name}: #{name}"
+  end
+
   def task_board_for(project)
     task_boards.find { it.project_id == project.id }
   end

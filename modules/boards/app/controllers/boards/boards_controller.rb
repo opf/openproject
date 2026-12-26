@@ -39,6 +39,7 @@ module ::Boards
     # The boards permission alone does not suffice
     # to view work packages
     before_action :authorize_work_package_permission, only: %i[show split_view]
+    before_action :authorize_sprint_permission, only: %i[active_sprint]
 
     before_action :build_board_grid, only: %i[new]
     before_action :load_query, only: %i[index]
@@ -51,6 +52,16 @@ module ::Boards
 
     def show
       render
+    end
+
+    def active_sprint
+      active_sprints = Sprint.for_project(@project).visible.active
+      @sprint = if params.key?(:sprint_id)
+                  active_sprints.find(params.expect(:sprint_id))
+                else
+                  active_sprints.order_by_date.first
+                end
+      @work_packages_by_status = @sprint ? sprint_work_packages_by_status : {}
     end
 
     def split_view
@@ -118,9 +129,20 @@ module ::Boards
     end
 
     def authorize_work_package_permission
-      unless user_allowed_to_view_work_packages?
-        deny_access
-      end
+      deny_access unless user_allowed_to_view_work_packages?
+    end
+
+    def authorize_sprint_permission
+      deny_access unless current_user.allowed_in_project?(:view_sprints, @project)
+    end
+
+    def sprint_work_packages_by_status
+      @sprint.work_packages_for(@project)
+             .visible
+             .includes(:type, :status, :assigned_to, :priority, :parent)
+             .group_by(&:status)
+             .sort_by(&:first)
+             .to_h
     end
 
     def user_allowed_to_view_work_packages?

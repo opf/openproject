@@ -1,0 +1,77 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<% if sprint %>
+  <%= render(Primer::Box.new(classes: "op-sprint-board", test_selector: "sprint-board")) do %>
+    <% work_packages_by_status.each do |status, work_packages| %>
+      <%=
+        render(
+          OpPrimer::BorderBoxListComponent.new(
+            container: status,
+            scheme: :transparent,
+            header_padding: :condensed,
+            padding: :condensed,
+            classes: "op-sprint-board--column",
+            test_selector: "sprint-board-column-#{status.id}"
+          )
+        ) do |list|
+      %>
+        <%
+          list.with_header(
+            title: status.name,
+            count: true,
+            count_label: t(:label_x_work_packages, count: work_packages.size),
+            count_arguments: { scheme: :secondary },
+            title_arguments: { font_size: 5 }
+          ) do |header|
+            if (estimate = estimate_total_text(work_packages))
+              header.with_description { estimate }
+            end
+          end
+        %>
+        <% work_packages.each do |work_package| %>
+          <%
+            list.with_work_package_item(
+              work_package:,
+              project:,
+              component_klass: Backlogs::SprintBoardItemComponent
+            )
+          %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%=
+    render(Primer::Beta::Blankslate.new(border: true, spacious: true)) do |blankslate|
+      blankslate.with_visual_icon(icon: :"op-view-cards")
+      blankslate.with_heading(tag: :h2).with_content(t(".blankslate_title"))
+      blankslate.with_description_content(t(".blankslate_description"))
+    end
+  %>
+<% end %>
