@@ -52,19 +52,6 @@ module Planner
 
     def deletable? = discussion.deletable_by?(user)
 
-    def pinned?
-      return @pinned if defined?(@pinned)
-
-      @pinned = TaskLink.exists?(user:, discussion:, task_id: WorkPackage.with_status_open.select(:id))
-    end
-
-    def pin_form_arguments
-      confirmation = t("planner.discussion.unpin_confirmation") if pinned?
-
-      { url: pin_planner_discussion_path(discussion), method: pinned? ? :delete : :post,
-        data: { turbo_stream: true, turbo_confirm: confirmation }.compact }
-    end
-
     def resolve_form_arguments
       action = "turbo:submit-end->planner--discussions#closeOnSuccess" unless resolved?
 
@@ -73,13 +60,6 @@ module Planner
 
     def delete_form_arguments
       { method: :delete, data: { turbo_stream: true, turbo_confirm: t(:text_are_you_sure) } }
-    end
-
-    def pin_button_arguments
-      label = pinned? ? t("planner.discussion.unpin") : t("planner.discussion.pin")
-
-      header_button_arguments(:pin, label, pinned? ? :accent : :muted, "planner-discussion-pin")
-        .deep_merge(aria: { pressed: pinned? })
     end
 
     def resolve_button_arguments

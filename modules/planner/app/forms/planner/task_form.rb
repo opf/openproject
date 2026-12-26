@@ -57,12 +57,9 @@ module Planner
         )
       end
 
-      f.rich_text_area(
-        name: :description,
-        label: I18n.t("planner.task_form.description"),
-        value: @task&.description,
-        rich_text_options: { showAttachments: false, primerized: true }
-      )
+      f.html_content do
+        render(DescriptionFieldComponent.new(name: "task[description]", value: @task&.description))
+      end
 
       f.single_date_picker(
         name: :due_date,
@@ -77,7 +74,7 @@ module Planner
           name: :remind_at_date,
           label: I18n.t("planner.task_form.reminder"),
           value: @remind_at&.to_date.to_s,
-          leading_visual: { icon: :bell },
+          leading_visual: { icon: :calendar },
           datepicker_options: { inDialog: @dialog_id }
         )
 

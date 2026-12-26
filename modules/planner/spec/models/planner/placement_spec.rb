@@ -76,10 +76,13 @@ RSpec.describe Planner::Placement do
   describe "deferring" do
     let(:today) { Date.new(2026, 12, 28) }
 
-    def defer(todo, date) = Planner::PlaceTaskService.new(work_package: todo).defer(date:, today:)
+    let(:user) { project.users.first }
+
+    before { allow(user).to receive(:today).and_return(today) }
+
+    def defer(todo, date) = Planner::PlaceTaskService.new(work_package: todo, user:).defer(date:)
 
     def open_todos(on:)
-      user = project.users.first
       allow(user).to receive(:today).and_return(on)
       Planner::OpenTodos.new(user:, project:)
     end

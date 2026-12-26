@@ -81,7 +81,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
 
         expect(response).to have_http_status(:ok)
         expect(response.body).to include(Planner::AddTodoDialogComponent::DIALOG_ID)
-        expect(response.body).to include("augmented-text-area-description")
+        expect(response.body).to include("planner--description-editor")
         expect(response.body).not_to include("task[date]")
       end
 
@@ -112,7 +112,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
         expect(response).to have_http_status(:ok)
         body = response.body
         expect(body.index('name="task[subject]"')).to be < body.index("planner-work-package-autocompleter")
-        expect(body.index("planner-work-package-autocompleter")).to be < body.index("augmented-text-area-description")
+        expect(body.index("planner-work-package-autocompleter")).to be < body.index("planner--description-editor")
         filters = JSON.parse(CGI.unescapeHTML(body[/data-filters="([^"]*)"/, 1]))
         my_work = Planner::ProjectService.new(user).call.result
         expect(filters).to contain_exactly({ "name" => "status", "operator" => "o", "values" => [] },
@@ -236,6 +236,40 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
         expect(WorkPackages::UpdateService.new(user: writer, model: task).call(journal_notes: "A comment")).to be_failure
         task.reload
       end
+    end
+
+    it "put it among the deferred ones until it reminded", :aggregate_failures do
+      open_todos = -> { Planner::OpenTodos.new(user:, project: task.project) }
+      bucket = ->(name) { open_todos.call.buckets.find { it.name == name }.work_packages }
+      date = 1.week.from_now.to_date
+      save(remind_at_date: date.iso8601)
+      expect(open_todos.call.deferred).to eq([task])
+      expect(bucket.call("backlog")).to be_empty
+
+      patch(defer_planner_task_path(task, date: date + 1), headers:)
+      expect(reminders.sole.remind_at.to_date).to eq(date + 1)
+
+      travel_to(date + 1.day + 12.hours) do
+        expect(open_todos.call.deferred).to eq([task])
+        ReminderNotification.create!(reminder: reminders.sole, notification: create(:notification, recipient: user))
+        expect(open_todos.call.deferred).to be_empty
+        expect(bucket.call("next")).to eq([task])
+      end
+    end
+
+    it "wait no longer once they are moved, or without the reminder", :aggregate_failures do
+      open_todos = -> { Planner::OpenTodos.new(user:, project: task.project) }
+      date = 1.week.from_now.to_date.iso8601
+      save(remind_at_date: date)
+      open_todos.call.deferred
+      patch(move_planner_task_path(task, to: "next"), headers:)
+      expect(reminders).to be_empty
+      expect(open_todos.call.buckets.last.work_packages).to eq([task])
+
+      save(remind_at_date: date)
+      expect(open_todos.call.deferred).to eq([task])
+      save
+      expect(open_todos.call.buckets.first.work_packages).to eq([task])
     end
 
     it "do not remind of what is done", :aggregate_failures do
@@ -385,7 +419,7 @@ RSpec.describe "Planner tasks", :skip_csrf, type: :rails_request do
         expect(response.body).to include("Add to-do")
         expect(response.body).to include("planner-add-todo-work-package").and include("Contact sponsoring partners")
         expect(response.body).to match(/value="#{work_package.id}"[^>]*type="hidden" name="task\[work_package_id\]"/)
-        expect(response.body).to include('name="task[subject]"').and include("augmented-text-area-description")
+        expect(response.body).to include('name="task[subject]"').and include("planner--description-editor")
         expect(response.body).not_to include("planner-work-package-autocompleter")
         expect(response.body).to include('name="from_work_package"')
       end

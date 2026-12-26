@@ -44,7 +44,9 @@ module Planner
 
     def text_path
       anchor = "comment-#{text_anchor.journal_id}" if text_anchor.journal_id
-      work_package_path(text_anchor.work_package, "activity", planner_discussion: text_anchor.key, anchor:)
+      work_package = text_anchor.work_package
+      # Without the project, a redirect would lose which text to open.
+      project_work_package_path(work_package.project, work_package, "activity", planner_discussion: text_anchor.key, anchor:)
     end
   end
 end

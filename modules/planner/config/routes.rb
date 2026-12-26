@@ -62,8 +62,6 @@ Rails.application.routes.draw do
       member do
         patch :resolve
         post :comment
-        post :pin
-        delete :pin, action: :unpin
         delete "shares/:user_id", action: :unshare, as: :share
       end
     end

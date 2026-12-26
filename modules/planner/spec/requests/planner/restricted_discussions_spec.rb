@@ -79,8 +79,6 @@ RSpec.describe "Private discussions, shared by mentioning people",
       expect(response).to have_http_status(:not_found)
       write("Hi")
       expect(response).to have_http_status(:not_found)
-      post(pin_planner_discussion_path(discussion), headers:)
-      expect(response).to have_http_status(:not_found)
       get planner_work_package_todos_path(work_package)
       expect(response.body).not_to include("Who knows")
     end
@@ -143,9 +141,6 @@ RSpec.describe "Private discussions, shared by mentioning people",
       write("On Monday")
       expect(texts.last).to eq("On Monday")
       expect(Notification.where(recipient: author).pluck(:reason)).to eq(["watched"])
-
-      post(pin_planner_discussion_path(discussion), headers:)
-      expect(Planner::TaskLink.sole.user).to eq(colleague)
     end
 
     it "leaves resolving, deleting and sharing to its author", :aggregate_failures do

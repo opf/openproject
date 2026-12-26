@@ -93,7 +93,7 @@ RSpec.describe "Open to-dos", :js, with_flag: { planner: true } do
     within("#planner-edit-todo-dialog") do
       expect(page).to have_field("To-do", with: "Book train")
       fill_in "To-do", with: "Book the train"
-      { "Due date" => 1.week.ago, "Reminder" => 1.week.from_now }.each do |label, date|
+      { "Due date" => 1.week.ago, "Reminder date" => 1.week.from_now }.each do |label, date|
         page.execute_script(<<~JS, page.find_field(label, exact: true), date.to_date.iso8601)
           arguments[0].value = arguments[1];
           arguments[0].dispatchEvent(new Event("input", { bubbles: true }));
@@ -104,11 +104,81 @@ RSpec.describe "Open to-dos", :js, with_flag: { planner: true } do
     end
 
     expect(page).to have_no_css("#planner-edit-todo-dialog")
-    within(row(todo)) do
+    within("[data-test-selector='planner-bucket-deferred'] #planner-todo-#{todo.id}") do
       expect(page).to have_test_selector("planner-task-date", text: "Overdue: ")
       expect(page).to have_test_selector("planner-task-reminder", text: "Reminder: ")
     end
     expect(todo.reload).to have_attributes(subject: "Book the train", due_date: 1.week.ago.to_date)
+  end
+
+  describe "in the dialog" do
+    def dialog = page.find_by_id("planner-edit-todo-dialog")
+
+    def editor
+      dialog.find(".planner-message-field--editor").shadow_root
+            .find("[contenteditable='true'][aria-label='Description']", wait: 20)
+    end
+
+    it "is ticked off and reopened at once, without losing what was typed", :aggregate_failures do
+      todo = add("Book train")
+      visit planner_path
+      click_on "Book train"
+      within(dialog) do
+        fill_in "To-do", with: "Book the train"
+        page.find_test_selector("planner-dialog-toggle").click
+        expect(page).to have_test_selector("planner-todo-status", text: "Closed")
+        expect(todo.reload).to be_closed
+
+        page.find_test_selector("planner-dialog-toggle").click
+        expect(page).to have_test_selector("planner-todo-status", text: "Open")
+        expect(page).to have_field("To-do", with: "Book the train")
+        page.find_test_selector("planner-edit-todo-submit").click
+      end
+
+      expect(page).to have_no_css("#planner-edit-todo-dialog")
+      expect(todo.reload).to have_attributes(subject: "Book the train", closed?: false)
+    end
+
+    it "has a description that links and creates work packages", :aggregate_failures do
+      team = create(:project, member_with_permissions: { user => %i[view_work_packages add_work_packages] })
+      venue = create(:work_package, project: team, subject: "Book the venue")
+      todo = add("Book train")
+      todo.update_column(:description, "After ###{venue.id}, or<br>**soon**")
+      visit planner_path
+      click_on "Book train"
+      expect(editor).to have_text("Book the venue", wait: 20)
+
+      page.find_test_selector("planner-edit-todo-submit").click
+      expect(page).to have_no_css("#planner-edit-todo-dialog")
+      expect(todo.reload.description).to eq("After ###{venue.id}, or<br>**soon**")
+
+      click_on "Book train"
+      editor.send_keys(%i[control end], " today ")
+      wait_for_network_idle
+      editor.send_keys("/create")
+      dialog.find(".planner-message-field--editor").shadow_root
+            .find("[role='option']", text: "Create new work package", wait: 20).click
+      expect(page).to have_css("[data-testid='create-wp-modal']", wait: 20)
+      page.send_keys(:escape)
+      expect(page).to have_no_css("[data-testid='create-wp-modal']")
+      expect(page).to have_css("#planner-edit-todo-dialog")
+
+      editor.send_keys(%i[control end], "/create")
+      dialog.find(".planner-message-field--editor").shadow_root
+            .find("[role='option']", text: "Create new work package", wait: 20).click
+      within("#planner-edit-todo-dialog [data-testid='create-wp-modal']", wait: 20) do
+        fill_in "Subject", with: "Ask the venue"
+        page.find("[role='combobox']").send_keys(team.name)
+        page.find("[role='treeitem']", text: team.name, wait: 20).click
+        click_on "Create"
+      end
+      expect(page).to have_no_css("[data-testid='create-wp-modal']", wait: 20)
+      created = WorkPackage.find_by!(subject: "Ask the venue")
+
+      page.find_test_selector("planner-edit-todo-submit").click
+      expect(page).to have_no_css("#planner-edit-todo-dialog")
+      expect(todo.reload.description).to match(/After ###{venue.id}, or.*\*\*soon today\*\* #+#{created.id}/m)
+    end
   end
 
   it "defers to-dos until a later day", :aggregate_failures do

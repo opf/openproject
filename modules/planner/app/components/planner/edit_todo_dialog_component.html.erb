@@ -30,6 +30,7 @@ See COPYRIGHT and LICENSE files for more details.
 <%= render(Primer::Alpha::Dialog.new(id: DIALOG_ID, title: t("planner.edit_todo"), position: :right, size: :large, data: { "keep-open-on-submit": true })) do |dialog| %>
   <% dialog.with_header(variant: :large) %>
   <% dialog.with_body do %>
+    <%= render(Planner::TodoStatusComponent.new(task:, view:, from_work_package:)) %>
     <%= primer_form_with(url: save_path, scope: :task, method: :patch, id: FORM_ID, data: { turbo_stream: true }) do |f| %>
       <%= render(Planner::TaskForm.new(f, dialog_id: DIALOG_ID, task:, reminder:)) %>
     <% end %>

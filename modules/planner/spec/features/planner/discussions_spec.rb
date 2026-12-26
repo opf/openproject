@@ -50,9 +50,6 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
 
   current_user { user }
 
-  # Requests share the user here, and with it what one of them remembers while another creates My space.
-  before { Planner::ProjectService.new(user).call }
-
   def select_text(container, text)
     expect(page).to have_css(container, text:, wait: 20)
 
@@ -119,9 +116,6 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
       page.find_test_selector("planner-discussion-send").click
       expect(page).to have_css(".op-uc-container", text: "She is away until Monday")
 
-      page.find_test_selector("planner-discussion-pin").click
-      expect(page).to have_css("[aria-label='Remove from my to-dos'], [aria-pressed='true']")
-
       page.find_test_selector("planner-discussion-toggle").click
     end
     expect(page).to have_no_test_selector("planner-discussion-panel")
@@ -136,18 +130,18 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
     expect(work_package.reload.description).to eq("We need a plan.\n\nThe **launch date** is missing, ask around.")
   end
 
-  it "finds the text again in a comment, coming from the to-dos", :aggregate_failures do
+  it "finds the text again in a comment, coming from a link", :aggregate_failures do
     journal = work_package.journals.last
     journal.update_column(:notes, "Please check the budget before Friday.")
     visit project_work_package_path(team_project, work_package, "activity")
     comment = "[data-anchor-comment-id='#{journal.id}'] .op-uc-container"
     select_text(comment, "the budget")
-    start_thread("Ask finance", "planner-discussion-restrict", "planner-discussion-pin-new")
+    start_thread("Ask finance", "planner-discussion-restrict")
     expect(page).to have_css("#{comment} .planner-discussion-marker .planner-discussion-lock")
 
     journal.update_column(:notes, "Hello everyone! Please check the budget before Friday.")
-    visit planner_path
-    click_on "“the budget”"
+    discussion = Planner::Discussion.sole
+    visit project_work_package_path(team_project, work_package, "activity", planner_discussion: discussion.id)
 
     expect(page).to have_test_selector("planner-discussion-panel", text: "Ask finance", wait: 20)
     expect(highlighted_texts).to eq(["the budget"])
@@ -333,7 +327,10 @@ RSpec.describe "Threads about selected text", :js, with_flag: { planner: true } 
     end
 
     def pick_from_slash_menu(query, title)
-      message_field("Start a thread").send_keys(query)
+      field = message_field("Start a thread")
+      # Work packages can only be created once the editor knows that they may be.
+      wait_for_network_idle
+      field.send_keys(query)
       page.find(".planner-message-field--editor").shadow_root.find("[role='option']", text: title, wait: 20).click
     end
 

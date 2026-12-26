@@ -53,13 +53,16 @@ const mentionSpec = createInlineContentSpec(
 
       return { dom };
     },
+    parse: (element) => (element.matches('mention[data-type="user"]')
+      ? { userId: element.dataset.id ?? '', name: (element.textContent ?? '').replace(/^@/, '') }
+      : undefined),
   },
 );
 
 const { paragraph, heading, bulletListItem, numberedListItem, checkListItem, quote, codeBlock, table, image } = defaultBlockSpecs;
 const { bold, italic, strike, code } = defaultStyleSpecs;
 
-/** Messages are stored as Markdown, so this only has what that can express. */
+/** Texts are stored as Markdown, so this only has what that can express. */
 export const messageSchema = BlockNoteSchema.create({
   blockSpecs: { paragraph, heading, bulletListItem, numberedListItem, checkListItem, quote, codeBlock, table, image },
   styleSpecs: { bold, italic, strike, code },

@@ -59,21 +59,10 @@ module Planner
 
     # By the id of the to-do.
     def self.by_task_id(user:, tasks:)
-      links = TaskLink.where(user:, task_id: tasks.map(&:id))
-      anchors = visible_in(links, user:)
-                  .includes(:journal, discussion: { work_package: :project }, task_link: { work_package: :project })
-                  .index_by(&:key)
-
-      links.to_h { [it.task_id, anchors["todo-#{it.id}"] || anchors[it.discussion_id]] }.compact
+      where(task_link: TaskLink.with_visible_text(user).where(task_id: tasks.map(&:id)))
+        .includes(:journal, task_link: { work_package: :project })
+        .index_by { it.task_link.task_id }
     end
-
-    def self.visible_in(links, user:)
-      own = links.merge(TaskLink.with_visible_text(user))
-      discussions = Discussion.visible(user).where(id: links.select(:discussion_id))
-
-      where(task_link_id: own.select(:id)).or(where(discussion_id: discussions.select(:id)))
-    end
-    private_class_method :visible_in
 
     def self.hidden_from(user)
       anchors = in_comment.left_joins(:journal)

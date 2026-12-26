@@ -56,13 +56,17 @@ RSpec.describe "To-dos about selected text", :skip_csrf, type: :rails_request, w
   it "adds a private to-do to the backlog, without a thread", :aggregate_failures do
     expect { add }.not_to change { work_package.reload.attributes }
 
-    expect(link).to have_attributes(user: owner, work_package:, discussion: nil)
+    expect(link).to have_attributes(user: owner, work_package:)
     expect(link.task.subject).to eq("Ask Maya")
     expect(Planner::Discussion.count).to eq(0)
     expect(listed).to contain_exactly(a_hash_including("id" => "todo-#{link.id}", "kind" => "todo", "title" => "Ask Maya",
                                                        "resolved" => false, "quote" => "launch date"))
     get planner_path
     expect(page).to have_test_selector("planner-quote", text: "“launch date”")
+
+    work_package.update_column(:description, "All dates are set.")
+    get planner_path
+    expect(page).to have_test_selector("planner-quote", text: "Text has changed")
   end
 
   it "stays hidden from everybody else, administrators included", :aggregate_failures do

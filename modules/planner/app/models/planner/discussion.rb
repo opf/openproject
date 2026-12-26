@@ -42,7 +42,6 @@ module Planner
     has_many :messages, -> { order(:id) }, class_name: "Planner::Message", inverse_of: :discussion, dependent: :destroy
     has_many :participations, dependent: :delete_all
     has_many :participants, -> { order(:id) }, through: :participations, source: :user
-    has_many :task_links, dependent: :nullify
 
     validates :title, :text_anchor, presence: true
     validates_associated :text_anchor

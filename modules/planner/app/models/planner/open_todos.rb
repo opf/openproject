@@ -46,9 +46,14 @@ module Planner
       @by_bucket ||= work_packages.group_by { it.todo_placement&.bucket || Placement::BACKLOG }
     end
 
+    def update_deferred
+      Placement.defer_reminded(project, user:)
+      Placement.release_deferred(project, user:)
+    end
+
     def work_packages
       @work_packages ||= begin
-        Placement.release_deferred(project, today: user.today)
+        update_deferred
         project
           .work_packages
           .with_status_open

@@ -106,16 +106,9 @@ RSpec.describe "Discussions about the text of a work package",
       expect(discussion).to be_restricted
     end
 
-    it "can add it to the own to-dos at once", :aggregate_failures do
-      start(pin: "1")
-
-      expect(Planner::TaskLink.sole).to have_attributes(user: author, discussion:, work_package:)
-      expect(Planner::TaskLink.sole.task.subject).to eq("When is it?")
-    end
-
     it "is not possible on to-dos themselves" do
-      start(pin: "1")
-      todo = Planner::TaskLink.sole.task
+      project = Planner::ProjectService.new(author).call.result
+      todo = Planner::CreateTaskService.new(user: author, project:).call(subject: "Ask Maya").result
 
       get planner_discussions_path(work_package_id: todo.id)
       expect(response).to have_http_status(:not_found)
@@ -137,14 +130,6 @@ RSpec.describe "Discussions about the text of a work package",
 
   describe "an existing one" do
     before { start }
-
-    it "can be pinned although nobody could create work packages before", :aggregate_failures do
-      expect(author).not_to be_allowed_in_any_project(:add_work_packages)
-
-      post(pin_planner_discussion_path(discussion), headers:)
-      expect(response).to have_http_status(:ok)
-      expect(Planner::TaskLink.where(user: author, discussion:).count).to eq(1)
-    end
 
     it "takes messages of others", :aggregate_failures do
       login_as colleague
@@ -198,34 +183,6 @@ RSpec.describe "Discussions about the text of a work package",
       expect(Planner::Discussion.count).to eq(0)
     end
 
-    it "can be added to the to-dos of everybody, independently", :aggregate_failures do
-      [author, colleague].each do |user|
-        login_as user
-        2.times { post(pin_planner_discussion_path(discussion), headers:) }
-        expect(response.body).to include("Remove from my to-dos")
-      end
-      links = Planner::TaskLink.order(:id)
-      expect(links.map(&:user)).to eq([author, colleague])
-
-      own = User.execute_as(colleague) { links.last.task }
-      User.execute_as(colleague) { Planner::CompleteTaskService.new(user: colleague, work_package: own).call(done: true) }
-      expect(discussion.reload).not_to be_resolved
-      expect(User.execute_as(author) { links.first.task.reload }).not_to be_closed
-
-      post(pin_planner_discussion_path(discussion), headers:)
-      expect(own.reload).not_to be_closed
-
-      delete(pin_planner_discussion_path(discussion), headers:)
-      expect(Planner::TaskLink.pluck(:user_id)).to eq([author.id])
-    end
-
-    it "keeps the to-dos when it is deleted" do
-      post(pin_planner_discussion_path(discussion), headers:)
-      delete(planner_discussion_path(discussion), headers:)
-
-      expect(Planner::TaskLink.sole).to have_attributes(discussion: nil, work_package:)
-    end
-
     it "follows its text when others edit that, but not out of it", :aggregate_failures do
       login_as colleague
       work_package.update_column(:description, "The new launch day is missing.")
@@ -238,22 +195,6 @@ RSpec.describe "Discussions about the text of a work package",
       patch(planner_discussion_path(discussion), params: { discussion: { text_anchor: moved } }, headers:)
       expect(response).to have_http_status(:unprocessable_entity)
       expect(discussion.text_anchor.reload.quote).to eq("launch day")
-    end
-
-    it "is quoted in the to-dos, noting when the text has changed", :aggregate_failures do
-      post(pin_planner_discussion_path(discussion), headers:)
-      get planner_path
-      expect(page).to have_test_selector("planner-quote", text: "“launch date”")
-
-      work_package.update_column(:description, "All dates are set.")
-      get planner_path
-      expect(page).to have_test_selector("planner-quote", text: "Text has changed")
-
-      Member.where(principal: author, project: team_project).destroy_all
-      get planner_path
-      expect(page).not_to have_test_selector("planner-quote")
-      get planner_discussion_path(discussion)
-      expect(response).to have_http_status(:not_found)
     end
   end
 

@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { computeWorkPackageAttributeExternalData } from '@openproject/blocknote-extensions/server';
+import { computeWorkPackageAttributeExternalData, computeWorkPackageInlineExternalData } from '@openproject/blocknote-extensions/server';
 import { escape } from 'lodash-es';
 
 interface Node {
@@ -38,15 +38,8 @@ interface Node {
 const NESTED = ['content', 'children', 'rows', 'cells'];
 const text = (value:string):Node => ({ type: 'text', text: value, styles: {} });
 
-/** The macros that work packages are linked with elsewhere, by how much the link shows. */
-function workPackageMacro({ wpid, displayId, size }:Record<string, unknown>):string {
-  // Nothing has been picked yet.
-  if (!/^\d+$/.test(String(wpid))) { return ''; }
-
-  const prefix = { xxs: '#', xs: '##' }[String(size)] ?? '###';
-
-  return `${prefix}${String(displayId === '' || displayId === undefined ? wpid : displayId)}`;
-}
+/** Empty as long as nothing has been picked. */
+const workPackageMacro = (props:object) => computeWorkPackageInlineExternalData(props)?.text ?? '';
 
 const attributeMacro = (props:object) => computeWorkPackageAttributeExternalData(props)?.text ?? '';
 
@@ -63,7 +56,7 @@ function convertNode(node:Node):unknown {
     case 'openProjectWorkPackageInline':
       return text(workPackageMacro(node.props!));
     case 'openProjectWorkPackageBlock':
-      return { type: 'paragraph', content: [text(workPackageMacro(node.props!))] };
+      return { type: 'paragraph', content: [text(workPackageMacro({ wpid: String(node.props!.wpid), displayId: node.props!.displayId, size: 's' }))] };
     case 'openProjectWorkPackageAttributeInline':
       return text(attributeMacro(node.props!));
     case 'openProjectWorkPackageAttributeBlock':
@@ -89,4 +82,53 @@ function convert(value:unknown):unknown {
 /** Turns what BlockNote's Markdown export does not know into text that it leaves alone. */
 export function toExportableBlocks<T>(blocks:T[]):T[] {
   return convert(blocks) as T[];
+}
+
+const REFERENCE = String.raw`(\d+|[A-Z][A-Z0-9_]*-\d+)`;
+const LINK = String.raw`(?<![\w&#/-])(?<hashes>#{1,3})(?<id>${REFERENCE})(?![\w-])`;
+const ATTRIBUTE = String.raw`:(?<reference>${REFERENCE}):(?:"(?<quoted>[^"]+)"|(?<plain>[^":\s.]+))`;
+const VALUE = String.raw`(?<!\w)workPackage(?<kind>Label|Value)${ATTRIBUTE}`;
+const MACRO = new RegExp(`${LINK}|${VALUE}`, 'g');
+const SIZES = ['xxs', 'xs', 's'];
+
+function macroNode({ hashes, id, kind, reference, quoted, plain }:Record<string, string>):Node {
+  if (id) {
+    return { type: 'openProjectWorkPackageInline', props: { wpid: id, displayId: id, size: SIZES[hashes.length - 1] } };
+  }
+
+  return {
+    type: 'openProjectWorkPackageAttributeInline',
+    props: { wpid: reference, displayId: reference, attribute: quoted ?? plain, display: kind.toLowerCase() },
+  };
+}
+
+function splitMacros(node:Node):Node[] {
+  const source = node.text!;
+  const nodes:Node[] = [];
+  let end = 0;
+  for (const match of source.matchAll(MACRO)) {
+    if (match.index > end) { nodes.push({ ...node, text: source.slice(end, match.index) }); }
+    nodes.push(macroNode(match.groups!));
+    end = match.index + match[0].length;
+  }
+  if (end < source.length) { nodes.push({ ...node, text: source.slice(end) }); }
+
+  return nodes;
+}
+
+function restore(value:unknown):unknown {
+  if (Array.isArray(value)) {
+    return value.flatMap((item:Node) => (item?.type === 'text' && !item.styles?.code ? splitMacros(item) : [restore(item)]));
+  }
+  if (value === null || typeof value !== 'object') { return value; }
+
+  const node = value as Node;
+  if (node.type === 'codeBlock' || node.type === 'link') { return node; }
+
+  return Object.fromEntries(Object.entries(node).map(([key, nested]) => [key, NESTED.includes(key) ? restore(nested) : nested]));
+}
+
+/** Turns the macros in what was parsed from Markdown into what the editor shows for them. */
+export function toEditableBlocks<T>(blocks:T[]):T[] {
+  return restore(blocks) as T[];
 }

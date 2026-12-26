@@ -40,9 +40,9 @@ module Planner
     before_action :require_login
     before_action :require_planner
     before_action :find_work_package, only: %i[index create]
-    before_action :find_discussion, only: %i[show update destroy resolve comment pin unpin unshare]
+    before_action :find_discussion, only: %i[show update destroy resolve comment unshare]
 
-    authorization_checked! :index, :mentionables, :show, :create, :update, :destroy, :resolve, :comment, :pin, :unpin, :unshare
+    authorization_checked! :index, :mentionables, :show, :create, :update, :destroy, :resolve, :comment, :unshare
 
     def index
       render json: {
@@ -65,14 +65,13 @@ module Planner
     end
 
     def create
-      attributes = params.expect(discussion: [:message, :restricted, :pin,
+      attributes = params.expect(discussion: [:message, :restricted,
                                               { text_anchor: %i[place journal_id quote prefix suffix position] }])
       call = CreateDiscussionService
                .new(user: current_user, work_package: @work_package)
                .call(message: attributes[:message],
                      text_anchor: TextAnchor.for(@work_package, attributes[:text_anchor]),
-                     restricted: boolean(attributes[:restricted]),
-                     pin: boolean(attributes[:pin]))
+                     restricted: boolean(attributes[:restricted]))
 
       respond_to_change(call) { update_work_package_todos_via_turbo_stream(@work_package) }
     end
@@ -111,16 +110,6 @@ module Planner
         )
         refresh_details
       end
-    end
-
-    def pin
-      respond_to_change(PinDiscussionService.new(user: current_user, discussion: @discussion).call)
-    end
-
-    def unpin
-      task = TaskLink.find_by!(user: current_user, discussion: @discussion).task
-
-      respond_to_change(WorkPackages::DeleteService.new(user: current_user, model: task).call)
     end
 
     def unshare

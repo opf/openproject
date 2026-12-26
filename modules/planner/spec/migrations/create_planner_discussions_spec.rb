@@ -31,6 +31,7 @@
 require "spec_helper"
 require Rails.root.join("modules/planner/db/migrate/20261226100000_create_planner_discussions.rb")
 require Rails.root.join("modules/planner/db/migrate/20261226150000_add_task_link_to_planner_text_anchors.rb")
+require Rails.root.join("modules/planner/db/migrate/20261226170000_remove_discussion_from_planner_task_links.rb")
 
 RSpec.describe CreatePlannerDiscussions, type: :model do
   let(:owner) { create(:user) }
@@ -38,7 +39,7 @@ RSpec.describe CreatePlannerDiscussions, type: :model do
   let(:work_package) { create(:work_package) }
 
   def migrate(direction)
-    steps = [described_class, AddTaskLinkToPlannerTextAnchors]
+    steps = [described_class, AddTaskLinkToPlannerTextAnchors, RemoveDiscussionFromPlannerTaskLinks]
     steps.reverse! if direction == :down
     ActiveRecord::Migration.suppress_messages { steps.each { it.migrate(direction) } }
     [Planner::TaskLink, Planner::TextAnchor, Planner::Discussion, Planner::Message].each(&:reset_column_information)
@@ -65,7 +66,7 @@ RSpec.describe CreatePlannerDiscussions, type: :model do
   before { migrate(:down) }
   after { [Planner::TaskLink, Planner::TextAnchor].each(&:reset_column_information) }
 
-  it "turns to-dos about a text into private discussions that are still among the to-dos", :aggregate_failures do
+  it "turns to-dos about a text into private discussions, and keeps the to-dos with their text", :aggregate_failures do
     todo = create_todo("Ask Maya", [owner, "Ask **Maya**"], [colleague, "On Monday"])
     image = create(:attachment, container: todo.journals.last)
     create(:member, project: todo.project, entity: todo, principal: colleague, roles: [create(:comment_work_package_role)])
@@ -83,8 +84,8 @@ RSpec.describe CreatePlannerDiscussions, type: :model do
     expect(image.reload.container).to eq(discussion.messages.last)
     expect(resolved).to be_resolved
     expect(resolved.messages.map(&:text)).to eq(["Without a message"])
-    expect(Planner::TaskLink.order(:id).pluck(:task_id, :discussion_id))
-      .to eq([[todo.id, discussion.id], [silent.id, resolved.id], [plain.id, nil]])
+    expect(Planner::TaskLink.order(:id).map { [it.task, it.text_anchor&.quote] })
+      .to eq([[todo, "launch"], [silent, "launch"], [plain, nil]])
     expect(Member.where(entity: todo)).to be_empty
     expect(todo.watchers.reload).to be_empty
   end

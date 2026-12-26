@@ -56,6 +56,7 @@ export interface Person {
 
 export interface PlannerMessageEditorProps {
   label:string;
+  placeholder?:string;
   openProjectUrl:string;
   projectId?:string;
   styleTarget:HTMLElement;
@@ -70,6 +71,7 @@ export interface PlannerMessageEditorProps {
 
 export function PlannerMessageEditor({
   label,
+  placeholder = label,
   openProjectUrl,
   projectId,
   styleTarget,
@@ -89,7 +91,7 @@ export function PlannerMessageEditor({
     schema: messageSchema,
     dictionary: {
       ...localeDictionary,
-      placeholders: { ...localeDictionary.placeholders, default: '', emptyDocument: label },
+      placeholders: { ...localeDictionary.placeholders, default: '', emptyDocument: placeholder },
     },
     domAttributes: { editor: { 'aria-label': label } },
     uploadFile,

@@ -39,7 +39,7 @@ See COPYRIGHT and LICENSE files for more details.
       <% if view.param %>
         <%= hidden_field_tag :view, view.param, id: nil %>
       <% end %>
-      <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments)) %>
+      <%= render(Planner::ToggleButtonComponent.new(closed: closed?, test_selector: "planner-toggle")) %>
     <% end %>
   <% end %>
   <% row.with_column(mr: 2, classes: "min-width-0") do %>

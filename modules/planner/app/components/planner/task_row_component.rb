@@ -53,7 +53,8 @@ module Planner
       @task ||= Task.new(work_package, user:)
     end
 
-    def deferred_until = (work_package.todo_placement.deferred_until if bucket == Placement::DEFERRED)
+    # The reminder shows when it is.
+    def deferred_until = (work_package.todo_placement.deferred_until if bucket == Placement::DEFERRED && !reminder)
 
     def defer_path(date) = defer_planner_task_path(work_package, date:, view: view.param)
 
@@ -64,23 +65,11 @@ module Planner
     def delete_form_arguments = { method: :delete, data: { turbo_stream: true, turbo_confirm: t(:text_are_you_sure) } }
 
     def notes
-      @notes ||= helpers.strip_tags(helpers.format_text(work_package, :description)).squish
+      @notes ||= helpers.strip_tags(helpers.format_text(work_package, :description, render_mode: :external_text)).squish
     end
 
     def new_meeting_path
       new_dialog_meetings_path(title: meeting_command.title, participant_ids: meeting_command.participants.map(&:id))
-    end
-
-    def toggle_button_arguments
-      {
-        icon: closed? ? :"check-circle-fill" : :circle,
-        color: closed? ? :success : :muted,
-        scheme: :invisible,
-        size: :small,
-        type: :submit,
-        aria: { label: closed? ? t("planner.mark_open") : t("planner.mark_done") },
-        test_selector: "planner-toggle"
-      }
     end
 
     def subject_link_arguments

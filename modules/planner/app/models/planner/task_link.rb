@@ -38,7 +38,6 @@ module Planner
     belongs_to :user
     belongs_to :task, class_name: "WorkPackage"
     belongs_to :work_package
-    belongs_to :discussion, optional: true
 
     has_one :text_anchor, inverse_of: :task_link, dependent: :delete
 

@@ -37,14 +37,14 @@ module Planner
       @work_package = work_package
     end
 
-    def call(message:, text_anchor:, restricted: false, pin: false)
+    def call(message:, text_anchor:, restricted: false)
       return failure("message_missing") if message.blank?
       return failure("text_not_found") if text_anchor.quote.blank? || !text_anchor.valid?
 
       discussion = Discussion.new(user:, work_package:, restricted:, text_anchor:, title: title(message, text_anchor))
       return failure("not_allowed") unless discussion.open_to_messages_of?(user)
 
-      create(discussion, message:, pin:)
+      create(discussion, message:)
     end
 
     private
@@ -55,14 +55,13 @@ module Planner
       MessageTitle.for(message).presence || text_anchor.quote.truncate(MessageTitle::MAX_LENGTH)
     end
 
-    def create(discussion, message:, pin:)
+    def create(discussion, message:)
       posting = PostMessageService.new(user:, discussion:)
       call = nil
 
       ApplicationRecord.transaction do
         discussion.save!
         call = posting.post(message)
-        call = PinDiscussionService.new(user:, discussion:).call if call.success? && pin
         raise ActiveRecord::Rollback if call.failure?
       end
 

@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { toExportableBlocks } from './messageMarkdown';
+import { toEditableBlocks, toExportableBlocks } from './messageMarkdown';
 
 describe('toExportableBlocks', () => {
   const styled = (text:string, styles = {}) => ({ type: 'text', text, styles });
@@ -76,5 +76,38 @@ describe('toExportableBlocks', () => {
     expect(convert({ type: 'paragraph', content: [styled('<a>'), styled('<a>', { code: true })] })).toEqual({
       type: 'paragraph', content: [styled('&lt;a>'), styled('<a>', { code: true })],
     });
+  });
+});
+
+describe('toEditableBlocks', () => {
+  const text = (value:string, styles = {}) => ({ type: 'text', text: value, styles });
+  const convert = (...content:unknown[]) => (toEditableBlocks([{ type: 'paragraph', content }])[0]).content;
+  const link = (id:string, size:string) => ({ type: 'openProjectWorkPackageInline', props: { wpid: id, displayId: id, size } });
+
+  it('links the work packages that macros name', () => {
+    expect(convert(text('See #12, ##PROJ-7 and ###3.'))).toEqual([
+      text('See '), link('12', 'xxs'), text(', '), link('PROJ-7', 'xs'), text(' and '), link('3', 's'), text('.'),
+    ]);
+  });
+
+  it('shows the attributes that macros name', () => {
+    expect(convert(text('workPackageValue:12:"dueDate" workPackageLabel:PROJ-7:status'))).toEqual([
+      { type: 'openProjectWorkPackageAttributeInline', props: { wpid: '12', displayId: '12', attribute: 'dueDate', display: 'value' } },
+      text(' '),
+      { type: 'openProjectWorkPackageAttributeInline', props: { wpid: 'PROJ-7', displayId: 'PROJ-7', attribute: 'status', display: 'label' } },
+    ]);
+  });
+
+  it('leaves other texts, code and links alone', () => {
+    const content = [text('C# 12, a#12, ####5 and #todo'), text('#12', { code: true }), { type: 'link', href: '/', content: [text('#12')] }];
+
+    expect(convert(...content)).toEqual(content);
+  });
+
+  it('gives back the same macros', () => {
+    const source = 'Ask #12 about ##PROJ-7, workPackageValue:12:"dueDate"';
+    const exported = toExportableBlocks(toEditableBlocks([{ type: 'paragraph', content: [text(source)] }]))[0];
+
+    expect(exported.content.map((node:{ text?:string }) => node.text).join('')).toEqual(source);
   });
 });

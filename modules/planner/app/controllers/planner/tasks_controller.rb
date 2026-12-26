@@ -73,7 +73,12 @@ module Planner
       call = Planner::CompleteTaskService
                .new(user: current_user, work_package: @task)
                .call(done: ActiveModel::Type::Boolean.new.cast(params[:done]))
-      update_undo_flash if call.success?
+
+      if params[:in_dialog].present?
+        refresh_status_in_dialog
+      elsif call.success?
+        update_undo_flash
+      end
 
       respond_with_view(call)
     end
@@ -100,7 +105,7 @@ module Planner
     end
 
     def defer
-      call = Planner::PlaceTaskService.new(work_package: @task).defer(date: params[:date].to_s.to_date, today: current_user.today)
+      call = Planner::PlaceTaskService.new(work_package: @task).defer(date: params[:date].to_s.to_date)
       close_dialog_via_turbo_stream(DeferDialogComponent::DIALOG_ID) if call.success?
       respond_with_view(call)
     rescue Date::Error
@@ -108,6 +113,11 @@ module Planner
     end
 
     private
+
+    def refresh_status_in_dialog
+      component = TodoStatusComponent.new(task: @task.reload, view: current_view, from_work_package: params[:from_work_package])
+      replace_via_turbo_stream(component:)
+    end
 
     def find_task
       @task = planner_project.work_packages.find_by_display_id(params[:id])

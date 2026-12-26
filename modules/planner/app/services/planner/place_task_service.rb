@@ -30,8 +30,9 @@
 
 module Planner
   class PlaceTaskService
-    def initialize(work_package:)
+    def initialize(work_package:, user: User.current)
       @work_package = work_package
+      @user = user
     end
 
     # What is next is done in turn, so it queues up there, while the newest is on top of the backlog.
@@ -41,11 +42,11 @@ module Planner
       end
     end
 
-    def defer(date:, today:)
-      return failure("planner.errors.defer_to_the_future") unless date&.after?(today)
+    # What it is waiting for is its reminder, if it has one.
+    def defer(date:)
+      return failure("planner.errors.defer_to_the_future") unless date&.after?(user.today)
 
-      Placement.of(work_package).defer_until(date)
-      ServiceResult.success(result: work_package)
+      reminding.postpone(to: date).on_success { Placement.of(work_package).defer_until(date) }
     end
 
     def drop(to:, below: nil)
@@ -57,13 +58,14 @@ module Planner
 
     private
 
-    attr_reader :work_package
+    attr_reader :work_package, :user
+
+    def reminding = RemindService.new(user:, task: work_package)
 
     def place(bucket)
       return failure("planner.errors.unknown_target") unless bucket.in?(Placement::BUCKETS)
 
-      yield Placement.of(work_package)
-      ServiceResult.success(result: work_package)
+      reminding.remove.on_success { yield Placement.of(work_package) }
     end
 
     def failure(message) = ServiceResult.failure(result: work_package, message: I18n.t(message))

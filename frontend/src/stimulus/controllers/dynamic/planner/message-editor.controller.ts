@@ -47,6 +47,7 @@ export default class MessageEditorController extends Controller<HTMLElement> {
   static values = {
     name: String,
     label: String,
+    placeholder: String,
     peopleUrl: String,
     openProjectUrl: String,
     stylesheets: Array,
@@ -58,17 +59,18 @@ export default class MessageEditorController extends Controller<HTMLElement> {
   declare readonly fileTarget:HTMLInputElement;
   declare readonly nameValue:string;
   declare readonly labelValue:string;
+  declare readonly placeholderValue:string;
   declare readonly peopleUrlValue:string;
   declare readonly openProjectUrlValue:string;
   declare readonly stylesheetsValue:string[];
   declare readonly mentionsValue:boolean;
   declare readonly autofocusValue:boolean;
 
-  private editor:MessageEditor|null = null;
+  protected editor:MessageEditor|null = null;
   private root:Root|null = null;
   private menus:HTMLElement|null = null;
   private emojis:HTMLElement|null = null;
-  private uploading = 0;
+  protected uploading = 0;
   private visible = false;
   private abortController:AbortController;
   private observer:IntersectionObserver;
@@ -78,7 +80,7 @@ export default class MessageEditorController extends Controller<HTMLElement> {
     this.abortController = new AbortController();
     const { signal } = this.abortController;
     this.form?.addEventListener('submit', (event) => this.holdBack(event), { signal, capture: true });
-    this.form?.addEventListener('formdata', ({ formData }) => formData.set(this.nameValue, this.markdown), { signal });
+    this.form?.addEventListener('formdata', ({ formData }) => formData.set(this.nameValue, this.submittedText), { signal });
     this.form?.addEventListener('reset', () => this.clear(), { signal });
     this.element.addEventListener('keydown', (event) => this.sendOnShortcut(event), { signal, capture: true });
     this.element.addEventListener('keydown', (event) => this.closeOnEscape(event), { signal, capture: true });
@@ -147,7 +149,15 @@ export default class MessageEditorController extends Controller<HTMLElement> {
     return this.element.closest('form');
   }
 
-  private get markdown():string {
+  protected get submittedText():string {
+    return this.markdown;
+  }
+
+  protected get isSubmittable():boolean {
+    return this.uploading === 0 && this.markdown !== '';
+  }
+
+  protected get markdown():string {
     if (!this.editor) { return ''; }
 
     return this.editor.blocksToMarkdownLossy(toExportableBlocks(this.editor.document)).trim();
@@ -177,10 +187,34 @@ export default class MessageEditorController extends Controller<HTMLElement> {
     document.querySelectorAll<HTMLElement>(DIALOG).forEach((dialog) => {
       if (dialog.popover) { return; }
 
+      const host = this.element.closest('dialog');
+      if (host) { this.moveInto(host, dialog); }
+
       dialog.classList.add('planner-message-editor-dialog');
       dialog.popover = 'manual';
       dialog.showPopover();
+      if (host) { dialog.querySelector<HTMLElement>('input, select, button')?.focus(); }
     });
+  }
+
+  /** Everything outside of a modal dialog is inert, so what the editor opens has to be inside. */
+  private moveInto(host:HTMLDialogElement, dialog:HTMLElement):void {
+    host.append(dialog);
+    const { signal } = this.abortController;
+    window.addEventListener('keydown', (event) => {
+      // Or it would close both.
+      if (event.key === 'Escape' && dialog.isConnected) { event.preventDefault(); }
+    }, { signal, capture: true });
+
+    // React removes it from where it was put.
+    const { body } = document;
+    body.removeChild = <T extends Node>(child:T):T => {
+      if (child as Node !== dialog) { return Node.prototype.removeChild.call(body, child) as T; }
+
+      Reflect.deleteProperty(body, 'removeChild');
+      dialog.remove();
+      return child;
+    };
   }
 
   private async start():Promise<void> {
@@ -200,6 +234,7 @@ export default class MessageEditorController extends Controller<HTMLElement> {
 
     root.render(createElement(PlannerMessageEditor, {
       label: this.labelValue,
+      placeholder: this.placeholderValue || undefined,
       openProjectUrl: this.openProjectUrlValue,
       projectId: document.querySelector<HTMLElement>('meta[name=current_project]')?.dataset.projectId,
       styleTarget: container,
@@ -226,9 +261,15 @@ export default class MessageEditorController extends Controller<HTMLElement> {
 
   private readonly ready = (editor:MessageEditor) => {
     this.editor = editor;
+    this.load(editor);
     this.showState();
     this.focusIfWanted();
   };
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  protected load(editor:MessageEditor):void {
+    // Messages start empty.
+  }
 
   private readonly showState = () => {
     this.element.toggleAttribute('data-empty', !this.editor || this.editor.isEmpty);
@@ -244,7 +285,7 @@ export default class MessageEditorController extends Controller<HTMLElement> {
   }
 
   private holdBack(event:SubmitEvent):void {
-    if (this.uploading === 0 && this.markdown) { return; }
+    if (this.isSubmittable) { return; }
 
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -312,8 +353,12 @@ export default class MessageEditorController extends Controller<HTMLElement> {
       this.editor?.focus();
     } else {
       // The editor would keep the key to itself, although it has nothing to close.
-      this.element.parentElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      this.passOnEscape();
     }
+  }
+
+  protected passOnEscape():void {
+    this.element.parentElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   }
 
   private closeEmojis():void {

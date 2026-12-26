@@ -45,12 +45,31 @@ module Planner
 
     def self.of(task) = find_or_initialize_by(task_id: task.id)
 
+    # To-dos wait for their reminder, wherever that was set.
+    def self.defer_reminded(project, user:)
+      reminders_in(project, user:).includes(remindable: :todo_placement).find_each do |reminder|
+        date = reminder.remind_at.in_time_zone(user.time_zone).to_date
+        placement = reminder.remindable.todo_placement
+        of(reminder.remindable).defer_until(date) unless placement&.deferred? && placement.deferred_until == date
+      end
+    end
+
+    def self.reminders_in(project, user:)
+      Reminder
+        .upcoming_and_visible_to(user)
+        .where(remindable_type: "WorkPackage", remindable_id: WorkPackage.where(project:).select(:id))
+    end
+    private_class_method :reminders_in
+
     # Those that were deferred until today or earlier move on to what is next, the earliest on top.
-    def self.release_deferred(project, today:)
-      where(bucket: DEFERRED, deferred_until: ..today, task_id: WorkPackage.where(project:).select(:id))
+    def self.release_deferred(project, user:)
+      where(bucket: DEFERRED, deferred_until: ..user.today, task_id: WorkPackage.where(project:).select(:id))
+        .where.not(task_id: reminders_in(project, user:).select(:remindable_id))
         .order(deferred_until: :desc, id: :desc)
         .each { it.move_to_top_of(NEXT) }
     end
+
+    def deferred? = bucket == DEFERRED
 
     def defer_until(date)
       place(DEFERRED, deferred_until: date) { 0 }

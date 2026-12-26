@@ -34,7 +34,6 @@ See COPYRIGHT and LICENSE files for more details.
   <%= form_with(url: planner_discussions_path, class: composer_class, html: { popover: "manual" }, data: composer_data("composer", "planner-discussion-composer")) do %>
     <%= render(Planner::MessageFieldComponent.new(**message_field_arguments)) do |field| %>
       <% field.with_option(name: "discussion[restricted]", icon: :unlock, checked_icon: :lock, label: t("planner.discussion.restrict"), test_selector: "planner-discussion-restrict") %>
-      <% field.with_option(name: "discussion[pin]", icon: :pin, label: t("planner.discussion.pin"), test_selector: "planner-discussion-pin-new") %>
     <% end %>
   <% end %>
   <%= form_with(url: planner_text_todos_path, class: "planner-discussion-composer", html: { popover: "manual" }, data: composer_data("todoComposer", "planner-text-todo-composer")) do %>

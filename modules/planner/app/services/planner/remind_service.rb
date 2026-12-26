@@ -49,16 +49,26 @@ module Planner
       end
     end
 
+    def postpone(to:)
+      return ServiceResult.success(result: task) unless reminder
+
+      call(date: to.iso8601, time: reminder.remind_at.in_time_zone(user.time_zone).strftime("%H:%M"))
+    end
+
+    # Without it, nothing keeps the to-do waiting.
+    def remove
+      return ServiceResult.success(result: task) unless reminder
+
+      Reminders::DeleteService.new(user:, model: reminder).call.on_success do
+        placement = Placement.of(task)
+        placement.move_to_top_of(Placement::BACKLOG) if placement.deferred?
+      end
+    end
+
     private
 
     attr_reader :user, :task
 
     def reminder = @reminder ||= task.reminders.upcoming_and_visible_to(user).last
-
-    def remove
-      return ServiceResult.success unless reminder
-
-      Reminders::DeleteService.new(user:, model: reminder).call
-    end
   end
 end

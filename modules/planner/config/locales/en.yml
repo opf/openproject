@@ -60,7 +60,6 @@ en:
       messages:
         one: "1 message"
         other: "%{count} messages"
-      pin: "Add to my to-dos"
       private: "Only you can see this."
       quote: "“%{text}”"
       reopen: "Reopen thread"
@@ -74,8 +73,6 @@ en:
       shared_with: "Shared with %{names}"
       start: "Start a thread"
       title: "Thread"
-      unpin: "Remove from my to-dos"
-      unpin_confirmation: "This deletes your to-do about this thread, including its notes. Continue?"
       unshare: "Stop sharing with %{name}"
       visible_to_all: "Visible to everyone who can see this text."
     do_next: "Do next"
@@ -121,13 +118,17 @@ en:
       meetings: "Meetings"
       wiki: "Wiki"
     task_actions: "To-do actions"
+    status:
+      closed: "Closed"
+      open: "Open"
     task_form:
       description: "Description"
+      description_placeholder: "Add details. Type / for more, or # to link a work package."
       due_date: "Due date"
       note_caption: "Leave it empty to name the to-do after the work package."
       note_placeholder: "For example: Write Maya about the docs"
       placeholder: "What do you want to do? Type # to attach a work package"
-      reminder: "Reminder"
+      reminder: "Reminder date"
       reminder_time: "Reminder time"
       subject: "To-do"
       work_package: "Work package"
@@ -150,5 +151,5 @@ en:
     work_package_todos:
       description: "Only you can see them."
       empty: "No to-dos yet"
-      empty_description: "Add one here, or pin a thread."
+      empty_description: "Add one here, or select text and create a to-do from it."
       title: "My to-dos"

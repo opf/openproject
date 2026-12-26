@@ -33,9 +33,6 @@ See COPYRIGHT and LICENSE files for more details.
       <%= render(Primer::Beta::Text.new(font_weight: :bold)) { t("planner.discussion.title") } %>
       <%= render(Planner::DiscussionAudienceComponent.new(discussion:, user:)) %>
     </div>
-    <%= form_with(**pin_form_arguments) do %>
-      <%= render(Primer::Beta::IconButton.new(**pin_button_arguments)) %>
-    <% end %>
     <% if deletable? %>
       <%= render(Primer::Alpha::ActionMenu.new(anchor_align: :end)) do |menu| %>
         <% menu.with_show_button(icon: "kebab-horizontal", "aria-label": t("planner.discussion.actions"), scheme: :invisible, size: :small) %>

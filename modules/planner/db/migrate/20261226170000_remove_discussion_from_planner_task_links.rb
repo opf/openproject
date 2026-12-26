@@ -28,32 +28,29 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Planner
-  # Adds a discussion to the user's own to-dos, once. Ticking the to-do off does not resolve the discussion.
-  class PinDiscussionService
-    def initialize(user:, discussion:)
-      @user = user
-      @discussion = discussion
-    end
+# To-dos that were created from a discussion keep the text it is about.
+class RemoveDiscussionFromPlannerTaskLinks < ActiveRecord::Migration[8.1]
+  def up
+    copy_text_anchors
+    remove_reference :planner_task_links, :discussion
+  end
 
-    def call
-      link = TaskLink.find_by(user:, discussion:)
-      return create_todo unless link
-      return ServiceResult.success(result: link.task) unless link.task.closed?
+  def down
+    add_reference :planner_task_links, :discussion, foreign_key: { to_table: :planner_discussions, on_delete: :nullify }
+    add_index :planner_task_links, %i[user_id discussion_id], unique: true
+  end
 
-      CompleteTaskService.new(user:, work_package: link.task).call(done: false)
-    end
+  private
 
-    private
-
-    attr_reader :user, :discussion
-
-    def create_todo
-      ProjectService.new(user).call.bind do |project|
-        CreateTaskService
-          .new(user:, project:)
-          .call(subject: discussion.title, work_package: discussion.work_package, discussion:)
-      end
-    end
+  def copy_text_anchors
+    execute <<~SQL.squish
+      INSERT INTO planner_text_anchors
+        (task_link_id, journal_id, place, quote, prefix, suffix, position, source_digest, created_at, updated_at)
+      SELECT links.id, anchors.journal_id, anchors.place, anchors.quote, anchors.prefix, anchors.suffix,
+             anchors.position, anchors.source_digest, NOW(), NOW()
+      FROM planner_task_links links
+      JOIN planner_text_anchors anchors ON anchors.discussion_id = links.discussion_id
+      ON CONFLICT (task_link_id) DO NOTHING
+    SQL
   end
 end
