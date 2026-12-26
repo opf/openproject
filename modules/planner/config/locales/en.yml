@@ -70,7 +70,7 @@ en:
       private: "Only you can see this."
       reopen: "Reopen thread"
       reply: "Reply"
-      resolve: "Resolve thread"
+      resolve: "Mark as resolved"
       resolved: "Thread resolved"
       restrict: "Only for me and people I mention"
       send: "Send (Ctrl+Enter)"
