@@ -33,6 +33,8 @@ module Attachments
       # Don't set the content type manually,
       # we always want to infer it
       super(params.except :content_type)
+
+      normalize_display_name if model.display_name_changed? && model.display_name.present?
     end
 
     def set_default_attributes(_params)
@@ -41,6 +43,14 @@ module Attachments
       model.change_by_system do
         model.status = model.internal_container? ? :scanned : :uploaded
       end
+    end
+
+    private
+
+    def normalize_display_name
+      name = CarrierWave::SanitizedFile.new(nil).send(:sanitize, model.display_name.strip)
+
+      model.display_name = name == model.stored_filename ? nil : name
     end
   end
 end

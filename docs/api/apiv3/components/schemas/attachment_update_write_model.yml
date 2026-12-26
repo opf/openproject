@@ -1,0 +1,17 @@
+# Schema: AttachmentUpdateWriteModel
+---
+type: object
+properties:
+  fileName:
+    type: string
+    description: |-
+      The new name of the file. It is sanitized like the name of an uploaded file and has to keep the
+      extension of the uploaded file.
+  description:
+    allOf:
+      - $ref: "./formattable.yml"
+      - description: A user provided description of the file
+example:
+  fileName: cat-on-the-sofa.png
+  description:
+    raw: Our cat on the new sofa

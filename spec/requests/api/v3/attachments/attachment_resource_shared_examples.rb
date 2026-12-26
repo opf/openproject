@@ -397,6 +397,83 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
     end
   end
 
+  describe "#patch" do
+    let(:path) { api_v3_paths.attachment attachment.id }
+    let(:attachment) { create(:attachment, container:, author:, filename: "image.png") }
+    let(:body) { { fileName: "login error.png", description: { raw: "Error shown after the login" } } }
+
+    before do
+      patch path, body.to_json, "CONTENT_TYPE" => "application/json"
+    end
+
+    subject(:response) { last_response }
+
+    context "with required permissions" do
+      let(:permissions) { [read_permission, delete_permission].flatten.uniq.compact }
+
+      it "renames the attachment and changes its description" do
+        expect(subject.status).to eq 200
+        expect(subject.body)
+          .to be_json_eql("login_error.png".to_json)
+          .at_path("fileName")
+        expect(subject.body)
+          .to be_json_eql("Error shown after the login".to_json)
+          .at_path("description/raw")
+        expect(attachment.reload.stored_filename).to eq "image.png"
+      end
+
+      context "with another extension" do
+        let(:body) { { fileName: "login-error.html" } }
+
+        it_behaves_like "constraint violation" do
+          let(:message) do
+            "File name #{I18n.t('activerecord.errors.models.attachment.attributes.display_name.extension_changed')}"
+          end
+        end
+      end
+
+      context "with a property that cannot be changed" do
+        let(:body) { { fileSize: 1 } }
+
+        it "ignores it" do
+          expect(attachment.reload.filesize).not_to eq 1
+        end
+      end
+    end
+
+    context "without required permissions" do
+      let(:permissions) { all_permissions.without(delete_permission) }
+
+      it "responds with 403 and keeps the name" do
+        if permissions.any? || read_permission.nil?
+          expect(subject.status).to eq 403
+        else
+          expect(subject.status).to eq 404
+        end
+        expect(attachment.reload.filename).to eq "image.png"
+      end
+    end
+
+    context "with an uncontainered attachment" do
+      let(:container) { nil }
+
+      context "with the user being the author" do
+        it "renames the attachment" do
+          expect(subject.status).to eq 200
+          expect(attachment.reload.filename).to eq "login_error.png"
+        end
+      end
+
+      context "with the user not being the author" do
+        let(:author) { create(:user) }
+
+        it "responds with 404" do
+          expect(subject.status).to eq 404
+        end
+      end
+    end
+  end
+
   describe "#delete" do
     let(:path) { api_v3_paths.attachment attachment.id }
 

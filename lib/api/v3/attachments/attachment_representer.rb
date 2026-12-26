@@ -83,6 +83,14 @@ module API
           }
         end
 
+        link :updateImmediately,
+             cache_if: -> { represented.deletable?(current_user) } do
+          {
+            href: api_v3_paths.attachment(represented.id),
+            method: :patch
+          }
+        end
+
         link :delete,
              cache_if: -> { represented.deletable?(current_user) } do
           {

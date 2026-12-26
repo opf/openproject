@@ -43,7 +43,7 @@ import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { AttachmentsStore } from 'core-app/core/state/attachments/attachments.store';
-import { IAttachment } from 'core-app/core/state/attachments/attachment.model';
+import { IAttachment, IAttachmentChanges } from 'core-app/core/state/attachments/attachment.model';
 import {
   IUploadFile,
   OpUploadService,
@@ -80,6 +80,21 @@ export class AttachmentsResourceService extends ResourceStoreService<IAttachment
       .delete<void>(attachment._links.delete.href, { withCredentials: true, headers })
       .pipe(
         tap(() => removeEntityFromCollectionAndState(this.store, attachment.id, collectionKey)),
+        catchError((error:HttpErrorResponse) => {
+          this.toastService.addError(error);
+          throw new Error(error.message);
+        }),
+      );
+  }
+
+  updateAttachment(attachment:IAttachment, changes:IAttachmentChanges):Observable<IAttachment> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    const href = attachment._links.updateImmediately?.href ?? attachment._links.self.href;
+
+    return this.http
+      .patch<IAttachment>(href, changes, { withCredentials: true, headers })
+      .pipe(
+        tap((updated) => { this.store.update(attachment.id, updated); }),
         catchError((error:HttpErrorResponse) => {
           this.toastService.addError(error);
           throw new Error(error.message);

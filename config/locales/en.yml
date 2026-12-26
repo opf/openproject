@@ -124,6 +124,7 @@ en:
         attachment_file_name: "Attachment file name"
         charset: "Character set"
         content_type: "Content-type"
+        display_name: "File name"
         downloads: "Downloads"
         file: "File"
         filename: "File"
@@ -729,6 +730,8 @@ en:
               blank: "The content type of the file cannot be blank."
               format: "%{message}"
               not_allowlisted: "The file was rejected by an automatic filter. '%{value}' is not allowed for upload."
+            display_name:
+              extension_changed: "must keep the extension of the uploaded file."
         capability:
           context:
             global: "Global"
