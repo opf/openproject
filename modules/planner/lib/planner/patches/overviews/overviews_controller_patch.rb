@@ -32,12 +32,14 @@ module Planner::Patches::Overviews::OverviewsControllerPatch
   extend ActiveSupport::Concern
 
   included do
-    before_action :redirect_to_personal_work_packages, only: %i[show dashboard]
+    before_action :redirect_to_personal_work, only: %i[show dashboard]
   end
 
   private
 
-  def redirect_to_personal_work_packages
-    redirect_to project_work_packages_path(@project) if @project.personal_workspace?
+  def redirect_to_personal_work
+    return unless @project.personal_workspace?
+
+    redirect_to OpenProject::FeatureDecisions.planner_active? ? planner_path : project_work_packages_path(@project)
   end
 end

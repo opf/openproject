@@ -94,23 +94,27 @@ RSpec.describe "Personal workspace restrictions", :skip_csrf, type: :rails_reque
     end
   end
 
-  shared_examples "a workspace open to its owner" do
-    it "opens its work packages instead of a project home" do
+  shared_examples "a workspace open to its owner", with_flag: { planner: true } do
+    it "opens the to-dos instead of a project home or a list of work packages" do
       get project_path(workspace)
-      expect(response).to redirect_to(project_work_packages_path(workspace))
+      expect(response).to redirect_to(planner_path)
 
       get "/projects/#{workspace.identifier}/dashboard"
-      expect(response).to redirect_to(project_work_packages_path(workspace))
+      expect(response).to redirect_to(planner_path)
+
+      get project_work_packages_path(workspace)
+      expect(response).to redirect_to(planner_path)
     end
 
-    it "offers work packages, meetings, documents and the wiki in its menu" do
+    it "offers to-dos, meetings, documents and the wiki in its menu" do
       create(:internal_wiki_provider)
 
       get project_meetings_path(workspace)
 
       expect(response).to have_http_status(:ok)
       menu = page.find_by_id("main-menu")
-      expect(menu).to have_css(".work-packages-menu-item")
+      expect(menu).to have_link("To-dos", href: /#{planner_path}\z/)
+      expect(menu).to have_no_css(".work-packages-menu-item")
       expect(menu).to have_css(".meetings-menu-item")
       expect(menu).to have_css(".documents-menu-item")
       expect(menu).to have_css(".wiki-menu--main-item")

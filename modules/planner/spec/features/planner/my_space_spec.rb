@@ -46,13 +46,16 @@ RSpec.describe "My space", :js, with_flag: { planner: true } do
 
   current_user { user }
 
-  it "opens with its work packages and offers the fixed set of modules" do
+  it "opens with the to-dos and offers the fixed set of modules" do
     visit project_path(workspace)
 
-    expect(page).to have_current_path(project_work_packages_path(workspace), ignore_query: true)
+    expect(page).to have_current_path(planner_path)
+
+    visit project_work_package_boards_path(workspace)
     find(".main-menu--arrow-left-to-project").click
     within("#main-menu") do
-      ["Work packages", "Boards", "Meetings", "Documents", "Wiki"].each { expect(page).to have_link(it) }
+      ["To-dos", "Boards", "Meetings", "Documents", "Wiki"].each { expect(page).to have_link(it) }
+      expect(page).to have_no_link("Work packages")
       expect(page).to have_no_link("Project home")
       expect(page).to have_no_link("Project settings")
     end

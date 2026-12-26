@@ -95,7 +95,18 @@ module Planner
         ::Redmine::MenuManager.map(:project_menu) do |menu|
           unless_personal = ->(project) { !project&.personal_workspace? }
 
+          todos_instead = ->(project) { project&.personal_workspace? && OpenProject::FeatureDecisions.planner_active? }
+
+          menu.push :planner,
+                    { controller: "/planner/views", action: "show", view: "open", project_id: nil },
+                    before: :work_packages,
+                    caption: :"planner.title",
+                    icon: "check-circle",
+                    if: todos_instead
+
           menu.add_condition(:overview, unless_personal)
+          menu.add_condition(:work_packages, ->(project) { !todos_instead.call(project) })
+          menu.add_condition(:work_packages_query_select, ->(project) { !todos_instead.call(project) })
           menu.add_condition(:settings, unless_personal)
           menu.add_condition(:settings_project_wiki, unless_personal)
         end
@@ -152,7 +163,7 @@ module Planner
     patch_with_namespace :Header, :ProjectsController
     patch_with_namespace :Projects, :UnarchiveContract
     patch_with_namespace :Projects, :DeleteContract
-    patches %i[BoardsHelper NotificationsController]
+    patches %i[BoardsHelper NotificationsController WorkPackagesController]
     patch_with_namespace :Boards, :BoardsController
     patch_with_namespace :Webhooks, :Webhook
     patch_with_namespace :Overviews, :OverviewsController
