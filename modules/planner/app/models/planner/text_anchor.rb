@@ -79,7 +79,7 @@ module Planner
         .and(where.not(place: "message").or(where(message_id: Message.visible(user).select(:id))))
     end
 
-    # Leaves out messages: whether they can be seen depends on their discussion, whose visibility relies on this.
+    # Leaves out messages: the visibility of their discussions relies on this.
     def self.hidden_from(user)
       anchors = in_comment.left_joins(:journal)
       readable = WorkPackage.where(project_id: projects_with_internal_comments(user).select(:id))
