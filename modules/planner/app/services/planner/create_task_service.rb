@@ -35,33 +35,33 @@ module Planner
       @project = project
     end
 
-    def call(subject:, day_part: nil, date: user.today, description: nil)
-      create_task(subject:, day_part:, date:, description:)
-        .on_success { |call| link_references(call.result) }
+    def call(subject:, work_package: nil, discussion: nil, bucket: nil, description: nil)
+      subject, work_package = take_over_reference(subject.to_s.strip) unless work_package
+
+      create_task(subject: subject_for(subject, work_package), description:)
+        .on_success do |call|
+          TaskLink.create!(user:, task: call.result, work_package:, discussion:) if work_package
+          PlaceTaskService.new(work_package: call.result).call(to: bucket) if bucket
+        end
     end
 
     private
 
     attr_reader :user, :project
 
-    def create_task(subject:, day_part:, date:, description:)
+    def subject_for(subject, work_package) = subject.to_s.strip.presence || work_package&.subject.to_s
+
+    def create_task(**attributes)
       WorkPackages::CreateService
-        .new(user:, contract_class: CreateTaskContract)
-        .call(project:,
-              type: project.project_types.first.type,
-              subject: subject.to_s.strip,
-              description: description.presence,
-              start_date: date,
-              due_date: date,
-              **DayPartField.find.attributes_for(day_part))
+        .new(user:)
+        .call(project:, type: project.project_types.first.type, **attributes.compact_blank)
     end
 
-    def link_references(task)
-      (References.for(user, [task]).values.uniq - [task]).each do |work_package|
-        Relations::CreateService
-          .new(user:)
-          .call(from: task, to: work_package, relation_type: Relation::TYPE_RELATES)
-      end
+    def take_over_reference(subject)
+      reference = TypedReference.new(subject)
+      work_package = reference.work_package_for(user)
+
+      work_package ? [reference.remaining_text, work_package] : [subject, nil]
     end
   end
 end

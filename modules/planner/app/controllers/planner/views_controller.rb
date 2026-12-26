@@ -36,16 +36,15 @@ module Planner
     authorization_checked! :show
 
     menu_item :planner
-    layout "global"
+    layout "personal"
 
     def show
       @view = current_view
-      @component = @view.build_component(user: current_user, project: planner_project,
-                                         adding: params[:adding], filter: planner_filter)
+      @component = @view.build_component(user: current_user, project: planner_project, adding: params[:adding])
 
       # The "Add to-do" links open and close a group's input row by refreshing the view in place.
       if request.format.turbo_stream?
-        replace_via_turbo_stream(component: @component)
+        replace_via_turbo_stream(component: @component, method: :morph)
         respond_with_turbo_streams
       end
     end

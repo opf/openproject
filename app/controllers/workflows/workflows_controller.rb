@@ -145,7 +145,7 @@ module Workflows
     end
 
     def load_workflow
-      @workflow = Workflow.find(params.expect(:id))
+      @workflow = Workflow.configurable.find(params.expect(:id))
     end
 
     def workflow_params

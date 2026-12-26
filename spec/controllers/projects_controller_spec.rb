@@ -471,14 +471,12 @@ RSpec.describe ProjectsController do
   describe "#destroy" do
     render_views
 
-    let(:project) { build_stubbed(:project) }
+    let(:project) { create(:project) }
     let(:request) { delete :destroy, params: { id: project.id } }
 
     let(:service_result) { ServiceResult.new(success:) }
 
     before do
-      allow(Project).to receive(:find).with(project.id.to_s).and_return(project)
-
       deletion_service = instance_double(Projects::ScheduleDeletionService,
                                          call: service_result)
 

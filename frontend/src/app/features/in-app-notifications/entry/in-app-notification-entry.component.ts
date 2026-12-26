@@ -73,6 +73,7 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
 
   showDateAlert = false;
   hasReminderAlert = false;
+  note:string|undefined;
 
   loading$ = this.storeService.query.selectLoading();
 
@@ -97,6 +98,7 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
 
     this.hasReminderAlert = this.hasNotificationReason('reminder');
     this.showDateAlert = this.hasNotificationReason('dateAlert');
+    this.note = this.hasReminderAlert ? undefined : this.latestNote();
     this.buildTranslatedReason();
     this.buildProject();
     this.loadWorkPackage();
@@ -104,6 +106,13 @@ export class InAppNotificationEntryComponent extends UntilDestroyedMixin impleme
 
   private hasNotificationReason(reason:string):boolean {
     return this.aggregatedNotifications.some((notification) => notification.reason === reason);
+  }
+
+  private latestNote():string|undefined {
+    return this.aggregatedNotifications
+      .flatMap(({ _embedded: { details } }) => details)
+      .find(({ property }) => property === 'note')
+      ?.value ?? undefined;
   }
 
   private loadWorkPackage() {

@@ -79,6 +79,13 @@ $subject-font-size: 14px
     grid-column-gap: 5px
     line-height: normal
 
+    &:has(.op-ian-item--note)
+      grid-template-columns: auto fit-content(50%) minmax(0, 1fr)
+
+  &--note
+    @include text-shortener
+    color: var(--fgColor-muted)
+
   &--bottom-line
     grid-area: footer
 

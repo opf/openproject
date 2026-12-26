@@ -47,7 +47,7 @@ module WorkPackageTypes
     end
 
     def change
-      workflow = Workflow.find(params.expect(:workflow_id))
+      workflow = Workflow.configurable.find(params.expect(:workflow_id))
       missing_statuses = statuses_lost_by_switching_to(workflow)
       return confirm_change(workflow, missing_statuses) if missing_statuses.any? && !params[:confirmed]
 
@@ -169,7 +169,7 @@ module WorkPackageTypes
       return if chosen_copy_from_id.blank?
       return @copy_source if defined?(@copy_source)
 
-      @copy_source = Workflow.find_by(id: chosen_copy_from_id)
+      @copy_source = Workflow.configurable.find_by(id: chosen_copy_from_id)
     end
 
     def eligible_roles = ::Workflows::StatusTransition.eligible_roles

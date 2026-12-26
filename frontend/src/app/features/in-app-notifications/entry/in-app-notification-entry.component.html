@@ -88,6 +88,14 @@
     [class.-read]="notification.readIAN"
     >
   </span>
+  @if (note) {
+    <span
+      [textContent]="'“' + note + '”'"
+      class="op-ian-item--note"
+      data-test-selector="op-ian-note"
+      >
+    </span>
+  }
 </div>
 <div
   class="op-ian-item--bottom-line"

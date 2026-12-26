@@ -45,6 +45,11 @@ module Projects::Scopes
           active.public_projects.or(active.where(id: user.members.select(:project_id)))
         end
       end
+
+      # Administrators can also see archived projects.
+      def visible_including_archived(user = User.current)
+        user.admin? ? all : visible(user)
+      end
     end
   end
 end

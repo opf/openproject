@@ -48,10 +48,10 @@ module Planner
       @work_packages ||= project
                            .work_packages
                            .joins(:status)
-                           .where(statuses: { is_closed: true })
+                           .where(statuses: { category: "closed" })
                            .where(updated_at: (user.today - DAYS_BACK).in_time_zone(user.time_zone)..)
-                           .includes(:status, :type, :project, :custom_values)
-                           .order(updated_at: :desc)
+                           .includes(:status, :type, :project)
+                           .reorder(updated_at: :desc)
                            .to_a
     end
   end

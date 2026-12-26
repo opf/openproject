@@ -41,7 +41,7 @@ RSpec.describe Planner::AddWorkPackageService do
   end
   let(:team_project) { create(:project) }
   let(:user) do
-    create(:user, member_with_permissions: { team_project => %i[view_work_packages manage_work_package_relations] })
+    create(:user, member_with_permissions: { team_project => %i[view_work_packages] })
   end
   let(:work_package) { create(:work_package, project: team_project) }
   let(:planner_project) { Planner::ProjectService.new(user).call.result }
@@ -49,59 +49,32 @@ RSpec.describe Planner::AddWorkPackageService do
 
   subject { service.call(work_package:) }
 
-  around { |example| travel_to(Time.zone.parse("2026-10-06 14:00")) { example.run } }
-
-  it "adds a task referencing it to the current day part" do
+  it "adds a to-do named after it to the backlog" do
     expect(subject).to be_success, -> { subject.message }
-    expect(subject.message).to eq("Added to Afternoon in My planner.")
+    expect(subject.message).to eq("Added to your backlog.")
 
     task = subject.result
-    expect(task.subject).to eq("##{work_package.display_id}")
-    expect(Planner::DayPartField.find.day_part_of(task)).to eq(:afternoon)
-    expect(Relation.where(from: task, to: work_package)).to exist
+    expect(task.subject).to eq(work_package.subject)
+    expect(Planner::Placement.of(task).bucket).to eq("backlog")
+    expect(Planner::TaskLink.where(user:, task:, work_package:)).to exist
   end
 
-  context "with a later day and a day part" do
-    subject { service.call(work_package:, date: Date.new(2026, 10, 9), day_part: "evening") }
-
-    it "plans it there" do
-      expect(subject).to be_success, -> { subject.message }
-      expect(subject.message).to eq("Added to Evening on October 09, 2026 in My planner.")
-      expect(subject.result.due_date).to eq(Date.new(2026, 10, 9))
-      expect(Planner::DayPartField.find.day_part_of(subject.result)).to eq(:evening)
-    end
-
-    it "still adds it when it is planned for another day" do
-      service.call(work_package:)
-
-      expect { subject }.to change(WorkPackage, :count).by(1)
-    end
-  end
-
-  context "when a to-do about it is planned for today" do
+  context "when a to-do with its own text is about it" do
     before { service.call(work_package:, note: "Write Maya about") }
 
-    it "still plans the work package itself" do
+    it "still adds the work package itself" do
       expect { subject }.to change(WorkPackage, :count).by(1)
-      expect(subject.result.subject).to eq("##{work_package.display_id}")
+      expect(subject.result.subject).to eq(work_package.subject)
     end
   end
 
-  context "with a note that already references it" do
-    subject { service.call(work_package:, note: "Ask Maya about ##{work_package.display_id} docs") }
-
-    it "does not add the reference twice" do
-      expect(subject.result.subject).to eq("Ask Maya about ##{work_package.display_id} docs")
-    end
-  end
-
-  context "when it is already planned for today" do
+  context "when it is already added" do
     before { service.call(work_package:) }
 
     it "does not add it twice" do
       expect { subject }.not_to change(WorkPackage, :count)
       expect(subject).to be_success
-      expect(subject.message).to eq(I18n.t("planner.already_planned"))
+      expect(subject.message).to eq(I18n.t("planner.already_added"))
     end
 
     context "with a note" do
@@ -109,9 +82,9 @@ RSpec.describe Planner::AddWorkPackageService do
 
       it "adds a to-do about it" do
         expect { subject }.to change(WorkPackage, :count).by(1)
-        expect(subject.result).to have_attributes(subject: "Write Maya about the docs ##{work_package.display_id}",
+        expect(subject.result).to have_attributes(subject: "Write Maya about the docs",
                                                   description: "API docs")
-        expect(subject.message).to eq("Added to Afternoon in My planner.")
+        expect(subject.message).to eq("Added to your backlog.")
       end
     end
   end

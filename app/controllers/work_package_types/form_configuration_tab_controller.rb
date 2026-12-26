@@ -58,7 +58,7 @@ module WorkPackageTypes
     end
 
     def change
-      assign(::FormConfiguration.find(params.expect(:form_configuration_id)))
+      assign(::FormConfiguration.configurable.find(params.expect(:form_configuration_id)))
 
       redirect_to back_url || edit_variant_form_configuration_path(variant_scope_project, @variant),
                   status: :see_other

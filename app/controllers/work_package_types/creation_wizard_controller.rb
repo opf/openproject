@@ -61,7 +61,7 @@ module WorkPackageTypes
 
     def new # rubocop:disable Metrics/AbcSize
       if params[:type_id]
-        @type = ::Type.find(params.expect(:type_id))
+        @type = ::Type.configurable.find(params.expect(:type_id))
         return render_404 if variant_scope_project && !@type.allow_project_variants?
 
         @variant = @type.variants.new(project: variant_scope_project)
@@ -118,7 +118,7 @@ module WorkPackageTypes
 
       variant.update!(workflow: reusable)
       # Read back rather than reusing the built instance, whose type_variants are still in memory.
-      Workflow.find(started_id).destroy
+      Workflow.configurable.find(started_id).destroy
     end
 
     def reusable_workflow(started_id)
@@ -133,11 +133,11 @@ module WorkPackageTypes
       return if reusable.nil?
 
       variant.update!(form_configuration: reusable)
-      ::FormConfiguration.find(started_id).destroy!
+      ::FormConfiguration.configurable.find(started_id).destroy!
     end
 
     def create_variant
-      @type = ::Type.find(params.expect(:type_id))
+      @type = ::Type.configurable.find(params.expect(:type_id))
       service_call = WorkPackageTypes::CreateVariantService
                        .new(user: current_user, type: @type)
                        .call(new_variant_params)
@@ -294,7 +294,7 @@ module WorkPackageTypes
     def listing_in_wizard? = true
 
     def find_type
-      @type = ::Type.find(params.expect(:type_id))
+      @type = ::Type.configurable.find(params.expect(:type_id))
     end
 
     def addressed_type = @type

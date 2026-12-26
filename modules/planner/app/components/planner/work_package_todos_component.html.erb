@@ -1,0 +1,80 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= component_wrapper do %>
+  <%= render(OpPrimer::BorderBoxListComponent.new(container: "planner-work-package-todos", padding: :condensed, test_selector: "planner-work-package-todos")) do |list| %>
+    <% list.with_header(title: t("planner.work_package_todos.title"), count: open_count, py: 3, title_arguments: { font_size: :normal }) do |header| %>
+      <% header.with_description { t("planner.work_package_todos.description") } %>
+      <% header.with_action_button(tag: :a, href: new_dialog_planner_tasks_path(work_package_id: work_package.id), data: { controller: "async-dialog" }, test_selector: "planner-add-work-package-todo") do |button| %>
+        <% button.with_leading_visual_icon(icon: :plus) %>
+        <%= t("planner.type_name") %>
+      <% end %>
+    <% end %>
+    <% list.with_empty_state(title: t("planner.work_package_todos.empty"), description: t("planner.work_package_todos.empty_description")) if links.empty? %>
+    <% links.each do |link| %>
+      <% task = link.task %>
+      <% list.with_item(test_selector: "planner-work-package-todo-#{task.id}") do %>
+        <%= flex_layout(align_items: :center) do |row| %>
+          <% row.with_column(mr: 1, flex_shrink: 0) do %>
+            <%= form_with(url: planner_task_path(task), method: :patch) do %>
+              <%= hidden_field_tag :done, !task.closed?, id: nil %>
+              <%= hidden_field_tag :from_work_package, work_package.id, id: nil %>
+              <%= render(Primer::Beta::IconButton.new(**toggle_button_arguments(task))) %>
+            <% end %>
+          <% end %>
+          <% row.with_column(flex: 1, classes: "min-width-0") do %>
+            <%= render(Primer::Beta::Link.new(href: work_package_path(task), color: :default, underline: false, font_weight: :bold, data: { turbo_frame: "_top" })) { task.closed? ? tag.s(task.subject) : task.subject } %>
+            <%= render(Planner::QuoteComponent.new(text_anchor: text_anchors[task.id])) if text_anchors[task.id] %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render(Primer::Box.new(mt: 3)) do %>
+    <%= render(OpPrimer::BorderBoxListComponent.new(container: "planner-work-package-discussions", padding: :condensed, test_selector: "planner-work-package-discussions")) do |list| %>
+      <% list.with_header(title: t("planner.work_package_discussions.title"), count: unresolved_count, py: 3, title_arguments: { font_size: :normal }) %>
+      <% list.with_empty_state(title: t("planner.work_package_discussions.empty"), description: t("planner.work_package_discussions.empty_description")) if discussions.empty? %>
+      <% discussions.each do |discussion| %>
+        <% list.with_item(test_selector: "planner-work-package-discussion-#{discussion.id}") do %>
+          <%= flex_layout(align_items: :flex_start) do |row| %>
+            <% row.with_column(mr: 2, flex_shrink: 0) { render(Planner::DiscussionAvatarComponent.new(user: discussion.user)) } %>
+            <% row.with_column(flex: 1, classes: "min-width-0") do %>
+              <%= render(Primer::Beta::Text.new(font_weight: :bold)) { discussion.resolved? ? tag.s(discussion.title) : discussion.title } %>
+              <%= render(Planner::QuoteComponent.new(text_anchor: discussion.text_anchor)) %>
+              <%= render(Planner::DiscussionAudienceComponent.new(discussion:, user:)) if discussion.restricted? %>
+            <% end %>
+            <% row.with_column(ml: 2, flex_shrink: 0) do %>
+              <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { t("planner.discussion.messages", count: discussion.messages.size) } %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

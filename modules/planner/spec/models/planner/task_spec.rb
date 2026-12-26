@@ -32,33 +32,14 @@ require "spec_helper"
 
 RSpec.describe Planner::Task do
   let(:user) { build_stubbed(:user) }
-  let(:referenced) { build_stubbed(:work_package, subject: "Show GitLab branches") }
-  let(:references) { { referenced.id.to_s => referenced } }
-  let(:subject_text) { "Ask about ##{referenced.id} and #999999" }
+  let(:subject_text) { "Reply to Lena" }
   let(:status) { build_stubbed(:status) }
   let(:work_package) { build_stubbed(:work_package, subject: subject_text, status:) }
 
-  subject(:task) { described_class.new(work_package, references:, user:) }
+  subject(:task) { described_class.new(work_package, user:) }
 
-  it "puts the visible referenced work packages in place of their references" do
-    expect(task.subject_parts).to eq(["Ask about ", referenced, " and ", "#999999"])
-    expect(task.planned_work_package).to be_nil
-  end
-
-  context "when the subject is nothing but a reference" do
-    let(:subject_text) { " ##{referenced.id} " }
-
-    it "stands for the referenced work package" do
-      expect(task.planned_work_package).to eq(referenced)
-    end
-  end
-
-  context "when the subject only references a work package the user cannot see" do
-    let(:subject_text) { "#999999" }
-
-    it "stands for no work package" do
-      expect(task.planned_work_package).to be_nil
-    end
+  it "offers no meeting" do
+    expect(task.meeting_command).to be_nil
   end
 
   context "with a /meeting command" do

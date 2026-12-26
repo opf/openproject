@@ -38,7 +38,7 @@ module WorkPackageTypes
     # then resolved again: on a page left open across a switch, the id names a member the
     # project has since moved off.
     def load_source
-      type = ::Type.find_by(id: params[:type_id])
+      type = ::Type.configurable.find_by(id: params[:type_id])
       @source = @project.type_variant(type) if type && @project.project_types.exists?(type_id: type.id)
 
       return if @source

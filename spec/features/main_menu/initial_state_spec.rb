@@ -100,7 +100,7 @@ RSpec.describe "Main menu initial state" do
 
       user_menu.open
       within ".op-app-header" do
-        click_on "My page"
+        click_on "Dashboard"
       end
 
       expect(page).to have_current_path(my_page_path)
@@ -155,7 +155,7 @@ RSpec.describe "Main menu initial state" do
 
         user_menu.open
         within ".op-app-header" do
-          click_on "My page"
+          click_on "Dashboard"
         end
 
         expect(page).to have_current_path(my_page_path)

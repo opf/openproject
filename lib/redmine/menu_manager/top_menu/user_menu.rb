@@ -65,14 +65,25 @@ module Redmine::MenuManager::TopMenu::UserMenu
         lateral_user_menu_header(avatar)
       end
 
-      dialog.with_body do
-        if User.current.logged?
-          lateral_user_menu_body(items)
-        else
-          render_login_partial
-        end
-      end
+      dialog.with_body(**(User.current.logged? ? { pt: 0 } : {})) { render_user_menu_body(items) }
+
+      render_user_menu_footer(dialog, items)
     end
+  end
+
+  def render_user_menu_body(items)
+    if User.current.logged?
+      lateral_user_menu_body(items.reject { |item| item.context == :footer })
+    else
+      render_login_partial
+    end
+  end
+
+  def render_user_menu_footer(dialog, items)
+    return unless User.current.logged?
+
+    footer_items = items.select { |item| item.context == :footer }
+    render_menu_dialog_footer(dialog, footer_items, id: "op-app-header--user-menu-footer")
   end
 
   def lateral_user_menu_button(dialog, avatar)
@@ -121,21 +132,25 @@ module Redmine::MenuManager::TopMenu::UserMenu
 
     render(Primer::OpenProject::FlexLayout.new) do |flex|
       partial_items.each do |item|
-        flex.with_row(mb: 2) do
+        flex.with_row do
           render partial: item.partial
         end
       end
       flex.with_row do
-        render Primer::Alpha::ActionList.new(
-          classes: "op-app-menu--items",
-          id: "op-app-header--user-menu-list"
-        ) do |list|
-          list.with_divider
-
-          add_whats_new_user_menu_item list
-          add_lateral_user_menu_items list, link_items
-        end
+        render_user_menu_link_items(link_items)
       end
+    end
+  end
+
+  def render_user_menu_link_items(items)
+    render Primer::Alpha::ActionList.new(
+      classes: "op-app-menu--items",
+      id: "op-app-header--user-menu-list"
+    ) do |list|
+      list.with_divider
+
+      add_whats_new_user_menu_item list
+      add_menu_link_items list, items
     end
   end
 
@@ -157,22 +172,6 @@ module Redmine::MenuManager::TopMenu::UserMenu
           classes: "op-whats-new-menu--item-badge",
           data: { whats_new_badge: true, test_selector: "op-menu--whats-new-badge" }
         )
-      end
-    end
-  end
-
-  def add_lateral_user_menu_items(list, link_items)
-    link_items.each do |item|
-      list.with_divider if item.show_divider_before?
-
-      list.with_item(
-        href: allowed_node_url(item, nil),
-        label: item.caption,
-        scheme: item.scheme || :default,
-        test_selector: "op-menu--item-action",
-        **item.html_options
-      ) do |menu_item|
-        menu_item.with_leading_visual_icon(icon: item.icon) if item.icon
       end
     end
   end

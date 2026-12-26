@@ -39,7 +39,7 @@ module My
     def show
       respond_to do |format|
         format.html do
-          render locals: { menu_name: :global_menu }
+          render locals: { menu_name: :personal_menu }
         end
       end
     end

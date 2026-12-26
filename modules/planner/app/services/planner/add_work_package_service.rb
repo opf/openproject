@@ -29,51 +29,33 @@
 #++
 
 module Planner
+  # Adds a to-do about a work package. Without a note of its own it is named after the work package, which is
+  # not added twice.
   class AddWorkPackageService
     def initialize(user:, project:)
       @user = user
       @project = project
     end
 
-    # With a note, the task says what to do about the work package, so it is added even when the
-    # work package is already planned for that day.
-    def call(work_package:, date: user.today, day_part: nil, note: nil, description: nil)
-      if note.blank? && planned?(work_package, date)
-        return ServiceResult.success(message: I18n.t("planner.already_planned"))
+    def call(work_package:, note: nil, description: nil)
+      if note.blank? && added?(work_package)
+        return ServiceResult.success(message: I18n.t("planner.already_added"))
       end
 
-      day_part = day_part.presence || Today.new(user:, project:).current_day_part
-      create_task(subject: subject_for(work_package, note), date:, day_part:, description:)
+      CreateTaskService
+        .new(user:, project:)
+        .call(work_package:, subject: note, description:)
+        .tap { |call| call.message = I18n.t("planner.added") if call.success? }
     end
 
     private
 
     attr_reader :user, :project
 
-    def subject_for(work_package, note)
-      return note if References.ids_in(note).intersect?(References.ids_of(work_package))
+    def added?(work_package)
+      open_todos = project.work_packages.with_status_open.where(subject: work_package.subject)
 
-      [note, "##{work_package.display_id}"].compact_blank.join(" ")
-    end
-
-    def create_task(subject:, date:, day_part:, description:)
-      CreateTaskService
-        .new(user:, project:)
-        .call(subject:, day_part:, date:, description:)
-        .tap { |call| call.message = added_message(date, day_part) if call.success? }
-    end
-
-    def planned?(work_package, date)
-      ids = References.ids_of(work_package)
-
-      project.work_packages.where(due_date: date).pluck(:subject).any? { References.planned_id(it).in?(ids) }
-    end
-
-    def added_message(date, day_part)
-      day_part_name = I18n.t("planner.day_part.#{day_part}")
-      return I18n.t("planner.added_to", day_part: day_part_name) if date == user.today
-
-      I18n.t("planner.added_to_date", day_part: day_part_name, date: I18n.l(date, format: :long))
+      TaskLink.exists?(user:, work_package:, task_id: open_todos.select(:id))
     end
   end
 end

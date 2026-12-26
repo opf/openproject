@@ -38,13 +38,13 @@ RSpec.describe "My page navigation" do
     login_as user
   end
 
-  it "navigates from global menu to my page" do
+  it "navigates from the user menu to my page" do
     visit home_path
 
-    find("#main-menu #{test_selector('op-menu--item-action')}", text: "My page").click
+    within("#op-app-header--user-menu-list") { click_on "Dashboard" }
 
     expect(page).to have_current_path "/my/page"
-    expect(page).to have_heading text: "My page"
+    expect(page).to have_heading text: "Dashboard"
     expect(page).to have_css("#main-menu #{test_selector('op-menu--item-action')}.selected")
   end
 end

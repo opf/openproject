@@ -62,7 +62,7 @@ module Workflows
     end
 
     def types_dialog
-      record = ::Workflow.find(params.expect(:id))
+      record = ::Workflow.configurable.find(params.expect(:id))
 
       respond_with_dialog(
         WorkPackageTypes::NamedReferences::Index::TypesDialogComponent.new(
@@ -122,7 +122,7 @@ module Workflows
       TypeVariant
         .includes(:type, :projects)
         .joins(:type)
-        .merge(::Type.order(:position))
+        .merge(::Type.configurable.order(:position))
         .in_display_order
     end
 
@@ -137,7 +137,7 @@ module Workflows
     def workflow_ids = @workflow_ids ||= workflows.map(&:id)
 
     def candidate_projects
-      scope = ::Project.order(:lft)
+      scope = ::Project.visible_including_archived.order(:lft)
       return scope.to_a if tree_term.blank?
 
       matching = scope.where("LOWER(projects.name) LIKE LOWER(?)", "%#{sanitized_tree_term}%")

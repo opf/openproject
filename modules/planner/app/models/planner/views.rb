@@ -31,14 +31,12 @@
 module Planner
   # The default view's paths and forms go without a view name.
   module Views
-    Definition = Data.define(:name, :model, :component, :icon, :sortable, :filterable) do
+    Definition = Data.define(:name, :model, :component, :icon, :sortable) do
       def title = I18n.t("planner.views.#{name}")
 
       def default? = equal?(Views.default)
 
       def sortable? = sortable
-
-      def filterable? = filterable
 
       def param = (name unless default?)
 
@@ -47,20 +45,15 @@ module Planner
         default? ? url_helpers.planner_path(**query) : url_helpers.planner_view_path(name, **query)
       end
 
-      def build_component(user:, project:, adding: nil, filter: View::FILTERS.first)
-        component.new(model.new(user:, project:), view: self, adding:, filter:)
+      def build_component(user:, project:, adding: nil)
+        component.new(model.new(user:, project:), view: self, adding:)
       end
     end
 
     ALL = [
-      Definition.new(name: "today", model: Today, component: TodayComponent, icon: :sun,
-                     sortable: true, filterable: true),
-      Definition.new(name: "upcoming", model: Upcoming, component: UpcomingComponent, icon: :calendar,
-                     sortable: true, filterable: true),
-      Definition.new(name: "overdue", model: Overdue, component: OverdueComponent, icon: :alert,
-                     sortable: false, filterable: false),
+      Definition.new(name: "open", model: OpenTodos, component: OpenTodosComponent, icon: :checklist, sortable: true),
       Definition.new(name: "completed", model: Completed, component: CompletedComponent, icon: :"check-circle",
-                     sortable: false, filterable: false)
+                     sortable: false)
     ].freeze
 
     def self.default = ALL.first

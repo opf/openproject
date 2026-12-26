@@ -229,7 +229,11 @@ class Project < ApplicationRecord
   }
 
   def visible?(user = User.current)
-    active? && (public? || user.admin? || user.access_to?(self))
+    active? && (public? || user.access_to?(self))
+  end
+
+  def open_to_administrator?(_user)
+    true
   end
 
   def archived?

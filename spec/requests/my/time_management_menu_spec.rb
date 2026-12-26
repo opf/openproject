@@ -45,7 +45,7 @@ RSpec.describe "My work menu",
   context "when user has no permission in any project" do
     it "does not show the menu item" do
       expect(subject).to have_http_status(:ok)
-      expect(page).to have_no_text "My time"
+      expect(page).to have_no_text "Time tracking"
     end
   end
 
@@ -58,7 +58,7 @@ RSpec.describe "My work menu",
 
     it "shows the menu item" do
       expect(subject).to have_http_status(:ok)
-      expect(page).to have_text "My time"
+      expect(page).to have_text "Time tracking"
     end
   end
 
@@ -71,7 +71,7 @@ RSpec.describe "My work menu",
 
     it "shows the menu item" do
       expect(subject).to have_http_status(:ok)
-      expect(page).to have_text "My time"
+      expect(page).to have_text "Time tracking"
     end
   end
 end

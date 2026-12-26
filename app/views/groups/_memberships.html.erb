@@ -26,7 +26,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 <% roles = ProjectRole.givable %>
-<% projects = Project.active.order(Arel.sql("lft")) %>
+<% projects = Project.visible.order(Arel.sql("lft")) %>
 <% memberships = @group.memberships %>
 
 <div class="grid-block grid-block_visible-overflow">

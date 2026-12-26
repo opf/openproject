@@ -30,7 +30,7 @@
 
 require "spec_helper"
 
-RSpec.describe "Adding a to-do in My planner", :js, with_flag: { planner: true } do
+RSpec.describe "Adding a to-do through the dialog", :js, with_flag: { planner: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
   let!(:task_type) { create(:type_task) }
@@ -43,7 +43,7 @@ RSpec.describe "Adding a to-do in My planner", :js, with_flag: { planner: true }
   end
   let(:team_project) { create(:project) }
   let(:user) do
-    create(:user, member_with_permissions: { team_project => %i[view_work_packages manage_work_package_relations] })
+    create(:user, member_with_permissions: { team_project => %i[view_work_packages] })
   end
   let!(:work_package) { create(:work_package, project: team_project, subject: "Wiki permissions") }
 
@@ -61,7 +61,7 @@ RSpec.describe "Adding a to-do in My planner", :js, with_flag: { planner: true }
     page.find_test_selector("planner-add-todo-submit").click
 
     expect(page).to have_no_css("##{Planner::AddTodoDialogComponent::DIALOG_ID}")
-    expect(page).to have_test_selector("planner-reference", text: "Wiki permissions")
-    expect(WorkPackage.find_by(subject: "Ask Maya about ##{work_package.display_id}")).to be_present
+    expect(page).to have_test_selector("planner-linked-work-package", text: "Wiki permissions")
+    expect(Planner::TaskLink.find_by(task: WorkPackage.find_by(subject: "Ask Maya about")).work_package).to eq(work_package)
   end
 end
