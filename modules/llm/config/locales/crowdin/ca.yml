@@ -36,7 +36,7 @@ ca:
         raw_metadata: Metadades
         external: Nom del model
       semantic_index:
-        automatic_updates: Enable automatic indexing
+        automatic_updates: Activa la indexació automàtica
         batch_size: Mida del lot
         context_token_length: Longitud del context
         description: Descripció
@@ -217,8 +217,8 @@ ca:
         enabled: S'ha activat la indexació automàtica de «%{title}».
     semantic_searches:
       show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
+        llm_disabled_button: Ves a la configuració dels LLM
+        llm_disabled_warning: La [configuració dels LLM](llm_settings_url) està desactivada. Activeu els LLM per a aquesta instància perquè la cerca semàntica funcioni.
     llm_connections:
       disabled_notice: Cal activar les funcionalitats LLM i connectar-les a un proveïdor d'inferència. Primer configureu-ho aquí.
       form:

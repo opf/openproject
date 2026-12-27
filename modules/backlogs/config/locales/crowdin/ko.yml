@@ -234,7 +234,7 @@ ko:
               description: 스프린트에 예상 시간이 있는 열린 작업 패키지가 포함되면 번다운 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             no_story_points:
-              description: 스프린트에 스토리 포인트가 추정된 열린 작업 패키지가 포함되면 번다운 차트가 여기에 표시됩니다.
+              description: 예상 스토리 포인트가 있는 오픈 작업 패키지가 스프린트에 포함되면 번다운 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             not_started:
               description: 스프린트가 시작된 후 여기에 번다운 차트가 표시됩니다.
@@ -243,7 +243,7 @@ ko:
               description: 스프린트가 시작된 후 스프린트에 예상 시간이 있는 열린 작업 패키지가 포함되면 번다운 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             not_started_without_story_points:
-              description: 스프린트가 시작된 후 스토리 포인트가 추정된 열린 작업 패키지가 포함되면 번다운 차트가 여기에 표시됩니다.
+              description: 예상 스토리 포인트가 있는 오픈 작업 패키지가 스프린트에 포함되면, 스프린트가 시작된 후 번다운 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             too_long:
               description: 스프린트 기간이 번다운 차트 기간 한도인 1년을 초과했습니다.
@@ -263,7 +263,7 @@ ko:
               description: 스프린트에 예상 시간이 있는 작업 패키지가 포함되면 번업 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             no_story_points:
-              description: 스프린트에 스토리 포인트가 추정된 작업 패키지가 포함되면 번업 차트가 여기에 표시됩니다.
+              description: 예상 스토리 포인트가 있는 작업 패키지가 스프린트에 포함되면 번업 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             not_started:
               description: 스프린트가 시작된 후 여기에 번업 차트가 표시됩니다.
@@ -272,7 +272,7 @@ ko:
               description: 스프린트가 시작된 후 스프린트에 예상 시간이 있는 작업 패키지가 포함되면 번업 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             not_started_without_story_points:
-              description: 스프린트가 시작된 후 스토리 포인트가 추정된 작업 패키지가 포함되면 번업 차트가 여기에 표시됩니다.
+              description: 예상 스토리 포인트가 있는 작업 패키지가 스프린트에 포함되면, 스프린트가 시작된 후 번업 차트가 여기에 표시됩니다.
               heading: 표시할 작업 없음
             too_long:
               description: 스프린트 기간이 번업 차트 기간 한도인 1년을 초과했습니다.

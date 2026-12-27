@@ -997,8 +997,8 @@ uk:
               ai_text_assistant_temperature_out_of_range: Типова температура має бути в діапазоні від %{min} до %{max}.
               ai_text_assistant_temperature_rejected: Модель не приймає цю типову температуру.
               ai_text_assistant_temperature_unchecked: Не вдалося перевірити типову температуру, оскільки %{reason}.
-              ai_text_assistant_thinking_rejected: Модель не приймає це значення міркування.
-              ai_text_assistant_thinking_unchecked: Не вдалося перевірити значення міркування, оскільки %{reason}.
+              ai_text_assistant_thinking_rejected: Модель не приймає це значення рівня міркування.
+              ai_text_assistant_thinking_unchecked: Не вдалося перевірити значення рівня міркування, оскільки %{reason}.
               ai_text_assistant_unavailable: Текстовий помічник недоступний.
               durations_are_not_positive_numbers: Тривалість має бути додатним числом.
               hours_per_day_are_missing: Потрібно визначити кількість годин на день.
@@ -4514,7 +4514,7 @@ uk:
         totals_removed_from_childless_work_packages: Результати обчислення обсягу й прогресу виконання роботи автоматично вилучено з небатьківських пакетів робіт з <a href="%{href}" target="_blank">оновленням версії</a>. Це завдання з технічного обслуговування, і його можна ігнорувати.
       total_percent_complete_mode_changed_to_simple_average: Значення атрибута «Робота» дочірніх пакетів робіт ігноруються.
       total_percent_complete_mode_changed_to_work_weighted_average: Дочірні пакети робіт без атрибута «Робота» ігноруються.
-      type_changed: на статус за замовчуванням для типу %{type}
+      type_changed: на типовий статус за для типу %{type}
       unaccessable_work_package_changed: внесенням змін у пов’язаний пакет робіт
       work_package_children_changed_times: внесенням змін у дочірній елемент %{link}
       work_package_children_changed_values: через зміну значень у дочірньому пакеті робіт %{link}
@@ -7194,7 +7194,7 @@ uk:
     '
   setting_date_format: Дата
   setting_default_language: Мова за замовчуванням
-  setting_default_projects_internal_comments: Вмикати внутрішні коментарі для нових проєктів за замовчуванням
+  setting_default_projects_internal_comments: Вмикати внутрішні коментарі для нових типових проєктів
   setting_default_projects_internal_comments_caption: Застосовується до нових проєктів, створених без шаблону. Для внутрішніх коментарів потрібне доповнення Enterprise.
   setting_default_projects_modules: Включені по замовчуванню модулі для нових проектів
   setting_default_projects_public: Нові проекти є загальнодоступними
@@ -9022,7 +9022,7 @@ uk:
         self_only_label: Перемістити лише цей пакет робіт
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Дочірні пакети робіт залишаться в поточному проєкті, але цей пакет і далі буде для них батьківським.
+        self_only_caption: Дочірні пакети робіт залишаться в поточному проєкті, але цей пакет і надалі буде для них батьківським.
         title: Перемістити також усіх нащадків?
         with_descendants_caption: Дочірні пакети робіт також буде переміщено до нового проєкту.
         with_descendants_label: Включити всіх нащадків

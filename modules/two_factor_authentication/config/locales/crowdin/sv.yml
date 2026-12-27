@@ -24,14 +24,14 @@ sv:
         one: Reservkod
         other: Reservkoder
       two_factor_authentication/device:
-        one: 2FA enhet
-        other: 2FA enheter
+        one: 2FA-enhet
+        other: 2FA-enheter
       two_factor_authentication/device/sms:
         one: Mobiltelefon
         other: Mobiltelefoner
       two_factor_authentication/device/totp:
-        one: Autentiseringsprogram
-        other: Autentiseringsprogram
+        one: Autentiseringsapp
+        other: Autentiseringsappar
       two_factor_authentication/device/webauthn:
         one: WebAuthn
         other: WebAuthn

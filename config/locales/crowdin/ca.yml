@@ -1087,7 +1087,7 @@ ca:
         work_package:
           attributes:
             assigned_to:
-              does_not_exist: The specified assignee does not exist.
+              does_not_exist: La persona assignada especificada no existeix.
               format: "%{message}"
             category:
               does_not_exist: La categoria especificada no existeix.
@@ -1690,7 +1690,7 @@ ca:
         connection_timeout: 'S''ha esgotat el temps de connexió amb el servidor de Jira: %{message}'
         parse_error: 'No s''ha pogut analitzar la resposta de l''API de Jira: %{message}'
         ssl_error: 'Error SSL en connectar al servidor de Jira: %{message}'
-        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
+        ssrf_filtered: 'Connexió bloquejada: l''amfitrió de Jira es resol en una adreça IP privada. Si la vostra instància de Jira s''executa en una xarxa interna, permeteu-ne l''adreça IP amb la variable d''entorn %{env_name}.'
         unsupported_endpoint: L'API de Jira no té cap punt final a %{path} (estat %{status})
       columns:
         added: Afegits
@@ -1736,7 +1736,7 @@ ca:
           not_jira: El servidor d'aquest URL no ha respost com ho faria Jira. Comproveu l'URL.
           personal_access_token_missing: No s'ha introduït cap token d'accés personal.
           ssl_error: La connexió segura amb Jira ha fallat. Comproveu que el certificat de Jira sigui vàlid i que OpenProject hi confiï.
-          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
+          ssrf_filtered: L'amfitrió de Jira es resol en una adreça IP privada, que OpenProject bloqueja. Si Jira s'executa en una xarxa interna, afegiu-ne l'adreça IP a la variable d'entorn %{env_name} i reinicieu OpenProject.
           timeout: Jira no ha respost a temps. Comproveu l'URL i que OpenProject pugui accedir al servidor de Jira.
           unauthorized: Jira ha rebutjat les credencials. Comproveu que siguin correctes i que no hagin caducat.
           unexpected_error: Jira ha respost d'una manera que OpenProject no esperava. Comproveu que l'URL apunti a Jira.
@@ -1864,10 +1864,10 @@ ca:
             title: S'estan obtenint les metadades dels projectes seleccionats
           JiraRevertImportJob:
             title: S'està revertint aquesta execució de la importació de Jira
-        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_identifier_taken_by_project: 'Esteu intentant importar un projecte amb un identificador que ja està en ús: %{taken_identifier}. Suprimiu el projecte «%{project_name}» i després feu clic a «Torna-ho a provar».'
         project_keys_taken:
-          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
-          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
+          one: 'La clau d''aquest projecte de Jira ja s''utilitza com a identificador de projecte a OpenProject: %{projects}. Canvieu la clau a Jira, suprimiu el projecte d''OpenProject que té aquest identificador o traieu el projecte de la selecció, i després feu clic a «Torna-ho a provar».'
+          other: 'Les claus d''aquests projectes de Jira ja s''utilitzen com a identificadors de projecte a OpenProject: %{projects}. Canvieu les claus a Jira, suprimiu els projectes d''OpenProject que tenen aquests identificadors o traieu els projectes de la selecció, i després feu clic a «Torna-ho a provar».'
         project_variants_not_allowed: El tipus «%{type}» no permet variants específiques del projecte. Permeteu-les a la configuració del tipus i torneu a provar la importació.
         remove_error: No es pot eliminar una execució d'importació de Jira mentre s'està executant
         side_panel:
@@ -1920,7 +1920,7 @@ ca:
 
               '
             title: Assegureu-vos que teniu una còpia de seguretat!
-          job_stopped: "(Stopped at %{current}/%{total})"
+          job_stopped: "(Aturat a %{current}/%{total})"
           parts:
             issues:
               one: "%{count} incidència"
@@ -2056,8 +2056,8 @@ ca:
             title: Selecciona els projectes que s'importaran
           stage_discarded_label: Error
           stage_failed_count:
-            one: "%{count} failed"
-            other: "%{count} failed"
+            one: "%{count} amb errors"
+            other: "%{count} amb errors"
           stage_in_progress_label: Progrés
           stage_job_error: Error
           stage_succeeded_label: Completat
@@ -2066,23 +2066,23 @@ ca:
               title: Obtén la configuració de Jira
             '10':
               rest_line_text:
-                one: Creating relations for %{count} more project
-                other: Creating relations for %{count} more projects
+                one: S'estan creant relacions per a %{count} projecte més
+                other: S'estan creant relacions per a %{count} projectes més
               title: Crea les relacions
             '11':
               rest_line_text:
-                one: Creating time entries for %{count} more project
-                other: Creating time entries for %{count} more projects
+                one: S'estan creant registres de temps per a %{count} projecte més
+                other: S'estan creant registres de temps per a %{count} projectes més
               title: Crea els registres de temps
             '12':
               rest_line_text:
-                one: Downloading attachments for %{count} more project
-                other: Downloading attachments for %{count} more projects
+                one: S'estan baixant fitxers adjunts per a %{count} projecte més
+                other: S'estan baixant fitxers adjunts per a %{count} projectes més
               title: Baixa els fitxers adjunts
             '2':
               rest_line_text:
-                one: Fetching components, issues, boards and versions for %{count} more project
-                other: Fetching components, issues, boards and versions for %{count} more projects
+                one: S'estan obtenint components, incidències, taulers i versions per a %{count} projecte més
+                other: S'estan obtenint components, incidències, taulers i versions per a %{count} projectes més
               title: Obtén els components, les incidències, els taulers i les versions dels projectes
             '3':
               title: Obtén els usuaris, els sprints i els camps personalitzats
@@ -2092,23 +2092,23 @@ ca:
               title: Crea rols, camps personalitzats, tipus, estats i prioritats
             '6':
               rest_line_text:
-                one: Creating %{count} more project
-                other: Creating %{count} more projects
+                one: S'està creant %{count} projecte més
+                other: S'estan creant %{count} projectes més
               title: Crea projectes
             '7':
               rest_line_text:
-                one: Creating categories, versions, sprints and type variants for %{count} more project
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+                one: S'estan creant categories, versions, sprints i variants de tipus per a %{count} projecte més
+                other: S'estan creant categories, versions, sprints i variants de tipus per a %{count} projectes més
               title: Crea categories, versions de projecte, sprints i variants de tipus
             '8':
               rest_line_text:
-                one: Creating work packages for %{count} more project
-                other: Creating work packages for %{count} more projects
+                one: S'estan creant paquets de treball per a %{count} projecte més
+                other: S'estan creant paquets de treball per a %{count} projectes més
               title: Crea paquets de treball
             '9':
               rest_line_text:
-                one: Creating parent-child relations from subtasks for %{count} more project
-                other: Creating parent-child relations from subtasks for %{count} more projects
+                one: S'estan creant relacions pare-fill a partir de subtasques per a %{count} projecte més
+                other: S'estan creant relacions pare-fill a partir de subtasques per a %{count} projectes més
               title: Crea relacions pare-fill a partir de subtasques
       test:
         basic_auth_password_invalid: La contrasenya d'autenticació bàsica no és vàlida. Comproveu les credencials a la configuració.
@@ -3360,7 +3360,7 @@ ca:
       department_created: El departament s'ha creat correctament.
       user_added: L'usuari s'ha afegit correctament al departament.
       user_removed: L'usuari s'ha eliminat correctament del departament.
-    hierarchy: Organizational hierarchy
+    hierarchy: Jerarquia organitzativa
     move_user_dialog:
       confirm: Mou l'usuari
       description: "%{user} és membre de %{from_department}. Si el moveu, deixarà de formar part d'aquest departament."
@@ -4066,30 +4066,30 @@ ca:
         '18_1':
           new_features_list:
             line_0:
-              description: Use project-specific values while maintaining central administrative control (Premium plan).
-              title: Custom fields
+              description: Feu servir valors específics de cada projecte i mantingueu el control administratiu central (pla Premium).
+              title: Camps personalitzats
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Find work packages by meaning, not just keywords (Professional plan).
-              title: Semantic search
+              description: Trobeu paquets de treball pel significat, no només per paraules clau (pla Professional).
+              title: Cerca semàntica
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Visualize schedule changes with Baseline (Basic plan).
-              title: Gantt charts
+              description: Visualitzeu els canvis de planificació amb la línia de base (pla Basic).
+              title: Diagrames de Gantt
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
+              description: Editeu documents fins i tot sense connexió; afegiu-hi fórmules matemàtiques i blocs de codi amb ressaltat de sintaxi.
               title: Documents
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
-              title: Text assistant
+              description: Afineu les respostes generades per la IA configurant el model, l'esforç de raonament i la temperatura (pla Professional).
+              title: Assistent de text
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Migrate additional data, including story points, reporters and votes.
-              title: Jira Migrator
+              description: Migreu dades addicionals, com ara punts d'història, informadors i vots.
+              title: Migrador de Jira
               url: https://www.openproject.org/docs/release-notes/18-1-0/
-          new_features_title: 'The release contains various new features and improvements, such as:
+          new_features_title: 'Aquest llançament conté diverses funcionalitats noves i millores, com ara:
 
             '
         header: Llegiu sobre les funcionalitats noves i les actualitzacions del producte.
@@ -6927,9 +6927,9 @@ ca:
   setting_work_package_multiple_versions: Versions de destinació múltiples
   setting_work_package_properties: Propietats de paquet de treball
   setting_work_package_startdate_is_adddate: Utilitzar la data actual com a data d'inici dels paquets de treball nous
-  setting_work_packages_identifier_classic: Instance-wide numerical sequence
+  setting_work_packages_identifier_classic: Seqüència numèrica per a tota la instància
   setting_work_packages_identifier_classic_caption: 'Cada paquet de treball rep un número seqüencial que comença per 1 (per exemple, #1234). Els números són únics dins de la instància i no canvien encara que els paquets de treball es moguin d''un projecte a un altre.'
-  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
+  setting_work_packages_identifier_semantic: Identificadors semàntics basats en el projecte (per defecte)
   setting_work_packages_identifier_semantic_caption: Cada projecte té un identificador únic que precedeix un número (per exemple, PROJ-11). La numeració de cada projecte comença per 1. Si un paquet de treball es mou a un altre projecte, se'n genera un identificador nou, però l'antic continuarà funcionant.
   setting_work_packages_projects_export_limit: Límit d'exportació de paquets de treball/projectes
   setting_work_packages_projects_export_limit_text: 'Nombre màxim de paquets de treball o projectes que es poden incloure en una sola exportació. Les exportacions més grans es trunquen a aquest límit.
@@ -7483,8 +7483,8 @@ ca:
     help_and_support: Ajuda i suport
   total_progress: Progrés total
   tree_view:
-    default_error_text: Something went wrong
-    default_retry_button_label: Retry
+    default_error_text: Alguna cosa ha anat malament
+    default_retry_button_label: Torna-ho a provar
     label_empty_sub_tree: No hi ha cap element
   types:
     aspect_descriptions:
@@ -8565,8 +8565,8 @@ ca:
         message: No hi ha cap flux de treball configurat per al rol «Editor de paquets de treball». Sense un flux de treball, l'usuari amb qui s'ha compartit no pot canviar l'estat del paquet de treball. Els fluxos de treball es poden copiar. Seleccioneu un tipus d'origen (p. ex., «Tasca») i un rol d'origen (p. ex., «Membre»). A continuació, seleccioneu els tipus de destinació. Per començar, podeu seleccionar tots els tipus com a destinació. Finalment, seleccioneu el rol «Editor de paquets de treball» com a destinació i premeu «Copia». Un cop creats així els valors per defecte, ajusteu els fluxos de treball com feu per a qualsevol altre rol.
         title: Falta un flux de treball per compartir paquets de treball
     split_view:
-      new_work_package: New work package
-      work_package_details: Work package details
+      new_work_package: Paquet de treball nou
+      work_package_details: Detalls del paquet de treball
     summary:
       reports:
         assigned_to:

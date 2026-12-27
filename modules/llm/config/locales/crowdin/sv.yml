@@ -36,7 +36,7 @@ sv:
         raw_metadata: Metadata
         external: Modellnamn
       semantic_index:
-        automatic_updates: Enable automatic indexing
+        automatic_updates: Aktivera automatisk indexering
         batch_size: Batchstorlek
         context_token_length: Kontextlängd
         description: Beskrivning
@@ -101,8 +101,8 @@ sv:
               not_offered: är inte en inbäddningsmodell som erbjuds av någon inferensleverantör.
     models:
       inference_provider:
-        one: Inference provider
-        other: Inference providers
+        one: Inferensleverantör
+        other: Inferensleverantörer
   admin:
     inference_providers:
       api_key:
@@ -217,8 +217,8 @@ sv:
         enabled: Automatisk indexering av ”%{title}” aktiverades.
     semantic_searches:
       show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
+        llm_disabled_button: Gå till LLM-inställningarna
+        llm_disabled_warning: "[LLM-inställningarna](llm_settings_url) är inaktiverade. Aktivera LLM:erna för den här instansen så att semantisk sökning fungerar."
     llm_connections:
       disabled_notice: Språkmodellfunktionerna måste vara aktiverade och anslutna till en inferensleverantör. Konfigurera detta här först.
       form:

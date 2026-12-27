@@ -1690,7 +1690,7 @@ sv:
         connection_timeout: 'Tidsgränsen för anslutningen till Jira-servern överskreds: %{message}'
         parse_error: 'Det gick inte att tolka svaret från Jira-API:t: %{message}'
         ssl_error: 'SSL-fel vid anslutning till Jira-servern: %{message}'
-        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
+        ssrf_filtered: Anslutningen blockerades eftersom Jira-värden har en privat IP-adress. Om din Jira-instans körs i ett internt nätverk kan du tillåta dess IP-adress via miljövariabeln %{env_name}.
         unsupported_endpoint: Jira-API:et saknar slutpunkt på %{path} (status %{status})
       columns:
         added: Tillagd
@@ -1736,7 +1736,7 @@ sv:
           not_jira: Servern på adressen svarade inte som Jira. Kontrollera adressen.
           personal_access_token_missing: Ingen personlig åtkomsttoken har angetts.
           ssl_error: Den säkra anslutningen till Jira misslyckades. Kontrollera att Jira-certifikatet är giltigt och betrott av OpenProject.
-          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
+          ssrf_filtered: Jira-värden har en privat IP-adress, vilket OpenProject blockerar. Om Jira körs i ett internt nätverk lägger du till dess IP-adress i miljövariabeln %{env_name} och startar om OpenProject.
           timeout: Jira svarade inte i tid. Kontrollera adressen och att OpenProject kan nå Jira-servern.
           unauthorized: Jira avvisade autentiseringsuppgifterna. Kontrollera att de stämmer och inte har gått ut.
           unexpected_error: Jira svarade på ett oväntat sätt. Kontrollera att adressen leder till Jira.
@@ -1864,10 +1864,10 @@ sv:
             title: Hämtar metadata om de valda projekten
           JiraRevertImportJob:
             title: Återställer den här importen från Jira
-        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_identifier_taken_by_project: 'Du försöker importera ett projekt med en identifierare som redan används: %{taken_identifier}. Radera projektet ”%{project_name}” och klicka sedan på Försök igen.'
         project_keys_taken:
-          one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
-          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
+          one: 'Nyckeln för det här Jira-projektet används redan som projektidentifierare i OpenProject: %{projects}. Ändra nyckeln i Jira, radera OpenProject-projektet med den identifieraren eller ta bort projektet från urvalet. Klicka sedan på Försök igen.'
+          other: 'Nycklarna för dessa Jira-projekt används redan som projektidentifierare i OpenProject: %{projects}. Ändra nycklarna i Jira, radera OpenProject-projekten med dessa identifierare eller ta bort projekten från urvalet. Klicka sedan på Försök igen.'
         project_variants_not_allowed: Typen ”%{type}” tillåter inte projektspecifika varianter. Tillåt dem i typens inställningar och försök sedan importera igen.
         remove_error: En Jira-importkörning kan inte tas bort medan den körs
         side_panel:
@@ -1920,7 +1920,7 @@ sv:
 
               '
             title: Se till att du har en säkerhetskopia!
-          job_stopped: "(Stopped at %{current}/%{total})"
+          job_stopped: "(Stoppad vid %{current}/%{total})"
           parts:
             issues:
               one: "%{count} ärende"
@@ -2056,8 +2056,8 @@ sv:
             title: Välj projekt att importera
           stage_discarded_label: Fel
           stage_failed_count:
-            one: "%{count} failed"
-            other: "%{count} failed"
+            one: "%{count} misslyckades"
+            other: "%{count} misslyckades"
           stage_in_progress_label: Pågår
           stage_job_error: Fel
           stage_succeeded_label: Klart
@@ -2066,23 +2066,23 @@ sv:
               title: Hämta konfiguration från Jira
             '10':
               rest_line_text:
-                one: Creating relations for %{count} more project
-                other: Creating relations for %{count} more projects
+                one: Skapar relationer för %{count} projekt
+                other: Skapar relationer för %{count} projekt
               title: Skapa relationer
             '11':
               rest_line_text:
-                one: Creating time entries for %{count} more project
-                other: Creating time entries for %{count} more projects
+                one: Skapar tidsregistreringar för %{count} projekt
+                other: Skapar tidsregistreringar för %{count} projekt
               title: Skapa tidsregistreringar
             '12':
               rest_line_text:
-                one: Downloading attachments for %{count} more project
-                other: Downloading attachments for %{count} more projects
+                one: Hämtar bilagor för %{count} projekt
+                other: Hämtar bilagor för %{count} projekt
               title: Hämta bilagor
             '2':
               rest_line_text:
-                one: Fetching components, issues, boards and versions for %{count} more project
-                other: Fetching components, issues, boards and versions for %{count} more projects
+                one: Hämtar komponenter, ärenden, tavlor och versioner för %{count} projekt
+                other: Hämtar komponenter, ärenden, tavlor och versioner för %{count} projekt
               title: Hämta projektkomponenter, ärenden, tavlor och versioner
             '3':
               title: Hämta användare, sprintar och anpassade fält
@@ -2092,23 +2092,23 @@ sv:
               title: Skapa roller, anpassade fält, typer, statusar och prioriteter
             '6':
               rest_line_text:
-                one: Creating %{count} more project
-                other: Creating %{count} more projects
+                one: Skapar ytterligare %{count} projekt
+                other: Skapar ytterligare %{count} projekt
               title: Skapa projekt
             '7':
               rest_line_text:
-                one: Creating categories, versions, sprints and type variants for %{count} more project
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
+                one: Skapar kategorier, versioner, sprintar och typvarianter för %{count} projekt
+                other: Skapar kategorier, versioner, sprintar och typvarianter för %{count} projekt
               title: Skapa kategorier, projektversioner, sprintar och typvarianter
             '8':
               rest_line_text:
-                one: Creating work packages for %{count} more project
-                other: Creating work packages for %{count} more projects
+                one: Skapar arbetspaket för %{count} projekt
+                other: Skapar arbetspaket för %{count} projekt
               title: Skapa arbetspaket
             '9':
               rest_line_text:
-                one: Creating parent-child relations from subtasks for %{count} more project
-                other: Creating parent-child relations from subtasks for %{count} more projects
+                one: Skapar över- och underordnade relationer från underaktiviteter för %{count} projekt
+                other: Skapar över- och underordnade relationer från underaktiviteter för %{count} projekt
               title: Skapa relationer mellan överordnade och underordnade arbetspaket utifrån deluppgifter
       test:
         basic_auth_password_invalid: Ogiltigt lösenord för grundläggande autentisering. Kontrollera dina inloggningsuppgifter i konfigurationen.

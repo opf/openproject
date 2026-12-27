@@ -2131,7 +2131,7 @@ pt-BR:
           other: Isso removerá o rótulo <strong>%{name}</strong> de %{count} pacotes de trabalho que o utilizam atualmente. Tem certeza de que deseja excluí-lo?
       dialog_component:
         create_title: Criar rótulo
-        rename_label_title: Renomear etiqueta
+        rename_label_title: Renomear rótulo
       index:
         description: Todos os usuários com permissão para editar pacotes de trabalho podem adicionar livremente rótulos aos pacotes de trabalho, usando rótulos existentes ou criando novos na hora. Isso inclui todos os rótulos criados por usuários em todos os projetos.
       row_component:
@@ -3711,7 +3711,7 @@ pt-BR:
       heading: PDF de demonstração
     dialog:
       columns:
-        input_caption_gantt: Selecione até %{count} colunas para exibir no gráfico. Campos de texto longo não estão disponíveis.
+        input_caption_gantt: Selecione até %{count} colunas para exibição no gráfico. Os campos de texto longo não estão disponíveis.
         input_caption_report: Por padrão, todos os atributos adicionados como colunas na lista de pacotes de trabalho são selecionados. Embora os campos de texto longo não estejam disponíveis na tabela de atributos, eles podem ser visualizados logo abaixo.
         input_caption_required: Não é possível exportar a visualização sem nenhuma coluna. Adicione pelo menos uma coluna.
         input_caption_table: Por padrão, todos os atributos adicionados como colunas na lista de pacotes de trabalho são selecionados. Os campos de texto longo não estão disponíveis nas exportações em formato de tabela.
@@ -3748,10 +3748,10 @@ pt-BR:
               caption: Exporte a lista de pacotes de trabalho em uma tabela com as colunas desejadas.
               label: Tabela
         gantt_include_without_dates:
-          caption: Pacotes de trabalho sem data de início e de término são listados com células vazias no gráfico.
+          caption: Os pacotes de trabalho sem datas de início e término são exibidos com células vazias no gráfico.
           label: Incluir pacotes de trabalho sem datas
         gantt_repeat_id:
-          caption: Gráficos que ocupam várias páginas mostram o ID do pacote de trabalho em todas as páginas.
+          caption: Os gráficos que abrangem várias páginas exibem o ID do pacote de trabalho em todas as páginas.
           label: Repetir o ID do pacote de trabalho em todas as páginas
         gantt_zoom_levels:
           caption: Selecione o nível de ampliação para as datas exibidas no gráfico.
@@ -4070,23 +4070,23 @@ pt-BR:
         '18_1':
           new_features_list:
             line_0:
-              description: Use valores específicos do projeto mantendo o controle administrativo central (plano Premium).
+              description: Use valores específicos do projeto, mantendo o controle administrativo centralizado (plano Premium).
               title: Campos personalizados
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Encontre pacotes de trabalho pelo significado, não apenas por palavras-chave (plano Professional).
+              description: Encontre pacotes de trabalho por significado, não apenas por palavras-chave (plano Professional).
               title: Pesquisa semântica
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Visualize alterações no cronograma com a linha de base (plano Basic).
+              description: Visualize as alterações no cronograma com a linha de base (plano Basic).
               title: Diagramas de Gantt
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Edite documentos mesmo offline; adicione fórmulas matemáticas e blocos de código com realce de sintaxe.
+              description: Edite documentos mesmo quando estiver off-line; adicione fórmulas matemáticas e blocos de código com realce de sintaxe.
               title: Documentos
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Ajuste as respostas geradas por IA configurando o modelo, o nível de raciocínio e a temperatura (plano Professional).
+              description: Ajuste as respostas geradas por IA configurando o modelo, o nível de esforço de raciocínio e a temperatura (plano Professional).
               title: Assistente de texto
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
@@ -4207,7 +4207,7 @@ pt-BR:
       system_update: 'Atualização do sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: O cálculo dos totais de % de conclusão agora é feito com base na média simples dos valores de % de conclusão.
       total_percent_complete_mode_changed_to_work_weighted_average: O cálculo dos totais de % de conclusão agora é ponderado pelo Trabalho.
-      type_changed: Estado atualizado
+      type_changed: Status atualizado
       work_package_children_changed_values: Atualizado automaticamente
       work_package_duplicate_closed: 'Pacote de trabalho duplicado atualizado:'
       work_package_parent_deleted: Pai removido
@@ -6700,7 +6700,7 @@ pt-BR:
 
     '
   setting_ai_text_assistant_temperature: Temperatura padrão
-  setting_ai_text_assistant_thinking: Nível de raciocínio
+  setting_ai_text_assistant_thinking: Nível de esforço de raciocínio
   setting_allowed_link_protocols: Protocolos de link permitidos
   setting_allowed_link_protocols_text_html: Permitir que esses protocolos sejam convertidos em links nas descrições dos pacotes de trabalho, nos campos de texto longo e nos comentários. Por exemplo, %{tel_code} ou %{element_code}. Insira um protocolo por linha. <br/>Os protocolos %{http_code}, %{https_code} e %{mailto_code} são sempre permitidos.
   setting_antivirus_scan_action: Ação do arquivo infectado
@@ -6778,8 +6778,8 @@ pt-BR:
     '
   setting_date_format: Data
   setting_default_language: Idioma padrão
-  setting_default_projects_internal_comments: Ativar comentários internos por padrão para novos projetos
-  setting_default_projects_internal_comments_caption: Aplica-se a novos projetos criados sem modelo. Os comentários internos exigem o complemento Enterprise.
+  setting_default_projects_internal_comments: Habilitar comentários internos por padrão para novos projetos
+  setting_default_projects_internal_comments_caption: Aplica-se a novos projetos criados sem um modelo. Os comentários internos exigem o complemento Enterprise.
   setting_default_projects_modules: Módulos habilitados por padrão para novos projetos
   setting_default_projects_public: Novos projetos são públicos por padrão
   setting_default_projects_wiki: Ative a funcionalidade de wiki por padrão para novos projetos
