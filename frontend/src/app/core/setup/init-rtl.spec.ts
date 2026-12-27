@@ -52,10 +52,17 @@ describe('mirrorAnchoredPosition', () => {
     expect(overlay.side).toBe('outside-right');
   });
 
-  it('mirrors horizontal placement in right-to-left documents', () => {
-    const overlay = buildOverlay('rtl', { side: 'outside-right' });
+  it.each(['outside-top', 'outside-bottom', 'inside-top', 'inside-bottom'])('mirrors the alignment of %s overlays in right-to-left documents', (side) => {
+    const overlay = buildOverlay('rtl', { side });
 
     expect(overlay.align).toBe('end');
+    expect(overlay.side).toBe(side);
+  });
+
+  it('mirrors only the side of overlays next to their anchor in right-to-left documents', () => {
+    const overlay = buildOverlay('rtl', { side: 'outside-right' });
+
+    expect(overlay.align).toBe('start');
     expect(overlay.side).toBe('outside-left');
   });
 

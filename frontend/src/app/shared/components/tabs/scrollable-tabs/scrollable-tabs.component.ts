@@ -66,8 +66,8 @@ export class ScrollableTabsComponent extends UntilDestroyedMixin implements Afte
   @Output() public tabSelected = new EventEmitter<TabDefinition>();
 
   public text = {
-    scrollLeft: this.I18n.t('js.label_scroll_left'),
-    scrollRight: this.I18n.t('js.label_scroll_right'),
+    scrollLeft: this.I18n.t(isRtl() ? 'js.label_scroll_right' : 'js.label_scroll_left'),
+    scrollRight: this.I18n.t(isRtl() ? 'js.label_scroll_left' : 'js.label_scroll_right'),
   };
 
   counters:Record<string, Observable<number>> = {};

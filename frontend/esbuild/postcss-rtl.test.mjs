@@ -53,6 +53,42 @@ test('keeps the order of a shorthand and its longhand', () => {
   );
 });
 
+test('keeps the winner of repeated declarations', () => {
+  assert.equal(
+    transform('a { left: 0; right: 1px; left: 1px; right: 0 }'),
+    'a:where(:dir(ltr)) { left: 0; right: 1px; left: 1px; right: 0 } a:where(:dir(rtl)) { right: 0; left: 1px; right: 1px; left: 0 }',
+  );
+});
+
+test('keeps the order of a longhand after a moved shorthand', () => {
+  assert.equal(
+    transform('a { padding-left: 1px; padding: 2px; padding-top: 3px }'),
+    'a:where(:dir(ltr)) { padding-left: 1px; padding: 2px; padding-top: 3px } a:where(:dir(rtl)) { padding-right: 1px; padding: 2px; padding-top: 3px }',
+  );
+});
+
+test('keeps the order of physical and logical declarations', () => {
+  assert.equal(
+    transform('a { margin-left: 1px; margin-inline: 0; margin-top: 2px }'),
+    'a:where(:dir(ltr)) { margin-left: 1px; margin-inline: 0; margin-top: 2px } a:where(:dir(rtl)) { margin-right: 1px; margin-inline: 0; margin-top: 2px }',
+  );
+});
+
+test('leaves declarations that overlap no mirrored one in place', () => {
+  assert.equal(
+    transform('a { border-left: 0; border-top-color: red; left: 1px; top: 0 }'),
+    'a { border-top-color: red; top: 0 } a:where(:dir(ltr)) { border-left: 0; left: 1px } a:where(:dir(rtl)) { border-right: 0; right: 1px }',
+  );
+});
+
+test('keeps the order of declarations around nested rules', () => {
+  assert.equal(
+    transform('a { left: 0; padding: 1px; padding-left: 2px; @media print { left: 1px } left: 3px }'),
+    'a { padding: 1px; &:where(:dir(ltr)) { left: 0; padding-left: 2px } &:where(:dir(rtl)) { right: 0; padding-right: 2px } '
+      + '@media print { &:where(:dir(ltr)) { left: 1px } &:where(:dir(rtl)) { right: 1px } } &:where(:dir(ltr)) { left: 3px } &:where(:dir(rtl)) { right: 3px } }',
+  );
+});
+
 test('scopes the element rather than its pseudo-element', () => {
   assert.match(transform('.a > .b:hover::before { left: 0 }'), /\.a > \.b:hover:where\(:dir\(rtl\)\)::before \{ right: 0 \}/);
 });

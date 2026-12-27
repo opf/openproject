@@ -93,6 +93,16 @@ describe('ScrollableTabsComponent', () => {
     expect(pane.scrollLeft).toBeGreaterThan(0);
   });
 
+  it('labels the scroll buttons by the direction they scroll to', () => {
+    const labels = () => TestBed.createComponent(ScrollableTabsComponent).componentInstance.text;
+    onTestFinished(() => document.documentElement.removeAttribute('dir'));
+
+    expect(labels()).toEqual({ scrollLeft: 'js.label_scroll_left', scrollRight: 'js.label_scroll_right' });
+
+    document.documentElement.dir = 'rtl';
+    expect(labels()).toEqual({ scrollLeft: 'js.label_scroll_right', scrollRight: 'js.label_scroll_left' });
+  });
+
   it('ignores activation of a disabled tab', () => {
     const selected = vi.fn();
     fixture.componentInstance.tabSelected.subscribe(selected);

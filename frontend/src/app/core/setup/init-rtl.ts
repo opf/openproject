@@ -27,17 +27,23 @@
 
 import { isRtl } from 'core-common/text-direction';
 
+type AnchoredPosition = HTMLElement & { side:string };
 type Constructor = CustomElementConstructor & { prototype:HTMLElement };
 
-function mirrorGetter(prototype:object, name:string, mirror:Record<string, string>) {
+function mirrorGetter(
+  prototype:object,
+  name:string,
+  mirror:Record<string, string>,
+  applies:(element:AnchoredPosition) => boolean = () => true,
+) {
   const descriptor = Object.getOwnPropertyDescriptor(prototype, name);
   if (!descriptor?.get) return;
 
   Object.defineProperty(prototype, name, {
     ...descriptor,
-    get(this:Element) {
+    get(this:AnchoredPosition) {
       const value = descriptor.get!.call(this) as string;
-      return isRtl(this) ? mirror[value] ?? value : value;
+      return isRtl(this) && applies(this) ? mirror[value] ?? value : value;
     },
   });
 }
@@ -45,9 +51,10 @@ function mirrorGetter(prototype:object, name:string, mirror:Record<string, strin
 /**
  * Primer's anchored-position aligns overlays to physical sides only. Mirror them in right-to-left
  * documents, so that a menu aligned to the start of its button opens towards the end of the line.
+ * Next to its anchor, an overlay is aligned vertically, which is the same in both directions.
  */
 export function mirrorAnchoredPosition({ prototype }:Constructor) {
-  mirrorGetter(prototype, 'align', { start: 'end', end: 'start' });
+  mirrorGetter(prototype, 'align', { start: 'end', end: 'start' }, ({ side }) => /-(top|bottom)$/.test(side));
   mirrorGetter(prototype, 'side', {
     'inside-left': 'inside-right',
     'inside-right': 'inside-left',

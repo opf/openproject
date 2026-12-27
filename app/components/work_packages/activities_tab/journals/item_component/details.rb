@@ -148,7 +148,10 @@ module WorkPackages
         end
 
         def render_mobile_user_name(container)
-          container.with_row(classes: "work-packages-activities-tab-journals-item-component-details--user-name ellipsis", dir: "auto") do
+          container.with_row(
+            classes: "work-packages-activities-tab-journals-item-component-details--user-name ellipsis",
+            dir: "auto"
+          ) do
             truncated_user_name(journal.user)
           end
         end

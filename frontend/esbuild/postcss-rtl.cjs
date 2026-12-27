@@ -47,13 +47,31 @@ function scopeSelector(selector, scope) {
   return `${selector.slice(0, index)}${scope}${selector.slice(index)}`;
 }
 
-function propertyGroup(prop) {
-  if (/^(left|right|inset)$/.test(prop)) return 'inset';
+function parseProperty(property) {
+  const prop = property.replace(/^-(?:webkit|moz|ms|o)-/, '');
 
-  return prop.replace(/^(border)-(?:top|bottom)-(?:left|right)-radius$/, '$1-radius')
-    .replace(/-(left|right)(?=-|$)/, '')
-    .replace(/^border-(width|style|color)$/, 'border')
-    .replace(/^(background|transform|transition)-.*/, '$1');
+  if (/^(top|right|bottom|left)$/.test(prop)) return { family: 'inset', side: prop };
+
+  const radius = /^border-(?:(top|bottom)-(left|right)-)?(?:.+-)?radius$/.exec(prop);
+  if (radius) return { family: 'border-radius', side: radius[1] && `${radius[1]}-${radius[2]}` };
+
+  const box = /^(inset|(?:scroll-)?(?:margin|padding)|border)(?:-(?:(top|right|bottom|left)|(?:inline|block)(?:-(?:start|end))?))?(?:-(.+))?$/.exec(prop);
+  if (box) return { family: box[1], side: box[2], detail: box[3] };
+
+  return { family: prop };
+}
+
+function overlaps(a, b) {
+  if (a === 'all' || b === 'all') return true;
+
+  const first = parseProperty(a);
+  const second = parseProperty(b);
+  const disjoint = (key) => first[key] && second[key] && first[key] !== second[key];
+
+  if (first.family === second.family) return !disjoint('side') && !disjoint('detail');
+
+  return !first.side && !second.side && !/^border/.test(first.family) && !/^border/.test(second.family)
+    && (first.family.startsWith(`${second.family}-`) || second.family.startsWith(`${first.family}-`));
 }
 
 function mirror(declarations) {
@@ -63,14 +81,58 @@ function mirror(declarations) {
   return root.first.nodes;
 }
 
-function effectiveValues(declarations) {
-  return JSON.stringify(declarations.map((decl) => `${decl.prop}:${decl.value}:${decl.important}`).sort());
+function haveSameEffect(ltr, rtl) {
+  const values = (declarations) => declarations.map((decl) => `${decl.prop}:${decl.value}:${decl.important}`);
+  const orderMatters = ltr.some((decl, index) => ltr.slice(0, index).some((earlier) => overlaps(earlier.prop, decl.prop)));
+  const [first, second] = [values(ltr), values(rtl)].map((list) => (orderMatters ? list : list.sort()));
+
+  return first.join() === second.join();
+}
+
+function directionalDeclarations(declarations) {
+  const mirrored = mirror(declarations);
+  if (mirrored.length !== declarations.length) return null;
+
+  const moved = [];
+  declarations.forEach((decl, index) => {
+    if (IGNORED_PROPS.has(decl.prop) || decl.prop.startsWith('--')) return;
+
+    const changed = decl.prop !== mirrored[index].prop || decl.value !== mirrored[index].value;
+    if (changed || moved.some(([earlier]) => overlaps(earlier.prop, decl.prop))) {
+      moved.push([decl, mirrored[index]]);
+    }
+  });
+
+  const ltr = moved.map(([decl]) => decl);
+  const rtl = moved.map(([, decl]) => decl);
+
+  return haveSameEffect(ltr, rtl) ? null : { ltr, rtl };
+}
+
+function declarationRuns(rule) {
+  const runs = [[]];
+  rule.nodes.forEach((node) => {
+    if (node.type === 'decl') runs.at(-1).push(node);
+    else if (node.type !== 'comment') runs.push([]);
+  });
+
+  return runs.filter((run) => run.length > 0);
 }
 
 function isInKeyframesOrDirectionAware(rule) {
   for (let node = rule; node && node.type !== 'root'; node = node.parent) {
     if (node.type === 'atrule' && /keyframes$/.test(node.name)) return true;
     if (node.type === 'rule' && DIRECTION_AWARE.test(node.selector)) return true;
+  }
+  return false;
+}
+
+function isStyleContainer(node) {
+  if (node.type === 'rule') return true;
+  if (node.type !== 'atrule' || !node.nodes) return false;
+
+  for (let { parent } = node; parent; parent = parent.parent) {
+    if (parent.type === 'rule') return true;
   }
   return false;
 }
@@ -93,42 +155,26 @@ const plugin = ({ ignore = [] } = {}) => {
       const file = root.source?.input?.file ?? '';
       if (ignored.some((pattern) => pattern.test(file))) return;
 
-      root.walkRules((rule) => {
-        if (isInKeyframesOrDirectionAware(rule)) return;
+      root.walk((rule) => {
+        if (!isStyleContainer(rule) || isInKeyframesOrDirectionAware(rule)) return;
 
-        const originals = rule.nodes.filter((node) => node.type === 'decl');
-        const mirrored = mirror(originals);
-        if (mirrored.length !== originals.length) return;
-
-        const changedGroups = new Set();
-        const moved = [];
-        originals.forEach((decl, index) => {
-          if (IGNORED_PROPS.has(decl.prop) || decl.prop.startsWith('--')) return;
-
-          const group = propertyGroup(decl.prop);
-          const changed = decl.prop !== mirrored[index].prop || decl.value !== mirrored[index].value;
-          if (changed) changedGroups.add(group);
-          if (changedGroups.has(group)) moved.push([decl, mirrored[index]]);
-        });
-
-        const ltr = moved.map(([decl]) => decl);
-        const rtl = moved.map(([, decl]) => decl);
-        if (moved.length === 0 || effectiveValues(ltr) === effectiveValues(rtl)) return;
-
-        const nested = rule.nodes.some((node) => node.type === 'rule' || node.type === 'atrule');
+        const nested = rule.type === 'atrule' || rule.nodes.some((node) => node.type === 'rule' || node.type === 'atrule');
         const selectors = nested ? ['&'] : rule.selectors;
-        const siblings = [[LTR, ltr], [RTL, rtl]].map(([scope, nodes]) => postcss.rule({
-          selectors: selectors.map((selector) => scopeSelector(selector, scope)),
-          source: rule.source,
-          nodes: nodes.map((decl) => decl.clone()),
-        }));
 
-        if (nested) {
-          moved[0][0].before(siblings);
-        } else {
-          rule.after(siblings);
-        }
-        ltr.forEach((decl) => decl.remove());
+        declarationRuns(rule).forEach((run) => {
+          const directional = directionalDeclarations(run);
+          if (!directional) return;
+
+          const { ltr, rtl } = directional;
+          const siblings = [[LTR, ltr], [RTL, rtl]].map(([scope, nodes]) => postcss.rule({
+            selectors: selectors.map((selector) => scopeSelector(selector, scope)),
+            source: rule.source,
+            nodes: nodes.map((decl) => decl.clone()),
+          }));
+
+          (nested ? run.at(-1) : rule).after(siblings);
+          ltr.forEach((decl) => decl.remove());
+        });
         if (rule.nodes.length === 0) rule.remove();
       });
     },
