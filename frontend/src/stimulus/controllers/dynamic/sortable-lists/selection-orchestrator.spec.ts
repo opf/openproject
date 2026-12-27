@@ -143,7 +143,7 @@ describe('SelectionOrchestrator', () => {
     const setIndex = (ids:string[]) => {
       const list = item('3').closest('ul')!.parentElement!;
       list.dataset.sortableListsSelectionType = 'work_package';
-      list.dataset.virtualKeys = JSON.stringify(ids);
+      list.setAttribute('keys', ids.map((id) => `work_package_${id}`).join(' '));
     };
 
     it('extends across unmounted cards and restores selection on remount', () => {

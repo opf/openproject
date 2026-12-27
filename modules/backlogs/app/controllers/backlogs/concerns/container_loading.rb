@@ -63,7 +63,6 @@ module Backlogs::Concerns
     private
 
     def load_virtual_inbox
-      @inbox_ids = inbox_scope.pluck(:id) if batch_selection_allowed?(@project)
       @work_packages_by_backlog_id[nil] = inbox_page(0)
     end
 
@@ -76,7 +75,11 @@ module Backlogs::Concerns
     def inbox_page(offset)
       page_size = OpPrimer::VirtualListComponent::PAGE_SIZE
       inbox_scope.includes(:type, :status, :assigned_to, :priority, :parent)
-                 .paginate(page: (offset / page_size) + 1, per_page: page_size, total_entries: @inbox_ids&.size)
+                 .paginate(page: (offset / page_size) + 1, per_page: page_size, total_entries: inbox_ids.size)
+    end
+
+    def inbox_ids
+      @inbox_ids ||= inbox_scope.pluck(:id)
     end
 
     def inbox_scope

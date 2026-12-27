@@ -5848,8 +5848,6 @@ en:
       first: "First"
       middle: "Middle"
       last: "Last"
-      unit: "cards in DOM"
-      initial: "%{size} cards rendered on the server"
       error: "Could not load cards."
       retry: "Retry"
     work_package_card_component:

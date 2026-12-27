@@ -25,17 +25,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
-<div style="max-width: 44rem; margin-inline: auto">
+<% remove_sample_links = Loofah::Scrubber.new { |node| node.remove_attribute("href") if node.name == "a" } %>
+<%= content_tag(:div, style: "max-width: 44rem; margin-inline: auto") do %>
   <%= render(
         OpPrimer::VirtualListComponent.new(
-          label: "#{number_with_delimiter(count)} work packages",
-          count:,
-          offset:
+          id: "virtualized-work-packages",
+          label: "#{cards.size} work packages",
+          keys: cards.map { |work_package| "work_package_#{work_package.id}" }
         )
       ) do |list| %>
-    <% remove_sample_links = Loofah::Scrubber.new { |node| node.remove_attribute("href") if node.name == "a" } %>
     <% cards.each do |work_package| %>
-      <% list.with_item do %>
+      <% list.with_item(id: "work_package_#{work_package.id}") do %>
         <% card_html = render(OpPrimer::WorkPackageCardComponent.new(work_package:, link_subject: false)) do |card| %>
           <% card.with_metric { [1, 2, 3, 5, 8][work_package.id % 5].to_s } %>
           <% if work_package.id.even? %>
@@ -48,4 +48,4 @@ See COPYRIGHT and LICENSE files for more details.
       <% end %>
     <% end %>
   <% end %>
-</div>
+<% end %>

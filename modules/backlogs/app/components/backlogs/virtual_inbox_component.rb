@@ -31,12 +31,17 @@ module Backlogs
   class VirtualInboxComponent < ApplicationComponent
     include CommonHelper
 
-    def initialize(project:, page:, inbox_ids: nil, fragment: false)
+    def initialize(project:, page:, inbox_ids: [], fragment: false, current_user: User.current)
       super()
       @project = project
       @page = page
       @inbox_ids = inbox_ids
       @fragment = fragment
+      @current_user = current_user
+    end
+
+    def self.keys_for(ids)
+      ids.map { |id| "work_package_#{id}" }
     end
 
     def call
@@ -49,8 +54,7 @@ module Backlogs
             project: @project,
             container: Backlogs::Target::Inbox,
             params: backlog_filter_params,
-            drag_enabled: false,
-            data: { virtual_key: work_package.id }
+            drag_enabled: false
           )
           component.with_item(**row.row_args) { render row }
         end
@@ -59,31 +63,28 @@ module Backlogs
 
     private
 
-    def viewport_data
-      return {} if @fragment
+    attr_reader :current_user
 
+    def list
+      return OpPrimer::VirtualListComponent.new(fragment: true) if @fragment
+
+      OpPrimer::VirtualListComponent.new(
+        id: "backlogs-virtual-inbox",
+        label: I18n.t("backlogs.backlog_component.virtual_inbox_title", total: @page.total_entries),
+        keys: self.class.keys_for(@inbox_ids),
+        src: inbox_project_backlogs_backlog_path(@project, backlog_filter_params),
+        heading_tag: :h4,
+        data: list_data
+      )
+    end
+
+    def list_data
       data = {
         controller: "sortable-lists--list",
         sortable_lists__list_type_value: Backlogs::Target::InboxId.list_type
       }
-      if @inbox_ids
-        data[:sortable_lists_selection_type] = "work_package"
-        data[:virtual_keys] = @inbox_ids.map(&:to_s)
-      end
+      data[:sortable_lists_selection_type] = "work_package" if batch_selection_allowed?(@project)
       data
-    end
-
-    def list
-      OpPrimer::VirtualListComponent.new(
-        label: I18n.t("backlogs.backlog_component.virtual_inbox_title", total: @page.total_entries),
-        count: @page.total_entries,
-        offset: @page.offset_value,
-        src: inbox_project_backlogs_backlog_path(@project, backlog_filter_params),
-        heading_tag: :h4,
-        viewport_id: "backlogs-virtual-inbox",
-        viewport_data:,
-        fragment: @fragment
-      )
     end
 
     def empty_state

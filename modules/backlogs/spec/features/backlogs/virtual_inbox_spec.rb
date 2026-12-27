@@ -73,7 +73,7 @@ RSpec.describe "Virtual backlog inbox", :js do
     create_list(:work_package, OpPrimer::VirtualListComponent::PAGE_SIZE, project:, sprint: nil)
     backlogs_page.visit!
     click_link "Try virtual inbox"
-    expect(page).to have_css('op-virtual-list [aria-busy="false"]')
+    expect(page).to have_css('li[aria-posinset="1"] article')
     click_button "Middle"
     backlogs_page.focus_work_package_card(matching)
 
@@ -82,19 +82,35 @@ RSpec.describe "Virtual backlog inbox", :js do
       page.execute_script("document.querySelector('#backlogs_container').reload()")
     end
 
-    selector = %[op-virtual-list [data-virtual-key="#{matching.id}"][aria-posinset="#{first_page.size}"] article:focus]
+    selector = %[turbo-virtual-list #work_package_#{matching.id}[aria-posinset="#{first_page.size}"] article:focus]
     expect(page).to have_css(selector)
     expect(find(selector).evaluate_script(<<~JS)).to be(true)
-      this.getBoundingClientRect().top >= this.closest('[data-virtual-viewport]').getBoundingClientRect().top &&
-        this.getBoundingClientRect().bottom <= this.closest('[data-virtual-viewport]').getBoundingClientRect().bottom
+      this.getBoundingClientRect().top >= this.closest('turbo-virtual-list').getBoundingClientRect().top &&
+        this.getBoundingClientRect().bottom <= this.closest('turbo-virtual-list').getBoundingClientRect().bottom
     JS
+  end
+
+  it "keeps its place when a card far down the list moves to a sprint" do
+    destination = create(:sprint, project:, name: "Destination sprint")
+    others = create_list(:work_package, OpPrimer::VirtualListComponent::PAGE_SIZE * 2, project:, sprint: nil)
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+    expect(page).to have_css('li[aria-posinset="1"] article')
+    click_button "Last"
+    expect(page).to have_css("#work_package_#{others.last.id} article")
+
+    backlogs_page.open_destination_dialog(others[-2], "Move to sprint")
+    backlogs_page.submit_destination_dialog("Move to sprint", option: destination.name)
+    backlogs_page.expect_sprint_items_in_order(destination, items: [others[-2]])
+
+    expect(page).to have_css(%[#work_package_#{others.last.id}[aria-setsize="#{first_page.size + others.size}"] article])
   end
 
   it "extends a keyboard range past the mounted window and clears it with Escape" do
     backlogs_page.visit!
     click_link "Try virtual inbox"
     first = first_page.first
-    expect(page).to have_css('op-virtual-list [aria-busy="false"]')
+    expect(page).to have_css('li[aria-posinset="1"] article')
     backlogs_page.focus_work_package_card(first)
     backlogs_page.work_package_card(first).send_keys(:space)
     backlogs_page.work_package_card(first).send_keys(%i[shift end])

@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import type { VirtualListElement } from 'core-elements/virtual-list/virtual-list-element';
+import type { TurboVirtualListElement } from 'turbo-virtual';
 import { selectionKey, type SelectionAnchor, type SelectionItem, type SelectionKey } from 'core-common/batch-selection';
 import { attributeTokenList } from 'core-app/shared/helpers/dom-helpers';
 import {
@@ -96,13 +96,14 @@ const indexes = new WeakMap<HTMLElement, SelectionIndex>();
 
 function selectionIndex(list:HTMLElement|null):SelectionIndex|null {
   const type = list?.dataset.sortableListsSelectionType;
-  const raw = list?.dataset.virtualKeys;
+  const raw = list?.getAttribute('keys');
   if (!list || !type || !raw) return null;
 
   const cached = indexes.get(list);
   if (cached?.type === type && cached.raw === raw) return cached;
 
-  const ids = JSON.parse(raw) as string[];
+  // Rows are identified by Rails' `dom_id`, items by their record id.
+  const ids = raw.split(' ').map((key) => key.slice(type.length + 1));
   const keys = new Set(ids.map((id) => selectionKey({ type, id })));
   const index = { raw, type, ids, keys };
   indexes.set(list, index);
@@ -244,15 +245,18 @@ export function indexedFocusTarget(
   const mounted = listItems(root, candidate.itemElement).find((item) => resolveItemId(item) === id);
   if (mounted) return Promise.resolve(mounted);
 
-  const viewport = list.closest<VirtualListElement>('op-virtual-list');
-  if (!viewport?.reveal) return Promise.resolve(null);
+  const virtualList = list as TurboVirtualListElement;
+  if (!virtualList.reveal) return Promise.resolve(null);
 
-  return viewport.reveal(position).then((row) => {
-    if (!row || resolveItemId(row) !== id || ownerList(root, row) !== list) return null;
-    if (document.activeElement !== list && !candidate.itemElement.contains(document.activeElement)) return null;
+  // turbo-virtual 0.1.0 cancels a reveal on keydown, also on the one that is being handled here.
+  return new Promise((resolve) => { setTimeout(resolve); })
+    .then(() => virtualList.reveal(`${index.type}_${id}`, { align: 'center' }))
+    .then((row) => {
+      if (!row || resolveItemId(row) !== id || ownerList(root, row) !== list) return null;
+      if (document.activeElement !== list && !candidate.itemElement.contains(document.activeElement)) return null;
 
-    return row;
-  });
+      return row;
+    });
 }
 
 export function liveOrderableListItems(root:HTMLElement, from:HTMLElement):SelectionItem[] {
