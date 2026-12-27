@@ -278,7 +278,7 @@ ca:
         manual_description: Afegiu usuaris a aquesta vista per veure'n l'assignació al llarg del temps.
         title: No hi ha usuaris per mostrar
       no_work_schedule: No hi ha cap horari de treball planificat per a aquest usuari
-      no_working_time: No working time in this period
+      no_working_time: No hi ha temps de treball en aquest període
       overbooked: Aquest usuari té una assignació excessiva en el període seleccionat.
       overbooked_tooltip:
         dates: Per sobre de l'horari laboral el %{dates}

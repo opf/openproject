@@ -8,7 +8,7 @@ ca:
       repositories/provider:
         created_at: Creats
         name: Nom
-        webhook_user: Webhook user
+        webhook_user: Usuari del webhook
     errors:
       models: {}
     models:

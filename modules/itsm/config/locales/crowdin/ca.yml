@@ -66,7 +66,7 @@ ca:
         itsm/mail_server:
           attributes:
             host:
-              invalid: The host must be a valid hostname or IP address.
+              invalid: L'amfitrió ha de ser un nom d'amfitrió o una adreça IP vàlids.
     models:
       itsm/email_message:
         one: Missatge de correu electrònic
@@ -147,11 +147,11 @@ ca:
         edit: Edita la configuració del correu sortint
         title: Correu sortint
     reply_audience:
-      confirmation_button_text: Reply to recipients
-      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
-      confirmation_title: Email this comment to the recipients?
-      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
-      label: Reply to recipients
+      confirmation_button_text: Respon als destinataris
+      confirmation_description: El vostre comentari serà visible per a qualsevol persona que pugui accedir a aquest paquet de treball i s'enviarà per correu electrònic a la persona sol·licitant i als destinataris. Segur que voleu fer-ho?
+      confirmation_title: Voleu enviar aquest comentari per correu electrònic als destinataris?
+      description: Afegiu un comentari normal que també enviarà un correu electrònic a la persona sol·licitant i als destinataris d'aquest paquet de treball.
+      label: Respon als destinataris
   label_email_without_subject: "(sense assumpte)"
   label_email_without_text: "(sense text)"
   label_helpdesk: Servei d'assistència

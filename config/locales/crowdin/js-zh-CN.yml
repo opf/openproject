@@ -1136,9 +1136,9 @@ zh-CN:
       table:
         configure_button: 配置工作包表
         expansion:
-          hierarchy_collapsed: 层次结构已折叠。
+          hierarchy_collapsed: 层次结构已收起。
           hierarchy_expanded: 层次结构已展开。
-          relation_collapsed: "%{column} 关系已折叠。"
+          relation_collapsed: "%{column} 关系已收起。"
           relation_expanded: "%{column} 关系已展开。"
         grid_actions_header: 操作
         grid_baseline_header: 比较状态

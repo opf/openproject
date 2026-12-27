@@ -27,7 +27,7 @@ ko:
         admin_context_window: 컨텍스트 윈도우
         capability_custom_dimensions: 사용자 지정 차원
         capability_function_calling: 도구 호출
-        capability_reasoning: 추론
+        capability_reasoning: 논리 추론
         capability_structured_output: 구조화된 출력
         capability_vision: 비전
         display_name: 표시 이름
@@ -479,4 +479,4 @@ ko:
     admin:
       llm_connection: LLM 설정
       semantic_search: 시맨틱 검색
-  setting_llm_features_enabled: 이 인스턴스에 LLM 활성화
+  setting_llm_features_enabled: 이 인스턴스에서 LLM 활성화

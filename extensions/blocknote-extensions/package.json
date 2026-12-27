@@ -88,7 +88,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.12.0",
-    "jsdom": "^30.1.1",
+    "jsdom": "^31.0.1",
     "msw": "^3.0.2",
     "playwright": "^1.63.0",
     "prosemirror-gapcursor": "^1.4.1",
@@ -114,7 +114,7 @@
   "dependencies": {
     "@primer/octicons-react": "^19.38.0",
     "flatpickr": "^4.6.13",
-    "i18next": "^26.4.2",
+    "i18next": "^27.2.7",
     "luxon": "^3.7.2",
     "react-i18next": "^17.0.15",
     "styled-components": "^6.5.3",
