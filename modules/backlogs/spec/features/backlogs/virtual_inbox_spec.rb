@@ -68,6 +68,28 @@ RSpec.describe "Virtual backlog inbox", :js do
     backlogs_page.expect_no_selected_cards
   end
 
+  it "keeps the focused card in view when a frame refresh changes its position" do
+    destination = create(:sprint, project:)
+    create_list(:work_package, OpPrimer::VirtualListComponent::PAGE_SIZE, project:, sprint: nil)
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+    expect(page).to have_css('op-virtual-list [aria-busy="false"]')
+    click_button "Middle"
+    backlogs_page.focus_work_package_card(matching)
+
+    first_page.last.update!(sprint: destination)
+    wait_for_turbo_frame(frame: "backlogs_container") do
+      page.execute_script("document.querySelector('#backlogs_container').reload()")
+    end
+
+    selector = %[op-virtual-list [data-virtual-key="#{matching.id}"][aria-posinset="#{first_page.size}"] article:focus]
+    expect(page).to have_css(selector)
+    expect(find(selector).evaluate_script(<<~JS)).to be(true)
+      this.getBoundingClientRect().top >= this.closest('[data-virtual-viewport]').getBoundingClientRect().top &&
+        this.getBoundingClientRect().bottom <= this.closest('[data-virtual-viewport]').getBoundingClientRect().bottom
+    JS
+  end
+
   it "extends a keyboard range past the mounted window and clears it with Escape" do
     backlogs_page.visit!
     click_link "Try virtual inbox"

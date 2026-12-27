@@ -85,11 +85,12 @@ export class PageLoaderController implements ReactiveController {
 
   load(indices:readonly number[]) {
     const { count, pageSize } = this.host;
+    const prefetch = Math.min(12, pageSize);
     const wanted = new Set<number>();
     for (const index of indices) {
       wanted.add(this.pageStart(index));
-      wanted.add(this.pageStart(Math.max(0, index - 8)));
-      wanted.add(this.pageStart(Math.min(count - 1, index + 8)));
+      wanted.add(this.pageStart(Math.max(0, index - prefetch)));
+      wanted.add(this.pageStart(Math.min(count - 1, index + prefetch)));
     }
 
     this.pages.forEach((_, offset) => {

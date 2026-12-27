@@ -34,10 +34,10 @@ function page(offset:number, label = 'Item') {
     const index = offset + i;
     const details = index % 2 === 0 ? 'Review the release notes and update the project plan before the next sprint.' : '';
     return `<li data-index="${index}" data-virtual-key="${index}" aria-setsize="10000">
-      <article style="padding:12px">${label} ${index} ${details}</article>
+      <article tabindex="0" style="padding:12px">${label} ${index} ${details}</article>
     </li>`;
   });
-  return `<div data-virtual-viewport style="height:176px;overflow:auto;overflow-anchor:none">
+  return `<div data-virtual-viewport tabindex="0" style="height:176px;overflow:auto;overflow-anchor:none">
     <ul data-virtual-rows style="margin:0;padding:0;list-style:none;font:16px/20px monospace">${rows.join('')}</ul>
   </div>`;
 }
@@ -127,6 +127,38 @@ describe('op-virtual-list', () => {
     expect(outerJump).not.toHaveBeenCalled();
     expect(host.querySelector('[data-index="0"]')).toBe(first);
     expect(first.querySelector('[data-index="0"]')).toBeInTheDocument();
+  });
+
+  it('restores focus by key after a Turbo reorder moves the card to a different page', async () => {
+    const keys = Array.from({ length: host.count }, (_, i) => String(i));
+    [keys[0], keys[142]] = [keys[142], keys[0]];
+    const reordered = (offset:number) => page(offset)
+      .replace(/data-virtual-key="(\d+)"/g, (_, index:string) => `data-virtual-key="${keys[Number(index)]}"`);
+    vi.stubGlobal('fetch', vi.fn((url:URL) => Promise.resolve(new Response(reordered(Number(url.searchParams.get('offset')))))));
+
+    host.querySelector<HTMLElement>('[data-index="0"] article')!.focus();
+    host.dispatchEvent(new CustomEvent('turbo:before-morph-element'));
+    host.innerHTML = content().replace(page(0), reordered(0));
+    const viewport = host.querySelector<HTMLElement>('[data-virtual-viewport]')!;
+    viewport.dataset.virtualKeys = JSON.stringify(keys);
+    host.dispatchEvent(new CustomEvent('turbo:morph-element'));
+
+    await vi.waitFor(() => {
+      const card = host.querySelector('[data-index="142"][data-virtual-key="0"] article');
+      expect(card).toHaveFocus();
+      expect(card!.getBoundingClientRect().top).toBeCloseTo(viewport.getBoundingClientRect().top, 0);
+    });
+  });
+
+  it('keeps focus on the viewport if the focused card is gone after a refresh', async () => {
+    host.querySelector<HTMLElement>('[data-index="0"] article')!.focus();
+    host.dispatchEvent(new CustomEvent('turbo:before-morph-element'));
+    host.innerHTML = content().replace('data-virtual-key="0"', 'data-virtual-key="other"');
+    host.dispatchEvent(new CustomEvent('turbo:morph-element'));
+    await host.updateComplete;
+
+    expect(host.querySelector('[data-virtual-viewport]')).toHaveFocus();
+    expect(host.querySelector('[data-virtual-key="other"] article')).not.toHaveFocus();
   });
 
   it('discards in-flight responses when Turbo morphs the list without changing its count', async () => {

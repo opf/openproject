@@ -33,7 +33,7 @@ module OpPrimer
 
     renders_many :items, OpPrimer::BorderBoxListComponent::Item
 
-    def initialize(label:, count:, offset: 0, src: nil, fragment: false, heading_tag: :h2, viewport_data: {})
+    def initialize(label:, count:, offset: 0, src: nil, fragment: false, heading_tag: :h2, viewport_id: nil, viewport_data: {})
       super()
       @label = label
       @count = count
@@ -41,6 +41,7 @@ module OpPrimer
       @src = src
       @fragment = fragment
       @heading_tag = heading_tag
+      @viewport_id = viewport_id
       @viewport_data = viewport_data
     end
   end

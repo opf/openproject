@@ -80,6 +80,7 @@ module Backlogs
         offset: @page.offset_value,
         src: inbox_project_backlogs_backlog_path(@project, backlog_filter_params),
         heading_tag: :h4,
+        viewport_id: "backlogs-virtual-inbox",
         viewport_data:,
         fragment: @fragment
       )

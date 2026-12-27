@@ -28,6 +28,7 @@ See COPYRIGHT and LICENSE files for more details.
 <% rows = render(
      Primer::Beta::BorderBox.new(
        padding: :condensed,
+       id: @viewport_id,
        role: :region,
        aria: { label: @label },
        tabindex: 0,
