@@ -30,6 +30,8 @@
 module OpPrimer
   # @logical_path OpenProject/Primer
   class WorkPackageCardComponentPreview < ViewComponent::Preview
+    layout "virtual_list_preview"
+
     # See the [component documentation](/lookbook/pages/components/work_packages/card) for more details.
     #
     # @param show_assignee toggle
@@ -139,14 +141,14 @@ module OpPrimer
       "Show a warning before removing a project member who still owns open work packages in another team"
     ].freeze
 
-    CARD_COUNT = 500
+    CARD_COUNT = 10_000
 
-    # Scroll or jump through 500 read-only sample cards. Only the visible rows and a small buffer stay in the DOM.
-    # All cards are part of this preview's markup, as Lookbook cannot answer requests for further pages.
+    # Scroll or jump through 10,000 read-only sample cards. Rails renders 32 cards at a time.
+    # Only the visible rows and a small buffer stay in the DOM.
     # Resize the preview to see long subjects wrap and the list adjust.
-    def virtualized_list
+    def virtualized_list(offset: nil)
       render_with_template(template: "op_primer/work_package_card_component_preview/virtualized_list",
-                           locals: { cards: sample_cards })
+                           locals: { cards: sample_cards(offset.to_i), count: CARD_COUNT, fragment: offset.present? })
     end
 
     private
@@ -155,11 +157,11 @@ module OpPrimer
       model.order(:position).limit(limit).to_a.presence || [model.new(name: fallback)]
     end
 
-    def sample_cards
+    def sample_cards(start)
       types = sample_options(Type, 4, "Task")
       statuses = sample_options(Status, 5, "New")
 
-      Array.new(CARD_COUNT) do |index|
+      (start...[start + OpPrimer::VirtualListComponent::PAGE_SIZE, CARD_COUNT].min).map do |index|
         WorkPackage.new(id: index + 1, subject: SUBJECTS[index % SUBJECTS.size],
                         type: types[index % types.size], status: statuses[index % statuses.size])
       end

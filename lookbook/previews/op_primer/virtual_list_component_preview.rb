@@ -30,13 +30,15 @@
 module OpPrimer
   # @logical_path OpenProject/Primer
   class VirtualListComponentPreview < ViewComponent::Preview
-    # Only the rows near the visible ones stay in the DOM. All of them are part of this preview's markup,
-    # as Lookbook cannot answer requests for further pages: it wraps every response in a layout.
-    def default
+    layout "virtual_list_preview"
+
+    # Each request returns a page of list items. Scroll to fetch another page.
+    def default(offset: nil)
       keys = Array.new(1_000) { |index| "project-update-#{index + 1}" }
 
-      render OpPrimer::VirtualListComponent.new(id: "project-updates", label: "Project updates", keys:) do |list|
-        keys.each.with_index(1) do |id, number|
+      render OpPrimer::VirtualListComponent.new(id: "project-updates", label: "Project updates", keys:,
+                                                fragment: offset.present?) do |list|
+        keys.each.with_index(1).to_a.slice(offset.to_i, OpPrimer::VirtualListComponent::PAGE_SIZE).to_a.each do |id, number|
           list.with_item(id:) { "Project update #{number}" }
         end
       end
