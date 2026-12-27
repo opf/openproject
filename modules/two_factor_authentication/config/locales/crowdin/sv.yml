@@ -24,14 +24,14 @@ sv:
         one: Reservkod
         other: Reservkoder
       two_factor_authentication/device:
-        one: 2FA enhet
-        other: 2FA enheter
+        one: 2FA-enhet
+        other: 2FA-enheter
       two_factor_authentication/device/sms:
         one: Mobiltelefon
         other: Mobiltelefoner
       two_factor_authentication/device/totp:
-        one: Autentiseringsprogram
-        other: Autentiseringsprogram
+        one: Autentiseringsapp
+        other: Autentiseringsappar
       two_factor_authentication/device/webauthn:
         one: WebAuthn
         other: WebAuthn
@@ -170,7 +170,7 @@ sv:
       label_active_strategies: Aktiva 2FA strategier
       label_enforced: Tvinga 2FA
       label_remember: Kom ihåg 2FA inloggning
-      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
+      text_configuration: 'Dessa värden visar den aktuella konfigurationen för hela programmet. Du kan inte inaktivera inställningar som konfigurationen kräver eller ändra de aktiva strategierna, eftersom de kräver en omstart av servern.
 
         '
       text_configuration_guide: För mer information, kolla konfigurationsguiden.

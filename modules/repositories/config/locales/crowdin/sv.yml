@@ -87,7 +87,7 @@ sv:
       authored_at: Författad %{date_time}.
       copy_sha: Kopiera SHA till urklipp
       created_by: Skapad av %{name}.
-      empty_message: "<empty commit message>"
+      empty_message: "<empty commit message> (tomt incheckningsmeddelande)"
     git_snippets_dialog_component:
       branch_name: Grennamn
       commit_message: Incheckningsmeddelande

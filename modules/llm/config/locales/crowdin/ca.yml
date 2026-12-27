@@ -36,7 +36,7 @@ ca:
         raw_metadata: Metadades
         external: Nom del model
       semantic_index:
-        automatic_updates: Enable automatic indexing
+        automatic_updates: Activa la indexació automàtica
         batch_size: Mida del lot
         context_token_length: Longitud del context
         description: Descripció
@@ -109,10 +109,10 @@ ca:
         none: Cap
         stored: Desada
       box:
-        empty_description: Please add an inference provider to start using its LLM features.
-        empty_title: No provider setup
-        new: Provider
-        new_label: Add provider
+        empty_description: Afegiu un proveïdor d'inferència per començar a fer servir les seves funcionalitats LLM.
+        empty_title: No hi ha cap proveïdor configurat
+        new: Proveïdor
+        new_label: Afegeix un proveïdor
         title: Proveïdors d'inferència
       destroy:
         description: Se n'eliminaran la configuració desada, inclosa la clau d'API, i la llista de models. Aquesta acció no es pot desfer.
@@ -120,20 +120,20 @@ ca:
         title: Suprimeix el proveïdor d'inferència
         use: "%{use} (%{model})"
       edit:
-        description: Change the display name, API format or key. To use another server, create a new provider.
+        description: Canvieu el nom visible, el format de l'API o la clau. Per fer servir un altre servidor, creeu un proveïdor nou.
       form:
         api_format_caption: L'API que parla el servidor. Trieu OpenAI per a la majoria de passarel·les i servidors autoallotjats.
         api_format_caption_stored: L'API que parla el servidor. Després de canviar-la, actualitzeu la llista de models a la pestanya Models.
         api_key_caption: La clau amb què s'autentica OpenProject. Deixeu-ho en blanc si el servidor no requereix autenticació.
         api_key_caption_discarded: La clau que heu introduït no s'ha desat i no es tornarà a mostrar. Introduïu-la una altra vegada per desar-la.
-        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
+        api_key_caption_stored: Per actualitzar la clau d'API desada, buideu aquest camp per eliminar-la o introduïu-ne una de nova per substituir-la.
         base_url_caption: L'URL base del servidor, per exemple, https://example.com/v1.
         base_url_caption_locked: Per fer servir un altre servidor, creeu un proveïdor nou.
-        save_anyway: Save anyway
+        save_anyway: Desa igualment
         server_description: Connecteu OpenProject a un servidor que parli l'API de %{api_format} perquè les funcionalitats d'IA el puguin fer servir. L'URL de l'amfitrió que hi ha a continuació determina quin servidor és.
         title_caption: Deixeu-ho en blanc per fer servir un nom per defecte per al servidor.
-        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
-        validate_and_save: Validate and save
+        unverified_warning: "%{reason} Encara no hi ha res que faci servir aquest proveïdor, així que el podeu desar igualment. La comprovació de l'estat de salut mostrarà què respon el servidor."
+        validate_and_save: Valida i desa
       health:
         caption: Estat de salut
         checking_models: S'estan comprovant els models…
@@ -151,8 +151,8 @@ ca:
         results: Resultats
         run_health_check: Comprova l'estat de salut
       new:
-        description: Add another LLM server that AI features can use.
-        title: New inference provider
+        description: Afegiu un altre servidor LLM que les funcionalitats d'IA puguin fer servir.
+        title: Proveïdor d'inferència nou
     semantic_indexes:
       activate:
         body_html: La cerca semàntica farà servir <b>%{title}</b> immediatament.
@@ -217,16 +217,16 @@ ca:
         enabled: S'ha activat la indexació automàtica de «%{title}».
     semantic_searches:
       show:
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
+        llm_disabled_button: Ves a la configuració dels LLM
+        llm_disabled_warning: La [configuració dels LLM](llm_settings_url) està desactivada. Activeu els LLM per a aquesta instància perquè la cerca semàntica funcioni.
     llm_connections:
       disable_dialog:
-        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
-        heading: Disable LLMs for this instance?
-        title: Disable LLMs
+        description: Totes les funcionalitats d'IA basades en LLM deixaran de funcionar. Els proveïdors d'inferència, els seus models i els índexs semàntics es conserven i tornaran a estar disponibles quan es tornin a activar els LLM.
+        heading: Voleu desactivar els LLM per a aquesta instància?
+        title: Desactiva els LLM
       disabled:
-        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
-        title: LLMs are disabled for this instance
+        description: Activeu els LLM per a aquesta instància per activar totes les funcionalitats d'IA basades en LLM. Es restaurarà la configuració de connexió anterior.
+        title: Els LLM estan desactivats per a aquesta instància
       disabled_notice: Cal activar les funcionalitats LLM i connectar-les a un proveïdor d'inferència. Primer configureu-ho aquí.
       form:
         env_applied: Les variables d'entorn es van aplicar el %{time}. La propera càrrega inicial de dades de la base de dades les tornarà a aplicar.
@@ -236,8 +236,8 @@ ca:
         llm_features_enabled_caption_env: Aquest interruptor queda bloquejat mentre l'entorn el defineixi.
       header_description: Connecteu OpenProject a un servidor LLM i reviseu els models que ofereix.
       switch:
-        disable: Disable LLMs
-        enable: Enable LLMs
+        disable: Desactiva els LLM
+        enable: Activa els LLM
       tabs:
         connection: Proveïdors d'inferència
         models: Models
@@ -351,7 +351,7 @@ ca:
       new:
         description: Indiqueu el nom d'un model que aquest servidor pot fer servir però que no anuncia, i descriviu què pot fer.
         title: Afegeix un model
-      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
+      no_provider: Els models pertanyen a un proveïdor d'inferència. Afegiu un proveïdor per veure els models que ofereix.
       refresh:
         failure: No s'ha pogut actualitzar la llista de models. Comproveu que el servidor LLM encara és accessible.
         success: S'ha actualitzat la llista de models.

@@ -147,11 +147,11 @@ sv:
         edit: Redigera konfigurationen för utgående e-post
         title: Utgående e-post
     reply_audience:
-      confirmation_button_text: Reply to recipients
-      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
-      confirmation_title: Email this comment to the recipients?
-      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
-      label: Reply to recipients
+      confirmation_button_text: Svara mottagarna
+      confirmation_description: Din kommentar blir synlig för alla som har åtkomst till det här arbetspaketet och skickas med e-post till beställaren och mottagarna. Vill du verkligen göra det?
+      confirmation_title: Skicka kommentaren till mottagarna via e-post?
+      description: Lägg till en vanlig kommentar som också skickas med e-post till arbetspaketets beställare och mottagare.
+      label: Svara mottagarna
   label_email_without_subject: "(inget ämne)"
   label_email_without_text: "(ingen text)"
   label_helpdesk: Servicedesk
