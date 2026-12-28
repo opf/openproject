@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { http, HttpResponse } from 'msw';
 import '@blocknote/core/fonts/inter.css';
 import { TextSelection } from 'prosemirror-state';
+import { pasteHtml } from '../../../helpers/attributeHelpers';
 import { renderEditor, renderEditorInShadowDom } from '../../../helpers/renderEditor';
 import type { AnyEditor } from '../../../../lib/editorTypes';
 import { worker } from '../../../mocks/browser';
@@ -23,15 +24,6 @@ function attributeProps(editor:{ document:{ content?:InlineNode[] }[] }) {
     .flatMap((block) => block.content ?? [])
     .filter((node) => node.type === 'openProjectWorkPackageAttributeInline')
     .map((node) => node.props);
-}
-
-function pasteHtml(html:string, plain:string) {
-  const el = document.querySelector('.bn-editor');
-  if (!(el instanceof HTMLElement)) throw new Error('No [contenteditable] to paste into');
-  const dt = new DataTransfer();
-  dt.setData('text/html', html);
-  dt.setData('text/plain', plain);
-  el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
 }
 
 afterEach(() => {

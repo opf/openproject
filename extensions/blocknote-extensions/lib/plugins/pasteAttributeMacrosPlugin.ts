@@ -6,7 +6,8 @@ import type { MacroTarget, ResolvedReference } from '../components/Attribute/Sha
 import type { MacroModel } from '../components/Attribute/Shared/types';
 import { projectMacroTarget } from '../components/Attribute/Project/macroTarget';
 import { workPackageMacroTarget } from '../components/Attribute/WorkPackage/macroTarget';
-import { blockIdOf, placeBlockInLine } from '../utils/blockInLine';
+import { blockIdOf, isBlank, placeBlockInLine } from '../utils/blockInLine';
+import { placeCursorAfterBlock } from '../utils/cursor';
 
 export interface PastedRange { from:number; to:number }
 
@@ -145,9 +146,25 @@ async function convertMacros(editor:AnyEditor, hostKeys:Set<string>):Promise<voi
       const { kind, ...reference } = resolvedReference;
       const props = target.propsOf({ ...reference, display: macro.display });
       if (kind === 'inline') tr.replaceWith(from, to, editor.pmSchema.nodes[target.inlineType].create(props));
-      else if (canHoldBlock(tr, from, target.blockType)) placeBlockInLine(editor, { from, to }, { type: target.blockType, props });
+      else if (canHoldBlock(tr, from, target.blockType)) {
+        const caretBelow = belongsCaretBelow(tr, from, to);
+        const blockId = placeBlockInLine(editor, { from, to }, { type: target.blockType, props });
+        // The block itself takes no text.
+        if (caretBelow) placeCursorAfterBlock(editor, blockId);
+      }
     }
   });
+}
+
+function belongsCaretBelow({ doc, selection }:Transaction, from:number, to:number):boolean {
+  const $from = doc.resolve(from);
+  const line = $from.parent.content;
+  const afterMacro = line.cut($from.parentOffset + to - from);
+  const startsLine = isBlank(line.cut(0, $from.parentOffset));
+  const caret = selection.from;
+
+  return selection.empty && isBlank(afterMacro)
+    && (startsLine ? caret >= from : caret > from) && caret <= $from.end();
 }
 
 function canHoldBlock({ doc }:Transaction, position:number, blockType:string):boolean {

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { pasteHtml } from '../../../helpers/attributeHelpers';
 import { renderEditor } from '../../../helpers/renderEditor';
 import {
   computeWorkPackageBlockExternalData,
@@ -9,19 +10,6 @@ import {
   computeWorkPackageInlineExternalData,
   buildWorkPackageInlineExternalDOM,
 } from '../../../../lib/components/WorkPackage/Inline/externalHtml';
-
-// Simulate a paste from an external source (e.g. Hocuspocus markdown export or
-// another editor) by dispatching a ClipboardEvent carrying the serialized HTML.
-function pasteHtml(html:string, plain:string) {
-  const el = document.querySelector('[contenteditable]');
-  if (!(el instanceof HTMLElement)) {
-    throw new Error('Could not find a [contenteditable] element to dispatch paste on');
-  }
-  const dt = new DataTransfer();
-  dt.setData('text/html', html);
-  dt.setData('text/plain', plain);
-  el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
-}
 
 describe('Paste external HTML — block work package', () => {
   it('recreates a block card from serialized HTML', async () => {

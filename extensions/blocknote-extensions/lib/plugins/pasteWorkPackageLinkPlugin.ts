@@ -7,7 +7,7 @@ import type { WorkPackageBlockProps } from '../components/WorkPackage/Block/exte
 import { fetchWorkPackage, parseWorkPackageUrl } from '../services/openProjectApi/workPackages';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent';
 import { insertBlockInLine } from '../utils/blockInLine';
-import { BLOCK_WP_TYPE } from '../utils/nodeTypes';
+import { BLOCK_NODE_TYPES, BLOCK_WP_TYPE } from '../utils/nodeTypes';
 import { moveCursorAfterBlock } from '../utils/cursor';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -25,7 +25,8 @@ function isReference(part:PastePart):part is Reference {
 /**
  * Turns pasted work package references of this OpenProject instance into card
  * blocks (empty paragraph, reference only) or inline WPs (otherwise);
- * surrounding text and non-work-package links are kept untouched.
+ * surrounding text and non-work-package links are kept untouched. A copied
+ * OpenProject block, attributes included, goes into the line it is pasted into.
  *
  * Inspects the pasted slice, not the ClipboardEvent: BlockNote's
  * pasteFromClipboard re-dispatches text/markdown through `pasteText`/`pasteHTML`,
@@ -41,11 +42,11 @@ export function pasteWorkPackageLinkPlugin(editor:AnyEditor):Plugin {
 
     props: {
       handlePaste(_view, _event, slice) {
-        const card = solePastedCard(slice.content);
-        if (card) {
+        const copied = solePastedBlock(slice.content);
+        if (copied) {
           const target = editor.getTextCursorPosition()?.block;
           if (!target || target.type === 'codeBlock') return false;
-          return insertPastedCard(editor, card);
+          return insertPastedBlock(editor, copied);
         }
 
         const pasted = singlePastedTextblock(slice.content);
@@ -72,21 +73,20 @@ export function pasteWorkPackageLinkPlugin(editor:AnyEditor):Plugin {
   });
 }
 
-function solePastedCard(fragment:Fragment):Node | null {
+function solePastedBlock(fragment:Fragment):Node | null {
   if (fragment.childCount !== 1) return null;
   const child = fragment.child(0);
-  if (child.type.name === BLOCK_WP_TYPE) return child;
+  if (BLOCK_NODE_TYPES.includes(child.type.name)) return child;
   if (child.isText || child.isTextblock) return null;
-  return solePastedCard(child.content);
+  return solePastedBlock(child.content);
 }
 
-// The default paste nests the card inside the block it is dropped into and selects it as a node, leaving no caret.
-function insertPastedCard(editor:AnyEditor, card:Node):boolean {
-  const props = card.attrs as WorkPackageBlockProps;
-  if (!props.wpid) return false;
+// The default paste nests the block inside the one it is dropped into and selects it as a node, leaving no caret.
+function insertPastedBlock(editor:AnyEditor, { type, attrs }:Node):boolean {
+  if (type.name === BLOCK_WP_TYPE && !(attrs as WorkPackageBlockProps).wpid) return false;
 
   editor.transact(({ selection }) => {
-    insertBlockInLine(editor, { from: selection.from, to: selection.to }, { type: BLOCK_WP_TYPE, props: { ...props } });
+    insertBlockInLine(editor, { from: selection.from, to: selection.to }, { type: type.name, props: { ...attrs } });
   });
   return true;
 }

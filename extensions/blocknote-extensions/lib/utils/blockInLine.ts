@@ -110,7 +110,7 @@ function textOf(fragment:Fragment):string {
   return fragment.textBetween(0, fragment.size, '', '\ufffc');
 }
 
-function isBlank(fragment:Fragment):boolean {
+export function isBlank(fragment:Fragment):boolean {
   return textOf(fragment).trim() === '';
 }
 

@@ -2,8 +2,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { http, HttpResponse } from 'msw';
 import { renderEditor } from '../../../helpers/renderEditor';
-import { pasteFromCKEditor } from '../../../helpers/attributeHelpers';
-import { openEditorAndType } from '../../../helpers/editorHelpers';
+import { pasteFromCKEditor, pasteHtml } from '../../../helpers/attributeHelpers';
+import { openEditorAndType, placeCaretAtOffset } from '../../../helpers/editorHelpers';
 import { worker } from '../../../mocks/browser';
 import { mockAttributeWorkPackage } from '../../../mocks/workPackageAttributes';
 import { mockWorkPackage } from '../../../mocks/handlers';
@@ -176,7 +176,8 @@ describe('Pasting work package attribute macros from CKEditor', () => {
 
     pasteFromCKEditor('workPackageValue:321:assignee');
     await vi.waitFor(() => expect(text(editor())).toBe('Hello workPackageValue:321:assignee'));
-    await userEvent.keyboard('{Home}Oh, ');
+    await placeCaretAtOffset(0);
+    await userEvent.keyboard('Oh, ');
     release();
 
     await vi.waitFor(() => expect(text(editor())).toBe(`Oh, Hello [${ATTRIBUTE}]`));
@@ -188,12 +189,68 @@ describe('Pasting work package attribute macros from CKEditor', () => {
 
     pasteFromCKEditor('Before workPackageValue:321:description after');
     await vi.waitFor(() => expect(text(editor())).toBe('Before workPackageValue:321:description after'));
-    await userEvent.keyboard('{Home}X');
+    await placeCaretAtOffset(0);
+    await userEvent.keyboard('X');
     release();
 
     await vi.waitFor(() => expect(blocks(editor())[1]).toBe(`[${ATTRIBUTE_BLOCK}]`));
     await userEvent.keyboard('Y');
     expect(blocks(editor()).slice(0, 3)).toEqual(['XYBefore ', `[${ATTRIBUTE_BLOCK}]`, 'after']);
+  });
+
+  it('keeps the caret at the end of the text before a long text while it loads', async () => {
+    const release = delayWorkPackageLoads();
+    const editor = await renderEmptyEditor();
+
+    pasteFromCKEditor('workPackageValue:321:description');
+    await vi.waitFor(() => expect(text(editor())).toBe('workPackageValue:321:description'));
+    await placeCaretAtOffset(0);
+    await userEvent.keyboard('Goal ');
+    release();
+
+    await vi.waitFor(() => expect(blocks(editor())).toContain(`[${ATTRIBUTE_BLOCK}]`));
+    await userEvent.keyboard('Y');
+    expect(blocks(editor())).toEqual(['Goal Y', `[${ATTRIBUTE_BLOCK}]`]);
+  });
+
+  it('leaves the caret behind the text that follows a long text', async () => {
+    const editor = await renderEmptyEditor();
+
+    pasteFromCKEditor('Before workPackageValue:321:description after');
+
+    await vi.waitFor(() => expect(blocks(editor())).toContain(`[${ATTRIBUTE_BLOCK}]`));
+    await userEvent.keyboard('Y');
+    expect(blocks(editor())).toEqual(['Before ', `[${ATTRIBUTE_BLOCK}]`, 'afterY']);
+  });
+
+  it.each([
+    ['moves the caret off the start of the line', () => placeCaretAtOffset(0), ['Y']],
+    ['leaves the caret in a later line', () => userEvent.keyboard('{Enter}one{Enter}two'), ['one', 'twoY']],
+  ])('%s that becomes a long text', async (_, moveCaret, below) => {
+    const release = delayWorkPackageLoads();
+    const editor = await renderEmptyEditor();
+
+    pasteFromCKEditor('workPackageValue:321:description');
+    await moveCaret();
+    release();
+
+    await vi.waitFor(() => expect(blocks(editor())).toContain(`[${ATTRIBUTE_BLOCK}]`));
+    await userEvent.keyboard('Y');
+    expect(blocks(editor())).toEqual([`[${ATTRIBUTE_BLOCK}]`, ...below]);
+  });
+
+  it('does not take the focus back from another field once a long text is loaded', async () => {
+    const release = delayWorkPackageLoads();
+    const editor = await renderEmptyEditor();
+    const field = document.body.appendChild(document.createElement('input'));
+
+    pasteFromCKEditor('workPackageValue:321:description');
+    field.focus();
+    release();
+
+    await vi.waitFor(() => expect(blocks(editor())).toContain(`[${ATTRIBUTE_BLOCK}]`));
+    expect(document.activeElement).toBe(field);
+    field.remove();
   });
 
   it('converts the macros pasted together with a work package link', async () => {
@@ -210,13 +267,8 @@ describe('Pasting work package attribute macros from CKEditor', () => {
     const attributeCells = () => cells().map((cell) => cell.querySelector('.op-bn-wp-attribute') !== null);
 
     function pasteTableFromCKEditor(rows:string[][]) {
-      const editable = document.querySelector('.bn-editor');
-      if (!(editable instanceof HTMLElement)) throw new Error('No [contenteditable] to paste into');
       const html = `<table><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-      const data = new DataTransfer();
-      data.setData('text/html', html);
-      data.setData('text/plain', rows.map((row) => row.join('\t')).join('\n'));
-      editable.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+      pasteHtml(html, rows.map((row) => row.join('\t')).join('\n'));
     }
 
     function renderTable(cellsOfRow:string[]) {
