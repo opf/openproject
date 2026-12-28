@@ -123,7 +123,7 @@ class SemanticIndex < ApplicationRecord
       WorkPackageEmbedding.for_semantic_index(self).where.not(embedding: nil).exists?
   end
 
-  def index_jobs = GoodJob::Job.where(concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(id))
+  def index_jobs = GoodJob::Job.where("labels && ARRAY[?]::text[]", [Llm::IndexWorkPackagesJob.concurrency_key(id)])
 
   private
 
