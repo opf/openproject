@@ -52,6 +52,7 @@ describe('VirtualListController', () => {
     list = ctx.container.querySelector('turbo-virtual-list')!;
     frame = ctx.container.querySelector('turbo-frame')!;
     Object.defineProperty(frame, 'loaded', { configurable: true, value: Promise.resolve() });
+    frame.setAttribute('complete', '');
     frame.reload = vi.fn(() => Promise.resolve());
   });
 
@@ -80,6 +81,52 @@ describe('VirtualListController', () => {
     await loaded;
     await ctx.nextFrame();
     expect(frame.reload).not.toHaveBeenCalled();
+  });
+
+  // As Turbo does it: `loaded` also resolves after a failure, and only a load that succeeded sets `complete`.
+  const failReload = () => {
+    vi.mocked(frame.reload).mockImplementation(() => {
+      frame.removeAttribute('complete');
+      return Promise.resolve();
+    });
+  };
+
+  it('offers to retry when the reload of a stale list fails', async () => {
+    const alert = ctx.container.querySelector<HTMLElement>('[role="alert"]')!;
+    const stale = vi.spyOn(list, 'stale', 'get').mockReturnValue(true);
+    failReload();
+    fire('turbo-virtual:stale');
+    await vi.waitFor(() => { expect(alert).toBeVisible(); });
+
+    button('Retry').click();
+    expect(alert).not.toBeVisible();
+    await vi.waitFor(() => { expect(alert).toBeVisible(); });
+    expect(frame.reload).toHaveBeenCalledTimes(2);
+
+    vi.mocked(frame.reload).mockImplementation(() => {
+      frame.setAttribute('complete', '');
+      stale.mockReturnValue(false);
+      return Promise.resolve();
+    });
+    button('Retry').click();
+    await vi.waitFor(() => { expect(frame.reload).toHaveBeenCalledTimes(3); });
+    await ctx.nextFrame();
+    expect(alert).not.toBeVisible();
+  });
+
+  it('keeps the list when the reload answers with an error page', async () => {
+    const alert = ctx.container.querySelector<HTMLElement>('[role="alert"]')!;
+    vi.spyOn(list, 'stale', 'get').mockReturnValue(true);
+    const missing = new CustomEvent('turbo:frame-missing', {
+      bubbles: true, cancelable: true, detail: { response: new Response('', { status: 500 }) },
+    });
+    vi.mocked(frame.reload).mockImplementation(() => {
+      frame.dispatchEvent(missing);
+      return Promise.resolve();
+    });
+    fire('turbo-virtual:stale');
+    await vi.waitFor(() => { expect(alert).toBeVisible(); });
+    expect(missing.defaultPrevented).toBe(true);
   });
 
   it('offers to retry after a page failed to load', () => {

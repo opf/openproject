@@ -26,7 +26,7 @@
 //++
 
 import { Controller, type ActionEvent } from '@hotwired/stimulus';
-import type { FrameElement } from '@hotwired/turbo';
+import type { FrameElement, TurboFrameMissingEvent } from '@hotwired/turbo';
 import type { TurboVirtualListElement } from 'turbo-virtual';
 import 'turbo-virtual';
 
@@ -43,12 +43,9 @@ export default class VirtualListController extends Controller<HTMLElement> {
   }
 
   async refresh():Promise<void> {
-    const frame = this.element.closest<FrameElement>('turbo-frame[src]');
-    if (!frame) return;
-
     // A reload that is already under way may bring the new order.
-    await frame.loaded;
-    if (this.element.isConnected && this.listTarget.stale) await frame.reload();
+    await this.frame?.loaded;
+    if (this.element.isConnected && this.listTarget.stale) await this.reload();
   }
 
   showError():void {
@@ -57,6 +54,37 @@ export default class VirtualListController extends Controller<HTMLElement> {
 
   retry():void {
     this.errorTarget.hidden = true;
-    this.listTarget.retry();
+    if (this.listTarget.stale) {
+      void this.reload();
+    } else {
+      this.listTarget.retry();
+    }
+  }
+
+  private get frame():FrameElement|null {
+    return this.element.closest<FrameElement>('turbo-frame[src]');
+  }
+
+  private async reload():Promise<void> {
+    const { frame } = this;
+    if (!frame) return;
+
+    // Turbo would replace the list with "Content missing" when the server answers with an error page.
+    const keepList = (event:TurboFrameMissingEvent) => {
+      if (event.target !== frame || event.detail.response.ok) return;
+
+      event.preventDefault();
+      this.showError();
+    };
+
+    frame.addEventListener('turbo:frame-missing', keepList);
+    try {
+      await frame.reload();
+    } finally {
+      frame.removeEventListener('turbo:frame-missing', keepList);
+    }
+
+    // The promise also resolves when the request failed; only a response sets the attribute.
+    if (this.element.isConnected && !frame.hasAttribute('complete')) this.showError();
   }
 }
