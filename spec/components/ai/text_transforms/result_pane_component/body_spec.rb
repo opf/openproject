@@ -67,6 +67,27 @@ RSpec.describe AI::TextTransforms::ResultPaneComponent::Body, type: :component d
     end
   end
 
+  context "with a new mention in the output" do
+    let(:status) { "succeeded" }
+    let(:note) { subject.find("[data-test-selector='ai-text-transform-pane-mentions-converted']") }
+
+    before do
+      run.events.build(kind: "completed", payload: { "text" => %(Ask group#3 and user:"ann".) }, seq: 2)
+    end
+
+    it "tells the user that they can mention them again after Replace" do
+      expect(note.text.squish).to eq(I18n.t("ai.text_transform.pane.mentions_converted"))
+    end
+
+    context "with a copy only action" do
+      let(:action) { build(:ai_text_action, :copy_only) }
+
+      it "tells the user about the plain text without mentioning Replace" do
+        expect(note.text.squish).to eq(I18n.t("ai.text_transform.pane.mentions_converted_copy_only"))
+      end
+    end
+  end
+
   context "with an image in the output" do
     before do
       run.events.build(kind: "text_delta", payload: { "delta" => " ![chart](https://attacker.example/?d=secret)" }, seq: 2)

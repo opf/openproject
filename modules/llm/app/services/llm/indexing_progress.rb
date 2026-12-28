@@ -29,32 +29,36 @@
 
 module Llm
   class IndexingProgress
-    def initialize(batch)
-      @batch = batch
+    def initialize(semantic_index)
+      @semantic_index = semantic_index
     end
 
-    def percentage
+    def total_count = @total_count ||= WorkPackage.count
+
+    def indexed_count
+      @indexed_count ||= embeddings.where(failed_at: nil).joins(:work_package)
+                                   .where(embeddings_table[:work_package_updated_at].gteq(WorkPackage.arel_table[:updated_at]))
+                                   .distinct.count(:work_package_id)
+    end
+
+    def failed_count = @failed_count ||= embeddings.where.not(failed_at: nil).distinct.count(:work_package_id)
+
+    def pending_count = total_count - indexed_count - failed_count
+
+    def done_count = indexed_count + failed_count
+
+    def percentage(count)
       return 0 if total_count.zero?
 
-      finished_count * 100 / total_count
-    end
-
-    def failed_count
-      @failed_count ||= embed_jobs.where.not(finished_at: nil).where.not(error: nil).count
+      count * 100 / total_count
     end
 
     private
 
-    attr_reader :batch
+    attr_reader :semantic_index
 
-    def embed_jobs = GoodJob::Job.where(batch_id: batch.id, job_class: Llm::EmbedWorkPackagesJob.name)
+    def embeddings = WorkPackageEmbedding.for_semantic_index(semantic_index)
 
-    def total_count
-      @total_count ||= embed_jobs.count
-    end
-
-    def finished_count
-      @finished_count ||= embed_jobs.where.not(finished_at: nil).count
-    end
+    def embeddings_table = embeddings.arel_table
   end
 end

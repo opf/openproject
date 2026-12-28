@@ -39,7 +39,8 @@ module BasicData
         prompt: action_data["prompt"],
         usage_scope: action_data["usage_scope"],
         position: action_data["position"],
-        injects_type_template: true?(action_data["injects_type_template"])
+        injects_type_template: true?(action_data["injects_type_template"]),
+        result_mode: action_data["result_mode"] || "replace"
       }
     end
   end

@@ -6,6 +6,7 @@ ja:
         oidc_group_name: OpenIDグループ識別子
       openid_connect/provider:
         acr_values: ACR値
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: 認証エンドポイント
         claims: クレーム
         client_id: クライアントID
@@ -67,6 +68,9 @@ ja:
         title: Test regular expressions
     instructions:
       acr_values: 'より簡単なフォーマットで非必須クレームをリクエストする。詳しくは[acr_valuesに関するドキュメント](docs_url)を参照のこと。
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'userinfoとidトークンのエンドポイントに対して追加のクレームを要求することができます。詳しくは [OpenID connect documentation](docs_url) を参照してください。

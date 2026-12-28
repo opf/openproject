@@ -44,6 +44,13 @@ import { wpOccurrenceKey } from '../../rendered-occurrence-ledger';
 import { headerRowKey, totalsRowKey } from '../../row-keys';
 import { navigableCells } from '../state/keyboard/roving-tabindex';
 import { uiStateLinkClass } from '../../builders/ui-state-link-builder';
+import {
+  DuplicateIconComponent,
+  OpBudgetIconComponent,
+  OpViewSplitIconComponent,
+  PackageDependentsIconComponent,
+  TrashIconComponent,
+} from '@openproject/octicons-angular';
 
 describe('Context menu entry', () => {
   let harness:TableHarness;
@@ -88,10 +95,10 @@ describe('Context menu entry', () => {
     fireEvent.contextMenu(harness.row('1'));
 
     expect(opened.mock.calls[0][0].locals.items).toEqual(expect.arrayContaining([
-      expect.objectContaining({ octicon: 'op-view-split' }),
-      expect.objectContaining({ octicon: 'trash' }),
-      expect.objectContaining({ octicon: 'op-budget' }),
-      expect.objectContaining({ octicon: 'package-dependents' }),
+      expect.objectContaining({ octicon: OpViewSplitIconComponent }),
+      expect.objectContaining({ octicon: TrashIconComponent }),
+      expect.objectContaining({ octicon: OpBudgetIconComponent }),
+      expect.objectContaining({ octicon: PackageDependentsIconComponent }),
       expect.objectContaining({ icon: 'icon-custom', octicon: undefined }),
     ]));
   });
@@ -184,7 +191,7 @@ describe('Context menu entry', () => {
     fireEvent.contextMenu(harness.row('2'));
 
     expect(opened.mock.calls[0][0].locals.items).toContainEqual(
-      expect.objectContaining({ linkText: 'Bulk duplicate', octicon: 'duplicate' }),
+      expect.objectContaining({ linkText: 'Bulk duplicate', octicon: DuplicateIconComponent }),
     );
   });
 

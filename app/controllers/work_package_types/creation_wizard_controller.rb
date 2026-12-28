@@ -108,7 +108,7 @@ module WorkPackageTypes
         redirect_to_step Wizard::Steps.next_after(Wizard::Steps::FIRST_EDITABLE, @variant)
       else
         @current_step = Wizard::Steps::FIRST_EDITABLE
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -116,7 +116,7 @@ module WorkPackageTypes
       variant = @type.default_variant
       started_id = variant.workflow_id
       reusable = reusable_workflow(started_id)
-      return if reusable.nil?
+      return keep_as_started_workflow(started_id) if reusable.nil?
 
       variant.update!(workflow: reusable)
       # Read back rather than reusing the built instance, whose type_variants are still in memory.
@@ -128,11 +128,16 @@ module WorkPackageTypes
       candidates.where(id: TypeVariant.select(:workflow_id)).first || candidates.first
     end
 
+    # Lacking one to reuse, the type keeps the record created with it, which the wizard then
+    # treats as one it started: named on Continue, discarded once abandoned.
+    def keep_as_started_workflow(id) = @started_workflow_id = id
+    def keep_as_started_form(id) = @started_form_configuration_id = id
+
     def reuse_existing_form
       variant = @type.default_variant
       started_id = variant.form_configuration_id
       reusable = ::FormConfiguration.where.not(id: started_id).in_display_order.first
-      return if reusable.nil?
+      return keep_as_started_form(started_id) if reusable.nil?
 
       variant.update!(form_configuration: reusable)
       ::FormConfiguration.find(started_id).destroy!
@@ -155,7 +160,7 @@ module WorkPackageTypes
         redirect_to_step Wizard::Steps.next_after(Wizard::Steps::FIRST_EDITABLE, @variant)
       else
         @current_step = Wizard::Steps::FIRST_EDITABLE
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -169,7 +174,7 @@ module WorkPackageTypes
       if service_call.success?
         advance
       else
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -181,7 +186,7 @@ module WorkPackageTypes
       if service_call.success?
         advance
       else
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -199,7 +204,7 @@ module WorkPackageTypes
       if service_call.success?
         advance
       else
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -211,7 +216,7 @@ module WorkPackageTypes
       return name_reference(form, ::FormConfigurations::UpdateService) if params[:form_configuration].present?
       return advance unless form&.used_by_one_variant?
 
-      ask_for_name(form)
+      ask_for_name_if_started(form, @started_form_configuration_id)
     end
 
     def update_workflows
@@ -221,13 +226,17 @@ module WorkPackageTypes
       workflow = @variant.workflow
       return name_reference(workflow, ::Workflows::UpdateService) if params[:workflow].present?
       return advance unless workflow&.used_by_one_variant?
-      return render :show, status: :unprocessable_entity unless update_matrix.success?
+      return render :show, status: :unprocessable_content unless update_matrix.success?
 
-      ask_for_name(workflow)
+      ask_for_name_if_started(workflow, @started_workflow_id)
     end
 
     def discard_abandoned(model_class, started_id)
       NamedReferences::DiscardStartedService.new(model_class:).call(started_id)
+    end
+
+    def ask_for_name_if_started(record, started_id)
+      record.id == started_id ? ask_for_name(record) : advance
     end
 
     def ask_for_name(record)
@@ -238,7 +247,7 @@ module WorkPackageTypes
       service_call = service_class.new(user: current_user, model: record).call(**naming_params(record))
       return advance if service_call.success?
 
-      respond_with_dialog naming_dialog(service_call.result), status: :unprocessable_entity
+      respond_with_dialog naming_dialog(service_call.result), status: :unprocessable_content
     end
 
     def naming_dialog(record)
@@ -312,7 +321,7 @@ module WorkPackageTypes
 
     def adding_variant? = @variant.is_a?(TypeVariant) && !@variant.is_default_variant?
 
-    def listing_in_wizard? = true
+    def wizard? = true
 
     def find_type
       @type = ::Type.find(params.expect(:type_id))

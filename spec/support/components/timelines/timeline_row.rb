@@ -82,7 +82,7 @@ module Components
         offset_x = offset_days * 30
         if using_cuprite?
           x, y = pointer_coordinates(offset_x)
-          page.driver.browser.mouse.move(x:, y:, steps: 5)
+          page.driver.current_page.mouse.move(x:, y:, steps: 5)
         else
           page.driver.browser.action.move_to(container.native, offset_x).perform
         end
@@ -92,7 +92,7 @@ module Components
         hover_bar(offset_days:)
         if using_cuprite?
           x, y = pointer_coordinates(offset_days * 30)
-          page.driver.browser.mouse.click(x:, y:)
+          page.driver.current_page.mouse.click(x:, y:)
         else
           page.driver.browser.action.click.perform
         end
@@ -126,7 +126,7 @@ module Components
         if using_cuprite?
           start_x, start_y = pointer_coordinates(offset_x_start)
           target_x, target_y = pointer_coordinates(offset_x)
-          mouse = page.driver.browser.mouse
+          mouse = page.driver.current_page.mouse
           mouse.move(x: start_x, y: start_y, steps: 5)
           mouse.down
           mouse.move(x: target_x, y: target_y, steps: 10)

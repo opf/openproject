@@ -66,9 +66,24 @@ class Journable::WithHistoricAttributes
       end
 
       load_custom_value_associations(journalized, journal_ids)
-      load_versions_associations(journalized, journal_ids, kind: "target", association: :target_versions)
-      load_versions_associations(journalized, journal_ids, kind: "observed_in", association: :observed_in_versions)
-      load_labels_association(journalized, journal_ids)
+      load_historic_association(journalized, journal_ids,
+                                journals: Journal::WorkPackageVersionJournal.where(kind: "target"),
+                                reader: :version,
+                                association: :target_versions)
+      load_historic_association(journalized, journal_ids,
+                                journals: Journal::WorkPackageVersionJournal.where(kind: "observed_in"),
+                                reader: :version,
+                                association: :observed_in_versions)
+      load_historic_association(journalized, journal_ids,
+                                journals: Journal::LabelJournal,
+                                reader: :label,
+                                association: :labels)
+      # Project and Principal also define #categories; only work packages define #work_package_categories.
+      load_historic_association(journalized, journal_ids,
+                                journals: Journal::WorkPackageCategoryJournal,
+                                reader: :category,
+                                association: :categories,
+                                required_method: :work_package_categories)
 
       journalized
     end
@@ -84,27 +99,14 @@ class Journable::WithHistoricAttributes
       end
     end
 
-    def load_versions_associations(journalized, journal_ids, kind:, association:)
-      return unless journalized_class.method_defined?(association)
+    def load_historic_association(journalized, journal_ids, journals:, reader:, association:, required_method: association)
+      return unless journalized_class.method_defined?(required_method)
 
-      version_journals_by_journal_id = load_version_journals_by_journal_id(journal_ids, kind:)
-
-      journalized.each do |work_package|
-        version_journals = Array(version_journals_by_journal_id[work_package.journal_id])
-        historic_versions = version_journals.filter_map(&:version).sort_by(&:id)
-        set_association_from_journal!(work_package:, records: historic_versions, association:)
-      end
-    end
-
-    def load_labels_association(journalized, journal_ids)
-      return unless journalized_class.method_defined?(:labels)
-
-      label_journals_by_journal_id = load_label_journals_by_journal_id(journal_ids)
+      journals_by_journal_id = journals.where(journal_id: journal_ids).includes(reader).group_by(&:journal_id)
 
       journalized.each do |work_package|
-        label_journals = Array(label_journals_by_journal_id[work_package.journal_id])
-        historic_labels = label_journals.filter_map(&:label).sort_by(&:id)
-        set_association_from_journal!(work_package:, records: historic_labels, association: :labels)
+        records = Array(journals_by_journal_id[work_package.journal_id]).filter_map(&reader).sort_by(&:id)
+        set_association_from_journal!(work_package:, records:, association:)
       end
     end
 
@@ -147,20 +149,6 @@ class Journable::WithHistoricAttributes
       Journal::CustomizableJournal
         .where(journal_id: journal_ids)
         .includes(:custom_field)
-        .group_by(&:journal_id)
-    end
-
-    def load_version_journals_by_journal_id(journal_ids, kind:)
-      Journal::WorkPackageVersionJournal
-        .where(journal_id: journal_ids, kind:)
-        .includes(:version)
-        .group_by(&:journal_id)
-    end
-
-    def load_label_journals_by_journal_id(journal_ids)
-      Journal::LabelJournal
-        .where(journal_id: journal_ids)
-        .includes(:label)
         .group_by(&:journal_id)
     end
 

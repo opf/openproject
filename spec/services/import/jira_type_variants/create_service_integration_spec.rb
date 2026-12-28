@@ -33,7 +33,7 @@ RSpec.describe Import::JiraTypeVariants::CreateService, "integration" do
   shared_let(:user) { create(:admin) }
   shared_let(:jira_import) { create(:jira_import, author: user) }
   shared_let(:type) { create(:type, name: "Task") }
-  shared_let(:project) { create(:project, name: "Project XYZ", identifier: "xyz", no_types: true) }
+  shared_let(:project) { create(:project, name: "Project XYZ", no_types: true) }
 
   let(:base_variant) { type.default_variant }
   let(:service) { described_class.new(user:, jira_import:) }

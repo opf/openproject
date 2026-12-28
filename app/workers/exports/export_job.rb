@@ -27,8 +27,6 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "active_storage/filename"
-
 module Exports
   class ExportJob < ::ApplicationJob
     include GoodJob::ActiveJobExtensions::InterruptErrors
@@ -127,8 +125,12 @@ module Exports
       CleanupOutdatedJob.perform_after_grace
     end
 
+    # Same as ActiveStorage::Filename#sanitized
     def clean_filename(export_result)
-      ActiveStorage::Filename.new(export_result.title).sanitized
+      export_result.title
+        .encode(Encoding::UTF_8, invalid: :replace, undef: :replace, replace: "�")
+        .strip
+        .tr("\u{202E}\u{0000}%$|:;/<>?*\"\t\r\n\\", "-")
     end
 
     def store_from_string(export, export_result)

@@ -59,7 +59,9 @@ module ResourcePlannerViews::UserTimeline
         "events-url" => planner_view_user_timeline_events_path(@resource_planner, @view, format: :json),
         # A date-range selection on a user row pre-fills that user (principal) on
         # the new-allocation dialog.
-        "selection-param" => "principal_id"
+        "selection-param" => "principal_id",
+        # Each row shows the user's utilization for the visible period.
+        "refetch-resources-on-navigate" => true
       }
     end
 

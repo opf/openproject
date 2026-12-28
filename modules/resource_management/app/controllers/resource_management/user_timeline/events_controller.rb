@@ -32,6 +32,7 @@ module ResourceManagement
     class EventsController < FeedsController
       def index
         allocations = allocations_by_principal.values.flatten
+        preload_statuses_and_colors
 
         events = allocations.map { |allocation| event_for(allocation) }
         events.concat(working_day_background_events)
@@ -43,17 +44,24 @@ module ResourceManagement
 
       private
 
+      # Users without a schedule are skipped, as their capacity is unknown.
+      def overbooking
+        @overbooking ||= ResourceAllocations::Overbooking.new(
+          users: users.select { |user| scheduled_principal_ids.include?(user.id) }
+        )
+      end
+
       def overbooked?(allocation)
-        availabilities_by_principal[allocation.principal_id]&.overbooked_allocation_ids&.include?(allocation.id) || false
+        overbooking.allocation_ids.include?(allocation.id)
       end
 
       def overbooked_dates_of(allocation)
-        availabilities_by_principal[allocation.principal_id]&.overbooked_dates_of(allocation) || []
+        overbooking.dates_of(allocation)
       end
 
       def overbooked_background_events
-        availabilities_by_principal.flat_map do |principal_id, availability|
-          availability.overbooked_dates.sort.slice_when { |previous, current| current != previous + 1 }.map do |run|
+        overbooking.dates_by_user_id.flat_map do |principal_id, dates|
+          dates.slice_when { |previous, current| current != previous + 1 }.map do |run|
             {
               resourceId: principal_id,
               start: run.first.iso8601,
@@ -72,12 +80,15 @@ module ResourceManagement
       def working_day_background_events
         return [] unless visible_range
 
-        users.flat_map { |user| working_day_background_events_for(user, visible_range) }
+        calendars = ResourceAllocations::WorkingTimeCalendars.new(users:, range: visible_range)
+
+        users.flat_map do |user|
+          calendar = calendars.for(user)
+          calendar ? working_day_background_events_for(user, visible_range, calendar) : []
+        end
       end
 
-      def working_day_background_events_for(user, range)
-        calendar = ResourceAllocations::WorkingTimeCalendar.new(user:, range:, global_non_working_days:)
-
+      def working_day_background_events_for(user, range, calendar)
         working_day_runs(range, calendar).map do |run_start, run_end|
           {
             resourceId: user.id,
@@ -89,10 +100,6 @@ module ResourceManagement
             classNames: ["op-rm-timeline-active"]
           }
         end
-      end
-
-      def global_non_working_days
-        @global_non_working_days ||= NonWorkingDay.for_dates(visible_range).pluck(:date).to_set
       end
 
       def working_day_runs(range, calendar)
@@ -165,6 +172,12 @@ module ResourceManagement
         @allocation_entities ||= allocations_by_principal.values.flatten
                                                          .select { |a| a.entity_type == "WorkPackage" }
                                                          .filter_map(&:entity)
+      end
+
+      def preload_statuses_and_colors
+        ActiveRecord::Associations::Preloader
+          .new(records: allocation_entities, associations: { status: :color })
+          .call
       end
 
       def non_working_events

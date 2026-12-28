@@ -3,8 +3,8 @@ hy:
   activerecord:
     models:
       grids/overview:
-        one: Overview
-        other: Overviews
+        one: Ընդհանուր տեսք
+        other: Ընդհանուր տեսքեր
   overviews:
     label_dashboard: Վահանակ
     label_home: "%{workspace_type}՝ գլխավոր էջ"

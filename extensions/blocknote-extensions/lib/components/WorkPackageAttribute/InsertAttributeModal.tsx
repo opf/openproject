@@ -18,7 +18,6 @@ import {
 } from '../Shared/atoms';
 import {
   findAttribute,
-  formatAttributeValue,
   listAttributes,
   sortByLabel,
   type WorkPackageAttribute,
@@ -27,7 +26,7 @@ import type { AttributeNodeKind } from './externalHtml';
 import { ATTRIBUTE_DISPLAYS, DEFAULT_ATTRIBUTE_DISPLAY, type AttributeDisplay } from './display';
 import type { AttributeChoice } from './types';
 import { WorkPackageAttributeBlockView, WorkPackageAttributeView } from './WorkPackageAttributeView';
-import { useAttributeFormatOptions, type ReadyAttribute } from './useWorkPackageAttribute';
+import { useAttributeValue, type ResolvedAttribute } from './useWorkPackageAttribute';
 import { WorkPackagePicker } from './WorkPackagePicker';
 import {
   AttributeSurface,
@@ -56,9 +55,13 @@ const PREVIEW_EDITOR_VARIABLES = [
 
 const isOffered = (attribute:WorkPackageAttribute, offersLongText:boolean) => offersLongText || !attribute.block;
 
-const AttributePreview = ({ resolved, display }:{ resolved:ReadyAttribute, display:AttributeDisplay }) => {
-  const view = { resolved, display, reference: resolved.attribute.reference };
-  return resolved.attribute.block
+const AttributePreview = ({ resolved, attribute, display }:{
+  resolved:ResolvedAttribute,
+  attribute:WorkPackageAttribute,
+  display:AttributeDisplay,
+}) => {
+  const view = { resolved, display, reference: attribute.label };
+  return attribute.block
     ? <BlockPreview><WorkPackageAttributeBlockView {...view} /></BlockPreview>
     : <AttributeSurface><WorkPackageAttributeView {...view} /></AttributeSurface>;
 };
@@ -110,7 +113,10 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
   );
   const found = schema && attribute ? findAttribute(schema, attribute) : undefined;
   const selected = found && isOffered(found, offersLongText) ? found : undefined;
-  const formatOptions = useAttributeFormatOptions(selected);
+  const value = useAttributeValue(workPackage, selected, display);
+  const preview:ResolvedAttribute | undefined = workPackage && selected
+    ? (value.state === 'ready' ? { state: 'ready', workPackage, attribute: selected, value: value.value } : value)
+    : undefined;
 
   useEffect(() => {
     if (!schema || !attribute || findAttribute(schema, attribute) || !workPackage) return;
@@ -259,18 +265,8 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
 
         <PreviewLabel>{t('workPackageAttribute.dialog.preview')}</PreviewLabel>
         <PreviewBox data-testid="insert-attribute-preview">
-          {workPackage && selected && formatOptions
-            ? (
-              <AttributePreview
-                resolved={{
-                  state: 'ready',
-                  workPackage,
-                  attribute: selected,
-                  value: formatAttributeValue(workPackage, selected, formatOptions),
-                }}
-                display={display}
-              />
-            )
+          {preview && selected
+            ? <AttributePreview resolved={preview} attribute={selected} display={display} />
             : <PreviewPlaceholder>{t('workPackageAttribute.dialog.previewEmpty')}</PreviewPlaceholder>}
         </PreviewBox>
       </ModalBody>

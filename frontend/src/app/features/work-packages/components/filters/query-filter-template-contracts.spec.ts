@@ -53,6 +53,7 @@ import { SchemaAttributeObject } from 'core-app/features/hal/resources/schema-at
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
 import { WorkPackageViewFiltersService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-filters.service';
 import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
+import { WorkPackageViewSortByService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-sort-by.service';
 import { OpIconComponent } from 'core-app/shared/components/icon/icon.component';
 import { AutofocusDirective } from 'core-app/shared/directives/focus/autofocus.directive';
 import { QueryFilterComponent } from './query-filter/query-filter.component';
@@ -114,6 +115,7 @@ describe('Query filter template resource contracts', () => {
         { provide: CurrentUserService, useValue: {} },
         { provide: I18nService, useValue: { t: (key:string) => key } },
         { provide: WorkPackageViewBaselineService, useValue: { live$: () => of([]), isActive: () => false } },
+        { provide: WorkPackageViewSortByService, useValue: {} },
       ],
     }).compileComponents();
     const resources = TestBed.inject(HalResourceService);

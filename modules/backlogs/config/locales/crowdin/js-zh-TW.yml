@@ -54,25 +54,32 @@ zh-TW:
         selected:
           other: 已選取 %{count} 個任務。
     burndown_chart:
-      chart_day: 第 %{day} 天：%{values}
       chart_label: 燃盡圖
-      chart_summary: 燃盡圖資料：%{days}。
-      chart_value: "%{label}：%{value}"
     burnup_chart:
-      chart_day: 第 %{day} 天：%{values}
       chart_label: 燃起圖
-      chart_summary: 燃起圖資料：%{days}。
-      chart_value: "%{label}：%{value}"
     created_resolved_chart:
       chart_label: 已建立 vs. 已解決圖表
-      chart_summary: "「已建立 vs. 已解決」圖表資料：%{from} – %{to}。%{values}。"
-      chart_value: "%{label}：%{value}"
       work_packages: 任務
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: "%{label} 資料：%{from} – %{to}。%{values}。"
+      description_value: "%{label}：%{value}"
       non_working_day: 非工作日
+      unit:
+        story_points: 故事點數
+      value_with_unit:
+        story_points:
+          other: "%{value} 故事點數"
       y_axis_title:
         story_points: 故事點數
         time: 預估時間
+    sprint_work_package_graph:
+      chart_label: 依狀態區分的任務圖表
+      count_column: 任務
+      status_column: 狀態
+    velocity_chart:
+      chart_label: 速度圖
+      sprint_column: 衝刺
     work_packages:
       properties:
         storyPoints: 故事點數

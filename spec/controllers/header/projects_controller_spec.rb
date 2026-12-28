@@ -167,9 +167,9 @@ RSpec.describe Header::ProjectsController do
     end
 
     context "when searching by a term that only matches the identifier" do
-      shared_let(:identifier_project) { create(:project, name: "Delta Fourth", identifier: "top-secret-code") }
+      shared_let(:identifier_project) { create(:project, name: "Delta Fourth") }
 
-      subject(:make_request) { get :index, params: { query: "secret" } }
+      subject(:make_request) { get :index, params: { query: identifier_project.identifier } }
 
       before do
         create(:member, principal: current_user, project: identifier_project, roles: [role])
@@ -351,6 +351,15 @@ RSpec.describe Header::ProjectsController do
       child_node = assigns(:children_nodes).find { |node| node[:project] == child_project }
       expect(child_node[:children]).to be_empty
       expect(child_node[:deferred_children_path]).to be_present
+    end
+
+    context "when the path parameter is missing" do
+      subject(:make_request) { get :children, params: { parent_id: parent_project.id } }
+
+      it "responds with 400 instead of raising" do
+        make_request
+        expect(response).to have_http_status(:bad_request)
+      end
     end
 
     context "when the requested parent has no children" do

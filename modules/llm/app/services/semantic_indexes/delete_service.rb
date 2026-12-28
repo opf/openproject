@@ -29,5 +29,10 @@
 
 module SemanticIndexes
   class DeleteService < ::BaseServices::Delete
+    def destroy(object)
+      WorkPackageEmbedding.clear_slot(object.slot) if OpenProject::Llm::Pgvector.available?
+
+      super
+    end
   end
 end

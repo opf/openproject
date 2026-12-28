@@ -191,13 +191,24 @@ describe('KeyboardSelection', () => {
       expect(selected(table)).toEqual(['2', '3']);
     });
 
-    it('on a group header is not consumed', async () => {
-      const table = await mount(grouped);
-      focusElement(table, table.groupHeader(0));
+    it('on the header, a group header, sums and totals is consumed without selecting', async () => {
+      const table = await mount(groupedWithSums);
+      const structural = [
+        () => focusKey(table, headerRowKey),
+        () => focusElement(table, table.groupHeader(0)),
+        () => focusElement(table, table.row('2').nextElementSibling as HTMLElement),
+        () => focusKey(table, totalsRowKey),
+      ];
 
-      expect(shiftSpace()).toBe(true);
+      structural.forEach((focus) => {
+        focus();
+        const focused = document.activeElement;
 
-      expect(selected(table)).toEqual([]);
+        expect(shiftSpace()).toBe(false);
+
+        expect(selected(table)).toEqual([]);
+        expect(document.activeElement).toBe(focused);
+      });
     });
 
     it('held toggles once', async () => {

@@ -1,11 +1,14 @@
 <div class="op-ian-center">
+  @let loading = loading$ | async;
+  @let hasNotifications = hasNotifications$ | async;
+  @let empty = loading === false && !hasNotifications;
   <div
     class="op-ian-center--content"
-    [class.op-ian-center--content_empty]="(loading$ | async) === true || (hasNotifications$ | async) === false"
+    [class.op-ian-center--content_empty]="loading === true || hasNotifications === false"
     [class.op-ian-center--content_first-selected]="firstNotificationIsSelected$ | async"
     >
-    @if ((loading$ | async) === false) {
-      @if ((hasNotifications$ | async)) {
+    @if (loading === false) {
+      @if (hasNotifications) {
         <cdk-virtual-scroll-viewport
           itemSize="100"
           class="op-ian-center--viewport"
@@ -22,27 +25,6 @@
             [attr.data-qa-ian-selected]="notificationMatchesSelectedWorkPackage(records[0], selectedWorkPackage$ | async)"
            />
         </cdk-virtual-scroll-viewport>
-      } @else {
-        @let totalCount = totalCount$ | async;
-        @let hasResults = (totalCount ?? 0) > 0;
-        <div class="op-ian-center--loading-indicator">
-          <img [src]="image.no_notification" class="op-ian-center-loading-image" alt=""/>
-          <p class="op-ian-center-loading-text">
-            <span [textContent]="noNotificationText(hasResults)"></span>
-          </p>
-          @if (hasResults) {
-            <span
-              [textContent]="text.no_results.with_current_filter"
-            ></span>
-          }
-          @if (totalCount === 0) {
-            <p>
-              <span [textContent]="text.no_results.at_all"></span>
-              <br/>
-              <span [innerHTML]="text.change_notification_settings"></span>
-            </p>
-          }
-        </div>
       }
     } @else {
       <div class="op-ian-center--loading-indicator">
@@ -52,6 +34,28 @@
           data-test-selector="op-ian-center--loading-indicator"/>
       </div>
     }
+    <div
+      role="status"
+      aria-live="polite"
+      [class.width-full]="empty"
+      [class.op-ian-center--loading-indicator]="empty"
+      >
+      @if (empty) {
+        @let totalCount = totalCount$ | async;
+        @let hasResults = (totalCount ?? 0) > 0;
+        <op-no-results
+          class="width-full"
+          [image]="image.no_notification"
+          [imageSize]="130"
+          [title]="noNotificationText(hasResults)"
+          [message]="hasResults ? text.no_results.with_current_filter : totalCount === 0 ? text.no_results.at_all : undefined"
+          >
+          @if (totalCount === 0) {
+            <span opNoResultsAction [innerHTML]="text.change_notification_settings"></span>
+          }
+        </op-no-results>
+      }
+    </div>
   </div>
   <div class="op-ian-center--footer">
     @if (hasMoreThanPageSize$ | async) {

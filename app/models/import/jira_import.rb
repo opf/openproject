@@ -89,9 +89,31 @@ module Import
 
       message = "Reference was expected to be found, but it was not. #{jira_leg.class} with id #{jira_leg.id}"
 
-      Rails.logger.error message
-
       raise ActiveRecord::RecordNotFound, message
+    end
+
+    def find_op_leg_by_name!(klass, name)
+      named(klass, name).where(id: op_leg_ids(klass)).first!
+    end
+
+    def find_or_create_op_leg_by_name(klass, name, jira_leg:)
+      key = "jira_import_create_#{klass.name.underscore}_#{name.downcase}"
+
+      transaction do
+        OpenProject::Mutex.with_advisory_lock(klass, key, blocking: true, transaction: true) do
+          existing = named(klass, name).first
+          Rails.logger.debug { existing ? "Found existing #{klass.name}" : "Creating #{klass.name}" }
+          record = existing || yield
+          create_reference!(op_leg: record, jira_leg:, jira_import: self, uses_existing: existing.present?)
+          record
+        end
+      end
+    end
+
+    def status_name(jira_status_name, jira_resolution_name)
+      return jira_status_name if jira_resolution_name.blank? || exclude_resolution_fields?
+
+      "#{jira_status_name} - #{jira_resolution_name}"
     end
 
     def find_jira_leg(op_leg)
@@ -105,6 +127,10 @@ module Import
 
     def project_ids
       (projects || []).pluck("id")
+    end
+
+    def last_changed_at
+      last_transition&.created_at || updated_at
     end
 
     # rubocop:disable-next Metrics/AbcSize
@@ -140,6 +166,17 @@ module Import
         .where("arguments = ?::jsonb",
                active_job.serialize["arguments"].to_json)
         .pick(:cursor)
+    end
+
+    private
+
+    # Ignores case, like the unique indexes on the names of types, statuses and priorities.
+    def named(klass, name) = klass.where("LOWER(name) = LOWER(?)", name)
+
+    def op_leg_ids(klass)
+      Import::JiraOpenProjectReference
+        .where(jira_import_id: id, op_entity_class: klass.name)
+        .select("op_entity_id::bigint")
     end
   end
 end

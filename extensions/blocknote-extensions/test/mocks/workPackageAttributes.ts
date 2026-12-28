@@ -1,4 +1,5 @@
 export const ATTRIBUTE_SCHEMA_HREF = '/api/v3/work_packages/schemas/1-2';
+export const SPENT_UNITS_HREF = '/api/v3/work_packages/321/summarized_costs_by_type';
 
 const field = (type:string, name:string, location?:string) => ({
   type, name, required: false, hasDefault: false, writable: true, ...(location ? { location } : {}),
@@ -31,6 +32,7 @@ export const mockAttributeSchema = {
   customField3: field('Float', 'Budget share'),
   customField4: field('Formattable', 'Notes'),
   customField5: field('String', 'Department'),
+  costsByType: field('Collection', 'Spent units'),
   _links: { self: { href: ATTRIBUTE_SCHEMA_HREF } },
 };
 
@@ -61,6 +63,7 @@ export const mockAttributeWorkPackage = {
     responsible: { href: null },
     targetVersions: [{ title: '16.5', href: '/api/v3/versions/1' }, { title: '16.6', href: '/api/v3/versions/2' }],
     customField1: [{ title: 'Jean Cérien', href: '/api/v3/users/4' }, { title: 'Hugo Martins', href: '/api/v3/users/5' }],
+    costsByType: { href: SPENT_UNITS_HREF },
   },
 };
 
@@ -86,4 +89,18 @@ export const mockMilestoneWorkPackage = {
     type: { title: 'Milestone', href: '/api/v3/types/3' },
     status: { title: 'Scheduled', href: '/api/v3/statuses/3' },
   },
+};
+
+const aggregatedCostEntry = (spentUnits:number, costType:string, id:number) => ({
+  _type: 'AggregatedCostEntry',
+  spentUnits,
+  _links: { costType: { href: `/api/v3/cost_types/${id}`, title: costType } },
+});
+
+export const mockSpentUnits = {
+  _type: 'Collection',
+  total: 2,
+  count: 2,
+  _embedded: { elements: [aggregatedCostEntry(1, 'Work phone', 1), aggregatedCostEntry(2.5, 'Car kilometers', 2)] },
+  _links: { self: { href: SPENT_UNITS_HREF } },
 };

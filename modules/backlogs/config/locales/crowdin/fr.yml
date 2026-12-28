@@ -58,7 +58,7 @@ fr:
       messages:
         cannot_start_while_receiving_shared_sprints: ne peut pas démarrer tant que le projet reçoit des sprints partagés.
         dates_required: Les dates de début et de fin sont requises pour démarrer le sprint.
-        finish_date_in_past: ne peut pas être démarré tant que la date de fin prévue est dans le passé.
+        finish_date_in_past: ne peut pas être démarré si la date de fin prévue est déjà passée.
         must_be_in_planning: doit être en phase de planification pour démarrer.
         only_one_active_sprint_allowed: un seul sprint actif est autorisé par projet.
       models:
@@ -207,7 +207,7 @@ fr:
       label_complete_sprint: Terminer le sprint
       label_start_sprint: Démarrer le sprint
       start_sprint_disabled_reason_active_sprint: Un autre sprint est déjà en cours.
-      start_sprint_disabled_reason_finish_date_in_past: La date de fin prévue est dans le passé. Corrigez d'abord les dates du sprint.
+      start_sprint_disabled_reason_finish_date_in_past: La date de fin prévue est passée. Corrigez d'abord les dates du sprint.
       start_sprint_disabled_reason_missing_dates: Les dates de début et de fin sont requises pour démarrer le sprint.
       start_sprint_disabled_reason_receiving_shared_sprints: Les sprints propres à ce projet ne peuvent pas démarrer tant qu'il reçoit des sprints partagés.
       start_sprint_disabled_reason_shared_sprint: Ce sprint provient d'un autre projet qui ne prend pas en charge plusieurs sprints actifs.
@@ -238,20 +238,20 @@ fr:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: Le graphique burndown apparaîtra ici dès que le sprint contiendra des lots de travaux ouverts dont le temps a été estimé.
               heading: Aucun travail à afficher
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: Le graphique burndown apparaîtra ici dès que le sprint contiendra des lots de travaux ouverts dont les story points ont été estimés.
               heading: Aucun travail à afficher
             not_started:
               description: Le graphique burndown s'affichera ici après le démarrage du sprint.
               heading: Aucun travail à afficher
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: Le graphique burndown apparaîtra ici après le début du sprint, dès que celui-ci contiendra des lots de travaux ouverts dont le temps a été estimé.
+              heading: Aucun travail à afficher
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: Le graphique burndown apparaîtra ici après le début du sprint, dès que celui-ci contiendra des lots de travaux ouverts dont les story points ont été estimés.
+              heading: Aucun travail à afficher
             too_long:
               description: La durée du sprint dépasse la limite d'un an de la période couverte par le graphique burndown.
               heading: Aucun graphique à afficher
@@ -267,20 +267,20 @@ fr:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: Le graphique burnup apparaîtra ici dès que le sprint contiendra des lots de travaux dont le temps a été estimé.
               heading: Aucun travail à afficher
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: Le graphique burnup apparaîtra ici dès que le sprint contiendra des lots de travaux dont les story points ont été estimés.
               heading: Aucun travail à afficher
             not_started:
               description: Le graphique burnup s'affichera ici après le démarrage du sprint.
               heading: Aucun travail à afficher
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: Le graphique burnup apparaîtra ici après le début du sprint, dès que celui-ci contiendra des lots de travaux dont le temps a été estimé.
+              heading: Aucun travail à afficher
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: Le graphique burnup apparaîtra ici après le début du sprint, dès que celui-ci contiendra des lots de travaux dont les story points ont été estimés.
+              heading: Aucun travail à afficher
             too_long:
               description: La durée du sprint dépasse la limite d'un an de la période couverte par le graphique burnup.
               heading: Aucun graphique à afficher
@@ -339,6 +339,9 @@ fr:
               one: Diagramme à barres représentant le temps estimé engagé et réalisé lors du dernier sprint.
               other: Diagramme à barres représentant le temps estimé engagé et réalisé au cours des %{count} derniers sprints.
           summary_average: 'Vélocité moyenne : %{average}.'
+          summary_story_points:
+            one: "%{value} story point"
+            other: "%{value} story points"
           title: Graphique de vélocité
           velocity: "%{sprint} :"
           y_axis_title:
@@ -370,7 +373,7 @@ fr:
               show_all: Tout afficher
               show_all_label: 'Tout afficher : %{heading}'
           closed_work_packages: Lots de travaux fermés
-          completed_estimated_time: Temps estimé terminé
+          completed_estimated_time: Temps estimé des lots de travaux terminés
           completed_story_points: Story points terminés
           progress_summary:
             story_points:
@@ -380,12 +383,12 @@ fr:
             work_packages:
               one: "%{percentage} (%{resolved} sur %{count} lot de travaux)"
               other: "%{percentage} (%{resolved} sur %{count} lots de travaux)"
-          title: Lots de travaux dans le sprint
+          title: Lots de travaux du sprint
         work_package_table:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: Les lots de travaux ajoutés après le début du sprint apparaîtront ici.
               not_started:
                 description: Les lots de travaux ajoutés apparaîtront ici après le démarrage du sprint.
             title: Augmentation du périmètre après le démarrage du sprint
@@ -401,7 +404,7 @@ fr:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: Les lots de travaux retirés après le début du sprint apparaîtront ici.
               not_started:
                 description: Les lots de travaux retirés apparaîtront ici après le démarrage du sprint.
             title: Réduction du périmètre après le démarrage du sprint
@@ -544,8 +547,8 @@ fr:
             caption: Les cartes et les graphiques afficheront les story points.
             label: Story points
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: Les fiches et les graphiques afficheront le temps estimé.
+            label: Temps estimé
       backlog_sharing:
         options:
           no_sharing:

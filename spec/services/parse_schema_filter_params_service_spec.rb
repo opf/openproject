@@ -150,5 +150,35 @@ RSpec.describe ParseSchemaFilterParamsService do
         expect(result.errors.messages[:base]).to contain_exactly("An 'id' filter is required.")
       end
     end
+
+    context "with a invalid filter" do
+      context "when empty array" do
+        let(:filter) { [] }
+
+        it("is a failure") { expect(result).not_to be_success }
+
+        it "returns an empty array" do
+          expect(result.result).to be_nil
+        end
+
+        it "returns an error message" do
+          expect(result.errors.messages[:base]).to contain_exactly("An 'id' filter is required.")
+        end
+      end
+
+      context "when empty string" do
+        let(:filter) { "" }
+
+        it("is a failure") { expect(result).not_to be_success }
+
+        it "returns an empty array" do
+          expect(result.result).to be_nil
+        end
+
+        it "returns an error message" do
+          expect(result.errors.messages[:base]).to contain_exactly("An 'id' filter is required.")
+        end
+      end
+    end
   end
 end

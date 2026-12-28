@@ -173,7 +173,7 @@ module Admin::Settings
         respond_with_turbo_streams
       else
         render_error_flash_message_via_turbo_stream(message: join_flash_messages(result.errors))
-        respond_with_turbo_streams(status: :unprocessable_entity)
+        respond_with_turbo_streams(status: :unprocessable_content)
       end
     end
 
@@ -216,7 +216,8 @@ module Admin::Settings
       update_via_turbo_stream(
         component: Settings::ProjectCustomFields::ProjectCustomFieldMapping::TableComponent.new(
           query: project_custom_field_mappings_query,
-          params: params.merge({ custom_field: @custom_field, url_for_action: })
+          custom_field: @custom_field,
+          url_for_action:
         )
       )
     end
@@ -280,7 +281,7 @@ module Admin::Settings
 
     def render_invalid_drop_request
       render_error_flash_message_via_turbo_stream(message: I18n.t(:error_invalid_list_move_anchor))
-      respond_with_turbo_streams(status: :unprocessable_entity)
+      respond_with_turbo_streams(status: :unprocessable_content)
     end
 
     def drop_success_streams(call)

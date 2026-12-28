@@ -118,7 +118,7 @@ RSpec.describe "Work package table keyboard navigation", :js do
     wp_table.focus_row_by_keyboard(sibling)
 
     wp_table.press_keys(:tab)
-    expect(page).to have_link(sibling.id.to_s, focused: true)
+    expect(page).to have_link(sibling.display_id.to_s, focused: true)
     wp_table.press_keys(:tab)
     wp_table.expect_focus_on_control(sibling, "Open details view")
     wp_table.press_keys(:tab)
@@ -139,7 +139,7 @@ RSpec.describe "Work package table keyboard navigation", :js do
     wp_table.press_keys(%i[shift tab])
     wp_table.expect_focus_on_control(sibling, "Open details view")
     wp_table.press_keys(%i[shift tab])
-    expect(page).to have_link(sibling.id.to_s, focused: true)
+    expect(page).to have_link(sibling.display_id.to_s, focused: true)
     wp_table.press_keys(%i[shift tab])
     wp_table.expect_focus_on_row(sibling)
     wp_table.press_keys(%i[shift tab])
@@ -230,7 +230,7 @@ RSpec.describe "Work package table keyboard navigation", :js do
   end
 
   it "opens the More actions menu from the keyboard and returns focus to its button on Escape" do
-    send_keys_without_click(find(:button, accessible_name: "More actions"), :enter)
+    find(:button, accessible_name: "More actions").send_keys(:enter)
 
     within(:menu, "More actions") do
       expect(page).to have_selector(:menuitem, "Configure view", focused: true)
@@ -255,7 +255,7 @@ RSpec.describe "Work package table keyboard navigation", :js do
 
     it_behaves_like "an embedded keyboard table", drag_and_drop_enabled: true do
       let(:rows) { [child, sibling, parent] }
-      let(:first_row_controls) { [child.id.to_s, "Open details view", "Open context menu"] }
+      let(:first_row_controls) { [child.display_id.to_s, "Open details view", "Open context menu"] }
       let(:next_control) { { role: :button, name: "Create new work package" } }
       let(:context_menu_enabled) { true }
       let(:axe_states) { [-> { wp_table.expect_focus_on_row(rows.first) }] }
@@ -386,7 +386,7 @@ RSpec.describe "Work package table keyboard navigation", :js do
 
       wp_table.focus_row_by_keyboard(excluded)
       wp_table.press_keys(:tab)
-      expect(page).to have_link(excluded.id.to_s, focused: true)
+      expect(page).to have_link(excluded.display_id.to_s, focused: true)
       wp_table.press_keys(:tab)
       expect(page).to have_button("Status excluded from hierarchy totals", focused: true)
       wp_table.press_keys(:tab)
@@ -398,15 +398,14 @@ RSpec.describe "Work package table keyboard navigation", :js do
       expect(page).to have_button("Create new work package", focused: true)
     end
 
-    it "jumps to the last totals cell with Ctrl+End from cell focus" do
+    it "jumps to the last populated totals cell with Ctrl+End from cell focus" do
       wp_table.visit_query(query)
       wp_table.expect_work_package_order(excluded, sibling, child, parent)
 
       wp_table.focus_cell_by_keyboard(sibling, :subject)
       wp_table.press_keys(%i[control end])
 
-      expect(wp_table.table_container)
-        .to have_css("tbody:not(.work-package--results-tbody) > tr.wp-table--sums-row > td:last-child", focused: true)
+      wp_table.expect_focus_on_totals_cell(:estimated_time)
     end
 
     it "moves down from the last row into the totals row" do

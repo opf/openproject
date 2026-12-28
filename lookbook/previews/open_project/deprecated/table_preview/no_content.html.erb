@@ -1,11 +1,7 @@
-<div class="generic-table--container" style="height:150px">
-  <div class="generic-table--no-results-container">
-    <i class="icon-info1"></i>
-    <span class="generic-table--no-results-title">
-      Nothing to display
-    </span>
-    <div class="generic-table--no-results-description">
-      <p>Either nothing have been created or everything is filtered out.</p>
-    </div>
-  </div>
-</div>
+<%=
+  render Primer::Beta::Blankslate.new(border: true) do |blankslate|
+    blankslate.with_visual_icon(icon: :info)
+    blankslate.with_heading(tag: :h3).with_content("Nothing to display")
+    blankslate.with_description { "Either nothing has been created or everything is filtered out." }
+  end
+%>

@@ -85,7 +85,7 @@ describe('WidgetTimeEntriesProjectComponent rendering', () => {
         { provide: PathHelperService, useValue: { timeEntryEditDialog: (id:string) => `/time_entries/${id}/edit` } },
         { provide: ConfirmDialogService, useValue: { confirm } },
         { provide: TurboRequestsService, useValue: { request } },
-        { provide: GridAreaService, useValue: { isEditable: false } },
+        { provide: GridAreaService, useValue: { isEditable: () => false } },
         { provide: GridDragAndDropService, useValue: {} },
         { provide: GridRemoveWidgetService, useValue: {} },
       ],
@@ -133,6 +133,7 @@ describe('WidgetTimeEntriesProjectComponent rendering', () => {
     await load([]);
 
     expect(host.querySelector('op-no-results')).toHaveTextContent('js.grid.widgets.time_entries_list.no_results');
+    expect(host.querySelector('op-no-results svg[clock-icon].blankslate-icon path')?.getAttribute('d')).toBeTruthy();
   });
 
   it('waits for schema labels before rendering grouped rows', async () => {

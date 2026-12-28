@@ -37,7 +37,7 @@ RSpec.describe Import::JiraFetchProjectBoardsJob do
     create(:jira_project, jira_import:, origin_id: "10000",
                           payload: { "id" => "10000", "key" => "DEMO", "name" => "Demo" })
   end
-  let(:jira_client) { instance_double(Import::JiraClient) }
+  let(:jira_client) { instance_double(Import::JiraClient, jira_software_available?: true) }
 
   def board(id, type = "scrum")
     { "id" => id, "self" => "https://jira.example.com/rest/agile/1.0/board/#{id}", "name" => "Board #{id}", "type" => type }
@@ -83,6 +83,17 @@ RSpec.describe Import::JiraFetchProjectBoardsJob do
       allow(jira_client).to receive(:board_pages).and_return([].each)
 
       expect { perform }.not_to change(Import::JiraBoard, :count)
+    end
+
+    it "finishes without asking Jira for boards when Jira Software is not available" do
+      allow(jira_client).to receive_messages(jira_software_available?: false, board_pages: [].each)
+      allow(Rails.logger).to receive(:warn)
+
+      perform
+
+      expect(jira_client).not_to have_received(:board_pages)
+      expect(Rails.logger).to have_received(:warn)
+        .with("Jira Agile API unavailable, no sprints are imported: Jira Software is not installed or not licensed")
     end
 
     it "finishes without boards when the Jira Agile API is unavailable" do

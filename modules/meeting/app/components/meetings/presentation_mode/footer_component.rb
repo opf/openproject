@@ -138,7 +138,7 @@ module Meetings
       def section_prefix(item)
         return if item.nil? || item.meeting_section == current_section
 
-        item.meeting_section.title.presence || t("meeting_section.untitled_title")
+        item.meeting_section.display_title
       end
 
       def progress_text

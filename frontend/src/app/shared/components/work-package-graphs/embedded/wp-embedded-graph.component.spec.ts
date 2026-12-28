@@ -147,5 +147,6 @@ describe('WorkPackageEmbeddedGraphComponent', () => {
     fixture.detectChanges();
 
     expect(within(element).getByRole('heading', { name: 'No results', level: 4 })).toBeInTheDocument();
+    expect(element.querySelector('.blankslate svg[graph-icon].blankslate-icon path')?.getAttribute('d')).toBeTruthy();
   });
 });

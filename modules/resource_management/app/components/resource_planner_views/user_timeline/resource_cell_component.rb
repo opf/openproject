@@ -34,11 +34,14 @@ module ResourcePlannerViews
       include AvatarHelper
 
       def initialize(user:, overbooked: false, schedule_missing: false,
+                     scheduled_minutes: nil, capacity_minutes: nil,
                      project: nil, resource_planner: nil, view: nil)
         super
         @user = user
         @overbooked = overbooked
         @schedule_missing = schedule_missing
+        @scheduled_minutes = scheduled_minutes
+        @capacity_minutes = capacity_minutes
         @project = project
         @resource_planner = resource_planner
         @view = view
@@ -51,6 +54,18 @@ module ResourcePlannerViews
       def overbooked? = @overbooked
 
       def schedule_missing? = @schedule_missing
+
+      def working_time? = @capacity_minutes&.positive?
+
+      def no_working_time? = @capacity_minutes&.zero?
+
+      def scheduled_hours = @scheduled_minutes / 60.0
+
+      def capacity_hours = @capacity_minutes / 60.0
+
+      def no_working_time_message
+        t("resource_management.user_timeline.no_working_time")
+      end
 
       def overbooked_label
         t("resource_management.user_timeline.overbooked")

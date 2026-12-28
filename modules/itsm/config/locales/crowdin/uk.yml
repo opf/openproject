@@ -57,6 +57,7 @@ uk:
               fetch_in_progress: Перевірка поштової скриньки вже триває.
               inactive: Роботу поштової скриньки призупинено.
               processing_failed: Не вдалося обробити електронні листи. Вони залишаться в поштовій скриньці, і система спробує обробити їх знову. Докладні відомості можна знайти в журналах фонових процесів OpenProject.
+              reply_not_added: Не вдалося додати відповідь до пакета робіт. Це може статися, наприклад, якщо користувач служби підтримки не має права коментувати цей пакет робіт. Лист залишиться в поштовій скриньці, і система спробує обробити його знову. Докладні відомості можна знайти в журналах фонових процесів OpenProject.
               server_error: 'Поштовий сервер повернув помилку: %{server_message}'
               timeout: Поштовий сервер перестав відповідати.
               tls_failed: Не вдалося встановити захищене з’єднання з поштовим сервером. Перевірте його сертифікат.
@@ -76,7 +77,7 @@ uk:
       itsm/helpdesk_role:
         one: Роль служби підтримки
         few: Ролі служби підтримки
-        many: Ролей служби підтримки
+        many: Ролі служби підтримки
         other: Ролі служби підтримки
       itsm/incoming_mailbox:
         one: Скринька вхідної пошти
@@ -97,10 +98,10 @@ uk:
     admin:
       description: Дає змогу створювати пакети робіт з електронних листів, отриманих через IMAP-сервер, і відповідати на ці листи через SMTP-сервер.
       enable_helpdesk: Увімкнути службу підтримки в цьому екземплярі
-      helpdesk_not_enabled: 'Не вдалося ввімкнути службу підтримки, оскільки не вдалося створити її роль або обліковий запис: %{reason}'
-      helpdesk_set_by_environment: Стан служби підтримки визначається змінною середовища, і тут його не можна змінити.
+      helpdesk_not_enabled: 'Не вдалося ввімкнути службу підтримки, оскільки неможливо створити для неї роль або користувача: %{reason}'
+      helpdesk_set_by_environment: Змінна середовища визначає, чи ввімкнено службу підтримки. Змінити це тут не можна.
       imap_server_configuration_component:
-        description: Налаштуйте IMAP-сервер, щоб створювати пакети робіт із вхідних електронних листів.
+        description: Налаштуйте IMAP-сервер, щоб створювати пакети робіт на основі вхідних електронних листів.
         edit: Редагувати налаштування IMAP-сервера
         title: Налаштування IMAP-сервера
       mail_servers: Поштові сервери
@@ -108,57 +109,65 @@ uk:
       server_configuration_form:
         encryption: Шифрування
         imap:
-          instruction: 'Налаштуйте IMAP-сервер, щоб створювати пакети робіт із вхідних електронних листів. OpenProject не має власного механізму захисту від підроблення адреси відправника. Переконайтеся, що налаштований поштовий сервер виконує перевірки SPF, DKIM і DMARC та поміщає в карантин листи, які не проходять ці перевірки.
+          instruction: 'Налаштуйте IMAP-сервер, щоб створювати пакети робіт на основі вхідних електронних листів. OpenProject не має власного механізму захисту від підроблення адреси відправника. Переконайтеся, що налаштований поштовий сервер виконує перевірки SPF, DKIM і DMARC та поміщає в карантин листи, які не проходять ці перевірки.
 
             '
           title: Налаштування IMAP-сервера
         name: Ім’я сервера
         port: Порт сервера
         smtp:
-          instruction: Налаштуйте SMTP-сервер, щоб відповідати на електронні листи безпосередньо з розділу активності пакетів робіт.
+          instruction: Налаштуйте SMTP-сервер, щоб відповідати на електронні листи безпосередньо з журналів дій у пакетах робіт.
           title: Налаштування SMTP-сервера
       smtp_server_configuration_component:
-        description: Налаштуйте SMTP-сервер, щоб відповідати на електронні листи безпосередньо з розділу активності пакетів робіт.
+        description: Налаштуйте SMTP-сервер, щоб відповідати на електронні листи безпосередньо з журналів дій у пакетах робіт.
         edit: Редагувати налаштування SMTP-сервера
         title: Налаштування SMTP-сервера
     helpdesk_mailer:
       confirmation:
         greeting: Вітаємо, %{name}!
         received: Ми отримали ваш запит «%{subject}» і зареєстрували його за номером %{id}.
-        reply: Щоб додати інформацію до свого запиту, дайте відповідь на цей електронний лист.
+        reply: Щоб додати інформацію до свого запиту, надішліть відповідь на цей лист.
+    inbound_emails:
+      not_attached: 'Не долучено: %{files}'
+      not_attached_reasons:
+        failed: не вдалося зберегти
+        file_too_large: має розмір понад %{size}
+        not_allowed: вкладення заборонені для цього пакета робіт
+        not_allowlisted: тип файлу заборонено
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+          email_caption: 'Адреса цієї поштової скриньки використовуватиметься як значення заголовка `reply_to` у вихідних листах.
 
             '
-          incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+          incoming_email: Вхідна пошта
+          incoming_email_description: 'Налаштуйте поштову скриньку IMAP для вхідної пошти. Зверніть увагу, що OpenProject залишає листи, які не вдалось обробити, у папці «Вхідні», і обробляти такі листи мають адміністратори проєкту.
 
             '
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+          outgoing_email: Вихідна пошта
+          outgoing_email_description: Укажіть дані SMTP-сервера для вихідної пошти.
+          sender_email_caption: 'Адресу електронної пошти цієї скриньки буде показано як адресу відправника вихідних листів.
 
             '
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        helpdesk_disabled: 'Функцію служби підтримки вимкнено для всього екземпляра. Зверніться до системного адміністратора.
 
           '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+        mail_server_configuration_missing: 'Налаштування поштових серверів IMAP і SMTP неповні або відсутні. Зверніться до системного адміністратора.
 
           '
-        mailbox_configuration: Mailbox configuration
+        mailbox_configuration: Налаштування поштової скриньки
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
+        description: Налаштуйте поштову скриньку IMAP для вхідних електронних листів.
+        edit: Змінити налаштування вхідної пошти
+        title: Вхідна пошта
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Налаштуйте поштову скриньку SMTP для вихідних електронних листів.
+        edit: Змінити налаштування вихідної пошти
+        title: Вихідна пошта
   label_email_without_subject: "(без теми)"
+  label_email_without_text: "(без тексту)"
   label_helpdesk: Служба підтримки
   label_helpdesk_role: Служба підтримки
   label_helpdesk_user: Служба підтримки

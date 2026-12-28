@@ -39,7 +39,7 @@ module Meetings
 
     OccurrenceSchedule = Struct.new(:uid, :summary, :timezone, :sequence)
 
-    attr_reader :builder_internal_timezone, :calendar, :all_times, :calendar_generated_for_user
+    attr_reader :builder_internal_timezone, :calendar, :calendar_generated_for_user
 
     delegate :publish, to: :calendar
 
@@ -47,7 +47,6 @@ module Meetings
       @calendar_generated_for_user = user
       @builder_internal_timezone = timezone
       @calendar = build_icalendar
-      @all_times = Hash.new { |hash, key| hash[key] = Array.new }
       @excluded_dates_cache = {}
       @instantiated_occurrences_cache = {}
       @series_cache_loaded = false
@@ -111,15 +110,6 @@ module Meetings
 
         add_attendees(event: e, meeting: recurring_meeting.template)
 
-        # Add all occurrence dates to the dates set, so that we bake in all timezone rules correctly
-        if recurring_meeting.end_after_never?
-          all_times[recurring_meeting.time_zone].push(5.years.from_now.in_time_zone(recurring_meeting.time_zone))
-        else
-          all_times[recurring_meeting.time_zone].push(
-            recurring_meeting.schedule.all_occurrences.max.in_time_zone(recurring_meeting.time_zone)
-          )
-        end
-
         # Add exceptions for all cancelled recurrences
         set_excluded_recurrence_dates(event: e, recurring_meeting: recurring_meeting)
       end
@@ -162,9 +152,6 @@ module Meetings
         # include the exdate rules in that old series to make sure that
         # exception times stay where they were before
         e.exdate = historic.exdates.map { ical_datetime(it, timezone:) }
-
-        # The last occurrence will act as the until/end date of the old series
-        all_times[timezone].push(historic.ends_at.in_time_zone(timezone))
 
         add_attendees(event: e, meeting: recurring_meeting.template, rsvp: false)
       end
@@ -242,8 +229,7 @@ module Meetings
     end
 
     def to_ical
-      calendar.timezones.clear
-      build_timezones
+      calendar.rebuild_timezones
       calendar.to_ical
     end
 
@@ -336,52 +322,7 @@ module Meetings
     end
 
     def ical_datetime(time, timezone: builder_internal_timezone)
-      tzid = timezone.tzinfo.canonical_identifier
-
-      time_in_time_zone = time.in_time_zone(timezone)
-      all_times[timezone] << time_in_time_zone
-
-      Icalendar::Values::DateTime.new time_in_time_zone, "tzid" => tzid
-    end
-
-    def format_ical_offset(offset_seconds)
-      hours = offset_seconds / 3600
-      minutes = (offset_seconds.abs / 60) % 60
-      sprintf("%<hours>+03d%<minutes>02d", hours:, minutes:)
-    end
-
-    def build_timezones # rubocop:disable Metrics/AbcSize
-      all_times.each do |timezone, times|
-        calendar.timezone do |tz|
-          tz.tzid = timezone.tzinfo.canonical_identifier
-
-          relevant_transitions(timezone.tzinfo, times).each do |tr|
-            if tr.offset.dst?
-              tz.daylight { |d| transition_to_component(d, tr) }
-            else
-              tz.standard { |s| transition_to_component(s, tr) }
-            end
-          end
-        end
-      end
-    end
-
-    # `transitions_up_to(to, from)` only returns transitions at or after `from`, so a
-    # fixed lookback (e.g. `times.min - 6.months`) can skip past the transition that
-    # established the offset currently in effect. When that happens the VTIMEZONE has
-    # no observance preceding the event and clients fall back to the wrong offset
-    def relevant_transitions(tzinfo, times)
-      transitions = tzinfo.transitions_up_to(times.max + 6.months, times.min)
-      active = tzinfo.transitions_up_to(times.min).last
-      transitions.unshift(active) if active
-      transitions
-    end
-
-    def transition_to_component(component, transition)
-      component.dtstart = transition.at.utc.strftime("%Y%m%dT%H%M%SZ")
-      component.tzoffsetfrom = format_ical_offset(transition.previous_offset.utc_total_offset)
-      component.tzoffsetto = format_ical_offset(transition.offset.utc_total_offset)
-      component.tzname = transition.offset.abbreviation.to_s
+      Icalendar::Values::DateTime.new time.in_time_zone(timezone), "tzid" => timezone.tzinfo.canonical_identifier
     end
 
     def ical_organizer

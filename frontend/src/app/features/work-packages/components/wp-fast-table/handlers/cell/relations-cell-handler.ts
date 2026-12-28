@@ -29,24 +29,21 @@ import { Injector } from '@angular/core';
 import { WorkPackageViewRelationColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-relation-columns.service';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { debugLog } from 'core-app/shared/helpers/debug_output';
+import { EventType } from 'core-app/features/work-packages/routing/wp-view-base/event-handling/event-handler-registry';
+import { announceRowExpansion } from '../../helpers/row-expansion';
 import { relationCellIndicatorClassName, relationCellTdClassName } from '../../builders/relation-cell-builder';
 import { tableRowClassName } from '../../builders/rows/single-row-builder';
 import { WorkPackageTable } from '../../wp-fast-table';
 import { ClickOrEnterHandler } from '../click-or-enter-handler';
 import { TableEventComponent, TableEventHandler } from '../table-handler-registry';
-import { EventType } from 'core-app/features/work-packages/routing/wp-view-base/event-handling/event-handler-registry';
 
 export class RelationsCellHandler extends ClickOrEnterHandler implements TableEventHandler {
   // Injections
   @LazyInject() wpTableRelationColumns:WorkPackageViewRelationColumnsService;
 
-  public get EVENT():EventType[] {
-    return ['click'];
-  }
+  public readonly EVENT:EventType[] = ['click'];
 
-  public get SELECTOR() {
-    return `.${relationCellIndicatorClassName}`;
-  }
+  public readonly SELECTOR = `.${relationCellIndicatorClassName}`;
 
   public eventScope(view:TableEventComponent) {
     return view.workPackageTable.tableAndTimelineContainer;
@@ -74,5 +71,7 @@ export class RelationsCellHandler extends ClickOrEnterHandler implements TableEv
     } else {
       this.wpTableRelationColumns.setExpandFor(workPackageId, columnId);
     }
+
+    announceRowExpansion(table, rowElement);
   }
 }

@@ -12,8 +12,8 @@ sv:
       models:
         grids/grid:
           end_before_start: slutvärdet måste vara större än startvärdet.
-          invalid_query: reference a query that does not belong to you and the project.
-          query_unchangeable: cannot have their query replaced once it is set.
+          invalid_query: referera till en fråga som varken tillhör dig eller projektet.
+          query_unchangeable: frågan kan inte bytas ut när den väl har angetts.
           outside: är utanför nätet.
           overlaps: överlappar.
     models:
@@ -24,23 +24,23 @@ sv:
         one: Widget
         other: Widgetar
   grids:
-    label_widget_in_grid: Widget som finns i Grid %{grid_name}
+    label_widget_in_grid: Widget som finns i rutnätet %{grid_name}
     widgets:
-      empty: Denna widget är för närvarande tom.
+      empty: Widgeten är tom just nu.
       members:
         no_results: Inga synliga medlemmar.
         show_members_count: Visa alla %{count} medlemmar
         title: Medlemmar
         view_all_members: Visa alla medlemmar
         x_more:
-          one: and %{count} more member.
-          other: and %{count} more members.
+          one: och %{count} medlem till.
+          other: och %{count} medlemmar till.
       news:
         no_results: Inget nytt att rapportera.
-      not_available: Denna widget är inte tillgänglig.
+      not_available: Widgeten är inte tillgänglig.
       project_timeline:
         footer_actions_label: Visa mer information
-        gantt_link: Gantt för milstolpar
+        gantt_link: Gantt-schema för milstolpar
         no_results_title: Inget innehåll har konfigurerats för projektets tidslinje
         sprints_link: Översikt över sprintar
         title: Projektets tidslinje
@@ -48,6 +48,6 @@ sv:
         title_program: Programmets tidslinje
       subitems:
         button_text: Underobjekt
-        no_results: Det finns inga synliga barn.
-        title: Underpunkter
+        no_results: Det finns inga synliga underobjekt.
+        title: Underobjekt
         view_all_subitems: Visa alla underobjekt

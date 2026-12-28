@@ -35,6 +35,10 @@ module Pages::Meetings
 
     attr_accessor :meeting
 
+    SECTION_MOVE_ACTIONS = %i[label_sort_highest label_sort_higher label_sort_lower label_sort_lowest]
+      .map { |key| I18n.t(key) }
+      .freeze
+
     def initialize(meeting)
       self.meeting = meeting
 
@@ -356,8 +360,13 @@ module Pages::Meetings
         page.find(".Overlay")
       end
 
-      page.within(".Overlay") do
-        click_on action
+      if SECTION_MOVE_ACTIONS.include?(action)
+        click_menu_item(I18n.t(:button_move))
+        click_menu_item(action)
+      else
+        page.within(".Overlay") do
+          click_on action
+        end
       end
     end
 

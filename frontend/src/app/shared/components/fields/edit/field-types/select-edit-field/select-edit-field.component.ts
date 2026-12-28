@@ -26,7 +26,7 @@
 //++
 
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { from, Observable } from 'rxjs';
+import { from, Observable, lastValueFrom } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
@@ -41,7 +41,8 @@ import { HalResourceNotificationService } from 'core-app/features/hal/services/h
 import { HalResourceSortingService } from 'core-app/features/hal/services/hal-resource-sorting.service';
 import { EditFieldComponent } from '../../edit-field.component';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
-import { EventHandler } from 'ng-dynamic-component';
+import { DynamicOutputs } from 'core-app/shared/components/dynamic-component/dynamic-outputs.directive';
+import { closeOnOverflowContainerScroll } from 'core-app/shared/components/fields/edit/field-types/close-on-overflow-container-scroll';
 
 export interface ValueOption {
   name:string;
@@ -66,7 +67,7 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
 
   public appendTo:string|null|undefined = null;
 
-  public referenceOutputs:Record<string, EventHandler> = {
+  public referenceOutputs:DynamicOutputs = {
     onCreate: (newElement:HalResource) => this.onCreate(newElement),
     onChange: (value:HalResource) => this.onChange(value),
     onAddNew: (value:HalResource) => this.onNewValueAdded(value),
@@ -97,8 +98,6 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
   protected valuesLoaded = false;
 
   protected _autocompleterComponent:CreateAutocompleterComponent;
-
-  private hiddenOverflowContainer = '.__hidden_overflow_container';
 
   /** Remember the values loading promise which changes as soon as the changeset is updated
    * (e.g., project or type is changed).
@@ -136,7 +135,7 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
 
   protected initialValueLoading() {
     this.valuesLoaded = false;
-    return this.loadValues().toPromise();
+    return lastValueFrom(this.loadValues(), { defaultValue: undefined });
   }
 
   public autocompleterComponent() {
@@ -219,10 +218,8 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
     this.handler.handleUserSubmit();
   }
 
-  public onOpen() {
-    document.querySelector(this.hiddenOverflowContainer)!.addEventListener('scroll', () => {
-      this._autocompleterComponent.closeSelect();
-    }, { once: true });
+  public onOpen():void {
+    closeOnOverflowContainerScroll(() => this._autocompleterComponent.closeSelect());
   }
 
   public onClose() {

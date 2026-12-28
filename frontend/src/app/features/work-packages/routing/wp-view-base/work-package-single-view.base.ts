@@ -136,15 +136,18 @@ export abstract class WorkPackageSingleViewBase extends UntilDestroyedMixin {
       .id(this.workPackageId)
       .requireAndStream()
       .pipe(this.untilDestroyed())
-      .subscribe((wp:WorkPackageResource) => {
-        if (wp.id && this.workPackageId !== wp.id) {
-          this.workPackageId = wp.id;
-          this.subscribeToNumericCacheSlot(wp.id);
-        }
+      .subscribe({
+        next: (wp:WorkPackageResource) => {
+          if (wp.id && this.workPackageId !== wp.id) {
+            this.workPackageId = wp.id;
+            this.subscribeToNumericCacheSlot(wp.id);
+          }
 
-        this.applyWorkPackage(wp);
-      }, (error) => {
-        this.handleLoadingError(error);
+          this.applyWorkPackage(wp);
+        },
+        error: (error) => {
+          this.handleLoadingError(error);
+        },
       });
   }
 
@@ -167,9 +170,17 @@ export abstract class WorkPackageSingleViewBase extends UntilDestroyedMixin {
       this.workPackage = wp;
     }
 
-    this.titleService.setFirstPart(this.workPackage.subjectWithType(-1));
+    this.applyTitle();
 
     this.cdRef.detectChanges();
+  }
+
+  // setFirstPart is not idempotent, and the same work package can be emitted twice.
+  protected applyTitle():void {
+    const title = this.workPackage.subjectWithType(-1);
+    if (!this.titleService.hasFirstPart(title)) {
+      this.titleService.setFirstPart(title);
+    }
   }
 
   /**
@@ -191,12 +202,12 @@ export abstract class WorkPackageSingleViewBase extends UntilDestroyedMixin {
     // the work package resource from split view.
     this.projectsResourceService
       .requireEntity((this.workPackage.$links.project as CallableHalLink).href!)
-      .subscribe(
-        () => {},
-        (error:HttpErrorResponse) => {
+      .subscribe({
+        next: () => {},
+        error: (error:HttpErrorResponse) => {
           this.toastService.addError(error);
         },
-      );
+      });
 
     this.displayNotificationsButton$ = this.storeService.hasNotifications$;
     this.storeService.setFilters(this.workPackage.id!);

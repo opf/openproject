@@ -44,9 +44,12 @@ import { TurboRequestsService } from 'core-app/core/turbo/turbo-requests.service
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { MeetingResource } from 'core-app/features/hal/resources/meeting-resource';
 import { DialogCloseDetail } from 'core-turbo/dialog-stream-action';
+import { ClockIconComponent } from '@openproject/octicons-angular';
 
 @Directive()
 export abstract class WidgetTimeEntriesListComponent extends AbstractWidgetComponent implements OnInit, AfterViewInit, OnDestroy {
+  protected readonly noResultsIcon = ClockIconComponent;
+
   readonly injector = inject(Injector);
   readonly timezone = inject(TimezoneService);
   readonly i18n = inject(I18nService);

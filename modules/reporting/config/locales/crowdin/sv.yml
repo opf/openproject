@@ -45,7 +45,7 @@ sv:
       end_time: Sluttid
       start_time: Starttid
       title: Exportera dina kostnadsrapporter till XLS
-    invalid_filters: 'The export could not be generated: %{errors}'
+    invalid_filters: 'Exporten kunde inte skapas: %{errors}'
     timesheet:
       button: Exportera PDF-tidtabell
       overview_per_user_day: 'Översikt: Timmar per användare och dag'
@@ -54,11 +54,11 @@ sv:
       time: Tid
       timesheet: Tidrapport
       title: Exportera PDF-tidrapport
-  filter_error_invalid_date: "%{filter}: %{value} is not a valid date."
-  filter_error_invalid_integer: "%{filter}: %{value} is not a valid integer."
+  filter_error_invalid_date: "%{filter}: %{value} är inte ett giltigt datum."
+  filter_error_invalid_integer: "%{filter}: %{value} är inte ett giltigt heltal."
   filter_error_missing_values:
-    one: "%{filter} requires a value."
-    other: "%{filter} requires %{count} values."
+    one: "%{filter} kräver ett värde."
+    other: "%{filter} kräver %{count} värden."
   information_restricted_depending_on_permission: Beroende på dina behörigheter kan denna sida innehålla begränsad information.
   label_click_to_edit: Klicka för att ändra.
   label_closed: stängd

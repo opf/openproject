@@ -46,7 +46,7 @@ RSpec.describe Query::SortCriteria do
     instance.available_criteria = available_criteria
   end
 
-  describe "ordered handling" do
+  describe "ordered handling", :classic_identifiers do
     context "with an empty sort_criteria" do
       let(:sort_criteria) { [] }
 
@@ -141,7 +141,7 @@ RSpec.describe Query::SortCriteria do
 
       it "adds the order handling (and the default order by id)" do
         expect(subject)
-          .to eq [["name DESC"],
+          .to eq [["#{available_criteria['category']} DESC"],
                   ["work_packages.start_date"],
                   ["work_packages.id DESC"]]
       end

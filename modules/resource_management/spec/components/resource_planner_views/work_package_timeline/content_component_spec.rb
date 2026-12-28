@@ -50,6 +50,7 @@ RSpec.describe ResourcePlannerViews::WorkPackageTimeline::ContentComponent, type
     expect(el["#{prefix}-initial-view-value"]).to eq("resourceTimelineDays")
     expect(el["#{prefix}-selection-param-value"]).to eq("work_package_id")
     expect(el["#{prefix}-reload-event-name-value"]).to eq("op-dispatched:resource-allocations:changed")
+    expect(el["#{prefix}-refetch-resources-on-navigate-value"]).to be_nil
   end
 
   context "with no work packages" do

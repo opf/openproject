@@ -57,25 +57,33 @@ ca:
           one: "%{count} paquet de treball seleccionat."
           other: "%{count} paquets de treball seleccionats."
     burndown_chart:
-      chart_day: 'Dia %{day}: %{values}'
       chart_label: Gràfica de burndown
-      chart_summary: 'Dades del gràfic burndown: %{days}.'
-      chart_value: "%{label}: %{value}"
     burnup_chart:
-      chart_day: 'Dia %{day}: %{values}'
       chart_label: Gràfica de burnup
-      chart_summary: 'Dades del gràfic burnup: %{days}.'
-      chart_value: "%{label}: %{value}"
     created_resolved_chart:
       chart_label: Gràfic de creats i resolts
-      chart_summary: 'Dades del gràfic de creats i resolts: %{from} – %{to}. %{values}.'
-      chart_value: "%{label}: %{value}"
       work_packages: Paquets de treball
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Dades de %{label}: %{from} – %{to}. %{values}.'
+      description_value: "%{label}: %{value}"
       non_working_day: Dia no laborable
+      unit:
+        story_points: punts d'història
+      value_with_unit:
+        story_points:
+          one: "%{value} punt d'història"
+          other: "%{value} punts d'història"
       y_axis_title:
         story_points: Punts d'història
         time: Temps estimat
+    sprint_work_package_graph:
+      chart_label: Gràfic de paquets de treball per estat
+      count_column: Paquets de treball
+      status_column: Estat
+    velocity_chart:
+      chart_label: Gràfica de velocitat
+      sprint_column: Sprint
     work_packages:
       properties:
         storyPoints: Punts d'història

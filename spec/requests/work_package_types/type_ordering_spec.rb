@@ -58,7 +58,7 @@ RSpec.describe "Type ordering", :skip_csrf,
 
   def expect_refused(*names)
     aggregate_failures do
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect_order(*names)
     end
   end
@@ -185,6 +185,12 @@ RSpec.describe "Type ordering", :skip_csrf,
 
       expect_refused("A", "B", "C", "D", "E")
     end
+  end
+
+  it "points the lazy menus at the last page when the requested page is past it" do
+    get types_path(page: 9, per_page: 2)
+
+    expect(response.body).to have_element(src: menu_type_path(type_named("E"), page: 3, per_page: 2))
   end
 
   it "keeps page context in the lazy menu forms", :aggregate_failures do

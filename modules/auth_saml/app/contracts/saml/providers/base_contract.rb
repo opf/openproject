@@ -83,6 +83,7 @@ module Saml
                 if: -> { model.allowed_clock_drift_changed? }
 
       attribute :limit_self_registration
+      attribute :allow_remapping_of_existing_users
 
       %i[mapping_mail mapping_login mapping_firstname mapping_lastname].each do |attr|
         attribute attr

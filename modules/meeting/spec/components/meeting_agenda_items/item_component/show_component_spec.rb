@@ -145,6 +145,35 @@ RSpec.describe MeetingAgendaItems::ItemComponent::ShowComponent, type: :componen
     end
   end
 
+  describe "move menu divider" do
+    let(:meeting_section) { create(:meeting_section, meeting:) }
+    let!(:meeting_agenda_item) { create(:meeting_agenda_item, meeting:, meeting_section:, title: "First") }
+    let!(:other_item) { create(:meeting_agenda_item, meeting:, meeting_section:, title: "Second") }
+
+    subject(:rendered_component) do
+      render_inline(described_class.new(meeting_agenda_item:))
+    end
+
+    context "when other move actions follow the move items" do
+      let(:meeting) { create(:meeting, project:) }
+
+      it "separates them with the move divider" do
+        expect(rendered_component).to have_css "li[data-sortable-lists--item-target='moveDivider']"
+        expect(rendered_component).to have_button "Move to backlog"
+      end
+    end
+
+    context "when nothing follows the move items" do
+      let(:meeting) { create(:recurring_meeting, project:, author: user).template }
+      let(:meeting_section) { meeting.sections.sole }
+
+      it "renders no trailing divider" do
+        expect(rendered_component).to have_button "Move to top"
+        expect(rendered_component).to have_no_css "[data-sortable-lists--item-target='moveDivider']"
+      end
+    end
+  end
+
   describe "notes split into slides" do
     let(:meeting) { create(:meeting, project:) }
     let(:meeting_agenda_item) do
@@ -182,6 +211,64 @@ RSpec.describe MeetingAgendaItems::ItemComponent::ShowComponent, type: :componen
         expect(rendered_component).to have_text("First slide")
         expect(rendered_component).to have_text("Second slide")
         expect(rendered_component).to have_css("hr")
+      end
+    end
+  end
+
+  describe "moves to the backlog and to the current meeting" do
+    let(:meeting) { create(:meeting, project:) }
+    let(:meeting_section) { create(:meeting_section, meeting:) }
+    let!(:meeting_agenda_item) { create(:meeting_agenda_item, meeting:, meeting_section:, title: "Test item") }
+    let(:backlog_item) { create(:meeting_agenda_item, meeting:, meeting_section: meeting.backlog) }
+
+    def menu_item(label)
+      rendered_component.find(:xpath, "//li[.//span[normalize-space(.)='#{label}']]", visible: :all)
+    end
+
+    context "for an agenda item" do
+      subject(:rendered_component) do
+        render_inline(described_class.new(meeting_agenda_item:))
+        page
+      end
+
+      it "confirms unsaved changes before moving to the backlog" do
+        path = move_to_backlog_project_meeting_agenda_item_path(project, meeting, meeting_agenda_item)
+
+        expect(menu_item(I18n.t(:label_agenda_item_move_to_backlog)))
+          .to have_css("button[data-action='click->meetings--submit#intercept'][data-method='PUT']" \
+                       "[data-href='#{path}']",
+                       visible: :all)
+      end
+    end
+
+    context "for an agenda item in presentation mode" do
+      subject(:rendered_component) do
+        render_inline(described_class.new(meeting_agenda_item:, presentation_mode: true,
+                                          started_at: Time.zone.parse("2026-11-30T10:00:00Z")))
+        page
+      end
+
+      it "confirms unsaved changes before moving and carries the presentation along", :aggregate_failures do
+        item = menu_item(I18n.t(:label_agenda_item_move_to_backlog))
+
+        expect(item).to have_no_css("form", visible: :all)
+        expect(item).to have_css("button[data-action='click->meetings--submit#intercept'][data-method='PUT']" \
+                                 "[data-href*='presentation_mode=true'][data-href*='started_at=']",
+                                 visible: :all)
+      end
+    end
+
+    context "for a backlog item" do
+      subject(:rendered_component) do
+        render_inline(described_class.new(meeting_agenda_item: backlog_item, current_occurrence: meeting))
+        page
+      end
+
+      it "moves into the meeting the page shows" do
+        path = move_to_current_meeting_project_meeting_agenda_item_path(project, meeting, backlog_item)
+
+        expect(menu_item(I18n.t(:label_agenda_item_move_to_current_meeting)))
+          .to have_css("button[data-action='click->meetings--submit#intercept'][data-href='#{path}']", visible: :all)
       end
     end
   end

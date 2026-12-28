@@ -26,30 +26,45 @@
 //++
 
 import { Component, signal } from '@angular/core';
-import { SVGSize } from '@openproject/octicons-angular';
+import { StarIconComponent, SVGSize, TriangleDownIconComponent } from '@openproject/octicons-angular';
 import { TestBed } from '@angular/core/testing';
 import { fireEvent, screen } from '@testing-library/dom';
-import { PrimerButtonComponent, PrimerButtonScheme } from './button.component';
-import { DynamicIconName } from './dynamic-icon-map';
+import {
+  PrimerButtonComponent,
+  PrimerButtonLeadingVisualDirective,
+  PrimerButtonScheme,
+  PrimerButtonTrailingActionDirective,
+} from './button.component';
 
 @Component({
-  imports: [PrimerButtonComponent],
+  imports: [
+    PrimerButtonComponent,
+    PrimerButtonLeadingVisualDirective,
+    PrimerButtonTrailingActionDirective,
+    StarIconComponent,
+    TriangleDownIconComponent,
+  ],
   template: `
     <button
       primerButton
       class="consumer-class"
       [scheme]="scheme()"
-      [leadingIcon]="leadingIcon()"
-      [trailingAction]="trailingAction()"
-      [iconSize]="iconSize()"
       (click)="clicks.set(clicks() + 1)"
-    >Star it</button>
+    >
+      @if (leadingIcon()) {
+        <svg star-icon leadingVisual [size]="iconSize()"></svg>
+      }
+      Star it
+      @if (trailingAction()) {
+        <svg triangle-down-icon trailingAction [size]="iconSize()"></svg>
+      }
+    </button>
   `,
 })
 class HostComponent {
   readonly scheme = signal<PrimerButtonScheme>('default');
-  readonly leadingIcon = signal<DynamicIconName|undefined>(undefined);
-  readonly trailingAction = signal<DynamicIconName|undefined>(undefined);
+  readonly leadingIcon = signal(false);
+  readonly trailingAction = signal(false);
   readonly iconSize = signal<SVGSize>('small');
   readonly clicks = signal(0);
 }
@@ -87,11 +102,12 @@ describe('PrimerButtonComponent', () => {
   });
 
   it('renders the leading icon as a decorative visual', async () => {
-    await mount((host) => host.leadingIcon.set('star'));
+    await mount((host) => host.leadingIcon.set(true));
 
-    const visual = screen.getByRole('button').querySelector('.Button-leadingVisual svg');
+    const visual = screen.getByRole('button').querySelector('.Button-leadingVisual svg[star-icon]');
 
     expect(visual).not.toBeNull();
+    expect(visual?.querySelector('path')?.getAttribute('d')).toBeTruthy();
     expect(visual).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('button')).toHaveAccessibleName('Star it');
   });
@@ -103,19 +119,41 @@ describe('PrimerButtonComponent', () => {
   });
 
   it('renders the trailing action as a decorative visual after the content', async () => {
-    await mount((host) => host.trailingAction.set('triangle-down'));
+    await mount((host) => host.trailingAction.set(true));
 
-    const visual = screen.getByRole('button').querySelector(':scope > .Button-content + .Button-trailingAction svg');
+    const visual = screen.getByRole('button').querySelector(':scope > .Button-content + .Button-trailingAction svg[triangle-down-icon]');
 
     expect(visual).not.toBeNull();
+    expect(visual?.querySelector('path')?.getAttribute('d')).toBeTruthy();
     expect(visual).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('button')).toHaveAccessibleName('Star it');
   });
 
+  it('adds and removes its visuals when the projected icons toggle', async () => {
+    const fixture = await mount();
+    const button = screen.getByRole('button');
+    const toggle = async (shown:boolean) => {
+      fixture.componentInstance.leadingIcon.set(shown);
+      fixture.componentInstance.trailingAction.set(shown);
+      await fixture.whenStable();
+    };
+
+    for (const shown of [true, false, true]) {
+      await toggle(shown);
+
+      const leading = button.querySelector(':scope > .Button-content > .Button-leadingVisual svg[star-icon] path');
+      const trailing = button.querySelector(':scope > .Button-content + .Button-trailingAction svg[triangle-down-icon] path');
+
+      expect(Boolean(leading?.getAttribute('d'))).toBe(shown);
+      expect(Boolean(trailing?.getAttribute('d'))).toBe(shown);
+      expect(button.querySelectorAll('.Button-visual')).toHaveLength(shown ? 2 : 0);
+    }
+  });
+
   it('renders its icons at the given size', async () => {
     await mount((host) => {
-      host.leadingIcon.set('star');
-      host.trailingAction.set('triangle-down');
+      host.leadingIcon.set(true);
+      host.trailingAction.set(true);
       host.iconSize.set('xsmall');
     });
 

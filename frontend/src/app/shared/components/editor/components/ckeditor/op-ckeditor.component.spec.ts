@@ -86,4 +86,25 @@ describe('OpCkeditorComponent', () => {
     expect(component.getRawData()).toBe(' ');
     expect(getData).toHaveBeenCalledWith({ trim: 'none' });
   });
+
+  it('can leave the source mode before the source editor refreshes', async () => {
+    vi.useFakeTimers();
+    const codeMirror = { on: vi.fn(), refresh: vi.fn(), getValue: vi.fn().mockReturnValue('text') };
+    const loader = TestBed.inject(CodeMirrorLoaderService);
+    loader.ensureModeLoaded = vi.fn().mockResolvedValue(true);
+    loader.loadCore = vi.fn().mockResolvedValue(() => codeMirror);
+    component.ckEditorInstance = {
+      getData: vi.fn().mockReturnValue('text'),
+      setData: vi.fn(),
+      destroy: vi.fn().mockResolvedValue(undefined),
+    } as unknown as ICKEditorInstance;
+    const sourceMode = component as unknown as { enableManualMode():void, disableManualMode():void };
+
+    sourceMode.enableManualMode();
+    await vi.waitFor(() => expect(component.manualMode).toBe(true));
+    sourceMode.disableManualMode();
+
+    expect(() => vi.advanceTimersByTime(100)).not.toThrow();
+    vi.useRealTimers();
+  });
 });

@@ -63,16 +63,13 @@ module Llm
         @connection = connection
       end
 
-      def call(model_id)
-        classify(session.embed(PROBE_INPUT, model: model_id))
-      rescue Llm::Errors::ApiError => e
-        return unsupported(e.status) if e.status.in?(REFUSED_STATUSES)
+      def call(model_id, skip_custom_dimensions: false)
+        embeddings = attempt { classify(session.embed(PROBE_INPUT, model: model_id)) }
+        return { embeddings: } if skip_custom_dimensions || embeddings.state != :supported
 
-        unknown("http_#{e.status}")
-      rescue Llm::Errors::AuthenticationError
-        unknown("unauthorized")
-      rescue Llm::Errors::Error => e
-        unknown(e.class.name.demodulize.underscore)
+        requested_dimensions = embeddings.detail["dimensions"] - 1
+        custom_dimensions = attempt { classify(session.embed(PROBE_INPUT, model: model_id, dimensions: requested_dimensions)) }
+        { embeddings:, custom_dimensions: as_requested(custom_dimensions, requested_dimensions) }
       end
 
       private
@@ -83,6 +80,18 @@ module Llm
       # it would only slow the probe down.
       def session
         @session ||= Llm::Session.for(connection, timeout: Llm::Session::PROBE_TIMEOUT, max_retries: 0)
+      end
+
+      def attempt
+        yield
+      rescue Llm::Errors::ApiError => e
+        return unsupported(e.status) if e.status.in?(REFUSED_STATUSES)
+
+        unknown("http_#{e.status}")
+      rescue Llm::Errors::AuthenticationError
+        unknown("unauthorized")
+      rescue Llm::Errors::Error => e
+        unknown(e.class.name.demodulize.underscore)
       end
 
       def classify(embedding)
@@ -96,6 +105,13 @@ module Llm
           # request but answered with something else entirely.
           unknown("unexpected_body")
         end
+      end
+
+      def as_requested(result, requested_dimensions)
+        return result unless result.state == :supported
+        return result if result.detail["dimensions"] == requested_dimensions
+
+        Result.new(state: :unsupported, detail: { "reason" => "ignored", "dimensions" => result.detail["dimensions"] })
       end
 
       def unsupported(status)

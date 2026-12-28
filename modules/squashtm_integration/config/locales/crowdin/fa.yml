@@ -3,174 +3,174 @@ fa:
   activerecord:
     attributes:
       squashtm_integration/project_link:
-        project: Project
-        squashtm_project: SquashTM project
+        project: پروژه
+        squashtm_project: پروژه SquashTM
       squashtm_integration/server:
-        api_token: API token
-        base_url: SquashTM URL
+        api_token: توکن API
+        base_url: نشانی وب SquashTM
       squashtm_integration/work_package_link:
-        squashtm_requirement: SquashTM requirement
-        work_package: Work package
+        squashtm_requirement: نیازمندی SquashTM
+        work_package: بسته کاری
     errors:
       models:
         squashtm_integration/project_link:
           attributes:
             base:
-              project_already_linked: The project is already linked to a SquashTM project.
-              squashtm_project_not_found: The SquashTM project %{squashtm_project_id} does not exist or is not visible to the SquashTM account used by OpenProject.
-              squashtm_project_unavailable: The SquashTM project %{squashtm_project_id} could not be verified because the SquashTM server is not reachable. Please try again later.
-              squashtm_server_not_configured: No SquashTM server is configured. Please contact your instance administrator.
+              project_already_linked: این پروژه از قبل به یک پروژه در SquashTM پیوند داده شده است.
+              squashtm_project_not_found: پروژه %{squashtm_project_id} در SquashTM وجود ندارد یا برای حساب SquashTM مورد استفاده OpenProject قابل مشاهده نیست.
+              squashtm_project_unavailable: به دلیل در دسترس نبودن سرور SquashTM، تأیید پروژه %{squashtm_project_id} در SquashTM ممکن نشد. بعداً دوباره تلاش کنید.
+              squashtm_server_not_configured: هیچ سرور SquashTM پیکربندی نشده است. با مدیر این نمونه تماس بگیرید.
               work_packages_linked:
-                one: 1 work package is still linked to a SquashTM requirement. Remove its link to unlink the project.
-                other: "%{count} work packages are still linked to SquashTM requirements. Remove their links to unlink the project."
+                one: هنوز ۱ بسته کاری به یک نیازمندی در SquashTM پیوند دارد. برای قطع پیوند پروژه، ابتدا پیوند آن بسته کاری را حذف کنید.
+                other: هنوز %{count} بسته کاری به نیازمندی‌های SquashTM پیوند دارند. برای قطع پیوند پروژه، ابتدا پیوندهای آن‌ها را حذف کنید.
         squashtm_integration/server:
           attributes:
             base:
-              api_token_rejected: The SquashTM server rejected the API token.
-              base_url_cannot_be_connected_to: The SquashTM server at %{url} could not be reached. Please ensure it is running and reachable from OpenProject.
-              base_url_invalid: The SquashTM URL %{url} is not a valid URL.
-              base_url_not_squashtm: The server at %{url} did not answer like a SquashTM server. Please check that the URL includes the SquashTM context path (for example https://squashtm.example.com/squash).
-              base_url_request_timed_out: The SquashTM server at %{url} did not respond in time. Please ensure it is reachable and not overloaded.
-              base_url_server_error: The SquashTM server at %{url} responded with an error (HTTP %{status}). Please ensure it is running and healthy.
-              base_url_ssl_error: The SquashTM server at %{url} could not be reached over a secure connection. Please check its TLS certificate.
-              base_url_ssrf_filtered: The SquashTM URL %{url} resolves to a blocked address. If the server runs on an internal network, allow its IP via the %{env_name} environment variable.
-              singleton: Only one SquashTM server can be configured.
-              squashtm_version_unsupported: The SquashTM server runs version %{version}, but version %{minimum} or newer is required.
+              api_token_rejected: سرور SquashTM توکن API را رد کرد.
+              base_url_cannot_be_connected_to: دسترسی به سرور SquashTM در نشانی %{url} ممکن نشد. مطمئن شوید سرور در حال اجراست و OpenProject به آن دسترسی دارد.
+              base_url_invalid: نشانی %{url} برای SquashTM معتبر نیست.
+              base_url_not_squashtm: پاسخ سرور در نشانی %{url} با پاسخ مورد انتظار از سرور SquashTM مطابقت ندارد. مطمئن شوید نشانی وب شامل مسیر پایه برنامه SquashTM است (مانند https://squashtm.example.com/squash).
+              base_url_request_timed_out: سرور SquashTM در نشانی %{url} به‌موقع پاسخ نداد. مطمئن شوید سرور در دسترس است و بار بیش از حد ندارد.
+              base_url_server_error: سرور SquashTM در نشانی %{url} با خطا پاسخ داد (HTTP %{status}). مطمئن شوید سرور در حال اجراست و درست کار می‌کند.
+              base_url_ssl_error: برقراری اتصال امن به سرور SquashTM در نشانی %{url} ممکن نشد. گواهی TLS سرور را بررسی کنید.
+              base_url_ssrf_filtered: نشانی %{url} برای SquashTM به یک نشانی مسدودشده اشاره می‌کند. اگر سرور در شبکه داخلی اجرا می‌شود، نشانی IP آن را از طریق متغیر محیطی %{env_name} مجاز کنید.
+              singleton: فقط یک سرور SquashTM را می‌توان پیکربندی کرد.
+              squashtm_version_unsupported: سرور SquashTM نسخه %{version} را اجرا می‌کند، اما نسخه %{minimum} یا جدیدتر لازم است.
         squashtm_integration/work_package_link:
           attributes:
             base:
-              squashtm_project_not_linked: This project is not linked to a SquashTM project.
-              squashtm_requirement_not_found: The SquashTM requirement %{squashtm_requirement_id} does not exist or is not visible to the SquashTM account used by OpenProject.
-              squashtm_requirement_not_in_linked_project: The SquashTM requirement %{squashtm_requirement_id} does not belong to the SquashTM project linked to this project.
-              squashtm_requirement_unavailable: The SquashTM requirement %{squashtm_requirement_id} could not be verified because the SquashTM server is not reachable. Please try again later.
-              squashtm_server_not_configured: No SquashTM server is configured. Please contact your instance administrator.
-              work_package_already_linked: The work package is already linked to a SquashTM requirement.
+              squashtm_project_not_linked: این پروژه به هیچ پروژه‌ای در SquashTM پیوند ندارد.
+              squashtm_requirement_not_found: نیازمندی %{squashtm_requirement_id} در SquashTM وجود ندارد یا برای حساب SquashTM مورد استفاده OpenProject قابل مشاهده نیست.
+              squashtm_requirement_not_in_linked_project: نیازمندی %{squashtm_requirement_id} در SquashTM متعلق به پروژه‌ای نیست که در SquashTM به این پروژه پیوند داده شده است.
+              squashtm_requirement_unavailable: به دلیل در دسترس نبودن سرور SquashTM، تأیید نیازمندی %{squashtm_requirement_id} در SquashTM ممکن نشد. بعداً دوباره تلاش کنید.
+              squashtm_server_not_configured: هیچ سرور SquashTM پیکربندی نشده است. با مدیر این نمونه تماس بگیرید.
+              work_package_already_linked: این بسته کاری از قبل به یک نیازمندی در SquashTM پیوند داده شده است.
   journals:
     cause_descriptions:
       squashtm_requirement: "%{name}"
-      squashtm_requirement_id_only: ID %{id}
+      squashtm_requirement_id_only: شناسه %{id}
       squashtm_requirement_with_reference: "%{reference} – %{name}"
     caused_changes:
-      squashtm_requirement_linked: 'SquashTM requirement linked:'
-      squashtm_requirement_unlinked: 'SquashTM requirement unlinked:'
-  permission_manage_squashtm_integration: Manage SquashTM integration
-  permission_manage_squashtm_requirements: Manage SquashTM requirements
-  permission_view_squashtm: View SquashTM
+      squashtm_requirement_linked: 'پیوند با نیازمندی SquashTM برقرار شد:'
+      squashtm_requirement_unlinked: 'پیوند با نیازمندی SquashTM قطع شد:'
+  permission_manage_squashtm_integration: مدیریت یکپارچه‌سازی با SquashTM
+  permission_manage_squashtm_requirements: مدیریت نیازمندی‌های SquashTM
+  permission_view_squashtm: مشاهده SquashTM
   project_module_squashtm: SquashTM
   squashtm_integration:
     admin:
       delete_server_dialog_component:
-        description: Work packages will no longer show SquashTM test results until a server is configured again.
-        heading: Delete the SquashTM server configuration?
-        title: Delete SquashTM server
+        description: تا زمانی که دوباره سروری پیکربندی نشود، نتایج آزمون‌های SquashTM در بسته‌های کاری نمایش داده نمی‌شوند.
+        heading: پیکربندی سرور SquashTM حذف شود؟
+        title: حذف سرور SquashTM
       server_form:
-        api_token_caption: A personal API token of the SquashTM account OpenProject uses. Everything this account can read in SquashTM can be shown in OpenProject.
-        api_token_caption_stored: A token is stored. Leave this field empty to keep it, or enter a new token to replace it.
-        base_url_caption: The address of the SquashTM server, including its context path.
+        api_token_caption: توکن شخصی API مربوط به حساب SquashTM که OpenProject از آن استفاده می‌کند. هر آنچه این حساب در SquashTM اجازه خواندنش را دارد، می‌تواند در OpenProject نمایش داده شود.
+        api_token_caption_stored: یک توکن ذخیره شده است. برای حفظ آن این فیلد را خالی بگذارید یا برای جایگزینی آن، توکن جدیدی وارد کنید.
+        base_url_caption: نشانی سرور SquashTM همراه با مسیر پایه برنامه.
       servers:
         show:
-          description: Connect OpenProject to a SquashTM server to show test cases, executions and results on work packages.
-          linked_html: OpenProject is linked to the SquashTM server at %{url}.
-          test_connection: Test connection
-          testing_connection: Testing connection...
+          description: برای نمایش موارد آزمون، سوابق اجرا و نتایج آن‌ها در بسته‌های کاری، OpenProject را به یک سرور SquashTM متصل کنید.
+          linked_html: ارتباط OpenProject با سرور SquashTM در نشانی %{url} برقرار است.
+          test_connection: آزمایش اتصال
+          testing_connection: در حال آزمایش اتصال…
           title: SquashTM
-          unlink: Unlink
+          unlink: قطع پیوند
         test_connection:
-          failure: 'The connection to SquashTM failed: %{reason}'
-          success: The connection to SquashTM was successful.
+          failure: 'اتصال به SquashTM ناموفق بود: %{reason}'
+          success: اتصال به SquashTM با موفقیت برقرار شد.
         update:
-          connection_warning: 'The settings were saved, but the connection to SquashTM failed: %{reason}'
+          connection_warning: 'تنظیمات ذخیره شد، اما اتصال به SquashTM ناموفق بود: %{reason}'
     execution_statuses:
-      blocked: Blocked
-      cancelled: Cancelled
-      error: Error
-      failure: Failed
-      not_executed: Not executed
-      not_found: Not found
-      not_run: Not run
-      ready: Ready
-      running: Running
-      settled: Settled
-      skipped: Skipped
-      success: Passed
-      untestable: Untestable
-      warning: Warning
+      blocked: مسدودشده
+      cancelled: لغوشده
+      error: خطا
+      failure: ناموفق
+      not_executed: اجرا نشده
+      not_found: پیدا نشد
+      not_run: اجرا نشده
+      ready: آماده
+      running: در حال اجرا
+      settled: تعیین‌تکلیف‌شده
+      skipped: صرف‌نظرشده
+      success: موفق
+      untestable: غیرقابل آزمون
+      warning: هشدار
     project_settings:
       delete_project_link_dialog_component:
-        confirm: Unlink
-        description: Work packages of this project will no longer show SquashTM test results.
-        heading: Unlink the SquashTM project %{name}?
-        no_work_packages_linked: No work package is currently linked to a SquashTM requirement.
-        title: Unlink SquashTM project
+        confirm: قطع پیوند
+        description: نتایج آزمون‌های SquashTM دیگر در بسته‌های کاری این پروژه نمایش داده نمی‌شوند.
+        heading: پیوند با پروژه «%{name}» در SquashTM قطع شود؟
+        no_work_packages_linked: در حال حاضر هیچ بسته کاری به نیازمندی‌های SquashTM پیوند ندارد.
+        title: قطع پیوند با پروژه SquashTM
         unlink_work_packages:
-          one: Remove the SquashTM requirement link and unlink project
-          other: Remove all %{count} SquashTM requirement links and unlink project
+          one: حذف پیوند نیازمندی SquashTM و قطع پیوند پروژه
+          other: حذف همه پیوندهای نیازمندی‌های SquashTM (%{count} پیوند) و قطع پیوند پروژه
       linked_project_component:
-        linked_to_html: This project is linked to the SquashTM project %{name}.
-        unlink: Unlink
+        linked_to_html: این پروژه به پروژه «%{name}» در SquashTM پیوند دارد.
+        unlink: قطع پیوند
       linked_work_packages_component:
         linked:
-          one: '1 work package is still linked to a SquashTM requirement:'
-          other: "%{count} work packages are still linked to SquashTM requirements:"
+          one: 'هنوز ۱ بسته کاری به یک نیازمندی در SquashTM پیوند دارد:'
+          other: 'هنوز %{count} بسته کاری به نیازمندی‌های SquashTM پیوند دارند:'
         more:
-          one: and 1 more work package
-          other: and %{count} more work packages
+          one: و ۱ بسته کاری دیگر
+          other: و %{count} بسته کاری دیگر
       project_link_form:
-        squashtm_project_caption: Only projects visible to the SquashTM account used by OpenProject are listed.
-        squashtm_project_prompt: Select a SquashTM project
+        squashtm_project_caption: فقط پروژه‌هایی در فهرست می‌آیند که برای حساب SquashTM مورد استفاده OpenProject قابل مشاهده باشند.
+        squashtm_project_prompt: انتخاب پروژه SquashTM
       project_links:
         destroy:
-          success: The SquashTM project was unlinked.
+          success: پیوند با پروژه SquashTM قطع شد.
         show:
-          description: Link this project to a SquashTM project to show its test cases, executions and results on work packages.
-          not_linked: This project is not linked to a SquashTM project.
+          description: برای نمایش موارد آزمون، سوابق اجرا و نتایج آن‌ها در بسته‌های کاری، این پروژه را به پروژه‌ای در SquashTM پیوند دهید.
+          not_linked: این پروژه به هیچ پروژه‌ای در SquashTM پیوند ندارد.
       status_banner_component:
-        linked_project_missing: The linked SquashTM project %{name} is no longer visible in SquashTM. It may have been deleted, or the SquashTM account used by OpenProject may have lost access to it.
-        projects_unavailable: The SquashTM projects could not be loaded because the SquashTM server is not reachable. Please try again later or contact your instance administrator.
-        server_not_configured: No SquashTM server is configured for this OpenProject instance. Please contact your instance administrator to set up the SquashTM integration.
+        linked_project_missing: پروژه پیوندشده «%{name}» دیگر در SquashTM قابل مشاهده نیست. ممکن است پروژه حذف شده باشد یا حساب SquashTM مورد استفاده OpenProject دیگر به آن دسترسی نداشته باشد.
+        projects_unavailable: به دلیل در دسترس نبودن سرور SquashTM، بارگیری پروژه‌ها ممکن نشد. بعداً دوباره تلاش کنید یا با مدیر این نمونه تماس بگیرید.
+        server_not_configured: برای این نمونه OpenProject هیچ سرور SquashTM پیکربندی نشده است. برای راه‌اندازی یکپارچه‌سازی با SquashTM با مدیر این نمونه تماس بگیرید.
     requirement_statuses:
-      approved: Approved
-      obsolete: Obsolete
-      under_review: Under review
-      work_in_progress: Work in progress
+      approved: تأییدشده
+      obsolete: منسوخ‌شده
+      under_review: در حال بررسی
+      work_in_progress: در حال انجام
     work_package_tab:
       delete_requirement_link_dialog_component:
-        confirm: Unlink
-        description: The test cases of this requirement will no longer be shown on this work package.
-        heading: Unlink the SquashTM requirement %{name}?
-        title: Unlink SquashTM requirement
+        confirm: قطع پیوند
+        description: موارد آزمون این نیازمندی دیگر در این بسته کاری نمایش داده نمی‌شوند.
+        heading: پیوند با نیازمندی «%{name}» در SquashTM قطع شود؟
+        title: قطع پیوند با نیازمندی SquashTM
       lazy_frame_component:
-        loading: Loading from SquashTM…
+        loading: در حال بارگیری از SquashTM…
       linked_requirement_component:
         no_test_cases:
-          description: No test case in SquashTM verifies this requirement yet.
-          title: No test cases
-        requirement: Requirement
-        requirement_missing: The linked SquashTM requirement is no longer visible in SquashTM. It may have been deleted, or the SquashTM account used by OpenProject may have lost access to it.
-        test_cases: Test cases
-        unavailable: The test cases could not be loaded because the SquashTM server is not reachable. Please try again later.
+          description: هنوز هیچ مورد آزمونی در SquashTM برای بررسی این نیازمندی وجود ندارد.
+          title: مورد آزمونی وجود ندارد
+        requirement: نیازمندی
+        requirement_missing: نیازمندی پیوندشده دیگر در SquashTM قابل مشاهده نیست. ممکن است نیازمندی حذف شده باشد یا حساب SquashTM مورد استفاده OpenProject دیگر به آن دسترسی نداشته باشد.
+        test_cases: موارد آزمون
+        unavailable: به دلیل در دسترس نبودن سرور SquashTM، بارگیری موارد آزمون ممکن نشد. بعداً دوباره تلاش کنید.
       no_server_component:
-        admin_description: No SquashTM server is configured for this OpenProject instance. Configure one in the administration to show SquashTM test results here.
-        configure: Configure SquashTM
-        description: No SquashTM server is configured for this OpenProject instance. Please contact your instance administrator to set up the SquashTM integration.
-        heading: SquashTM is not available
+        admin_description: برای این نمونه OpenProject هیچ سرور SquashTM پیکربندی نشده است. برای نمایش نتایج آزمون‌های SquashTM در اینجا، در بخش مدیریت یک سرور پیکربندی کنید.
+        configure: پیکربندی SquashTM
+        description: برای این نمونه OpenProject هیچ سرور SquashTM پیکربندی نشده است. برای راه‌اندازی یکپارچه‌سازی با SquashTM با مدیر این نمونه تماس بگیرید.
+        heading: سرویس SquashTM در دسترس نیست
       not_linked_component:
         blankslate:
-          description: Link a SquashTM requirement to see its test cases and their latest results here.
-          heading: No SquashTM requirement linked
-        requirement: Requirement
+          description: برای مشاهده موارد آزمون و آخرین نتایج آن‌ها در اینجا، یک نیازمندی SquashTM را به این بسته کاری پیوند دهید.
+          heading: هیچ نیازمندی SquashTM پیوند داده نشده است
+        requirement: نیازمندی
       project_not_linked_component:
-        configure: Link SquashTM project
-        description: This project is not linked to a SquashTM project yet. Please contact a project administrator to set up the link.
-        heading: No SquashTM project linked
-        manager_description: Link this project to a SquashTM project to link its requirements to work packages.
+        configure: پیوند با پروژه SquashTM
+        description: این پروژه هنوز به هیچ پروژه‌ای در SquashTM پیوند ندارد. برای برقراری پیوند با یکی از مدیران پروژه تماس بگیرید.
+        heading: هیچ پروژه SquashTM پیوند داده نشده است
+        manager_description: ابتدا این پروژه را به پروژه‌ای در SquashTM پیوند دهید تا بتوانید نیازمندی‌های آن را به بسته‌های کاری پیوند دهید.
       requirement_component:
-        unlink: Unlink
+        unlink: قطع پیوند
       requirement_link_form:
-        prompt: Select a SquashTM requirement
-        submit: Link requirement
+        prompt: انتخاب نیازمندی SquashTM
+        submit: پیوند دادن نیازمندی
       requirement_link_form_component:
-        requirements_unavailable: The SquashTM requirements could not be loaded because the SquashTM server is not reachable. Please try again later.
+        requirements_unavailable: به دلیل در دسترس نبودن سرور SquashTM، بارگیری نیازمندی‌ها ممکن نشد. بعداً دوباره تلاش کنید.
       test_case_component:
-        last_execution: Last executed by %{user} on %{date_time}
-        not_executed: Not executed yet
+        last_execution: آخرین اجرا را %{user} در %{date_time} انجام داد
+        not_executed: هنوز اجرا نشده است

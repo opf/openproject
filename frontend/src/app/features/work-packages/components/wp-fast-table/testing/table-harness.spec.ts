@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { within } from '@testing-library/dom';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
 import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
@@ -48,7 +49,7 @@ describe('table harness production markup', () => {
     expect(harness.headerRow().closest('thead')).toHaveClass('-sticky');
     expect(harness.totalsRow()).toHaveClass('wp-table--sums-row');
     expect(harness.headerCells()[0].querySelector('button.wp-table--column-menu-button')).not.toBeNull();
-    expect(harness.headerCells()[2].querySelector('button.wp-table--columns-selection')).not.toBeNull();
+    expect(within(harness.headerCells()[2]).getByRole('button', { name: 'Configure view' })).toBeInTheDocument();
   });
 
   it('renders neither the configuration cell nor its totals cell without the column menu or actions column', async () => {

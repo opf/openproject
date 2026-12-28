@@ -84,7 +84,7 @@ module Pages
     end
 
     def within_active_tab(&)
-      within(".work-packages-full-view--split-right .work-packages--panel-inner", &)
+      within_region(I18n.t("js.work_packages.label_related_information"), &)
     end
 
     def edit_field(attribute)

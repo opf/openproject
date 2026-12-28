@@ -27,19 +27,6 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# A Cuprite edge-case with our use of select
-# fields causes a Ferrum::JavaScriptError to be raised
-# when an option HTMLElement is removed from its select field
-#
-# Use this as a temporary patch
-
-require "ferrum/errors"
-
-def ignore_ferrum_javascript_error
-  yield
-rescue Ferrum::JavaScriptError
-end
-
 # Override Ferrum::Network#pending_connections to only consider connections for current
 # page. Any pending connection from previous loaded pages will be ignored as
 # they have most likely be aborted anyway.

@@ -32,21 +32,18 @@ require_module_spec_helper
 RSpec.describe LlmModels::UpdateService do
   let(:admin) { create(:admin) }
   let(:connection) { create(:llm_connection, :provisioned_from_env, env_fingerprint: "seeded") }
-  let!(:llm_model) { create(:llm_model, :manual, llm_connection: connection, external_id: "bge-m3") }
+  let(:provider) { create(:inference_provider) }
+  let!(:llm_model) { create(:llm_model, :manual, inference_provider: provider, external_id: "bge-m3") }
   let(:params) { { external_id: "bge-m3-v2" } }
 
   subject(:result) { described_class.new(user: admin, model: llm_model).call(**params) }
 
   describe "renaming" do
-    before do
-      create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3")
-      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant", model_id: "bge-m3")
-    end
+    before { create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3") }
 
-    it "carries verdicts and bindings over to the new identifier" do
+    it "carries verdicts over to the new identifier" do
       expect(result).to be_success
-      expect(connection.capability_verdicts.pluck(:model_id)).to eq(["bge-m3-v2"])
-      expect(connection.feature_bindings.pluck(:model_id)).to eq(["bge-m3-v2"])
+      expect(provider.capability_verdicts.pluck(:model_id)).to eq(["bge-m3-v2"])
     end
 
     it "judges the rename under the connection's advisory lock" do
@@ -85,15 +82,15 @@ RSpec.describe LlmModels::UpdateService do
 
     context "when renaming onto an identifier with leftover verdicts" do
       before do
-        create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3-v2", capability: "vision")
-        create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3", capability: "vision")
+        create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3-v2", capability: "vision")
+        create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3", capability: "vision")
       end
 
       it "rolls the rename back and reports the conflict" do
         expect(result).to be_failure
         expect(result.errors.symbols_for(:external_id)).to eq([:conflicting_capabilities])
         expect(llm_model.reload.external_id).to eq("bge-m3")
-        expect(connection.capability_verdicts.for_model("bge-m3").count).to eq(2)
+        expect(provider.capability_verdicts.for_model("bge-m3").count).to eq(2)
       end
     end
   end
@@ -103,7 +100,7 @@ RSpec.describe LlmModels::UpdateService do
 
     before do
       loaded_before
-      create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3")
+      create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3")
       described_class.new(user: admin, model: llm_model).call(external_id: "bge-m3-first")
     end
 
@@ -111,7 +108,7 @@ RSpec.describe LlmModels::UpdateService do
       result = described_class.new(user: admin, model: loaded_before).call(**params)
 
       expect(result).to be_success
-      expect(connection.capability_verdicts.pluck(:model_id)).to eq(["bge-m3-v2"])
+      expect(provider.capability_verdicts.pluck(:model_id)).to eq(["bge-m3-v2"])
     end
   end
 
@@ -119,7 +116,7 @@ RSpec.describe LlmModels::UpdateService do
     let(:params) { { capability_vision: "maybe" } }
 
     before do
-      create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3", capability: "embeddings",
+      create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3", capability: "embeddings",
                                       state: "supported", source: "admin")
     end
 
@@ -129,7 +126,7 @@ RSpec.describe LlmModels::UpdateService do
   end
 
   context "for a discovered model" do
-    let!(:llm_model) { create(:llm_model, llm_connection: connection, external_id: "bge-m3") }
+    let!(:llm_model) { create(:llm_model, inference_provider: provider, external_id: "bge-m3") }
 
     it "refuses to rename it" do
       expect(result.errors.symbols_for(:external_id)).to eq([:error_readonly])
@@ -139,7 +136,7 @@ RSpec.describe LlmModels::UpdateService do
 
   describe "the model type" do
     before do
-      create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3", capability: "embeddings",
+      create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3", capability: "embeddings",
                                       state: "unsupported", source: "probe")
     end
 
@@ -157,7 +154,7 @@ RSpec.describe LlmModels::UpdateService do
 
       it "asserts it under the new identifier" do
         expect(result).to be_success
-        expect(connection.capability_verdicts.for_model("bge-m3-v2").pluck(:capability, :state, :source))
+        expect(provider.capability_verdicts.for_model("bge-m3-v2").pluck(:capability, :state, :source))
           .to eq([%w[embeddings supported admin]])
       end
     end

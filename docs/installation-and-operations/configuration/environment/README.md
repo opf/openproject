@@ -128,6 +128,8 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_ADDITIONAL__HOST__NAMES` | `[]` | Additional allowed host names for the application. |
 | `OPENPROJECT_AFTER__FIRST__LOGIN__REDIRECT__URL` | `nil` | URL users logging in for the first time will be redirected to (e.g., a help screen) |
 | `OPENPROJECT_AFTER__LOGIN__DEFAULT__REDIRECT__URL` | `nil` | Override URL to which logged in users are redirected instead of the Home page |
+| `OPENPROJECT_AI__TEXT__ASSISTANT__TEMPERATURE` | `""` | The temperature the text assistant sends for actions without a temperature of their own. Blank sends no temperature, so the model uses its own. |
+| `OPENPROJECT_AI__TEXT__ASSISTANT__THINKING` | `"none"` | How much the text assistant lets the model think before it answers. "none" turns thinking off where the model allows it, any other value is sent to the model as its thinking effort. |
 | `OPENPROJECT_AI__TEXT__TRANSFORM__RUN__RETENTION__SECONDS` | `3600` | How long AI text transform runs and their events are kept before a cron job removes them. Applies to finished runs from their finish time and to unfinished runs from their creation time. |
 | `OPENPROJECT_ALLOW__TRACKING__START__AND__END__TIMES` | `false` | Allow start and finish times |
 | `OPENPROJECT_ALLOWED__LINK__PROTOCOLS` | `[]` | Allowed protocols for links in the WYSIWYG editor and formatted texts |
@@ -202,6 +204,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_DEFAULT__AUTO__HIDE__POPUPS` | `true` | Whether to automatically hide success notifications by default |
 | `OPENPROJECT_DEFAULT__COMMENT__SORT__ORDER` | `"asc"` | Default sort order for activities |
 | `OPENPROJECT_DEFAULT__LANGUAGE` | `"en"` | Default language |
+| `OPENPROJECT_DEFAULT__PROJECTS__INTERNAL__COMMENTS` | `true` | Enable internal comments for new projects by default |
 | `OPENPROJECT_DEFAULT__PROJECTS__MODULES` | `["work_package_tracking", "news", "costs", "backlogs", "board_view", "meetings", "calendar_view", "gantt"]` | Default enabled modules for new projects |
 | `OPENPROJECT_DEFAULT__PROJECTS__PUBLIC` | `false` | New projects are public by default |
 | `OPENPROJECT_DEFAULT__PROJECTS__WIKI` | `true` | Enable wiki functionality for new projects by default |
@@ -312,7 +315,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_NEW__PROJECT__USER__ROLE__ID` | `nil` | Role given to a non-admin user who creates a project |
 | `OPENPROJECT_NOTIFICATIONS__HIDDEN` | `false` |  |
 | `OPENPROJECT_NOTIFICATIONS__POLLING__INTERVAL` | `60000` |  |
-| `OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS` | `true` | When set to false, prevent users from other identity providers to take over accounts that exist in OpenProject. |
+| `OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS` | `true` | Deprecated. Only read once during the upgrade, to copy its value to the remapping option of each existing identity provider. |
 | `OPENPROJECT_OMNIAUTH__DIRECT__LOGIN__PROVIDER` | `nil` | Clicking on login sends a login request to the specified OmniAuth provider. |
 | `OPENPROJECT_ONBOARDING__ENABLED` | `true` | Enable or disable onboarding guided tour for new users |
 | `OPENPROJECT_OPENID__CONNECT` | `{}` | Provide a OIDC provider and sync its settings through ENV |
@@ -331,7 +334,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_PLAIN__TEXT__MAIL` | `false` | Plain text mail (no HTML) |
 | `OPENPROJECT_PLUGIN__COSTS` | `nil` |  |
 | `OPENPROJECT_PLUGIN__OPENPROJECT__AUTH__SAML` | `{"providers" => nil}` |  |
-| `OPENPROJECT_PLUGIN__OPENPROJECT__AVATARS` | `{"enable_gravatars" => true, "enable_local_avatars" => true}` |  |
+| `OPENPROJECT_PLUGIN__OPENPROJECT__AVATARS` | `{"enable_gravatars" => false, "enable_local_avatars" => true}` |  |
 | `OPENPROJECT_PLUGIN__OPENPROJECT__BACKLOGS` | `{"points_burn_direction" => "up"}` |  |
 | `OPENPROJECT_PLUGIN__OPENPROJECT__BIM` | `{}` |  |
 | `OPENPROJECT_PLUGIN__OPENPROJECT__BOARDS` | `nil` |  |
@@ -428,6 +431,8 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_USERS__DELETABLE__BY__ADMINS` | `false` | User accounts deletable by admins |
 | `OPENPROJECT_USERS__DELETABLE__BY__SELF` | `false` | Users allowed to delete their accounts |
 | `OPENPROJECT_WEB` | `{"workers" => 2, "timeout" => 120, "wait_timeout" => 30, "min_threads" => 4, "max_threads" => 16, "term_on_timeout" => 1}` | Web worker count and threads configuration |
+| `OPENPROJECT_WEB__PUSH__ENABLED` | `false` | Browser notifications |
+| `OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY` | `<randomly generated>` | The VAPID private key used to sign browser notification pushes, given as the base64 DER (PKCS#8) encoding of a prime256v1 key. If you leave this unset, OpenProject generates a key the first time it is needed, stores it in the database and lets administrators renew it from the administration page. If you set it through this environment variable, the key is managed by you: the administration page can no longer renew it, and you rotate it by changing the variable. Whichever way the key changes, every existing browser notification subscription becomes invalid. |
 | `OPENPROJECT_WELCOME__ON__HOMESCREEN` | `false` | Display welcome block on homescreen |
 | `OPENPROJECT_WELCOME__TEXT` | `nil` | Welcome block text |
 | `OPENPROJECT_WELCOME__TITLE` | `nil` | Welcome block title |
@@ -437,6 +442,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__COLUMNS` | `["id", "subject", "type", "status", "assigned_to", "priority"]` |  |
 | `OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__HIGHLIGHTED__ATTRIBUTES` | `["status", "priority", "due_date"]` | Default inline highlighted attributes |
 | `OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__HIGHLIGHTING__MODE` | `"inline"` | Default highlighting mode |
+| `OPENPROJECT_WORK__PACKAGE__MULTIPLE__CATEGORIES` | `false` | Enable multiple category assignments on work packages. |
 | `OPENPROJECT_WORK__PACKAGE__MULTIPLE__VERSIONS` | `true` | Enable multiple version assignments on work packages. |
 | `OPENPROJECT_WORK__PACKAGE__STARTDATE__IS__ADDDATE` | `false` | Use current date as start date for new work packages |
 | `OPENPROJECT_WORK__PACKAGES__ACTIVITIES__TAB__POLLING__INTERVAL__IN__MS` | `10000` | Interval in milliseconds at which the work package activities tab polls for updates. |

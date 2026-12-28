@@ -99,6 +99,17 @@ RSpec.describe MeetingAgendaItems::UpdateContract do
       end
     end
 
+    context "when the section was deleted while the form was open" do
+      let(:deleted_section) { create(:meeting_section, meeting:) }
+
+      before do
+        deleted_section.destroy
+        item.meeting_section_id = deleted_section.id
+      end
+
+      it_behaves_like "contract is invalid", base: :error_conflict
+    end
+
     context "when moving to a different meeting" do
       let(:other_meeting) { create(:meeting, project: other_project) }
       let(:other_section) { create(:meeting_section, meeting: other_meeting) }

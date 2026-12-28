@@ -346,7 +346,7 @@ class ApplicationController < ActionController::Base
     if params[:format].nil?
       %w(application/xml application/json).include? request.format.to_s
     else
-      %w(xml json).include? params[:format]
+      %w(xml json).include? params[:format].to_s
     end
   end
 
@@ -376,7 +376,7 @@ class ApplicationController < ActionController::Base
 
   # Renders API response on validation failure
   def render_validation_errors(object)
-    options = { status: :unprocessable_entity, layout: false }
+    options = { status: :unprocessable_content, layout: false }
     errors = case params[:format]
              when "xml"
                { xml: object.errors }

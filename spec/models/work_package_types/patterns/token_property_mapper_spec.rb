@@ -273,6 +273,43 @@ RSpec.describe WorkPackageTypes::Patterns::TokenPropertyMapper do
       end
     end
 
+    context "for categories" do
+      context "when work package multiple categories is active",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        let(:second_category) { create(:category, project:) }
+
+        before do
+          create(:work_package_category, work_package:, category: second_category)
+        end
+
+        it "renders an array of values" do
+          enabled, = subject
+          token = detect(enabled, :category)
+
+          expect(token.call(work_package, nil)).to eq("#{category.name}, #{second_category.name}")
+        end
+
+        it "label is categories" do
+          enabled, = subject
+          expect(detect(enabled, :category)&.label).to eq("Categories")
+        end
+      end
+
+      context "when work package multiple categories is not active",
+              with_settings: { work_package_multiple_categories: false } do
+        it "renders the single category" do
+          enabled, = subject
+          expect(detect(enabled, :category).call(work_package, nil)).to eq(category.name)
+        end
+
+        it "label is category" do
+          enabled, = subject
+          expect(detect(enabled, :category)&.label).to eq("Category")
+        end
+      end
+    end
+
     context "for observed in versions" do
       shared_let(:second_observed_version) { create(:version, project:) }
 
@@ -315,10 +352,7 @@ RSpec.describe WorkPackageTypes::Patterns::TokenPropertyMapper do
     describe "hierarchy custom fields", with_ee: %i[custom_field_hierarchies] do
       let!(:hierarchy_custom_field) do
         create(:hierarchy_wp_custom_field).tap do |custom_field|
-          service = CustomFields::Hierarchy::HierarchicalItemService.new
-          contract_class = CustomFields::Hierarchy::InsertListItemContract
-          item = service.insert_item(contract_class:, parent: custom_field.hierarchy_root, label: "Item Value",
-                                     short: "IV").value!
+          item = create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Item Value", short: "IV")
 
           work_package.type.default_variant.custom_field_ids |= [custom_field.id]
 
@@ -350,9 +384,7 @@ RSpec.describe WorkPackageTypes::Patterns::TokenPropertyMapper do
     describe "weighted item list custom fields", with_ee: %i[weighted_item_lists] do
       let!(:wil_custom_field) do
         create(:weighted_item_list_wp_custom_field).tap do |custom_field|
-          service = CustomFields::Hierarchy::HierarchicalItemService.new
-          contract_class = CustomFields::Hierarchy::InsertWeightedItemContract
-          item = service.insert_item(contract_class:, parent: custom_field.hierarchy_root, label: "Item Value", weight: 42).value!
+          item = create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Item Value", weight: 42)
 
           work_package.type.default_variant.custom_field_ids |= [custom_field.id]
 

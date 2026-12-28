@@ -109,7 +109,7 @@ fr:
       note_issue_referenced_comment: "**Mentionné dans un ticket :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans le ticket %{issue_number} [%{issue_title}](%{issue_url}) sur [%{repository}](%{repository_url}) : %{issue_note}\n"
       note_mr_commented_comment: "**Commentaire dans une MR :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans un commentaire de la requête de fusion %{mr_number} [%{mr_title}](%{mr_url}) sur [%{repository}](%{repository_url}) : %{mr_note}\n"
       note_mr_referenced_comment: "**Mentionné dans une MR :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans la requête de fusion %{mr_number} [%{mr_title}](%{mr_url}) sur [%{repository}](%{repository_url}) : %{mr_note}\n"
-      note_snippet_referenced_comment: "**Référencé dans l'extrait de code :** [%{gitlab_user}](%{gitlab_user_url}) a référencé ce lot de travaux dans l'extrait de code %{snippet_number} [%{snippet_title}](%{snippet_url}) sur [%{repository}](%{repository_url}) : %{snippet_note}\n"
+      note_snippet_referenced_comment: "**Mentionné dans un extrait de code :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans l'extrait de code %{snippet_number} [%{snippet_title}](%{snippet_url}) sur [%{repository}](%{repository_url}) : %{snippet_note}\n"
       push_single_commit_comment_with_ref: "**Push dans %{reference} :** [%{gitlab_user}](%{gitlab_user_url}) a fait un push de [%{commit_number}](%{commit_url}) vers [%{repository}](%{repository_url}) le %{commit_timestamp} : %{commit_note}\n"
     issue_component:
       states:
@@ -118,6 +118,7 @@ fr:
       updated_at: Mis à jour le %{date_time}.
       updated_by: Dernière mise à jour par %{name}.
     merge_request_component:
+      job_list_title: Tâches du pipeline
       pipeline_statuses:
         canceled: Annulé
         canceling: Annulation en cours
@@ -132,6 +133,7 @@ fr:
         success: Réussi
         waiting_for_callback: En attente de rappel
         waiting_for_resource: En attente de ressources
+      show_pipeline_details: Afficher les détails du pipeline
       states:
         closed: Fermée
         locked: Verrouillée

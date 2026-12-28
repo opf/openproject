@@ -36,5 +36,9 @@ FactoryBot.define do
       usage_scope { "specific_work_package_types" }
       types { [build(:type)] }
     end
+
+    trait :copy_only do
+      result_mode { "copy" }
+    end
   end
 end

@@ -28,6 +28,10 @@
 #++
 
 class MeetingSection < ApplicationRecord
+  include Lists::MoveAfterAnchor
+
+  SORTABLE_LIST_TYPE = "meeting_section"
+
   self.table_name = "meeting_sections"
 
   belongs_to :meeting
@@ -35,11 +39,16 @@ class MeetingSection < ApplicationRecord
   has_many :agenda_items, dependent: :destroy, class_name: "MeetingAgendaItem"
   has_one :project, through: :meeting
 
+  delegate :agenda_editable?, to: :meeting, allow_nil: true
+
   acts_as_list scope: [:meeting_id, { backlog: false }]
 
   default_scope { order(:position) }
 
   scope :backlog, -> { where(backlog: true) }
+  # All section locks go through here, so concurrent moves lock sections in the same order.
+  # See https://community.openproject.org/wp/OP-21005
+  scope :lock_in_id_order, -> { reorder(:id).lock }
 
   def title
     return super unless backlog?
@@ -49,6 +58,10 @@ class MeetingSection < ApplicationRecord
 
   def untitled?
     title.blank?
+  end
+
+  def display_title
+    title.presence || I18n.t("meeting_section.untitled_title")
   end
 
   def editable?

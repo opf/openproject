@@ -418,8 +418,8 @@ RSpec.describe Users::UpdateContract do
   describe "custom fields" do
     include_context "ModelContract shared context"
 
-    shared_let(:editable_custom_field) { create(:user_custom_field, :string, editable: true) }
-    shared_let(:non_editable_custom_field) { create(:user_custom_field, :string, editable: false) }
+    shared_let(:editable_custom_field) { create(:user_custom_field, :string, user_self_editable: true) }
+    shared_let(:non_editable_custom_field) { create(:user_custom_field, :string, user_self_editable: false) }
 
     let(:user) { create(:user) }
     let(:contract) { described_class.new(user, current_user) }

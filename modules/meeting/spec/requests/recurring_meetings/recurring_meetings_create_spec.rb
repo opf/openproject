@@ -111,4 +111,36 @@ RSpec.describe "Recurring meetings creation",
         .not_to eq(recurring_meeting.first_occurrence.month)
     end
   end
+
+  describe "monthly without its required field (invalid)" do
+    subject(:perform_request) do
+      post project_recurring_meetings_path(project),
+           params: { meeting: meeting_params },
+           headers: { "Accept" => "text/vnd.turbo-stream.html, text/html, application/xhtml+xml" }
+    end
+
+    context "when monthly_day_of_month has no monthly_day" do
+      let(:frequency) { "monthly_day_of_month" }
+      let(:monthly_params) { { monthly_day: "" } }
+
+      it "re-renders the form with a 400 turbo_stream instead of raising", :aggregate_failures do
+        expect { perform_request }.not_to change(RecurringMeeting, :count)
+
+        expect(response).to have_http_status(:bad_request)
+        expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      end
+    end
+
+    context "when monthly_nth_weekday has no monthly_weekday" do
+      let(:frequency) { "monthly_nth_weekday" }
+      let(:monthly_params) { { monthly_ordinal: "1", monthly_weekday: "" } }
+
+      it "re-renders the form with a 400 turbo_stream instead of raising", :aggregate_failures do
+        expect { perform_request }.not_to change(RecurringMeeting, :count)
+
+        expect(response).to have_http_status(:bad_request)
+        expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      end
+    end
+  end
 end

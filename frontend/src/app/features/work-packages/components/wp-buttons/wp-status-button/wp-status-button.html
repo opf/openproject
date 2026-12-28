@@ -13,9 +13,6 @@
         primerButton
         opActionMenuTrigger
         [size]="small ? 'small' : 'medium'"
-        [leadingIcon]="isReadonly ? 'lock' : undefined"
-        trailingAction="triangle-down"
-        [iconSize]="small ? 'xsmall' : 'small'"
         class="op-wp-status-button--button"
         [ngClass]="statusHighlightClass"
         [attr.aria-disabled]="!allowed || null"
@@ -25,10 +22,14 @@
         [description]="disabledReason ?? undefined"
         [tooltipWhenTruncated]="disabledReason ? undefined : statusText"
         >
+        @if (isReadonly) {
+          <svg lock-icon leadingVisual [size]="small ? 'xsmall' : 'small'"></svg>
+        }
         <span #statusText class="op-wp-status-button--text">
           <span class="sr-only">{{ text.status }} </span>
           <span [textContent]="status.name"></span>
         </span>
+        <svg triangle-down-icon trailingAction [size]="small ? 'xsmall' : 'small'"></svg>
       </button>
     </op-action-menu>
   </div>

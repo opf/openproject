@@ -151,3 +151,77 @@ describe('WorkPackageChangeset labels', () => {
     expect(payload).not.toHaveProperty('labels');
   });
 });
+
+describe('WorkPackageChangeset categories', () => {
+  let halResourceService:HalResourceService;
+  let changeset:WorkPackageChangeset;
+
+  const buildPayload = () => (changeset as unknown as { buildPayloadFromChanges:() => { _links:Record<string, unknown> } })
+    .buildPayloadFromChanges();
+
+  const category = () => halResourceService.createHalResourceOfType('Category', {
+    _links: { self: { href: '/api/v3/categories/7', title: 'Backend' } },
+  });
+
+  beforeEach(() => {
+    void TestBed.configureTestingModule({
+      providers: [
+        I18nService,
+        States,
+        TimezoneService,
+        PathHelperService,
+        ConfigurationService,
+        HalResourceService,
+        SchemaCacheService,
+        WorkPackagesActivityService,
+        { provide: WeekdayService, useValue: { loadWeekdays: () => of(true) } },
+        { provide: HalResourceNotificationService, useValue: { handleRawError: () => false } },
+        { provide: WorkPackageNotificationService, useValue: {} },
+        { provide: WorkPackageCreateService, useValue: {} },
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+      ],
+    }).compileComponents();
+
+    halResourceService = TestBed.inject(Injector).get(HalResourceService);
+
+    const workPackage = halResourceService.createHalResourceOfClass(WorkPackageResource, {
+      _type: 'WorkPackage',
+      id: 'new',
+      _links: {
+        category: { href: null },
+        categories: [],
+      },
+    }) as unknown as WorkPackageResource;
+
+    const schema = halResourceService.createHalResourceOfClass(SchemaResource, {
+      _type: 'Schema',
+      category: { name: 'Category', type: 'Category', writable: true },
+      categories: { name: 'Category', type: '[]Category', writable: true },
+    });
+
+    vi.spyOn(SchemaCacheService.prototype, 'of').mockReturnValue(SchemaProxy.create(schema, workPackage));
+
+    changeset = new WorkPackageChangeset(workPackage);
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('leaves out the empty categories when the category was set', () => {
+    changeset.setValue('category', category());
+
+    const links = buildPayload()._links;
+
+    expect(links.category).toEqual({ href: '/api/v3/categories/7' });
+    expect(links).not.toHaveProperty('categories');
+  });
+
+  it('sends the categories when they were set', () => {
+    changeset.setValue('categories', [category()]);
+
+    expect(buildPayload()._links.categories).toEqual([{ href: '/api/v3/categories/7' }]);
+  });
+
+  it('leaves out the empty categories when nothing was set', () => {
+    expect(buildPayload()._links).not.toHaveProperty('categories');
+  });
+});

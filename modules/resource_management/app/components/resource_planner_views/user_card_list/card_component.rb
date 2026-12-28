@@ -37,14 +37,16 @@ module ResourcePlannerViews::UserCardList
 
     CardFieldRow = Data.define(:icon, :label, :value, :multi_value)
 
-    def initialize(user:, details_path:, card_fields: [], remove_path: nil, utilization: nil, working_schedules: [])
+    def initialize(user:, details_path:, card_fields: [], remove_path: nil,
+                   scheduled_minutes: nil, capacity_minutes: nil, working_schedules: [])
       super
 
       @user = user
       @details_path = details_path
       @card_fields = card_fields
       @remove_path = remove_path
-      @utilization = utilization
+      @scheduled_minutes = scheduled_minutes
+      @capacity_minutes = capacity_minutes
       @working_schedules = working_schedules
     end
 
@@ -61,11 +63,7 @@ module ResourcePlannerViews::UserCardList
     end
 
     def utilization?
-      !@utilization.nil?
-    end
-
-    def utilization_label
-      helpers.number_to_percentage(@utilization, precision: 0)
+      @capacity_minutes&.positive?
     end
 
     def working_hours_summary

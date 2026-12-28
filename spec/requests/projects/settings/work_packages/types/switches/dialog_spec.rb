@@ -48,14 +48,13 @@ RSpec.describe "The variant switch dialog",
     get new_project_settings_work_packages_type_switch_path(project, epic, **params), as: :turbo_stream
   end
 
-  # The dialog arrives inside a turbo-stream template, whose contents Capybara does not enter.
-  def dialog = Capybara.string(Nokogiri::HTML5.fragment(response.body).css("template").inner_html)
+  def dialog = turbo_stream_templates
 
   it "opens on the variant it was asked about" do
     open_dialog(target_id: delivery.id)
 
     expect(response).to have_http_status(:ok)
-    expect(dialog).to have_select("Variant", selected: delivery.composite_name)
+    expect(dialog).to have_select("New type or variant", selected: delivery.composite_name)
   end
 
   it "previews the switch to the variant it was asked about" do
@@ -83,18 +82,18 @@ RSpec.describe "The variant switch dialog",
   it "opens on the project's own variant when that is the one asked about" do
     open_dialog(target_id: ours.id)
 
-    expect(dialog).to have_select("Variant", selected: ours.composite_name)
+    expect(dialog).to have_select("New type or variant", selected: ours.composite_name)
   end
 
   it "opens on the variant in use when asked about none" do
     open_dialog
 
-    expect(dialog).to have_select("Variant", selected: epic.default_variant.composite_name)
+    expect(dialog).to have_select("New type or variant", selected: epic.default_variant.composite_name)
   end
 
   it "ignores a variant another project owns" do
     open_dialog(target_id: theirs.id)
 
-    expect(dialog).to have_select("Variant", selected: epic.default_variant.composite_name)
+    expect(dialog).to have_select("New type or variant", selected: epic.default_variant.composite_name)
   end
 end

@@ -62,6 +62,8 @@ The optional **Allowed clock drift** field relaxes the validation of the timesta
 
 The optional **Additional allowed login redirect URLs** field is for identity providers that redirect the browser to other servers during the login, for example an ADFS that forwards to a federation broker. Browsers block such redirects unless OpenProject allows them. If the login fails and the browser console shows a blocked `form-action` redirect, enter the blocked URL here, one URL per line. OpenProject then allows redirects to the hosts of these URLs, only during the login with this provider.
 
+Leave **Allow remapping of existing users** unchecked, unless you move existing users to this provider. Read [Remapping existing users](../login-registration-settings/#remapping-existing-users) first, as this option has security implications.
+
 Once you verified the configuration with your settings from the identity provider, click on **Continue**.
 
 ### Step 4: Signatures and Encryption
@@ -247,6 +249,14 @@ You can configure OpenProject to restrict which users can register on the system
 
 ```shell
 OPENPROJECT_SAML_SAML_LIMIT__SELF__REGISTRATION="true"
+```
+
+#### Optional: Allow remapping of existing users
+
+By default, the SAML provider cannot log in users who already have an account in OpenProject. To move existing users to this provider, use this setting. Read [Remapping existing users](../login-registration-settings/#remapping-existing-users) first, as this option has security implications.
+
+```shell
+OPENPROJECT_SAML_SAML_ALLOW__REMAPPING__OF__EXISTING__USERS="true"
 ```
 
 #### Optional: Set name_identifier_format
@@ -455,20 +465,7 @@ If you're unsure what the realm value is, go to the menu "Realm settings" and cl
 
 **Q: After clicking on a provider badge, I am redirected to a signup form that says a user already exists with that login.**
 
-A: This can happen if you previously created user accounts in OpenProject with the same email than what is stored in the identity provider. In this case, if you want to allow existing users to be automatically remapped to the SAML identity provider, you should do the following:
-
-Spawn an interactive console in OpenProject. The following example shows the command for the packaged installation.
-See [our process control guide](../../../installation-and-operations/operation/control/) for information on other installation types.
-
-```shell
-sudo openproject run console
-> Setting.oauth_allow_remapping_of_existing_users = true
-> exit
-```
-
-Then, existing users should be able to log in using their SAML identity. Note that this works only if the user is using password-based authentication, and is not linked to any other authentication source (e.g. LDAP) or OpenID provider.
-
-Note that this setting is set to true by default for new installations already. If you're on the Hosted Enterprise Cloud, reach out to our Customer Support to see if this is flag is enabled already.
+A: This can happen if you previously created user accounts in OpenProject with the same login or email as stored in the identity provider. To let these users log in to their existing accounts, turn on **Allow remapping of existing users** in the settings of the SAML provider. Read [Remapping existing users](../login-registration-settings/#remapping-existing-users) first, as this option has security implications.
 
 **Q:** `"certificate"` **and** `"private key"` **are used in the SAML configuration and openproject logs show a FATAL error after GET "/auth/saml"**  `**FATAL** -- :  OpenSSL::PKey::RSAError (Neither PUB key nor PRIV key: nested asn1 error):`
 

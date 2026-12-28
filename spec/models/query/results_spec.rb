@@ -124,6 +124,21 @@ RSpec.describe Query::Results do
       end
     end
 
+    context "when grouping by reporter" do
+      let(:group_by) { "reporter" }
+
+      before do
+        work_package1
+        work_package2.update_column(:reporter_id, user1.id)
+
+        login_as(user1)
+      end
+
+      it "returns a hash of counts by reporter" do
+        expect(query_results.work_package_count_by_group).to eql(nil => 1, user1 => 1)
+      end
+    end
+
     context "when grouping by assigned_to with only a nil group" do
       let(:group_by) { "assigned_to" }
 

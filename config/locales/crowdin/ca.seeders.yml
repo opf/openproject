@@ -190,21 +190,21 @@ ca:
                 options:
                   name: Primers passos
                   text: |
-                    Estem contents que t'hagis decidit per OpenProject! Et suggerim que provis algunes coses per començar amb OpenProject.
+                    Ens alegra que us hi hàgiu unit! Us suggerim que proveu unes quantes coses per començar amb OpenProject.
 
-                    Descobreix les funcions més importants amb el nostre [Tour guiat]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true).
+                    Descobriu les funcionalitats més importants amb la nostra [visita guiada]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
-                    _Prova els següents passos:_
+                    _Proveu els passos següents:_
 
-                    1. *Convida nous membres en el teu projecte*: &rightarrow; Ves a [Membres]({{opSetting:base_url}}/projects/demo-project/members) dins la navegació del projecte.
-                    2. *Veu la feina en el teu projecte*: &rightarrow; Ves a [Paquets de treball]({{opSetting:base_url}}/projects/demo-project/work_packages) dins la navegació del projecte.
-                    3. *Crea un nou paquet de treball*: &rightarrow; Ves a [Paquets de treball &rightarrow; Crear]({{opSetting:base_url}}/projects/demo-project/work_packages/new).
-                    4. *Crea i actualitza el pla de projecte*: &rightarrow; Ves a [Pla de projecte]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) dins la navegació del projecte.
-                    5. *Activa altres mòduls*:  &rightarrow; Ves a [Configuració del projecte &rightarrow; Mòduls]({{opSetting:base_url}}/projects/demo-project/settings/modules).
-                    6. *Completa les teves tasques en el teu projecte*: &rightarrow; Ves a [Paquets de treball &rightarrow; Tasques]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Convideu membres nous al vostre projecte*: &rightarrow; Aneu a [Membres]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) a la navegació del projecte.
+                    2. *Vegeu la feina del vostre projecte*: &rightarrow; Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) a la navegació del projecte.
+                    3. *Creeu un paquet de treball nou*: &rightarrow; Aneu a [Paquets de treball &rightarrow; Crea]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Creeu i actualitzeu un pla de projecte*: &rightarrow; Aneu a [Pla de projecte]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) a la navegació del projecte.
+                    5. *Activeu més mòduls*: &rightarrow; Aneu a [Configuració del projecte &rightarrow; Mòduls]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Completeu les tasques del projecte*: &rightarrow; Aneu a [Paquets de treball &rightarrow; Tasques]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
-                    Aquí pots trobar les nostres [Guies d'usuari](https://www.openproject.org/docs/user-guide/).
-                    En cas de qualsevol dubte o requerir suport posa't en contacte amb nosaltres. Contacta amb nosaltres via: [support[at]openproject.com](mailto:support@openproject.com).
+                    Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu amb nosaltres: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Paquets de treball
@@ -284,8 +284,8 @@ ca:
 
                   * Els paquets de treball d'aquest llançament són els que tenen la versió de destinació 1.0.
                   * La data de llançament és la data de la fita *Llançament v1.0*.
-                  * Obriu el [full de ruta]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) per seguir el progrés de totes les versions.
-                  * Obriu [Configuració del projecte &rightarrow; Versions]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) per vincular una altra pàgina wiki a una versió.
+                  * Obriu el [Full de ruta]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) per seguir el progrés de totes les versions.
+                  * Obriu [Configuració del projecte &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) per enllaçar una altra pàgina wiki a una versió.
           categories:
             item_0: Categoria 1 (per ser canviat en la configuració del projecte)
           queries:
@@ -320,21 +320,21 @@ ca:
                 options:
                   name: Primers passos
                   text: |
-                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
+                    Ens alegra que us hi hàgiu unit! Us suggerim que proveu unes quantes coses per començar amb OpenProject.
 
                     _Proveu els passos següents:_
 
-                    1. *Convideu membres nous al vostre projecte*: &rightarrow; Aneu a [Membres]({{opSetting:base_url}}/projects/your-scrum-project/members) a la navegació del projecte.
-                    2. *Consulteu el backlog del producte i els backlogs dels sprints*: &rightarrow; Aneu a [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) a la navegació del projecte.
-                    3. *Creeu un sprint*: &rightarrow; Aneu a [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) i feu clic a «+ Sprint» per crear un sprint nou. Moveu paquets de treball del backlog a l'sprint per planificar la feina que cal fer. Quan estigueu a punt, feu clic a «Inicia l'sprint».
-                    4. *Consulteu el tauler de l'sprint*: &rightarrow; Aneu a [Taulers]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Obriu el tauler de l'sprint fent clic al nom de l'sprint.
-                    5. *Creeu un paquet de treball nou*: &rightarrow; Aneu a [Paquets de treball &rightarrow; Crea]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
-                    6. *Creeu i actualitzeu un pla del projecte*: &rightarrow; Aneu a [Pla del projecte](##query:scrum_project__query__project_plan) a la navegació del projecte.
-                    7. *Activeu més mòduls*: &rightarrow; Aneu a [Configuració del projecte &rightarrow; Mòduls]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    1. *Convideu membres nous al vostre projecte*: &rightarrow; Aneu a [Membres]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) a la navegació del projecte.
+                    2. *Vegeu el backlog del producte i els backlogs dels sprints*: &rightarrow; Aneu a [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) a la navegació del projecte.
+                    3. *Creeu un sprint*: &rightarrow; Aneu a [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) i feu clic a «+ Sprint» per crear un sprint nou. Moveu paquets de treball del backlog a l'sprint per planificar la feina que cal fer. Quan estigueu a punt, feu clic a «Inicia l'sprint».
+                    4. *Vegeu el tauler de l'sprint*: &rightarrow; Aneu a [Taulers]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Obriu el tauler de l'sprint fent clic al nom de l'sprint.
+                    5. *Creeu un paquet de treball nou*: &rightarrow; Aneu a [Paquets de treball &rightarrow; Crea]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
+                    6. *Creeu i actualitzeu un pla de projecte*: &rightarrow; Aneu a [Pla de projecte](##query:scrum_project__query__project_plan) a la navegació del projecte.
+                    7. *Activeu més mòduls*: &rightarrow; Aneu a [Configuració del projecte &rightarrow; Mòduls]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
                     Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
-                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support[at]openproject.com](mailto:support@openproject.com).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu amb nosaltres: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Paquets de treball
@@ -393,49 +393,51 @@ ca:
             item_16:
               subject: Llançament v2.0
           wiki: |
-            ### Planificació de la reunió Sprint
+            ### Reunió de planificació de l'sprint
 
-            _Si us plau, documenta aquí els tòpics per a la planificació de la reunió Sprint_
+            _Documenteu aquí els temes de la reunió de planificació de l'sprint_
 
-            * Temps estimat (8 h).
-            * Input: Backlog de producte.
-            * Output: Backlog d'Sprint.
+            * Durada limitada (8 h)
+            * Entrada: backlog del producte
+            * Sortida: backlog de l'sprint
 
-            * Dividit entre dos intervals de temps de 4 h:
+            * Dividida en dues franges addicionals de 4 h:
 
-            * El Cap de Producte presenta el [Backlog de producte]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) i prioritza i explica a l'equip els objectius de l'Sprint, els quals l'equip ha d'acceptar. Conjuntament, prioritzen els tòpics del Backlog de producte que l'equip resoldrà en els següents sprints. L'equip es compromet a entregar el que s'ha acordat.
-            * L'equip planifica de forma autònoma (sense el Cap de Projecte) i en detall, i divideix les tasques acordades per a consolidar el [Backlog Sprint]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
+                * El Product Owner presenta a l'equip el [backlog del producte]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) i les prioritats, i explica l'objectiu de l'sprint, que l'equip ha d'acceptar. Junts, prioritzen els temes del backlog del producte dels quals s'ocuparà l'equip en el pròxim sprint. L'equip es compromet amb el lliurament acordat.
+                * L'equip planifica en detall i de manera autònoma (sense el Product Owner) i descompon en tasques els requisits acordats per consolidar un [backlog de l'sprint]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
-            ### Reunió diària Scrum
 
-            _Si us plau, documenta aquí els tòpics per a la reunió diària Scrum_
+            ### Reunió diària (Daily Scrum)
 
-            * Ràpidament, l'estat de l'equip dia a dia.
-            * Temps estimat (màxim 15 min).
-            * Reunió a peu dret per a discutir els tòpics del tauler de tasques.
-            * Què vull assolir fins a la següent reunió diària Scrum?
-            * Que està bloquejant la meva feina (Impediments)?
-            * Scrum Master moderà i anota els impediments de l'Sprint.
-            * El cap de producte pot participar per tal de mantindre's informat.
+            _Documenteu aquí els temes de la reunió diària (Daily Scrum)_
 
-            ### Reunió de revisió de Sprint
+            * Reunió d'estat breu i diària de l'equip.
+            * Durada limitada (màx. 15 min).
+            * Reunió dempeus per tractar els temes següents del tauler de tasques.
+                * Què tinc previst fer fins al pròxim Daily Scrum?
+                * Què ha bloquejat la meva feina (impediments)?
+            * L'Scrum Master modera la reunió i pren nota dels impediments de l'sprint.
+            * El Product Owner hi pot participar per estar-ne informat.
 
-            _Si us plau, documenta aquí els tòpics per a la reunió de revisió de Sprintg_
+            ### Reunió de revisió de l'sprint (Sprint Review)
 
-            * Temps estimat (4 h).
-            * Un màxim d'una hora de temps de preparació per persona.
-            * L'equip mostra el cap de producte i altres persones interessades que s'ha aconseguit en el passat sprint.
-            * Important: no mostrar maquetes, pantalles o presentacions PowerPoint! Només s'han de mostrar funcionalitats del producte finalitzades i funcionals (Increments).
-            * Els comentaris del cap de producte, inversors i altres són benvinguts i s'inclouran en la reunió.
-            * Basat en les funcionalitats mostrades, el cap de producte decideix si llançar el producte o continuar desenvolupant. Això pot permetre un ROI avançat.
+            _Documenteu aquí els temes de la reunió de revisió de l'sprint_
 
-            ### Retrospectiva Sprint
+            * Durada limitada (4 h).
+            * Un màxim d'una hora de preparació per persona.
+            * L'equip mostra al Product Owner i a les altres persones interessades què s'ha aconseguit en aquest sprint.
+            * Important: res de maquetes ni de PowerPoint! Només s'ha de demostrar funcionalitat del producte acabada (increments).
+            * Els comentaris del Product Owner, de les parts interessades i d'altres persones són benvinguts i s'incorporaran a la feina posterior.
+            * A partir de les funcionalitats demostrades, el Product Owner decideix si posa en producció aquest increment o si se'n continua el desenvolupament. Aquesta possibilitat permet obtenir un ROI aviat.
 
-            _Si us plau, documenta aquí els tòpics per a la reunió retrospectiva Sprintg_
 
-            * Temps estimat (3 h).
-            * Després de la revisió de Sprint Review i moderat per l'Scrum Master.
-            * L'equip discuteix l'sprint: que ha anat bé, que s'ha de millorar per ser més productiu en el següent sprint o inclús per fer la feina més amena.
+            ### Retrospectiva de l'sprint
+
+            _Documenteu aquí els temes de la reunió de retrospectiva de l'sprint_
+
+            * Durada limitada (3 h).
+            * Es fa després de la revisió de l'sprint i la modera l'Scrum Master.
+            * L'equip analitza l'sprint: què ha anat bé i què cal millorar per ser més productius en el pròxim sprint o, fins i tot, per passar-ho més bé.
       statuses:
         item_0:
           name: Nou

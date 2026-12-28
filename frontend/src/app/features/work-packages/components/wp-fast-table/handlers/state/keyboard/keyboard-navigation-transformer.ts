@@ -40,7 +40,7 @@ import type { MutationExit, PaintScope } from '../../../row-mutations';
 import { wpOccurrenceKey } from '../../../rendered-occurrence-ledger';
 import type { TableEventComponent } from '../../table-handler-registry';
 import { activateRow } from '../../row/click-handler';
-import { rowKindOf } from '../../../helpers/row-expansion';
+import { announceRowExpansion, rowKindOf } from '../../../helpers/row-expansion';
 import type { RowRecord, RowRecordKind } from '../../../semantics/row-classifier';
 import { headerRowKey, type RowKey, totalsRowKey } from '../../../row-keys';
 import { headerRowOf, totalsRowOf } from '../../../helpers/structural-rows';
@@ -53,7 +53,7 @@ import { KeyboardSelection } from './keyboard-selection';
 import type { NavigationCommand } from 'core-app/shared/helpers/navigation-keys';
 import { type ActivationKey, cellIntent, type KeyIntent } from './key-intent';
 import {
-  insideGrid, insideGridContent, navigableCellClassName, navigableCells, paintRovingTabindex, rovingStopSelector,
+  insideGrid, insideGridContent, navigableCellClassName, navigableCells, paintRovingTabindex, rovingStopSelector, skippedCellAttribute,
 } from './roving-tabindex';
 import { EditFieldHandler } from 'core-app/shared/components/fields/edit/editing-portal/edit-field-handler';
 import { CellInteraction } from './cell-interaction';
@@ -70,7 +70,7 @@ function navigableRow({ element, occurrence, state }:RowRecord, key:RowKey, kind
     key,
     kind,
     hidden: state.hidden,
-    cellCount: navigableCells(element).length,
+    stops: navigableCells(element).map((cell) => !cell.hasAttribute(skippedCellAttribute)),
     expanded: state.expanded,
   };
   return occurrence?.groupIdentifier === undefined ? row : { ...row, groupIdentifier: occurrence.groupIdentifier };
@@ -584,11 +584,9 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
 
     switch (intent.chord) {
       case 'toggle':
-        if (this.selecting.occurrenceAt(position)) {
-          event.preventDefault();
-          if (selectionEnabled && !event.repeat) {
-            this.selecting.toggle(position);
-          }
+        event.preventDefault();
+        if (selectionEnabled && !event.repeat) {
+          this.selecting.toggle(position);
         }
         return;
       case 'selectAll':
@@ -651,9 +649,10 @@ export class KeyboardNavigationTransformer implements KeyboardNavigation {
       return;
     }
 
-    const workPackageId = this.table.ledger.byKey(row.key)?.workPackageId;
-    if (workPackageId) {
-      this.wpTableHierarchies.toggle(workPackageId);
+    const occurrence = this.table.ledger.byKey(row.key);
+    if (occurrence?.workPackageId) {
+      this.wpTableHierarchies.toggle(occurrence.workPackageId);
+      announceRowExpansion(this.table, occurrence.element);
     }
   }
 

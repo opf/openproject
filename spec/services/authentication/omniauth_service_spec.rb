@@ -167,28 +167,38 @@ RSpec.describe Authentication::OmniauthService do
       end
     end
 
-    context "without remapping allowed",
-            with_settings: { oauth_allow_remapping_of_existing_users?: false } do
+    context "without remapping allowed" do
       let!(:user) { create(:user, login: "foo@bar.com") }
 
-      it "does not look for the user by login" do
-        allow(Users::RegisterUserService).to receive(:new).and_call_original
+      shared_examples_for "no lookup by login" do
+        it "does not look for the user by login" do
+          allow(Users::RegisterUserService).to receive(:new).and_call_original
 
-        expect(call).not_to be_success
-        expect(call.result.firstname).to eq "foo"
-        expect(call.result.lastname).to eq "bar"
-        expect(call.result.mail).to eq "foo@bar.com"
-        expect(call.result).not_to eq user
-        expect(call.result).to be_new_record
-        expect(call.result.errors[:login]).to eq ["has already been taken."]
+          expect(call).not_to be_success
+          expect(call.result.firstname).to eq "foo"
+          expect(call.result.lastname).to eq "bar"
+          expect(call.result.mail).to eq "foo@bar.com"
+          expect(call.result).not_to eq user
+          expect(call.result).to be_new_record
+          expect(call.result.errors[:login]).to eq ["has already been taken."]
 
-        expect(Users::RegisterUserService).to have_received(:new)
+          expect(Users::RegisterUserService).to have_received(:new)
+        end
+      end
+
+      it_behaves_like "no lookup by login"
+
+      context "when only another provider allows remapping" do
+        before { create(:oidc_provider, allow_remapping_of_existing_users: true) }
+
+        it_behaves_like "no lookup by login"
       end
     end
 
-    context "with an active user remapped",
-            with_settings: { oauth_allow_remapping_of_existing_users?: true } do
+    context "with an active user remapped" do
       let!(:user) { create(:user, login: auth_email.downcase) }
+
+      before { auth_provider.update!(allow_remapping_of_existing_users: true) }
 
       shared_examples_for "a successful remapping of foo" do
         before do
@@ -233,6 +243,63 @@ RSpec.describe Authentication::OmniauthService do
         let(:auth_email) { "FoO@Bar.COM" }
 
         it_behaves_like "a successful remapping of foo"
+      end
+
+      context "when the user authenticates through LDAP" do
+        let!(:user) { create(:user, login: auth_email.downcase, ldap_auth_source: create(:ldap_auth_source)) }
+
+        it_behaves_like "a successful remapping of foo"
+      end
+
+      shared_examples_for "a skipped remapping" do
+        it "does not log in the existing user" do
+          expect(call).not_to be_success
+          expect(call.result).not_to eq user
+          expect(call.result.errors[:login]).to eq ["has already been taken."]
+        end
+      end
+
+      context "when the user is already linked to the same provider" do
+        let!(:user) do
+          create(:user, login: auth_email.downcase, identity_url: "#{auth_provider.slug}:legitimate-subject")
+        end
+
+        it_behaves_like "a skipped remapping"
+
+        it "keeps the existing link" do
+          call
+
+          expect(user.reload.user_auth_provider_links.sole.external_id).to eq "legitimate-subject"
+        end
+      end
+
+      context "when the user is linked to another provider" do
+        let(:other_provider) { create(:oidc_provider) }
+        let!(:user) do
+          create(:user, login: auth_email.downcase, identity_url: "#{other_provider.slug}:other-subject")
+        end
+
+        it_behaves_like "a successful remapping of foo"
+
+        it "keeps the link to the other provider" do
+          call
+
+          expect(user.reload.user_auth_provider_links.map(&:auth_provider))
+            .to contain_exactly(other_provider, auth_provider)
+        end
+      end
+
+      context "when the user is locked" do
+        let!(:user) { create(:locked_user, login: auth_email.downcase) }
+
+        it_behaves_like "a skipped remapping"
+
+        it "does not add a link" do
+          call
+
+          expect(user.reload.user_auth_provider_links).to be_empty
+          expect(user).to be_locked
+        end
       end
     end
 

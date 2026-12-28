@@ -127,6 +127,7 @@ module WorkPackage::Journalized
     register_journal_formatted_fields "target_versions", formatter_key: :target_versions
     register_journal_formatted_fields "observed_in_versions", formatter_key: :observed_in_versions
     register_journal_formatted_fields "labels", formatter_key: :labels
+    register_journal_formatted_fields "categories", formatter_key: :categories
 
     # Joined
     register_journal_formatted_fields :parent_id, :project_id,
@@ -138,7 +139,7 @@ module WorkPackage::Journalized
                                       formatter_key: :named_association
     # People are named in the attribute table of the same work package, so the
     # journal does not withhold them from readers outside their projects.
-    register_journal_formatted_fields :assigned_to_id, :author_id, :responsible_id,
+    register_journal_formatted_fields :assigned_to_id, :author_id, :reporter_id, :responsible_id,
                                       formatter_key: :public_named_association
     register_journal_formatted_fields :start_date, :due_date, formatter_key: :datetime
     register_journal_formatted_fields :subject, formatter_key: :plaintext

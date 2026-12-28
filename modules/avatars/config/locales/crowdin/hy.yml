@@ -1,39 +1,39 @@
 ---
 hy:
-  are_you_sure_delete_avatar: Համոզվա՞ծ եք, որ ցանկանում եք ջնջել Ձեր ավատարը
+  are_you_sure_delete_avatar: Համոզվա՞ծ եք, որ ցանկանում եք ջնջել Ձեր ավատարը։
   avatar_deleted: Ավատարը հաջողությամբ ջնջվել է։
   avatars:
-    background_color_hint: Leave blank for an automatic color.
-    delete_image: Delete image
-    edit_avatar: Edit avatar
-    image_hint: Choose a JPG, PNG, or GIF. Your image is saved when you select Save.
-    image_required: Choose an image, or select a different avatar option.
-    label_avatar_text: Avatar text
-    label_background_color: Background color
+    background_color_hint: Գույնն ինքնաբերաբար ընտրելու համար դաշտը թողեք դատարկ։
+    delete_image: Ջնջել պատկերը
+    edit_avatar: Խմբագրել ավատարը
+    image_hint: Ընտրեք JPG, PNG կամ GIF նիշք։ Ձեր պատկերը կպահպանվի, երբ սեղմեք «Պահպանել»։
+    image_required: Ընտրեք պատկեր կամ ավատարի մեկ այլ տարբերակ։
+    label_avatar_text: Ավատարի տեքստ
+    label_background_color: Ֆոնի գույն
     label_gravatar: Gravatar
     label_local_avatar: Հատուկ ավատար
-    label_option: Avatar option
-    manage_gravatar: Manage your image on Gravatar
-    message_avatar_updated: Avatar changed successfully.
-    preview: Preview
-    randomize_color: Randomize color
+    label_option: Ավատարի տարբերակ
+    manage_gravatar: Կառավարել պատկերը Gravatar-ում
+    message_avatar_updated: Ավատարը հաջողությամբ փոփոխվել է։
+    preview: Նախադիտել
+    randomize_color: Ընտրել պատահական գույն
     settings:
       enable_gravatars: Միացնել օգտատերերի Gravatar-ները
       enable_local_avatars: Միացնել օգտատերերի հատուկ ավատարները
       gravatar_default: Կանխադրված Gravatar պատկեր
-    text_avatar_text: Enter up to two characters. Leave blank to use your name's initials.
-    text_invalid_error: Use only visible characters.
-    text_length_error: Enter up to two characters.
+    text_avatar_text: Մուտքագրեք մինչև երկու նիշ։ Ձեր անվան և ազգանվան սկզբնատառերն օգտագործելու համար դաշտը թողեք դատարկ։
+    text_invalid_error: Օգտագործեք միայն տեսանելի նիշեր։
+    text_length_error: Մուտքագրեք մինչև երկու նիշ։
     types:
       gravatar:
-        description: The image registered for your email address on Gravatar
+        description: Gravatar-ում ձեր էլ․ փոստի հասցեով գրանցված պատկերը
         label: Gravatar
       image:
-        description: A custom image you can upload to this instance
-        label: Image
+        description: Ձեր ընտրած պատկերը, որը կարող եք վերբեռնել այս համակարգ
+        label: Պատկեր
       initials:
-        description: Use your name's initials or override them with up to two characters.
-        label: Initials
+        description: Օգտագործեք ձեր անվան և ազգանվան սկզբնատառերը կամ փոխարինեք դրանք առավելագույնը երկու նիշով։
+        label: Սկզբնատառեր
   empty_file_error: Խնդրում ենք վերբեռնել վավեր պատկեր (jpg, png, gif)։
   error_image_size: Պատկերը չափազանց մեծ է։
   error_image_upload: Պատկերը պահպանելիս սխալ է տեղի ունեցել։

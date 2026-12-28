@@ -111,6 +111,20 @@ export class WorkPackageTimelineCell {
     this.wpElement = null;
   }
 
+  /**
+   * Removes just the cell's own rendered element (and its interaction handler), leaving
+   * sibling content a renderer manages independently - like the baseline bar/connector or
+   * the children-duration bar - untouched. Those self-manage their own lifecycle on the next
+   * render pass, and must survive a work package becoming temporarily non-displayable (e.g.
+   * a milestone losing its date), unlike `clear()`, which fully vacates the cell for reuse.
+   */
+  private clearMainElement() {
+    runCleanup(this.unregisterMouseHandler);
+    this.unregisterMouseHandler = () => undefined;
+    this.wpElement?.remove();
+    this.wpElement = null;
+  }
+
   private get cellContainer() {
     return this.workPackageTimeline.timelineBody;
   }
@@ -119,19 +133,19 @@ export class WorkPackageTimelineCell {
     return this.cellContainer.querySelector<HTMLTableCellElement>(`.${this.classIdentifier}`);
   }
 
-  private lazyInit(renderer:TimelineCellRenderer, renderInfo:RenderInfo):Promise<void> {
+  private lazyInit(renderer:TimelineCellRenderer, renderInfo:RenderInfo):boolean {
     const body = this.workPackageTimeline.timelineBody;
     const cell = this.cellElement;
 
     if (!cell) {
-      return Promise.reject('uninitialized');
+      return false;
     }
 
     const wasRendered = this.wpElement !== null && body.contains(this.wpElement);
 
     // If already rendered with correct shape, ignore
     if (wasRendered && this.elementShape === renderer.type) {
-      return Promise.resolve();
+      return true;
     }
 
     runCleanup(this.unregisterMouseHandler);
@@ -170,7 +184,7 @@ export class WorkPackageTimelineCell {
       );
     }
 
-    return Promise.resolve();
+    return true;
   }
 
   private cellRenderer(workPackage:WorkPackageResource):TimelineCellRenderer {
@@ -191,20 +205,19 @@ export class WorkPackageTimelineCell {
     const renderer = this.cellRenderer(renderInfo.workPackage);
 
     // Render initial element if necessary
-    this.lazyInit(renderer, renderInfo)
-      .then(() => {
-        if (!alive() || !this.wpElement) return;
-        // Render the upgrade from renderInfo
-        const shouldBeDisplayed = renderer.update(
-          this.wpElement,
-          this.labels,
-          renderInfo,
-        );
+    if (!this.lazyInit(renderer, renderInfo) || !alive() || !this.wpElement) {
+      return;
+    }
 
-        if (!shouldBeDisplayed) {
-          this.clear();
-        }
-      })
-      .catch(() => null);
+    // Render the upgrade from renderInfo
+    const shouldBeDisplayed = renderer.update(
+      this.wpElement,
+      this.labels,
+      renderInfo,
+    );
+
+    if (!shouldBeDisplayed) {
+      this.clearMainElement();
+    }
   }
 }

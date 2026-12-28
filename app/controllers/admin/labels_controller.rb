@@ -41,7 +41,7 @@ module Admin
 
     def index
       @query = ParamsToQueryService.new(Label, current_user, query_class: Queries::Labels::LabelQuery).call(params)
-      @labels = @query.results.paginate(page: page_param, per_page: per_page_param)
+      @labels = paginate_within_bounds(@query.results)
     end
 
     def search
@@ -71,7 +71,7 @@ module Admin
       result.on_failure do
         update_via_turbo_stream(
           component: Admin::Labels::FormComponent.new(label: result.result),
-          status: :unprocessable_entity
+          status: :unprocessable_content
         )
         respond_with_turbo_streams
       end
@@ -87,7 +87,7 @@ module Admin
       result.on_failure do
         update_via_turbo_stream(
           component: Admin::Labels::FormComponent.new(label: result.result),
-          status: :unprocessable_entity
+          status: :unprocessable_content
         )
         respond_with_turbo_streams
       end

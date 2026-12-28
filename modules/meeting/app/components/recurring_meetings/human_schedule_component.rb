@@ -60,6 +60,7 @@ module RecurringMeetings
 
     def day_of_month_skipping_info
       return unless @recurring_meeting.frequency_monthly_day_of_month?
+      return if @recurring_meeting.monthly_day.nil?
       return unless @recurring_meeting.monthly_day > 28
 
       helpers.t("recurring_meeting.day_of_month_skipping_info",

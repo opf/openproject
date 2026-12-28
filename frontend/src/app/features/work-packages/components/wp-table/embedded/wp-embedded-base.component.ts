@@ -166,8 +166,6 @@ export abstract class WorkPackageEmbeddedBaseComponent extends WorkPackagesViewB
   }
 
   protected initializeStates(query:QueryResource) {
-    this.wpStatesInitialization.clearStates();
-    this.wpStatesInitialization.initializeFromQuery(query, query.results);
-    this.wpStatesInitialization.updateQuerySpace(query, query.results);
+    this.wpStatesInitialization.initializeStates(query, query.results);
   }
 }

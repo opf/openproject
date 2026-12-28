@@ -65,14 +65,17 @@ export class WorkPackageChangeset extends ResourceChangeset<WorkPackageResource>
       delete (payload as { subject?:string }).subject;
     }
 
-    // Explicitly exclude the targetVersions if it's empty
+    // Explicitly exclude the targetVersions and categories if they are empty
     if (isNewResource(this.pristineResource)) {
-      const links = (payload as { _links?:{ targetVersions?:unknown[] } })._links;
-      const targetVersions = links?.targetVersions;
+      const links = (payload as { _links?:Record<string, unknown> })._links;
 
-      if (links && (!Array.isArray(targetVersions) || targetVersions.length === 0)) {
-        delete links.targetVersions;
-      }
+      ['targetVersions', 'categories'].forEach((key) => {
+        const value = links?.[key];
+
+        if (links && (!Array.isArray(value) || value.length === 0)) {
+          delete links[key];
+        }
+      });
     }
 
     return this.applyLabelLinks(super.applyChanges(payload));

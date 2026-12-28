@@ -35,11 +35,27 @@ module LlmConnections
 
       FORM_ID = "llm-semantic-index-form"
 
-      options :connection
+      options autofocus: true, picked_provider_id: nil
 
       private
 
       def locked? = model.persisted?
+
+      def banner_text
+        if model.indexing?
+          t("admin.semantic_indexes.form.locked_while_indexing")
+        else
+          t("admin.semantic_indexes.form.fixed_parameters")
+        end
+      end
+
+      def wrapper_data
+        { controller: "refresh-on-form-changes", "refresh-on-form-changes-turbo-stream-url-value": refresh_url }
+      end
+
+      def refresh_url
+        model.persisted? ? refresh_form_semantic_index_path(model) : refresh_form_semantic_indexes_path
+      end
 
       def http_method
         model.persisted? ? :patch : :post
@@ -49,11 +65,17 @@ module LlmConnections
         model.persisted? ? semantic_index_path(model) : semantic_indexes_path
       end
 
+      def choice
+        @choice ||= LlmConnections::ModelChoice.new(model.llm_model_id, picked_provider_id)
+      end
+
+      def provider = choice.provider || InferenceProvider.by_title.first
+
       def model_options
-        return if locked?
+        bound_model = LlmModel.find_by(id: model.llm_model_id_in_database)
 
         LlmConnections::SelectableModelsQuery
-          .new(connection, OpenProject::Llm::Features[:semantic_search], bound_model_id: model.model_id_in_database)
+          .new(provider, OpenProject::Llm::Features[:semantic_search], bound_model:)
           .call
       end
     end

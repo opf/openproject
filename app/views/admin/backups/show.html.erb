@@ -35,22 +35,24 @@ See COPYRIGHT and LICENSE files for more details.
 </p>
 
 <% if Token::Backup.count > 0 %>
-  <span><%= I18n.t("backup.label_token_users") %></span>:
+  <%= render(Primer::OpenProject::Heading.new(tag: :h3, font_size: 5, mb: 2)) { I18n.t("backup.label_token_users") } %>
 
-  <div class="wiki">
-    <ul>
-      <% Token::Backup.includes(:user).find_each do |token| %>
-        <li>
-          <% if current_user.allowed_globally?(:manage_user) %>
-            <%= link_to token.user.name, edit_user_path(token.user) %>
-          <% else %>
-            <%= token.user.name %>
-          <% end %>
-          <%= token.user == current_user ? "(#{I18n.t(:you)})" : "" %>
-        </li>
-      <% end %>
-    </ul>
-  </div>
+  <%=
+    render(Primer::Alpha::ActionList.new(classes: "admin--backup-token-users-list")) do |list|
+      can_manage_users = current_user.allowed_globally?(:manage_user)
+
+      Token::Backup.includes(:user).find_each do |token|
+        list.with_avatar_item(
+          src: avatar_url(token.user),
+          username: token.user.name,
+          href: (edit_user_path(token.user) if can_manage_users),
+          content_arguments: (can_manage_users ? {} : { tag: :div })
+        ) do |item|
+          item.with_trailing_visual_label(scheme: :default) { I18n.t(:you) } if token.user == current_user
+        end
+      end
+    end
+  %>
 <% end %>
 
 <% if @backup_token.present? %>

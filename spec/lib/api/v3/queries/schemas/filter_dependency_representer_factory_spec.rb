@@ -70,6 +70,14 @@ RSpec.describe API::V3::Queries::Schemas::FilterDependencyRepresenterFactory do
       end
     end
 
+    context "with reporter filter" do
+      let(:filter) { Queries::WorkPackages::Filter::ReporterFilter.create! }
+
+      it "is the user dependency" do
+        expect(subject).to be_a(API::V3::Queries::Schemas::UserFilterDependencyRepresenter)
+      end
+    end
+
     context "with category filter" do
       let(:filter) { Queries::WorkPackages::Filter::CategoryFilter.create! }
 

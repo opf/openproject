@@ -80,6 +80,7 @@ export default class extends ApplicationController {
     }
 
     this.isSubmittingOutcomeForm = true;
+    form.dataset.meetingsUnsavedDraft = 'true';
 
     void this.submitOutcomeForm(form.action, form.method.toUpperCase(), new FormData(form));
   }

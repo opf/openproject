@@ -125,6 +125,10 @@ We provide the following health checks:
 - `https://your-hostname.example.tld/health_checks/worker_backed_up` - A check to determine whether background workers are at capacity and might need to be scaled up to provide timely processing of mails and other background work.
 - `https://your-hostname.example.tld/health_checks/all` - All of the above checks and additional checks combined as one. Not recommended as the liveliness check of a pod/container.
 
+To alert on a background job backlog, monitor `/health_checks/worker_backed_up` directly. It returns HTTP 500 when at least one queued job is past its scheduled time by more than `health_checks_jobs_never_ran_minutes_ago` (5 minutes by default). Otherwise it returns HTTP 200.
+
+The backlog check is optional in `/health_checks/full` and `/health_checks/all` so that short bursts of jobs do not fail the combined checks. If you monitor the combined JSON response, check `worker_backed_up.success` for `false` even when the HTTP status is 200.
+
 ### Optional authentication
 
 You can optionally provide a setting `health_checks_authentication_password` (`OPENPROJECT_HEALTH__CHECKS__AUTHENTICATION__PASSWORD`) that will add a basic auth challenge to the `/health_checks` endpoint. Please be aware that this might break existing container health services in place in the docker-compose and k8s based deployments, so use with care or prefer to use a network based separation instead on your proxy level.

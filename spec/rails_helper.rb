@@ -28,6 +28,7 @@
 #++
 
 ENV["RAILS_ENV"] ||= "test"
+ENV["FERRUM_DEPRECATION_WARNINGS"] ||= "raise"
 require_relative "../script/support/rspec_coverage" if ENV["COVERAGE"] == "1"
 require_relative "../config/environment"
 require "factory_bot"

@@ -32,6 +32,7 @@ module MeetingAgendaItems
     include ApplicationHelper
     include OpTurbo::Streamable
     include OpPrimer::ComponentHelpers
+    include MeetingAgendaItems::SortableItem
 
     with_collection_parameter :meeting_agenda_item
 
@@ -101,24 +102,7 @@ module MeetingAgendaItems
         pl: 0,
         scheme: :default,
         classes: "op-meeting-agenda-item-wrapper",
-        data: {
-          id: @meeting_agenda_item.id,
-        }.merge(draggable_arguments)
-      }
-    end
-
-    def draggable_arguments
-      return {} if @meeting_agenda_item.vote_based_ordering?
-
-      {
-        "draggable-id": @meeting_agenda_item.id,
-        "draggable-type": "agenda-item",
-        "drop-url": drop_project_meeting_agenda_item_path(
-          @meeting_agenda_item.meeting.project,
-          @meeting_agenda_item.meeting,
-          @meeting_agenda_item,
-          current_occurrence: @current_occurrence
-        )
+        data: { id: @meeting_agenda_item.id }.merge(sortable_item_data(mobility: ("fixed" if @state == :edit)))
       }
     end
   end

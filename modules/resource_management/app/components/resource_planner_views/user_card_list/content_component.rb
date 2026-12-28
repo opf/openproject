@@ -59,10 +59,10 @@ module ResourcePlannerViews::UserCardList
       user_allocations_path(@project, user, resource_planner_view_id: @view.id)
     end
 
-    def utilization_for(user)
-      return nil unless utilization_window
+    def utilization
+      return unless utilization_window
 
-      ResourceAllocations::Availability.new(user:).utilization_ratio(utilization_window)
+      @utilization ||= ResourceAllocations::Utilization.new(users:, range: utilization_window)
     end
 
     def working_schedules_for(user)

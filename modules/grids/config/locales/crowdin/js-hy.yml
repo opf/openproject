@@ -21,7 +21,7 @@ hy:
         project_description:
           title: Նկարագրություն
         project_favorites:
-          no_results: Դուք ներկայումս ընտրանի նախագծեր չունեք։ Ավելացրեք մեկ կամ մի քանի նախագիծ Ձեր ընտրանում՝ դրանց ընդհանուր տեսքի էջից կամ նախագծերի ցուցակից։
+          no_results: Ձեր ընտրանիում դեռ նախագծեր չկան։ Կարող եք մեկ կամ մի քանի նախագիծ ավելացնել ընտրանիին՝ նախագծի ընդհանուր տեսքի էջից կամ նախագծերի ցանկից։
           title: Ընտրյալ նախագծեր
         project_status:
           at_risk: Ռիսկի տակ
@@ -35,13 +35,13 @@ hy:
         project_timeline:
           accessible_date_range: "%{start}-ից մինչև %{end}"
           accessible_gate: Փուլի դարպաս %{name}՝ %{date}
-          accessible_milestone: 'Milestone %{name}: %{date}'
+          accessible_milestone: "«%{name}» հանգրվան՝ %{date}"
           accessible_phase: Փուլ %{name}՝ %{date}
-          accessible_sprint: 'Sprint %{name}: %{date}. Status: %{status}'
+          accessible_sprint: "«%{name}» սպրինտ՝ %{date}։ Կարգավիճակը՝ %{status}"
           sprint_status:
-            active: Active
-            completed: Completed
-            in_planning: In planning
+            active: Ակտիվ
+            completed: Ավարտված
+            in_planning: Պլանավորման փուլում
           tooltip_type_gate: Փուլի դարպաս
           tooltip_type_milestone: Հանգրվան
           tooltip_type_phase: Փուլ

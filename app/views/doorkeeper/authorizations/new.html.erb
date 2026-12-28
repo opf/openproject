@@ -13,7 +13,7 @@
         <%= t("oauth.authorization_dialog.wants_to_access_html", login: h(current_user.login)) %>
       </p>
 
-      <ul class="text-info">
+      <ul class="text-info pl-4">
         <% @pre_auth.scopes.each do |scope| %>
           <li>
             <strong><%= t("oauth.scopes.#{scope}", default: scope.humanize) %></strong>

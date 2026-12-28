@@ -30,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "Projects life cycle settings", :js do
+  include_context "with axe on Cuprite"
+
   shared_let(:project) { create(:project) }
 
   shared_let(:user_with_permission) do
@@ -67,6 +69,18 @@ RSpec.describe "Projects life cycle settings", :js do
     current_user { user_with_permission }
 
     let(:activities) { phase_definitions.map { |definition| "#{definition.name} activated" } }
+
+    it "is accessible" do
+      project_life_cycle_page.visit!
+
+      project_life_cycle_page.expect_listed(initiating_stage => false,
+                                            ready_to_execute_gate => false,
+                                            executing_stage => false,
+                                            ready_to_close_gate => false,
+                                            closing_stage => false)
+      expect(page).to have_heading "Phases", level: 3, count: 1
+      expect(page).to be_axe_clean
+    end
 
     it "allows toggling the active/inactive state of lifecycle steps and filtering them" do
       activity_page.visit!

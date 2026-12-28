@@ -47,6 +47,7 @@ RSpec.shared_examples "BaseServices update service" do
                         contract_class:)
   end
   let(:call_attributes) { { some: "hash" } }
+  let(:contract_options) { {} }
   let(:set_attributes_success) do
     true
   end
@@ -67,7 +68,7 @@ RSpec.shared_examples "BaseServices update service" do
       .with(user:,
             model: model_instance,
             contract_class:,
-            contract_options: {})
+            contract_options:)
       .and_return(service)
 
     allow(service)

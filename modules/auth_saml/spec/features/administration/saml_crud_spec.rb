@@ -187,6 +187,19 @@ RSpec.describe "SAML administration CRUD",
         expect(provider.limit_self_registration).to be true
       end
 
+      it "can toggle allow_remapping_of_existing_users" do
+        visit "/admin/saml/providers"
+        click_link_or_button "My provider"
+
+        page.find_test_selector("saml_provider_configuration_edit").click
+        expect(page).to have_unchecked_field "Allow remapping of existing users"
+        check "Allow remapping of existing users"
+        click_link_or_button "Update"
+        wait_for_network_idle
+
+        expect(provider.reload.allow_remapping_of_existing_users).to be true
+      end
+
       it "can review, cancel, and apply refreshed metadata", :webmock do
         url = "https://example.com/metadata"
         provider.update!(metadata_url: url, last_metadata_update: 1.day.ago)

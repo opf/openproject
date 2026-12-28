@@ -40,7 +40,8 @@ See COPYRIGHT and LICENSE files for more details.
       <%# Open where a variant is in use: the row saying so is inside the group. %>
       <% list.with_header(
            count: variants_count(project_type),
-           collapsed: collapsed?(project_type)
+           collapsed: collapsed?(project_type),
+           title_tag: :h3
          ) do |header| %>
         <% header.with_title do %>
           <%= render(Primer::Beta::Text.new(tag: :span, pl: 1)) { helpers.icon_for_type(project_type.type) } %>

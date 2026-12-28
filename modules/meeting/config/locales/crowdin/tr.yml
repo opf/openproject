@@ -148,6 +148,9 @@ tr:
   caption_meeting_template_select: Select a template to automatically copy its agenda items
   caption_template_project_select: Please select the project in which to create this meeting template
   description_attended: katıldı
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Bildirim gönderilemedi.
   error_notification_with_errors: 'Bildirim hatalı. Aşağıdaki alıcılar bilgilendirilemedi: %{recipients}'
   events:
@@ -720,6 +723,7 @@ tr:
   text_agenda_backlog_clear_description: 'Şu anda gündemdeki birikmiş iş listesinde bulunan tüm ögeleri kaldırmak istediğinizden emin misiniz? Bu işlem geri alınamaz.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} cancelled meetings"
   text_agenda_item_dialog_skipping_cancelled_one: cancelled meeting on %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} kapalı toplantılar"
@@ -733,6 +737,7 @@ tr:
   text_agenda_item_no_available_occurrence: No upcoming occurrences are available.
   text_agenda_item_no_notes: Not verilmemiştir
   text_agenda_item_not_editable_anymore: Bu takvim maddesi artık düzenlenemez.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Gündem maddesi %{title}"
   text_agenda_work_package_deleted: Silinen iş parçası için gündem maddesi
   text_backlog_clear_error: Birikmiş işler temizlenirken hata meydana geldi.
@@ -770,6 +775,7 @@ tr:
   text_meeting_template_blank_slate: You can create a new template for one-time meetings
   text_meeting_template_blank_slate_heading: There are no templates to display
   text_meeting_template_sharing_description: This template can be shared with subprojects or other projects in this instance. Only the agenda items and attachments will be copied.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Bu posta, aşağıdaki toplantı için bir ics girişi içermektedir:'
   text_onetime_meeting_template_banner: You are currently editing a meeting template. You can use this template to create one-time meetings with a predefined agenda. Changes will not affect already-created meetings.
   text_onetime_meeting_template_empty_description: Add agenda items, sections and attachments here. They will be included in every meeting created using this template.

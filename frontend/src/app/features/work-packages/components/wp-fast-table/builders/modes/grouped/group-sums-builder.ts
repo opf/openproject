@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { isNavigableColumn, navigableCellClassName } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/keyboard/roving-tabindex';
+import { isNavigableColumn, navigableCellClassName, skippedCellAttribute } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/keyboard/roving-tabindex';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { SingleRowBuilder } from 'core-app/features/work-packages/components/wp-fast-table/builders/rows/single-row-builder';
 import { IFieldSchema } from 'core-app/shared/components/fields/field.base';
@@ -72,6 +72,8 @@ export class GroupSumsBuilder extends SingleRowBuilder {
 
       if (navigable && div.hasChildNodes()) {
         td.setAttribute('aria-describedby', labelId);
+      } else if (navigable && i > 0) {
+        td.setAttribute(skippedCellAttribute, '');
       }
 
       if (i === 0) {

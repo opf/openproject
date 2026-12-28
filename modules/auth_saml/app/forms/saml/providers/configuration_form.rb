@@ -105,6 +105,14 @@ module Saml
           required: false,
           input_width: :large
         )
+        f.check_box(
+          name: :allow_remapping_of_existing_users,
+          label: I18n.t("activerecord.attributes.saml/provider.allow_remapping_of_existing_users"),
+          caption: I18n.t("saml.instructions.allow_remapping_of_existing_users"),
+          disabled: provider.seeded_from_env?,
+          required: false,
+          input_width: :large
+        )
         f.text_field(
           name: :icon,
           label: I18n.t("activerecord.attributes.saml/provider.icon"),

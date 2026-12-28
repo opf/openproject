@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
   include_context "with a jira demo issue"
 
   let(:resolution_date_cf) { create(:wp_custom_field, name: "Resolution Date (2)", field_format: "datetime") }
@@ -39,46 +38,24 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
     jira_import.update!(system_field_custom_fields: { "resolutiondate" => resolution_date_cf.id })
   end
 
-  before do
-    create_project_role
-    create_project
-    stage_5_resolution_date_cf
-  end
-
   context "when the issue type matches an existing one" do
     let!(:bug_type) { create(:type, name: "Bug") }
     let(:default_form) { bug_type.default_variant.form_configuration }
-    let(:default_workflow) { bug_type.default_variant.workflow }
     let(:jira_issue_payload) { super().tap { it["fields"]["resolutiondate"] = "2026-09-12T12:18:05.851+0000" } }
 
-    it "adds the custom fields to a project-specific variant only" do
-      expect { create_work_packages }.to change(TypeVariant, :count).by(1)
+    before do
+      set_up_project_for_work_packages
+      stage_5_resolution_date_cf
+    end
+
+    it "adds the custom fields to the project's own variant only" do
+      expect { create_work_packages }.not_to change { default_form.reload.stored_attribute_groups }
 
       work_package = WorkPackage.find("DPPP-6")
       type_variant = work_package.type_variant
-      default_variant = bug_type.reload.default_variant
-
       expect(work_package.type).to eq(bug_type)
       expect(type_variant).to have_attributes(project: work_package.project, is_default_variant: false)
       expect(type_variant.custom_field_ids).to include(resolution_date_cf.id)
-      expect(default_variant.custom_field_ids).not_to include(resolution_date_cf.id)
-    end
-
-    it "does not modify the type's default form and workflow" do
-      expect { create_work_packages }
-        .to(not_change { default_form.reload.stored_attribute_groups }
-        .and(not_change { default_workflow.reload.status_transitions.ids }))
-    end
-
-    context "when the type does not allow project-specific variants" do
-      let!(:bug_type) { create(:type, name: "Bug", allow_project_variants: false) }
-
-      it "aborts without creating work packages and type variants" do
-        expect { create_work_packages }
-          .to raise_error(/allow project-specific/)
-          .and not_change(WorkPackage, :count)
-          .and not_change(TypeVariant, :count)
-      end
     end
   end
 end

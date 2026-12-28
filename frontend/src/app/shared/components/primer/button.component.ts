@@ -25,23 +25,26 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-/* eslint-disable @angular-eslint/component-selector */
+/* eslint-disable @angular-eslint/component-selector, @angular-eslint/directive-selector */
 
-import { Component, input } from '@angular/core';
-import { SVGSize } from '@openproject/octicons-angular';
-import { IconModule } from '../icon/icon.module';
+import { Component, contentChild, Directive, input } from '@angular/core';
 import { PrimerBaseButtonDirective } from './base-button.directive';
-import { DynamicIconName } from './dynamic-icon-map';
-import { DynamicIconDirective } from './dynamic-icon.directive';
 import { PrimerIconButtonScheme } from './icon-button.component';
 
 export type PrimerButtonScheme = PrimerIconButtonScheme|'link';
 type Size = 'small'|'medium'|'large';
 
+/** Marks the icon shown before a `primerButton`'s label. */
+@Directive({ selector: '[leadingVisual]' })
+export class PrimerButtonLeadingVisualDirective {}
+
+/** Marks the icon shown after a `primerButton`'s content, e.g. a dropdown caret. */
+@Directive({ selector: '[trailingAction]' })
+export class PrimerButtonTrailingActionDirective {}
+
 @Component({
   selector: 'button[primerButton]',
   templateUrl: './button.component.html',
-  imports: [DynamicIconDirective, IconModule],
   hostDirectives: [
     { directive: PrimerBaseButtonDirective, inputs: ['type', 'block', 'disabled', 'inactive'] },
   ],
@@ -60,7 +63,7 @@ type Size = 'small'|'medium'|'large';
 export class PrimerButtonComponent {
   readonly scheme = input<PrimerButtonScheme>('default');
   readonly size = input<Size>('medium');
-  readonly leadingIcon = input<DynamicIconName>();
-  readonly trailingAction = input<DynamicIconName>();
-  readonly iconSize = input<SVGSize>('small');
+
+  protected readonly leadingVisual = contentChild(PrimerButtonLeadingVisualDirective);
+  protected readonly trailingAction = contentChild(PrimerButtonTrailingActionDirective);
 }

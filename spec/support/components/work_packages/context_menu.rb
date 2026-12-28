@@ -66,7 +66,7 @@ module Components
       # the body center lands on whichever menu item happens to lie there.
       def press_escape
         if using_cuprite?
-          page.driver.browser.keyboard.type(:escape)
+          page.driver.current_page.keyboard.type(:escape)
         else
           page.driver.browser.action.send_keys(:escape).perform
         end

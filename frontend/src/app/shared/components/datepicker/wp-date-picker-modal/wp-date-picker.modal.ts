@@ -105,12 +105,12 @@ export class OpWpDatePickerModalComponent extends OpModalComponent implements On
     url.searchParams.set('work_package[initial][start_date]', this.nullAsEmptyStringFormatter(resource.startDate));
     url.searchParams.set('work_package[initial][due_date]', this.nullAsEmptyStringFormatter(resource.dueDate));
     url.searchParams.set('work_package[initial][duration]', this.nullAsEmptyStringFormatter(resource.duration));
-    url.searchParams.set('work_package[initial][ignore_non_working_days]', this.nullAsEmptyStringFormatter(resource.includeNonWorkingDays));
+    url.searchParams.set('work_package[initial][ignore_non_working_days]', this.nullAsEmptyStringFormatter(resource.ignoreNonWorkingDays));
 
     url.searchParams.set('work_package[start_date]', this.nullAsEmptyStringFormatter(resource.startDate));
     url.searchParams.set('work_package[due_date]', this.nullAsEmptyStringFormatter(resource.dueDate));
     url.searchParams.set('work_package[duration]', this.nullAsEmptyStringFormatter(resource.duration));
-    url.searchParams.set('work_package[ignore_non_working_days]', this.nullAsEmptyStringFormatter(resource.includeNonWorkingDays));
+    url.searchParams.set('work_package[ignore_non_working_days]', this.nullAsEmptyStringFormatter(resource.ignoreNonWorkingDays));
     if (resource.id === 'new' && resource.startDate) {
       url.searchParams.set('work_package[start_date_touched]', 'true');
     }

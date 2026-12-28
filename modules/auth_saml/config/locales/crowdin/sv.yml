@@ -3,6 +3,7 @@ sv:
   activerecord:
     attributes:
       saml/provider:
+        allow_remapping_of_existing_users: Tillåt ommappning av befintliga användare
         allowed_clock_drift: Tillåten klockavvikelse
         assertion_consumer_service_url: URL för ACS (Assertion consumer service)
         authn_requests_signed: Signera SAML AuthnRequests
@@ -13,7 +14,7 @@ sv:
         icon: Anpassad ikon
         identifier: Identifierare
         idp_cert: Offentligt certifikat för identitetsleverantör
-        idp_cert_fingerprint: Identity provider certificate fingerprint
+        idp_cert_fingerprint: Identitetsleverantörens certifikatfingeravtryck
         idp_entity_id: Identitetsleverantörens entitets-ID
         idp_slo_service_url: Utloggningsslutpunkt för identitetsleverantör
         idp_sso_service_url: Identitetsleverantörens inloggningsändpunkt
@@ -47,6 +48,9 @@ sv:
         '
       title: Konfigurationsparametrar för SAML-protokoll
     instructions:
+      allow_remapping_of_existing_users: 'Om detta aktiveras loggar leverantören in befintliga användare vars användarnamn eller e-postadress matchar, även administratörer. Aktivera det bara om du tänker flytta befintliga användare till leverantören. Det gör det möjligt att ta över befintliga konton, vilket kan innebära en säkerhetsrisk.
+
+        '
       allowed_clock_drift: 'Tolerans i sekunder som tillämpas vid validering av tidsstämplarna i identitetsleverantörens svar. Bråkdelar av en sekund godtas. Använd detta endast om OpenProjects och identitetsleverantörens klockor bevisligen inte är synkroniserade, och håll värdet så lågt som möjligt (standard: 0).
 
         '
@@ -154,8 +158,8 @@ sv:
       success: Uppdaterade konfigurationen med hjälp av identitetsleverantörens metadata.
     providers:
       apply_metadata:
-        expired: This metadata preview has expired or is invalid. Refresh the metadata again to review the latest configuration.
-        provider_changed: The provider configuration has changed since this preview. Refresh the metadata again to review the latest configuration.
+        expired: Förhandsgranskningen av metadata har löpt ut eller är ogiltig. Hämta metadata på nytt för att granska den senaste konfigurationen.
+        provider_changed: Leverantörens konfiguration har ändrats sedan förhandsgranskningen. Hämta metadata på nytt för att granska den senaste konfigurationen.
       attribute_mapping: Attributmappning
       attribute_mapping_text: 'Följande fält styr vilka attribut som tillhandahålls av SAML-identitetsleverantören som används för att tillhandahålla användarattribut i OpenProject
 
@@ -177,17 +181,17 @@ sv:
         dialog: 'Detta är URL: en där OpenProject SAML-metadata finns tillgängliga. Använd den eventuellt för att konfigurera din identitetsleverantör:'
       metadata_changes:
         table_component:
-          current_value: Current value
-          mobile_title: Metadata changes
-          new_value: New value
+          current_value: Nuvarande värde
+          mobile_title: Ändringar i metadata
+          new_value: Nytt värde
       no_results_table: Inga SAML-identitetsleverantörer har definierats ännu.
       notice_created: En ny SAML-identitetsleverantör har skapats.
       plural: SAML identitetsleverantörer
       refresh_metadata:
-        apply: Apply changes
-        description: Review the configuration fetched from your identity provider. Changes are saved only when you apply them.
-        no_changes: The metadata matches the current configuration.
-        title: Review metadata changes
+        apply: Tillämpa ändringar
+        description: Granska konfigurationen som hämtats från identitetsleverantören. Ändringarna sparas först när du tillämpar dem.
+        no_changes: Metadata stämmer överens med den nuvarande konfigurationen.
+        title: Granska ändringar i metadata
       request_attributes:
         format: Attributformat
         legend: 'Dessa attribut läggs till SAML XML-metadata för att beteckna den identifieringsleverantör som OpenProject kräver. Du kan fortfarande behöva konfigurera din identitetsleverantör för att skicka dessa attribut. Se dokumentationen för din idP.
@@ -213,8 +217,8 @@ sv:
       seeded_from_env: Denna leverantör har skapats från miljökonfigurationen. Den kan inte redigeras.
       side_panel:
         refresh_metadata_component:
-          button: Refresh metadata
-          description: You can check if the configuration fetched from your identity provider has changed.
+          button: Hämta metadata på nytt
+          description: Du kan kontrollera om konfigurationen som hämtats från identitetsleverantören har ändrats.
       singular: SAML identitetsleverantör
       upsell:
         description: Anslut OpenProject till en SAML-identitetsleverantör

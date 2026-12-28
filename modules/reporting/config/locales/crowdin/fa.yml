@@ -45,7 +45,7 @@ fa:
       end_time: زمان پایان
       start_time: زمان شروع
       title: خروجی XLS گزارش هزینه‌های شما
-    invalid_filters: 'The export could not be generated: %{errors}'
+    invalid_filters: 'ایجاد فایل خروجی ممکن نشد: %{errors}'
     timesheet:
       button: خروجی PDF کاربرگ زمان
       overview_per_user_day: 'نمای کلی: ساعات هر کاربر در هر روز'
@@ -54,11 +54,11 @@ fa:
       time: زمان
       timesheet: کاربرگ زمان
       title: خروجی PDF کاربرگ زمان شما
-  filter_error_invalid_date: "%{filter}: %{value} is not a valid date."
-  filter_error_invalid_integer: "%{filter}: %{value} is not a valid integer."
+  filter_error_invalid_date: "%{filter}: مقدار «%{value}» تاریخ معتبری نیست."
+  filter_error_invalid_integer: "%{filter}: مقدار «%{value}» عدد صحیح معتبری نیست."
   filter_error_missing_values:
-    one: "%{filter} requires a value."
-    other: "%{filter} requires %{count} values."
+    one: برای فیلتر «%{filter}» باید مقداری وارد کنید.
+    other: برای فیلتر «%{filter}» باید %{count} مقدار وارد کنید.
   information_restricted_depending_on_permission: با توجه به مجوزهای دسترسی شما، این صفحه ممکن است اطلاعات محدودی داشته باشد.
   label_click_to_edit: برای ویرایش کلیک کنید.
   label_closed: بسته

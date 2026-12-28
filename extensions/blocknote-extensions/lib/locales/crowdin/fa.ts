@@ -13,11 +13,11 @@ export const en = {
         'wp': "ب‌ک",
         'link': "پیوند",
         'create': "ایجاد",
-        'attribute': 'attribute'
+        'attribute': "ویژگی"
       },
       'attribute': {
-        'title': 'Work package attribute',
-        'subtext': 'Insert a live attribute or custom field'
+        'title': "ویژگی بسته کاری",
+        'subtext': "درج ویژگی یا فیلد سفارشی با به‌روزرسانی زنده"
       }
     },
     'formattingToolbar': {
@@ -80,7 +80,7 @@ export const en = {
     },
     'options': {
       'openInNewTab': "بازکردن در زبانه جدید",
-      'openWorkPackage': 'Open {{id}}',
+      'openWorkPackage': "باز کردن {{id}}",
       'changeSize': "تغییر اندازه",
       'changeSizeAriaLabel': "تغییر اندازه: {{size}}",
       'menuAriaLabel': "گزینه‌های بسته کاری {{id}}",
@@ -91,7 +91,7 @@ export const en = {
       'inlineSizeLabel': "اندازه درون‌خطی",
       'blockSizeLabel': "اندازه بلوکی",
       'chipAriaLabel': "بسته کاری {{id}}",
-      'idDash': 'dash'
+      'idDash': "خط تیره"
     },
     'preview': {
       'showAriaLabel': "نمایش جزئیات بسته کاری {{id}}"
@@ -129,38 +129,38 @@ export const en = {
       'ariaLabel': "در حال بارگذاری"
     },
     'workPackageAttribute': {
-      'missing': '{{attribute}} unavailable',
-      'yes': 'Yes',
-      'no': 'No',
-      'days_one': '{{count}} day',
-      'days_other': '{{count}} days',
+      'missing': "«{{attribute}}» در دسترس نیست",
+      'yes': "بله",
+      'no': "خیر",
+      'days_one': "{{count}} روز",
+      'days_other': "{{count}} روز",
       'display': {
-        'label': 'Label',
-        'value': 'Value',
-        'both': 'Label + value'
+        'label': "برچسب",
+        'value': "مقدار",
+        'both': "برچسب + مقدار"
       },
       'options': {
-        'menuAriaLabel': 'Options for {{attribute}} of work package {{id}}',
-        'removeAriaLabel': 'Remove work package attribute',
-        'selectedDescription': '{{attribute}} of work package {{id}}',
-        'selectedValueDescription': '{{attribute}} of work package {{id}}: {{value}}'
+        'menuAriaLabel': "گزینه‌های ویژگی «{{attribute}}» برای بسته کاری {{id}}",
+        'removeAriaLabel': "حذف ویژگی بسته کاری",
+        'selectedDescription': "ویژگی «{{attribute}}» بسته کاری {{id}}",
+        'selectedValueDescription': "ویژگی «{{attribute}}» بسته کاری {{id}}: {{value}}"
       },
       'dialog': {
-        'title': 'Insert work package attribute',
-        'workPackage': 'Work package',
-        'attribute': 'Attribute',
-        'attributePlaceholder': 'Select an attribute…',
-        'attributeDisabled': 'Select a work package first',
-        'attributeLoading': 'Loading attributes…',
-        'attributeUnavailable': 'Attributes unavailable',
-        'loadFailed': 'The attributes of {{id}} could not be loaded.',
-        'retry': 'Try again',
-        'prefilled': 'Prefilled with your last selection',
-        'notAvailable': '"{{attribute}}" is not available on {{id}}. Choose another attribute.',
-        'show': 'Show',
-        'preview': 'Preview',
-        'previewEmpty': 'Choose a work package and an attribute',
-        'insert': 'Insert'
+        'title': "درج ویژگی بسته کاری",
+        'workPackage': "بسته کاری",
+        'attribute': "ویژگی",
+        'attributePlaceholder': "انتخاب ویژگی…",
+        'attributeDisabled': "ابتدا یک بسته کاری انتخاب کنید",
+        'attributeLoading': "در حال بارگیری ویژگی‌ها…",
+        'attributeUnavailable': "ویژگی‌ها در دسترس نیستند",
+        'loadFailed': "بارگیری ویژگی‌های {{id}} ممکن نشد.",
+        'retry': "تلاش دوباره",
+        'prefilled': "بر اساس آخرین انتخاب شما از پیش تکمیل شده است",
+        'notAvailable': "ویژگی «{{attribute}}» در {{id}} در دسترس نیست. ویژگی دیگری انتخاب کنید.",
+        'show': "نمایش",
+        'preview': "پیش‌نمایش",
+        'previewEmpty': "یک بسته کاری و یک ویژگی انتخاب کنید",
+        'insert': "درج"
       }
     }
   }

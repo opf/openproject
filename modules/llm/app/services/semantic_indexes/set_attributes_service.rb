@@ -29,5 +29,11 @@
 
 module SemanticIndexes
   class SetAttributesService < ::BaseServices::SetAttributes
+    private
+
+    def set_default_attributes(_params)
+      model.change_by_system { model.slot = SemanticIndex.free_slot }
+      model.adopt_custom_dimensions_support if model.llm_model
+    end
   end
 end

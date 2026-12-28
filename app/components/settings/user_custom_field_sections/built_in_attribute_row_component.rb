@@ -36,10 +36,10 @@ module Settings
       include SortableLists::MoveMenu
       include Settings::UserCustomFieldSections::MoveBetweenSections
 
-      def initialize(attribute_key:, other_sections:)
+      def initialize(attribute_key:, many_sections:)
         super()
         @attribute_key = attribute_key
-        @other_sections = other_sections
+        @many_sections = many_sections
       end
 
       def attribute_label
@@ -50,10 +50,6 @@ module Settings
 
       def wrapper_uniq_by
         @attribute_key
-      end
-
-      def move_to_section_items(menu)
-        with_move_to_section_items(menu, key: @attribute_key, other_sections: @other_sections)
       end
     end
   end

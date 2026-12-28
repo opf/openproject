@@ -32,7 +32,7 @@ module LlmModels
     private
 
     def env_named_default?
-      LlmConnection.find(model.llm_connection_id).env_named_default?(model)
+      LlmConnection.current.env_named_default?(model)
     end
   end
 end

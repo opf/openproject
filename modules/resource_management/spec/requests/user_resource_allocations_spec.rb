@@ -80,21 +80,20 @@ RSpec.describe "User resource allocations requests", type: :rails_request, with_
       )
     end
 
-    it "leaves the working time out for a user without a working schedule" do
+    it "leaves the utilization out for a user without a working schedule" do
       get path, as: :turbo_stream
 
-      expect(response.body).not_to match(/\d+h total/)
+      expect(response.body).not_to match(%r{\d+h / \d+h})
     end
 
     context "when the user has a working schedule" do
       # 8h on each of January 2026's 22 working days.
       before { create(:user_working_hours, user: card_user, valid_from: Date.new(2025, 1, 1)) }
 
-      it "shows the working time the planner's time frame holds" do
+      it "shows the booked time against the working time the planner's time frame holds" do
         get path, as: :turbo_stream
 
-        expect(response.body).to include(I18n.t("resource_management.user_allocations_dialog.total_time",
-                                                hours: "176h"))
+        expect(response.body).to match(%r{\d+h / 176h})
       end
     end
 

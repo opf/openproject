@@ -85,7 +85,7 @@ fr:
   label_less: "<"
   label_logged_by_reporting: Saisi par
   label_money: Valeur marchande
-  label_month_reporting: Mois (passé)
+  label_month_reporting: Mois (dépense)
   label_new_report: Nouveau rapport de coût
   label_no: Non
   label_no_reports: Il n'y a pas encore de rapport de coûts.
@@ -99,12 +99,12 @@ fr:
   label_report: Rapport
   label_rows: Lignes
   label_saving: Enregistrement...
-  label_spent_on_reporting: Date (passée)
+  label_spent_on_reporting: Date (dépense)
   label_sum: Total
   label_units: Unité
-  label_week_reporting: Semaine (passée)
+  label_week_reporting: Semaine (dépense)
   label_work_package_attributes: Attributs du lot de travaux
-  label_year_reporting: Année (passée)
+  label_year_reporting: Année (dépense)
   label_yes: Oui
   load_query_question: Le rapport contiendra un tableau de %{size} cellules et peut prendre un certain temps à être généré. Voulez-vous quand même le générer ?
   permission_save_cost_reports: Enregistrer des rapports publics de coûts

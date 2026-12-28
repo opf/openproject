@@ -118,8 +118,11 @@ RSpec.describe "Managing text actions", :js, with_ee: %i[text_assistant], with_f
     expect(page).to have_current_path(edit_admin_text_action_path(action))
     expect(page).to have_css(".PageHeader-title", text: "Fix grammar")
 
+    expect(page).to have_checked_field(I18n.t("admin.text_actions.result_modes.replace.label"))
+
     fill_in "Label", with: "Fix spelling"
     select "All work package types", from: "Scope"
+    choose I18n.t("admin.text_actions.result_modes.copy.label")
     wait_for_turbo(wait: 10) { click_on "Save" }
 
     expect(page).to have_current_path(admin_text_actions_path)
@@ -128,6 +131,7 @@ RSpec.describe "Managing text actions", :js, with_ee: %i[text_assistant], with_f
     action.reload
     expect(action.label).to eq("Fix spelling")
     expect(action).to be_all_work_package_types
+    expect(action).to be_result_mode_copy
     expect_scope(action, "All work package types")
   end
 

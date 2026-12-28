@@ -261,12 +261,7 @@ module Components
 
     def set_field(field, value, wait_for_changes_to_be_applied: true)
       focus_field(field)
-      if using_cuprite?
-        clear_input_field_contents(field)
-        field.fill_in(with: value)
-      else
-        field.fill_in(with: value, fill_options: { clear: :backspace })
-      end
+      field.fill_in(with: value, fill_options: { clear: :backspace })
 
       if wait_for_changes_to_be_applied
         wait_for_changes_to_be_applied_after_setting_field

@@ -186,6 +186,55 @@ RSpec.describe Meeting do
     end
   end
 
+  describe "#agenda_editable?" do
+    shared_let(:agenda_project) { create(:project, enabled_module_names: %w[meetings]) }
+    shared_let(:agenda_manager) { create(:user, member_with_permissions: { agenda_project => %i[view_meetings manage_agendas] }) }
+    shared_let(:viewer) { create(:user, member_with_permissions: { agenda_project => %i[view_meetings] }) }
+
+    let(:state) { :open }
+    let(:agenda_meeting) { create(:meeting, project: agenda_project, state:) }
+
+    it "is true for an open meeting and a user who manages agendas" do
+      expect(agenda_meeting.agenda_editable?(agenda_manager)).to be(true)
+    end
+
+    it "is false for a user who cannot manage agendas" do
+      expect(agenda_meeting.agenda_editable?(viewer)).to be(false)
+    end
+
+    context "for a closed meeting" do
+      let(:state) { :closed }
+
+      it "is false even for a user who manages agendas" do
+        expect(agenda_meeting).not_to be_agenda_editable(agenda_manager)
+      end
+
+      it "is false for a user who cannot manage agendas" do
+        expect(agenda_meeting.agenda_editable?(viewer)).to be(false)
+      end
+    end
+
+    it "checks the current user by default" do
+      login_as agenda_manager
+
+      expect(agenda_meeting.agenda_editable?).to be(true)
+    end
+
+    context "for the backlog of a series" do
+      let(:series) { create(:recurring_meeting, project: agenda_project) }
+      let(:occurrence) { create(:recurring_meeting_occurrence, project: agenda_project, recurring_meeting: series) }
+      let(:backlog_item) { create(:meeting_agenda_item, meeting: series.template, meeting_section: series.template.backlog) }
+
+      it "asks the template the backlog belongs to, through its section and items", :aggregate_failures do
+        occurrence.update_column(:state, described_class.states[:closed])
+
+        expect(occurrence.backlog.agenda_editable?(agenda_manager)).to be(true)
+        expect(backlog_item.agenda_editable?(agenda_manager)).to be(true)
+        expect(backlog_item.agenda_editable?(viewer)).to be(false)
+      end
+    end
+  end
+
   describe "uid" do
     it "assigns a uid on create" do
       meeting = described_class.new(project:, author: user1)

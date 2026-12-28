@@ -72,6 +72,7 @@ export class WorkPackagesFullViewComponent extends WorkPackageSingleViewBase imp
   public watchers:HalResource[];
 
   public text = {
+    relatedInformation: this.i18n.t('js.work_packages.label_related_information'),
     fullView: {
       buttonMore: this.i18n.t('js.button_more'),
     },

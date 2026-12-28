@@ -192,16 +192,16 @@ da:
                   text: |
                     Vi er glade for, at du er med! Vi foreslår, at du prøver et par ting for at komme i gang med OpenProject.
 
-                    Lær de vigtigste funktioner at kende med vores [rundvisning]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true).
+                    Lær de vigtigste funktioner at kende med vores [rundvisning]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
                     _Prøv følgende trin:_
 
-                    1. *Invitér nye medlemmer til dit projekt*: &rightarrow; Gå til [Medlemmer]({{opSetting:base_url}}/projects/demo-project/members) i projektnavigationen.
-                    2. *Se arbejdet i dit projekt*: &rightarrow; Gå til [Arbejdspakker]({{opSetting:base_url}}/projects/demo-project/work_packages) i projektnavigationen.
-                    3. *Opret en ny arbejdspakke*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opret]({{opSetting:base_url}}/projects/demo-project/work_packages/new).
-                    4. *Opret og opdater en projektplan*: &rightarrow; Gå til [Projektplan]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) i projektnavigationen.
-                    5. *Aktivér flere moduler*: &rightarrow; Gå til [Projektindstillinger &rightarrow; Moduler]({{opSetting:base_url}}/projects/demo-project/settings/modules).
-                    6. *Udfør dine opgaver i projektet*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opgaver]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Invitér nye medlemmer til dit projekt*: &rightarrow; Gå til [Medlemmer]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) i projektnavigationen.
+                    2. *Se arbejdet i dit projekt*: &rightarrow; Gå til [Arbejdspakker]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) i projektnavigationen.
+                    3. *Opret en ny arbejdspakke*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opret]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Opret og opdater en projektplan*: &rightarrow; Gå til [Projektplan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) i projektnavigationen.
+                    5. *Aktivér flere moduler*: &rightarrow; Gå til [Projektindstillinger &rightarrow; Moduler]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Udfør dine opgaver i projektet*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opgaver]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
                     Her finder du vores [brugervejledninger](https://www.openproject.org/docs/user-guide/).
                     Sig til, hvis du har spørgsmål eller brug for hjælp. Kontakt os: [support[at]openproject.com](mailto:support@openproject.com).
@@ -284,8 +284,8 @@ da:
 
                   * Arbejdspakkerne i denne release er dem med målversion 1.0.
                   * Release-datoen er datoen for milepælen *Release v1.0*.
-                  * Åbn [Køreplanen]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) for at følge fremdriften i alle versioner.
-                  * Åbn [Projektindstillinger &rightarrow; Versioner]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) for at knytte en anden wiki-side til en version.
+                  * Åbn [Køreplanen]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) for at følge fremdriften i alle versioner.
+                  * Åbn [Projektindstillinger &rightarrow; Versioner]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) for at knytte en anden wiki-side til en version.
           categories:
             item_0: Kategori 1 (skal ændres i Projektindstillinger)
           queries:
@@ -324,13 +324,13 @@ da:
 
                     _Prøv følgende trin:_
 
-                    1. *Invitér nye medlemmer til dit projekt*: &rightarrow; Gå til [Medlemmer]({{opSetting:base_url}}/projects/your-scrum-project/members) i projektnavigationen.
-                    2. *Se din Product Backlog og dine Sprint Backlogs*: &rightarrow; Gå til [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) i projektnavigationen.
-                    3. *Opret en sprint*: &rightarrow; Gå til [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs), og klik på "+ Sprint" for at oprette en ny sprint. Flyt arbejdspakker fra backloggen til sprinten for at planlægge arbejdet. Klik på "Start sprint", når I er klar.
-                    4. *Se din sprinttavle*: &rightarrow; Gå til [Tavler]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Åbn sprintens tavle ved at klikke på sprintens navn.
-                    5. *Opret en ny arbejdspakke*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opret]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
+                    1. *Invitér nye medlemmer til dit projekt*: &rightarrow; Gå til [Medlemmer]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) i projektnavigationen.
+                    2. *Se din Product Backlog og dine Sprint Backlogs*: &rightarrow; Gå til [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) i projektnavigationen.
+                    3. *Opret en sprint*: &rightarrow; Gå til [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs), og klik på "+ Sprint" for at oprette en ny sprint. Flyt arbejdspakker fra backloggen til sprinten for at planlægge arbejdet. Klik på "Start sprint", når I er klar.
+                    4. *Se din sprinttavle*: &rightarrow; Gå til [Tavler]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Åbn sprintens tavle ved at klikke på sprintens navn.
+                    5. *Opret en ny arbejdspakke*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opret]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
                     6. *Opret og opdater en projektplan*: &rightarrow; Gå til [Projektplan](##query:scrum_project__query__project_plan) i projektnavigationen.
-                    7. *Aktivér flere moduler*: &rightarrow; Gå til [Projektindstillinger &rightarrow; Moduler]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    7. *Aktivér flere moduler*: &rightarrow; Gå til [Projektindstillinger &rightarrow; Moduler]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
                     Her finder du vores [brugervejledninger](https://www.openproject.org/docs/user-guide/).
@@ -403,8 +403,8 @@ da:
 
             * Opdelt i to yderligere tidsrum på 4 t:
 
-                * Product Owner præsenterer [Product Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) og prioriteterne for teamet og forklarer sprintmålet, som teamet skal være enigt i. Sammen prioriterer de de emner fra Product Backlog, som teamet tager sig af i den næste sprint. Teamet forpligter sig til den aftalte levering.
-                * Teamet planlægger selvstændigt (uden Product Owner) i detaljer og nedbryder opgaverne fra de aftalte krav til en samlet [Sprint Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
+                * Product Owner præsenterer [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) og prioriteterne for teamet og forklarer sprintmålet, som teamet skal være enigt i. Sammen prioriterer de de emner fra Product Backlog, som teamet tager sig af i den næste sprint. Teamet forpligter sig til den aftalte levering.
+                * Teamet planlægger selvstændigt (uden Product Owner) i detaljer og nedbryder opgaverne fra de aftalte krav til en samlet [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
             ### Daily Scrum-møde

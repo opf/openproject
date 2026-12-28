@@ -68,6 +68,10 @@ module API
             env["api.format"] = :binary
             body ::OpenProject::Avatars::InitialsSvg.render(@group)
           end
+        rescue Grape::Exceptions::Halt
+          # with_etag! raises error! in case "If-None-Match" matches the provided etag.
+          # In this case, the 304 response is returned by raise.
+          raise
         rescue StandardError => e
           Rails.logger.error { "Failed to render #{@group&.id} avatar: #{e.message}" }
           status 404

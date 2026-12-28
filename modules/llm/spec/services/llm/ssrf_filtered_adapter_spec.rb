@@ -35,9 +35,9 @@ require "zlib"
 RSpec.describe Llm::SsrfFilteredAdapter do
   let(:server) { TCPServer.new("127.0.0.1", 0) }
   let(:base_url) { "http://127.0.0.1:#{server.addr[1]}/v1" }
-  let(:connection) { create(:llm_connection, base_url:, api_key: "sk-test-key") }
+  let(:provider) { create(:inference_provider, base_url:, api_key: "sk-test-key") }
   let(:requests) { Queue.new }
-  let(:session) { Llm::Session.for(connection, timeout: 5, max_retries: 0) }
+  let(:session) { Llm::Session.for(provider, timeout: 5, max_retries: 0) }
 
   after { server.close }
 
@@ -102,7 +102,7 @@ RSpec.describe Llm::SsrfFilteredAdapter do
     end
 
     it "refuses a hostname that resolves to the private address before connecting" do
-      connection.update_column(:base_url, "http://localhost:#{server.addr[1]}/v1")
+      provider.update_column(:base_url, "http://localhost:#{server.addr[1]}/v1")
 
       expect { session.chat("qwen3.6-27b").ask("ping") }.to raise_error(Llm::Errors::SsrfError)
       expect(connection_attempted?).to be(false)
@@ -110,7 +110,7 @@ RSpec.describe Llm::SsrfFilteredAdapter do
   end
 
   it "reports a host that does not resolve as a transient connection failure" do
-    connection.update_column(:base_url, "http://llm.does-not-exist.invalid/v1")
+    provider.update_column(:base_url, "http://llm.does-not-exist.invalid/v1")
 
     expect { session.chat("qwen3.6-27b").ask("ping") }.to raise_error do |error|
       expect(error).to be_a(Llm::Errors::ConnectionError)
@@ -187,12 +187,12 @@ RSpec.describe Llm::SsrfFilteredAdapter do
     it "times out a server that does not answer" do
       serve { sleep 3 }
 
-      expect { Llm::Session.for(connection, timeout: 1, max_retries: 0).chat("qwen3.6-27b").ask("ping") }
+      expect { Llm::Session.for(provider, timeout: 1, max_retries: 0).chat("qwen3.6-27b").ask("ping") }
         .to raise_error(Llm::Errors::TimeoutError)
     end
 
     it "lets a custom header replace the Authorization header" do
-      connection.update!(custom_headers: { "Authorization" => "Bearer gateway-token" })
+      provider.update!(custom_headers: { "Authorization" => "Bearer gateway-token" })
       serve { |client| respond_json(client, chat_body("pong")) }
 
       session.chat("qwen3.6-27b").ask("ping")

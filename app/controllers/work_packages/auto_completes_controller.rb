@@ -61,10 +61,11 @@ class WorkPackages::AutoCompletesController < ApplicationController
       # reads it to insert `#PROJ-7` (or `#1234`) into the markdown source.
       # Stringified for parity with APIv3 (`WorkPackageRepresenter` serializes
       # `displayId` as a string).
-      work_package.attributes.merge(
-        "to_s" => work_package.to_s,
-        "displayId" => work_package.display_id.to_s
-      )
+      {
+        id: work_package.id,
+        to_s: work_package.to_s,
+        displayId: work_package.display_id.to_s
+      }
     end
   end
 end

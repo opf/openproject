@@ -52,12 +52,6 @@ See COPYRIGHT and LICENSE files for more details.
             render(Projects::WorkspaceLabelComponent.new(type: @workspace_type, data: { test_selector: "workspace-label-#{@id}" }))
           end
 
-          if @project.archived?
-            row.with_column do
-              render(Primer::Beta::Label.new(scheme: :secondary)) { t("project.archive.archived") }
-            end
-          end
-
           row.with_column do
             render(Projects::StatusLabelComponent.new(project: @project, with_icon: true, data: { test_selector: "status-label-#{@id}" }))
           end

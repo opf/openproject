@@ -8,7 +8,7 @@ import * as attributeChoice from '../lib/components/WorkPackageAttribute/lastCho
 import { clearPickerCache } from '../lib/components/CreateWorkPackage/usePickerOptions';
 import { clearNonWorkingDays } from '../lib/components/CreateWorkPackage/nonWorkingDays';
 import { clearDateTimeSettings } from '../lib/services/dateTimeSettings';
-import { whenCreateWorkPackagePermissionKnown } from '../lib/services/openProjectApi';
+import { whenCreateWorkPackagePermissionKnown } from '../lib/services/openProjectApi/workPackageCreation';
 import { DESKTOP } from './helpers/createWorkPackageHelpers';
 
 beforeEach(async () => {
@@ -22,7 +22,7 @@ beforeEach(async () => {
 });
 
 beforeAll(async () => {
-  await worker.start({ onUnhandledRequest: 'bypass' });
+  await worker.start({ onUnhandledFrame: 'bypass' });
   initializeOpBlockNoteExtensions({ baseUrl: 'http://localhost:3000', locale: 'en' });
   await whenCreateWorkPackagePermissionKnown();
 });

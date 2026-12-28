@@ -44,7 +44,7 @@ module Meetings::PDF::Common::Agenda
   end
 
   def section_title(section)
-    section.title.presence || I18n.t("meeting_section.untitled_title")
+    section.display_title
   end
 
   def format_agenda_item_title(title)

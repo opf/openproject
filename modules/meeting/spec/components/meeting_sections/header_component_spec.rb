@@ -56,6 +56,37 @@ RSpec.describe MeetingSections::HeaderComponent, type: :component do
       expect(subject).to have_css(".ActionListItem-label", text: I18n.t("label_section_rename"))
       expect(subject).to have_css(".ActionListItem-label", text: I18n.t("text_destroy"))
     end
+
+    it "marks the drag handle as the section's handle" do
+      expect(subject).to have_css(".DragHandle[data-sortable-lists--item-target='handle']")
+    end
+
+    it "offers no move submenu for the only section", :aggregate_failures do
+      expect(subject).to have_no_css("[data-sortable-lists--item-target='moveMenu']", visible: :all)
+      expect(subject).to have_no_css("[data-sortable-lists--item-target='moveDivider']", visible: :all)
+    end
+
+    context "with another section" do
+      let!(:other_section) { create(:meeting_section, meeting:, title: "Review") }
+
+      it_behaves_like "offers the shared move items" do
+        let(:rendered_component) do
+          render_inline(described_class.new(meeting_section:))
+          page
+        end
+      end
+    end
+
+    context "when the title is edited" do
+      subject do
+        render_inline(described_class.new(meeting_section:, state: :edit))
+        page
+      end
+
+      it "keeps the drag handle" do
+        expect(subject).to have_css(".DragHandle[data-sortable-lists--item-target='handle']")
+      end
+    end
   end
 
   context "when the user can only view" do
@@ -69,6 +100,11 @@ RSpec.describe MeetingSections::HeaderComponent, type: :component do
       expect(subject).to have_css(".ActionListItem-label", text: I18n.t("meeting.copy.to_clipboard"))
       expect(subject).to have_css("clipboard-copy[value$='#meeting-sections-show-component-#{meeting_section.id}']")
       expect(subject).to have_css(".ActionListItem-label", count: 1)
+    end
+
+    it "renders neither a drag handle nor move items", :aggregate_failures do
+      expect(subject).to have_no_css(".DragHandle")
+      expect(subject).to have_no_css("[data-sortable-lists--item-target]", visible: :all)
     end
   end
 end

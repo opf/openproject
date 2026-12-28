@@ -63,6 +63,8 @@ RSpec.describe "OIDC administration CRUD",
       fill_in "Client ID", with: "client_id"
       fill_in "Client secret", with: "client secret"
       fill_in "Additional allowed login redirect URLs", with: "https://idp.prod.soloidp.dk/login\nhttps://broker.example.com"
+      expect(page).to have_unchecked_field "Allow remapping of existing users"
+      check "Allow remapping of existing users"
 
       # Scope
       fill_in "Scope", with: "custom_scope another_scope"
@@ -120,6 +122,7 @@ RSpec.describe "OIDC administration CRUD",
       expect(provider.client_id).to eq "client_id"
       expect(provider.client_secret).to eq "client secret"
       expect(provider.additional_form_action_urls).to eq %w[https://idp.prod.soloidp.dk/login https://broker.example.com]
+      expect(provider.allow_remapping_of_existing_users).to be true
 
       expect(provider.mapping_login).to eq "login"
       expect(provider.mapping_email).to eq "mail"

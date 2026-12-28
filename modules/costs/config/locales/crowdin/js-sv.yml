@@ -26,9 +26,9 @@ sv:
     costs:
       widgets:
         actual_costs:
-          chart_label: Actual costs by month chart
+          chart_label: Diagram över faktiska kostnader per månad
           chart_month: "%{month}: %{values}"
-          chart_summary: 'Actual costs by month: %{months}.'
+          chart_summary: 'Faktiska kostnader per månad: %{months}.'
           chart_value: "%{label}: %{value}"
     label_hour: timme
     label_hours: timmar

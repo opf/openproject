@@ -87,10 +87,19 @@ export class WorkPackageStatesInitializationService {
    * @param results
    */
   public initialize(query:QueryResource, results:WorkPackageCollectionResource) {
+    this.initializeStates(query, results);
+
+    // Ensure checksum for state is correct
+    this.updateChecksum(query, results);
+  }
+
+  /**
+   * Initialize the query and table states without touching the URL checksum.
+   */
+  public initializeStates(query:QueryResource, results:WorkPackageCollectionResource) {
     this.clearStates();
 
     // Update the (global) wp query states
-    this.querySpace.query.putValue(query);
     this.initializeFromQuery(query, results);
 
     // If the form is loaded, update it with the query
@@ -101,9 +110,6 @@ export class WorkPackageStatesInitializationService {
 
     // Update the (local) table states
     this.updateQuerySpace(query, results);
-
-    // Ensure checksum for state is correct
-    this.updateChecksum(query, results);
   }
 
   /**

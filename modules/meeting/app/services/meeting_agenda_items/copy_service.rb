@@ -68,9 +68,7 @@ module MeetingAgendaItems
     end
 
     def copy_referenced_attachments(copy)
-      [copy, *copy.outcomes].each do |record|
-        copy_attachments_from_meeting(record, agenda_item.meeting_id)
-      end
+      copy_attachments_from_meeting(copy, agenda_item.meeting_id)
 
       copy.meeting.save_journals
     end

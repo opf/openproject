@@ -1,0 +1,5 @@
+@use "katex/src/styles/katex" with (
+  $font-folder: "../../dist/fonts",
+  $use-woff: false,
+  $use-ttf: false
+);

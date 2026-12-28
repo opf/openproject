@@ -81,6 +81,8 @@ export class OpAttachmentsComponent extends UntilDestroyedMixin implements OnIni
 
   @Input() public showTimestamp = true;
 
+  @Input() public refetchOnInit = false;
+
   @Output() public attachmentRemoved = new EventEmitter<void>();
 
   @Output() public attachmentAdded = new EventEmitter<void>();
@@ -162,7 +164,11 @@ export class OpAttachmentsComponent extends UntilDestroyedMixin implements OnIni
 
     // ensure collection is loaded to the store
     if (!isNewResource(this.resource)) {
-      this.attachmentsResourceService.requireCollection(this.attachmentsSelfLink).subscribe();
+      if (this.refetchOnInit) {
+        this.attachmentsResourceService.fetchCollection(this.attachmentsSelfLink).subscribe();
+      } else {
+        this.attachmentsResourceService.requireCollection(this.attachmentsSelfLink).subscribe();
+      }
     }
 
     const compareCreatedAtTimestamps = (a:IAttachment, b:IAttachment):number => {

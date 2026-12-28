@@ -86,7 +86,9 @@ search:
   # only: ["*.rb", "*.html.slim"]
 
   ## If `strict` is `false`, guess usages such as t("categories.#{category}.title"). The default is `true`.
-  # strict: true
+  ## Since i18n-tasks 1.2.0, `unused` honors this setting; without it, dynamically interpolated keys
+  ## such as t("storages.provider_types.#{storage}.name") are reported as unused.
+  strict: false
 
   ## Allows adding ast_matchers for finding translations using the AST-scanners
   ## The available matchers are:

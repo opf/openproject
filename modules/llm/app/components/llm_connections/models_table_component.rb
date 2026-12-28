@@ -28,34 +28,31 @@
 #++
 
 module LlmConnections
-  # Lists the models the remote server reported, read from the cached catalogue.
-  #
-  # Rendering never issues an HTTP request: the catalogue is refreshed explicitly
-  # through the "Refresh models" action.
   class ModelsTableComponent < OpPrimer::BorderBoxTableComponent
-    columns :identifier, :kind, :context_window, :source
+    columns :identifier, :kind, :context_window, :dimensions, :source
 
     main_column :identifier
 
     mobile_columns :identifier
 
-    # The connection is passed in rather than derived from the first row: with a
-    # paginated, filtered list a page can legitimately be empty.
-    def initialize(connection:, **)
+    def initialize(provider:, **)
       super(**)
-      @connection = connection
+      @provider = provider
     end
 
-    attr_reader :connection
+    attr_reader :provider
+
+    def connection = @connection ||= LlmConnection.current
 
     def has_footer? = false
+
+    def pagination_params = { allowed_params: %w[filters sortBy inference_provider_id] }
 
     # Without this the row's button_links are never rendered.
     def has_actions? = true
 
     def mobile_title = I18n.t("admin.llm_connections.tabs.models")
 
-    # The row class is otherwise derived by convention as LlmConnections::RowComponent.
     def row_class = ModelsRowComponent
 
     def headers
@@ -63,23 +60,20 @@ module LlmConnections
         [:identifier, { caption: I18n.t("admin.llm_models.index.identifier") }],
         [:kind, { caption: I18n.t("admin.llm_models.index.kind") }],
         [:context_window, { caption: I18n.t("admin.llm_models.index.context_window") }],
+        [:dimensions, { caption: I18n.t("admin.llm_models.index.dimensions") }],
         [:source, { caption: I18n.t("admin.llm_models.index.source") }]
       ]
     end
 
-    # Built once for the whole table so each row does not query for its own
-    # verdict. Rows reach this through their +table+ accessor.
-    def embeddings_states
-      @embeddings_states ||= load_embeddings_states
-    end
-
-    def load_embeddings_states
-      connection.capability_verdicts.for_capability(:embeddings).pluck(:model_id, :state).to_h
+    def embeddings_verdicts
+      @embeddings_verdicts ||= provider.capability_verdicts.for_capability(:embeddings).index_by(&:model_id)
     end
 
     def blank_title = I18n.t("admin.llm_models.index.blank_title")
 
-    def blank_description = I18n.t("admin.llm_models.index.blank_description")
+    def blank_description
+      I18n.t("admin.llm_models.index.blank_description#{'_unfetched' if provider.last_synced_at.nil?}")
+    end
 
     def blank_icon = :sparkle
   end

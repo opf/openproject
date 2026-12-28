@@ -43,6 +43,9 @@ export abstract class OpModalComponent extends UntilDestroyedMixin implements On
 
   public element:HTMLElement;
 
+  /** Element focused before the modal was opened, restored on close */
+  public triggerElement:HTMLElement|null = null;
+
   /** Closing event called from the service when closing this modal */
   public closingEvent = new EventEmitter<this>();
 
@@ -95,7 +98,7 @@ export abstract class OpModalComponent extends UntilDestroyedMixin implements On
   }
 
   protected get afterFocusOn():HTMLElement {
-    return this.element;
+    return this.triggerElement ?? this.element;
   }
 
   private onResize = debounce(() => this.updateAppHeight(), 10);

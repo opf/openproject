@@ -370,7 +370,7 @@ Read more: [Meetings filters user guide](../../user-guide/meetings/#meetings-fil
 
 Many organizations are moving away from Jira, and a move only works if project data comes along. OpenProject 18.0 makes major progress here: the **Jira Migrator** now officially supports Jira Server and moves nearly all issue data to OpenProject, so teams can continue working with the history and context they are used to. For data from spreadsheets or tools without a dedicated migrator, the new **CSV import** brings work packages into OpenProject as well.
 
-Read more: [Jira migration guide](../../installation-and-operations/jira-migration/), [Jira Migrator overview](https://www.openproject.org/jira-migrator/)
+Read more: [Jira migration guide](../../jira-migration/jira-migrator/), [Jira Migrator overview](https://www.openproject.org/jira-migrator/)
 
 #### Jira Migrator: major progress toward a complete migration
 
@@ -387,7 +387,7 @@ The Jira Migrator now keeps the context your teams rely on: how issues relate to
 
 Each imported work package keeps the original Jira issue key and internal ID, so you can always trace it back to its source. Jira Server is now officially supported. Connecting to Jira has also become more flexible with Basic Auth support, and the connection test now checks that the token belongs to a Jira administrator. Importing Resolution fields changes how statuses are created. See [breaking changes](#jira-migrator-changed-import-of-resolution-fields).
 
-Read more: [Jira migration guide](../../installation-and-operations/jira-migration/), [Jira field mapping guide](../../installation-and-operations/jira-migration/field-mapping/), [Jira Migrator overview](https://www.openproject.org/jira-migrator/)
+Read more: [Jira migration guide](../../jira-migration/jira-migrator/), [Jira field mapping guide](../../jira-migration/jira-migrator/field-mapping/), [Jira Migrator overview](https://www.openproject.org/jira-migrator/)
 
 #### Work package import from CSV
 
@@ -470,7 +470,7 @@ Read more: [My time user guide](../../user-guide/time-and-costs/my-time/#stack-v
 
 **[Project life cycle phases](../../user-guide/projects/project-home/project-life-cycle/)** now have a state: Open, In progress, or Completed. The state is set manually on the project overview and shows which phase is currently active. It does not change the phase dates.
 
-**[Weighted item lists](../../system-admin-guide/custom-fields/#weighted-item-list-custom-field-enterprise-add-on)** used as project attributes now support multiple selections. Calculated values can process them with the new MUL and COUNT functions, for example to score projects by several strategic reasons at once.
+**[Weighted item lists](../../system-admin-guide/custom-fields/#weighted-list-custom-field-enterprise-add-on)** used as project attributes now support multiple selections. Calculated values can process them with the new MUL and COUNT functions, for example to score projects by several strategic reasons at once.
 
 For projects following PMflex, **wiki pages** can now be included in artefact exports. In addition, the new **project hover card** and a redesigned project status badge make it easier to identify projects.
 
@@ -481,7 +481,7 @@ For administrators:
 - When deleting a role, OpenProject shows which members still use it.
 - Creating **OAuth applications** has been improved.
 
-Read more: [Project life cycle user guide](../../user-guide/projects/project-home/project-life-cycle/), [Weighted item list project attributes system admin guide](../../system-admin-guide/projects/project-attributes/#weighted-item-list-project-attribute-enterprise-add-on), [PM² and PMflex use case](../../use-cases/project-management-pm2-pmflex/), [Roles and permissions system admin guide](../../system-admin-guide/users-permissions/roles-permissions/)
+Read more: [Project life cycle user guide](../../user-guide/projects/project-home/project-life-cycle/), [Weighted item list project attributes system admin guide](../../system-admin-guide/projects/project-attributes/#weighted-list-project-attribute-enterprise-add-on), [PM² and PMflex use case](../../use-cases/project-management-pm2-pmflex/), [Roles and permissions system admin guide](../../system-admin-guide/users-permissions/roles-permissions/)
 
 #### Application redesign
 
@@ -535,7 +535,7 @@ Read more: [Work package statuses system admin guide](../../system-admin-guide/m
 
 The Jira Migrator now maps each combination of Jira status and resolution to its own closed status in OpenProject (for example, "Done - Fixed" and "Done - Rejected"). As a result, imports create more statuses than before. A new administration setting restores the previous behavior.
 
-Read more: [Jira field mapping guide](../../installation-and-operations/jira-migration/field-mapping/)
+Read more: [Jira field mapping guide](../../jira-migration/jira-migrator/field-mapping/)
 
 ### Nextcloud integration: new minimum versions
 

@@ -173,7 +173,10 @@ class RecurringMeeting < ApplicationRecord
   end
 
   def monthly_weekday_label
-    I18n.t("date.day_names")[Date::DAYNAMES.index(monthly_weekday.to_s.capitalize)]
+    index = Date::DAYNAMES.index(monthly_weekday.to_s.capitalize)
+    return I18n.t(:label_empty_element) if index.nil?
+
+    I18n.t("date.day_names")[index]
   end
 
   def human_day_of_week
@@ -232,8 +235,12 @@ class RecurringMeeting < ApplicationRecord
     when "weekly"
       IceCube::Rule.weekly(interval)
     when "monthly_day_of_month"
+      return if monthly_day.nil?
+
       IceCube::Rule.monthly(interval).day_of_month(monthly_day)
     when "monthly_nth_weekday"
+      return if monthly_weekday.blank? || monthly_ordinal.nil?
+
       IceCube::Rule.monthly(interval).day_of_week(monthly_weekday_rule)
     else
       raise ArgumentError, "Invalid frequency: #{frequency}"

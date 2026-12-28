@@ -31,7 +31,31 @@ module AI
   module TextTransforms
     class ResultPaneComponent
       class Footer < Section
+        COPY_CONTROLLER = "ai-text-transform-copy"
+
         private
+
+        def variant
+          done? && pane.copy_only? ? "copy_only" : state
+        end
+
+        def copy_button
+          copy = Primer::Beta::ClipboardCopy.new(
+            value: pane.applicable_text,
+            classes: "Button Button--primary Button--medium",
+            data: { controller: COPY_CONTROLLER, action: "clipboard-copy->#{COPY_CONTROLLER}#copied" }
+          )
+          render(copy) do
+            content_tag(:span, class: "Button-content") do
+              content_tag(:span, copy_labels, class: "Button-label op-ai-result-pane--copy-label")
+            end
+          end
+        end
+
+        def copy_labels
+          content_tag(:span, label(:copy), data: { "#{COPY_CONTROLLER}-target": "label" }) +
+            content_tag(:span, label(:copied), class: "v-hidden", data: { "#{COPY_CONTROLLER}-target": "copiedLabel" })
+        end
 
         def state_data
           {

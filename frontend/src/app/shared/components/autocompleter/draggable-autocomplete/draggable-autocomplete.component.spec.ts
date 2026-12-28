@@ -43,6 +43,7 @@ import {
 import { type Edge } from 'core-common/drag-and-drop/reorder';
 import { type SortableListsDropEvent } from 'core-app/shared/directives/sortable-lists/sortable-lists.directive';
 import { DraggableAutocompleteComponent, DraggableOption } from './draggable-autocomplete.component';
+import { XIconComponent } from '@openproject/octicons-angular';
 
 // `component.reorder` only reads `sourceId`/`targetId`/`edge`; the
 // transaction bookkeeping fields are irrelevant to these unit tests but
@@ -72,7 +73,7 @@ describe('DraggableAutocompleteComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [DraggableAutocompleteComponent],
-      imports: [NgSelectModule, OpSortableListsDirective, OpSortableListsItemDirective],
+      imports: [NgSelectModule, OpSortableListsDirective, OpSortableListsItemDirective, XIconComponent],
       providers: [
         { provide: I18nService, useValue: i18nStub },
         { provide: AlternativeSearchService, useValue: alternativeSearchStub },
@@ -219,6 +220,7 @@ describe('DraggableAutocompleteComponent', () => {
 
     expect(removeButton.tagName).toBe('BUTTON');
     expect(removeButton.getAttribute('aria-label')).toBe('label');
+    expect(removeButton.querySelector('svg[x-icon] path')?.getAttribute('d')).toBeTruthy();
   });
 
   describe('driven from outside the component', () => {
@@ -272,6 +274,70 @@ describe('DraggableAutocompleteComponent', () => {
       dispatchAdd([c]);
 
       expect(emitted).toEqual([[a, b, c]]);
+    });
+  });
+
+  describe('with a maximum number of items', () => {
+    const d:DraggableOption = { id: 'd', name: 'Delta' };
+
+    beforeEach(() => {
+      component.options = [a, b, c, d];
+      component.maxItems = 3;
+    });
+
+    it('is unlimited by default', () => {
+      component.maxItems = null;
+      fixture.detectChanges();
+
+      component.select(c);
+      component.select(d);
+
+      expect(component.selected).toEqual([a, b, c, d]);
+      expect(component.limitReached).toBe(false);
+    });
+
+    it('accepts items until the limit is reached', () => {
+      fixture.detectChanges();
+
+      expect(component.limitReached).toBe(false);
+
+      component.select(c);
+
+      expect(component.selected).toEqual([a, b, c]);
+      expect(component.limitReached).toBe(true);
+    });
+
+    it('ignores selections beyond the limit', () => {
+      component.selected = [a, b, c];
+      fixture.detectChanges();
+
+      component.select(d);
+
+      expect(component.selected).toEqual([a, b, c]);
+    });
+
+    it('caps options received through the add event', () => {
+      fixture.detectChanges();
+
+      (fixture.nativeElement as HTMLElement).dispatchEvent(
+        new CustomEvent<DraggableOption[]>(DraggableAutocompleteComponent.ADD_EVENT, { detail: [c, d] }),
+      );
+
+      expect(component.selected).toEqual([a, b, c]);
+    });
+
+    it('makes the input read-only once the limit is reached and editable again after a removal', () => {
+      component.selected = [a, b, c];
+      fixture.detectChanges();
+
+      expect(component.ngSelectComponent.readonly()).toBe(true);
+
+      const removeButton = fixture.debugElement.query(By.css('.op-draggable-autocomplete--remove-item'));
+      (removeButton.nativeElement as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(component.selected).toEqual([b, c]);
+      expect(component.ngSelectComponent.readonly()).toBe(false);
     });
   });
 

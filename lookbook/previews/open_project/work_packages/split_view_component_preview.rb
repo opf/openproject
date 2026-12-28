@@ -35,5 +35,14 @@ module OpenProject::WorkPackages
       render(WorkPackages::SplitViewComponent.new(id: WorkPackage.visible.pick(:id), tab: "overview",
                                                   base_route: work_packages_path))
     end
+
+    # @display min_height 400px
+    # @param tab [Symbol] select [overview, activity, relations, watchers, files]
+    # @param aria_label text
+    def playground(tab: :overview, aria_label: I18n.t("work_packages.split_view.work_package_details"))
+      render(WorkPackages::SplitViewComponent.new(id: WorkPackage.visible.pick(:id), tab: tab.to_s,
+                                                  base_route: work_packages_path,
+                                                  aria_label:))
+    end
   end
 end

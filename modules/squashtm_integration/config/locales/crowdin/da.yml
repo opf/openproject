@@ -140,7 +140,7 @@ da:
         heading: Vil du fjerne linket til SquashTM-kravet %{name}?
         title: Fjern link til SquashTM-krav
       lazy_frame_component:
-        loading: Indlæser fra SquashTM …
+        loading: Indlæser fra SquashTM …
       linked_requirement_component:
         no_test_cases:
           description: Der er endnu ingen testcase i SquashTM, der verificerer kravet.

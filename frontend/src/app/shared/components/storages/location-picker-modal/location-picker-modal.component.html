@@ -25,9 +25,29 @@
 
     <spot-breadcrumbs [content]="breadcrumbs" />
 
-    @switch (loading$ | async) {
+    @let loading = loading$ | async;
+    @let listItems = (listItems$ | async) ?? [];
+    @let empty = loading === 'success' && listItems.length === 0;
+
+    <div
+      role="status"
+      aria-live="polite"
+      class="op-file-picker--empty-state"
+      [class.m-0]="!empty"
+      [ngClass]="{'d-flex flex-1 flex-items-center': empty}"
+    >
+      @if (empty) {
+        <op-no-results
+          class="width-full"
+          [icon]="noResultsIcon"
+          [title]="text.content.empty"
+          [message]="text.content.emptyHint"
+        />
+      }
+    </div>
+
+    @switch (loading) {
       @case ('success') {
-        @let listItems = (listItems$ | async) ?? [];
         @if (listItems.length > 0) {
           <ul
             class="spot-list spot-list_compact op-file-list op-file-picker--scrollable-content"
@@ -42,12 +62,6 @@
               ></li>
             }
           </ul>
-        } @else {
-          <div class="spot-body-small spot-body-small_bold op-file-picker--info">
-            <svg file-directory-fill-icon size="small" class="op-file-picker--info-icon"></svg>
-            <span [textContent]="text.content.empty"></span>
-            <span class="spot-body-small op-file-picker--info-sub-text" [textContent]="text.content.emptyHint"></span>
-          </div>
         }
       }
       @case ('error') {

@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { linkToWorkPackage } from '../../../services/openProjectApi';
+import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 import styled from 'styled-components';
 import { defaultWpVariables, menuItemFocusStyles, menuSurfaceStyles } from '../../WorkPackage/atoms';
 import { useAnchoredPopover, PopoverPortal } from '../../WorkPackage/anchoredPopover';

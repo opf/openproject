@@ -158,9 +158,6 @@ RSpec.describe "Forms and workflows started in the creation wizard", :skip_csrf,
     let!(:other) { create(factory, name: "Standard choice") }
     let!(:started) { create(factory, name: "Started choice") }
 
-    # A record no other variant uses would be named on continuing, as if it were started.
-    before { create(:type, name: "Feature").default_variant.update!(foreign_key => other.id) }
-
     def assign(record) = variant.update!(foreign_key => record.id)
 
     def continue(started_id = started.id)
@@ -196,6 +193,19 @@ RSpec.describe "Forms and workflows started in the creation wizard", :skip_csrf,
     end
   end
 
+  shared_examples "an existing reference no other variant uses" do
+    let(:existing) { create(factory, name: "Existing choice") }
+
+    before { variant.update!(foreign_key => existing.id) }
+
+    it "moves on without asking for its name" do
+      patch type_creation_wizard_path(type_id: type.id, step:), headers: turbo
+
+      expect(response).to have_http_status(:see_other)
+      expect(existing.reload.name).to eq("Existing choice")
+    end
+  end
+
   describe "choosing an existing form" do
     it_behaves_like "a started reference kept out of the existing ones" do
       let(:factory) { :form_configuration }
@@ -213,6 +223,12 @@ RSpec.describe "Forms and workflows started in the creation wizard", :skip_csrf,
       let(:step) { :form_configuration }
       let(:foreign_key) { :form_configuration_id }
       let(:started_key) { :started_form_configuration_id }
+    end
+
+    it_behaves_like "an existing reference no other variant uses" do
+      let(:factory) { :form_configuration }
+      let(:step) { :form_configuration }
+      let(:foreign_key) { :form_configuration_id }
     end
   end
 
@@ -244,6 +260,12 @@ RSpec.describe "Forms and workflows started in the creation wizard", :skip_csrf,
       let(:step) { :workflows }
       let(:foreign_key) { :workflow_id }
       let(:started_key) { :started_workflow_id }
+    end
+
+    it_behaves_like "an existing reference no other variant uses" do
+      let(:factory) { :named_workflow }
+      let(:step) { :workflows }
+      let(:foreign_key) { :workflow_id }
     end
   end
 

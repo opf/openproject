@@ -49,7 +49,7 @@ module OpPrimer
           {
             data: { controller: "inplace-edit",
                     inplace_edit_url_value: reset_url,
-                    action: "click->inplace-edit#submitForm keydown.esc->inplace-edit#request",
+                    action: "click->inplace-edit#submitForm keydown.esc->inplace-edit#cancel",
                     test_selector: }
           }
         else

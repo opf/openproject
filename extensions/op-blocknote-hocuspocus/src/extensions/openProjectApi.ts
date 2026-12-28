@@ -27,6 +27,7 @@
 
 import { BlockNoteSchema } from "@blocknote/core";
 import { ServerBlockNoteEditor } from "@blocknote/server-util";
+import { getDocument } from "@blocknote/server-util/dom";
 import type { beforeHandleMessagePayload, onAuthenticatePayload, onLoadDocumentPayload, onStoreDocumentPayload, onTokenSyncPayload } from "@hocuspocus/server";
 import { Extension } from "@hocuspocus/server";
 import {
@@ -37,6 +38,7 @@ import {
 } from "@openproject/blocknote-extensions/server";
 import * as Y from "yjs";
 import { TokenExpired, TokenExpiryMissing, unauthorized } from "../closeEvents";
+import { mathBlockStaticSpec, mathInlineStaticSpec } from "../mathSpecs";
 import { decryptAndValidateToken } from "../services/tokenValidationService";
 import type { ApiResponseDocument } from "../types";
 import { fetchResource } from "../services/resourceService";
@@ -46,18 +48,22 @@ export const editorSchema = BlockNoteSchema.create().extend({
   blockSpecs: {
     openProjectWorkPackageBlock: openProjectWorkPackageStaticBlockSpec(),
     openProjectWorkPackageAttributeBlock: openProjectWorkPackageAttributeStaticBlockSpec(),
+    mathBlock: mathBlockStaticSpec(),
   },
   inlineContentSpecs: {
     openProjectWorkPackageInline: openProjectWorkPackageStaticInlineSpec,
     openProjectWorkPackageAttributeInline: openProjectWorkPackageAttributeStaticInlineSpec,
+    math: mathInlineStaticSpec,
   },
 });
 
 const authLogger = createLogger("Auth");
 const documentLogger = createLogger("Document");
 
+const serverDocument = getDocument();
+
 export function createEditor() {
-  return ServerBlockNoteEditor.create({ schema: editorSchema });
+  return ServerBlockNoteEditor.create({ schema: editorSchema }, serverDocument);
 }
 
 export class OpenProjectApi implements Extension {

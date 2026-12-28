@@ -49,7 +49,7 @@ RSpec.describe "Login with 2FA remember cookie",
   let!(:device) { create(:two_factor_authentication_device_sms, user:, active: true, default: true) }
 
   def login_with_cookie
-    page.driver.clear_cookies
+    page.driver.browser.cookies.clear
 
     sms_token = nil
     allow_any_instance_of(OpenProject::TwoFactorAuthentication::TokenStrategy::Developer)

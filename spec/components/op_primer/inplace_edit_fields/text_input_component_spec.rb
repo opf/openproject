@@ -51,7 +51,7 @@ RSpec.describe OpPrimer::InplaceEditFields::TextInputComponent,
     end
 
     expect(rendered_content).to have_field("project[name]", type: "text")
-    expect(rendered_content).to include("keydown.esc-&gt;inplace-edit#request")
+    expect(rendered_content).to include("keydown.esc-&gt;inplace-edit#cancel")
     expect(rendered_content).to include("keydown.enter-&gt;inplace-edit#submitForm")
     expect(rendered_content).to include("change-&gt;inplace-edit#submitForm")
   end
@@ -82,7 +82,7 @@ RSpec.describe OpPrimer::InplaceEditFields::TextInputComponent,
       end
     end
 
-    expect(rendered_content).not_to include("keydown.esc-&gt;inplace-edit#request")
+    expect(rendered_content).not_to include("keydown.esc-&gt;inplace-edit#cancel")
     expect(rendered_content).not_to include("keydown.enter-&gt;inplace-edit#submitForm")
     expect(rendered_content).not_to include("change-&gt;inplace-edit#submitForm")
   end

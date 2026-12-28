@@ -25,9 +25,9 @@ hy:
     github_integration:
       github_actions: Գործողություններ
       pull_requests:
-        merged_message: "%{repository_link} պահոցի #%{pr_number} ձգման հարցումը %{pr_link} %{github_user_link}-ի կողմից %{pr_state}։"
-        message: "%{repository_link} պահոցի #%{pr_number} ձգման հարցումը %{pr_link}, որի հեղինակն է %{github_user_link}-ը, %{pr_state}։"
-        referenced_message: "%{repository_link} պահոցի #%{pr_number} ձգման հարցումը %{pr_link}, որի հեղինակն է %{github_user_link}-ը, հղում է կատարել այս աշխատանքային փաթեթին։"
+        merged_message: "%{repository_link} պահոցի փոփոխությունների միավորման #%{pr_number} հարցումը %{pr_link} %{pr_state} %{github_user_link}-ի կողմից։"
+        message: "%{repository_link} պահոցի փոփոխությունների միավորման #%{pr_number} հարցումը %{pr_link}, որի հեղինակն է %{github_user_link}-ը, %{pr_state}։"
+        referenced_message: "%{repository_link} պահոցի փոփոխությունների միավորման #%{pr_number} հարցման մեջ %{pr_link} հղում կա այս աշխատանքային փաթեթին։ Հարցման հեղինակն է %{github_user_link}-ը։"
         states:
           closed: փակ
           draft: սևագրվել է
@@ -45,9 +45,9 @@ hy:
           copy_error: "❌ Պատճենումը ձախողվեց։"
           copy_success: "✅ Պատճենվեց։"
           title: Git-ի արագ հատվածներ
-        title: Ձգման հարցումներ
+        title: Փոփոխությունների միավորման հարցումներ
       tab_prs:
-        empty: Դեռևս կապակցված ձգման հարցումներ չկան։ Կապակցեք գոյություն ունեցող PR՝ PR-ի նկարագրության մեջ օգտագործելով <code>OP#%{wp_id}</code> կոդը, կամ ստեղծեք նոր PR։
+        empty: Կապված փոփոխությունների միավորման հարցումներ (PR) դեռ չկան։ Առկա հարցումը կապելու համար դրա նկարագրության մեջ ավելացրեք <code>OP#%{wp_id}</code> կոդը կամ ստեղծեք նոր հարցում։
       work_packages:
         tab_name: GitHub
     work_packages:

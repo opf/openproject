@@ -96,6 +96,30 @@ describe('Inplace edit controller', () => {
     });
   });
 
+  describe('cancel', () => {
+    it('does not submit an edited value when the field is blurred after cancelling', async () => {
+      await ctx.mount(`
+        <form>
+          <input type="number"
+                 value="1"
+                 data-controller="inplace-edit"
+                 data-inplace-edit-url-value="/inplace_edit"
+                 data-action="keydown.esc->inplace-edit#cancel change->inplace-edit#submitForm">
+        </form>
+      `);
+      const input = ctx.screen.getByRole<HTMLInputElement>('spinbutton');
+      const form = input.form!;
+      const submitSpy = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+
+      await userEvent.fill(input, '42');
+      await userEvent.keyboard('{Escape}');
+      input.blur();
+
+      await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledWith('/inplace_edit', expect.anything()));
+      expect(submitSpy).not.toHaveBeenCalled();
+    });
+  });
+
   describe('openDialog', () => {
     it('opens the dialog on double click although it selects a word', async () => {
       const field = await renderDisplayField('dblclick->inplace-edit#openDialog');

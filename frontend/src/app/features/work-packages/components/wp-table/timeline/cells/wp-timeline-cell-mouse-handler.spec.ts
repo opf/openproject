@@ -330,12 +330,12 @@ describe('registerWorkPackageMouseHandler', () => {
     cell.clear();
   });
 
-  it('does not update a lazy cell after its captured attachment is retired', async () => {
+  it('does not update a cell whose timeline controller has already been destroyed', () => {
     const { cell } = makeCell();
+    m.controllerInjector.destroy();
+
     cell.refreshView(m.renderInfo);
-    m.tableInjector.destroy();
-    m.timeline.workPackageTable = { destroyRef: m.controllerInjector.get(DestroyRef), destroy: () => undefined };
-    await Promise.resolve();
+
     expect(m.renderer.update).not.toHaveBeenCalled();
     cell.clear();
   });

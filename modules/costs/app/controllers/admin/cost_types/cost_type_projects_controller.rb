@@ -66,7 +66,7 @@ class Admin::CostTypes::CostTypeProjectsController < ApplicationController
       )
     end
 
-    respond_to_with_turbo_streams(status: create_service.success? ? :ok : :unprocessable_entity)
+    respond_to_with_turbo_streams(status: create_service.success? ? :ok : :unprocessable_content)
   end
 
   def destroy
@@ -82,7 +82,7 @@ class Admin::CostTypes::CostTypeProjectsController < ApplicationController
       )
     end
 
-    respond_to_with_turbo_streams(status: delete_service.success? ? :ok : :unprocessable_entity)
+    respond_to_with_turbo_streams(status: delete_service.success? ? :ok : :unprocessable_content)
   end
 
   private
@@ -91,7 +91,8 @@ class Admin::CostTypes::CostTypeProjectsController < ApplicationController
     update_via_turbo_stream(
       component: Admin::CostTypes::CostTypeProjects::TableComponent.new(
         query: available_cost_types_projects_query,
-        params: params.merge({ cost_type: @cost_type, url_for_action: })
+        cost_type: @cost_type,
+        url_for_action:
       )
     )
   end

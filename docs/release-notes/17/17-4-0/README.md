@@ -36,7 +36,7 @@ We will continue to expand support for additional custom field types in future r
 
 ![Work package in OpenProject with imported custom fields from Jira](openproject-17-4-jira-migrator-custom-fields-work-package.png)
 
-See our documentation to learn more about [the OpenProject Jira Migrator](../../../installation-and-operations/jira-migration/).
+See our documentation to learn more about [the OpenProject Jira Migrator](../../../jira-migration/jira-migrator/).
 
 ### Backlog buckets in "Backlog and sprints" view
 

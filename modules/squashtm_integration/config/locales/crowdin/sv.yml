@@ -3,174 +3,174 @@ sv:
   activerecord:
     attributes:
       squashtm_integration/project_link:
-        project: Project
-        squashtm_project: SquashTM project
+        project: Projekt
+        squashtm_project: SquashTM-projekt
       squashtm_integration/server:
-        api_token: API token
-        base_url: SquashTM URL
+        api_token: API-token
+        base_url: SquashTM-URL
       squashtm_integration/work_package_link:
-        squashtm_requirement: SquashTM requirement
-        work_package: Work package
+        squashtm_requirement: SquashTM-krav
+        work_package: Arbetspaket
     errors:
       models:
         squashtm_integration/project_link:
           attributes:
             base:
-              project_already_linked: The project is already linked to a SquashTM project.
-              squashtm_project_not_found: The SquashTM project %{squashtm_project_id} does not exist or is not visible to the SquashTM account used by OpenProject.
-              squashtm_project_unavailable: The SquashTM project %{squashtm_project_id} could not be verified because the SquashTM server is not reachable. Please try again later.
-              squashtm_server_not_configured: No SquashTM server is configured. Please contact your instance administrator.
+              project_already_linked: Projektet är redan länkat till ett SquashTM-projekt.
+              squashtm_project_not_found: SquashTM-projektet %{squashtm_project_id} finns inte eller är inte synligt för det SquashTM-konto som OpenProject använder.
+              squashtm_project_unavailable: SquashTM-projektet %{squashtm_project_id} kunde inte verifieras eftersom SquashTM-servern inte kan nås. Försök igen senare.
+              squashtm_server_not_configured: Ingen SquashTM-server har konfigurerats. Kontakta instansadministratören.
               work_packages_linked:
-                one: 1 work package is still linked to a SquashTM requirement. Remove its link to unlink the project.
-                other: "%{count} work packages are still linked to SquashTM requirements. Remove their links to unlink the project."
+                one: 1 arbetspaket är fortfarande länkat till ett SquashTM-krav. Ta bort länken för att koppla från projektet.
+                other: "%{count} arbetspaket är fortfarande länkade till SquashTM-krav. Ta bort länkarna för att koppla från projektet."
         squashtm_integration/server:
           attributes:
             base:
-              api_token_rejected: The SquashTM server rejected the API token.
-              base_url_cannot_be_connected_to: The SquashTM server at %{url} could not be reached. Please ensure it is running and reachable from OpenProject.
-              base_url_invalid: The SquashTM URL %{url} is not a valid URL.
-              base_url_not_squashtm: The server at %{url} did not answer like a SquashTM server. Please check that the URL includes the SquashTM context path (for example https://squashtm.example.com/squash).
-              base_url_request_timed_out: The SquashTM server at %{url} did not respond in time. Please ensure it is reachable and not overloaded.
-              base_url_server_error: The SquashTM server at %{url} responded with an error (HTTP %{status}). Please ensure it is running and healthy.
-              base_url_ssl_error: The SquashTM server at %{url} could not be reached over a secure connection. Please check its TLS certificate.
-              base_url_ssrf_filtered: The SquashTM URL %{url} resolves to a blocked address. If the server runs on an internal network, allow its IP via the %{env_name} environment variable.
-              singleton: Only one SquashTM server can be configured.
-              squashtm_version_unsupported: The SquashTM server runs version %{version}, but version %{minimum} or newer is required.
+              api_token_rejected: SquashTM-servern avvisade API-tokenen.
+              base_url_cannot_be_connected_to: SquashTM-servern på %{url} kunde inte nås. Kontrollera att den körs och kan nås från OpenProject.
+              base_url_invalid: SquashTM-URL:en %{url} är inte en giltig URL.
+              base_url_not_squashtm: Servern på %{url} svarade inte som en SquashTM-server. Kontrollera att URL:en innehåller SquashTM:s kontextsökväg, till exempel https://squashtm.example.com/squash.
+              base_url_request_timed_out: SquashTM-servern på %{url} svarade inte i tid. Kontrollera att den kan nås och inte är överbelastad.
+              base_url_server_error: SquashTM-servern på %{url} svarade med ett fel (HTTP %{status}). Kontrollera att den körs och fungerar som den ska.
+              base_url_ssl_error: SquashTM-servern på %{url} kunde inte nås via en säker anslutning. Kontrollera dess TLS-certifikat.
+              base_url_ssrf_filtered: SquashTM-URL:en %{url} motsvarar en blockerad adress. Om servern finns i ett internt nätverk kan du tillåta dess IP-adress via miljövariabeln %{env_name}.
+              singleton: Endast en SquashTM-server kan konfigureras.
+              squashtm_version_unsupported: SquashTM-servern kör version %{version}, men version %{minimum} eller senare krävs.
         squashtm_integration/work_package_link:
           attributes:
             base:
-              squashtm_project_not_linked: This project is not linked to a SquashTM project.
-              squashtm_requirement_not_found: The SquashTM requirement %{squashtm_requirement_id} does not exist or is not visible to the SquashTM account used by OpenProject.
-              squashtm_requirement_not_in_linked_project: The SquashTM requirement %{squashtm_requirement_id} does not belong to the SquashTM project linked to this project.
-              squashtm_requirement_unavailable: The SquashTM requirement %{squashtm_requirement_id} could not be verified because the SquashTM server is not reachable. Please try again later.
-              squashtm_server_not_configured: No SquashTM server is configured. Please contact your instance administrator.
-              work_package_already_linked: The work package is already linked to a SquashTM requirement.
+              squashtm_project_not_linked: Det här projektet är inte länkat till något SquashTM-projekt.
+              squashtm_requirement_not_found: SquashTM-kravet %{squashtm_requirement_id} finns inte eller är inte synligt för det SquashTM-konto som OpenProject använder.
+              squashtm_requirement_not_in_linked_project: SquashTM-kravet %{squashtm_requirement_id} tillhör inte det SquashTM-projekt som är länkat till det här projektet.
+              squashtm_requirement_unavailable: SquashTM-kravet %{squashtm_requirement_id} kunde inte verifieras eftersom SquashTM-servern inte kan nås. Försök igen senare.
+              squashtm_server_not_configured: Ingen SquashTM-server har konfigurerats. Kontakta instansadministratören.
+              work_package_already_linked: Arbetspaketet är redan länkat till ett SquashTM-krav.
   journals:
     cause_descriptions:
       squashtm_requirement: "%{name}"
       squashtm_requirement_id_only: ID %{id}
       squashtm_requirement_with_reference: "%{reference} – %{name}"
     caused_changes:
-      squashtm_requirement_linked: 'SquashTM requirement linked:'
-      squashtm_requirement_unlinked: 'SquashTM requirement unlinked:'
-  permission_manage_squashtm_integration: Manage SquashTM integration
-  permission_manage_squashtm_requirements: Manage SquashTM requirements
-  permission_view_squashtm: View SquashTM
+      squashtm_requirement_linked: 'SquashTM-krav länkat:'
+      squashtm_requirement_unlinked: 'SquashTM-krav frånlänkat:'
+  permission_manage_squashtm_integration: Hantera SquashTM-integrationen
+  permission_manage_squashtm_requirements: Hantera SquashTM-krav
+  permission_view_squashtm: Visa SquashTM
   project_module_squashtm: SquashTM
   squashtm_integration:
     admin:
       delete_server_dialog_component:
-        description: Work packages will no longer show SquashTM test results until a server is configured again.
-        heading: Delete the SquashTM server configuration?
-        title: Delete SquashTM server
+        description: Arbetspaketen visar inte längre SquashTM-testresultat förrän en server har konfigurerats på nytt.
+        heading: Ta bort SquashTM-serverns konfiguration?
+        title: Ta bort SquashTM-server
       server_form:
-        api_token_caption: A personal API token of the SquashTM account OpenProject uses. Everything this account can read in SquashTM can be shown in OpenProject.
-        api_token_caption_stored: A token is stored. Leave this field empty to keep it, or enter a new token to replace it.
-        base_url_caption: The address of the SquashTM server, including its context path.
+        api_token_caption: En personlig API-token för det SquashTM-konto som OpenProject använder. Allt som kontot kan läsa i SquashTM kan visas i OpenProject.
+        api_token_caption_stored: En token är sparad. Lämna fältet tomt för att behålla den eller ange en ny för att ersätta den.
+        base_url_caption: Adressen till SquashTM-servern, inklusive dess kontextsökväg.
       servers:
         show:
-          description: Connect OpenProject to a SquashTM server to show test cases, executions and results on work packages.
-          linked_html: OpenProject is linked to the SquashTM server at %{url}.
-          test_connection: Test connection
-          testing_connection: Testing connection...
+          description: Anslut OpenProject till en SquashTM-server för att visa testfall, körningar och resultat i arbetspaket.
+          linked_html: OpenProject är länkat till SquashTM-servern på %{url}.
+          test_connection: Testa anslutning
+          testing_connection: Testar anslutningen …
           title: SquashTM
-          unlink: Unlink
+          unlink: Koppla från
         test_connection:
-          failure: 'The connection to SquashTM failed: %{reason}'
-          success: The connection to SquashTM was successful.
+          failure: 'Anslutningen till SquashTM misslyckades: %{reason}'
+          success: Anslutningen till SquashTM lyckades.
         update:
-          connection_warning: 'The settings were saved, but the connection to SquashTM failed: %{reason}'
+          connection_warning: 'Inställningarna sparades, men anslutningen till SquashTM misslyckades: %{reason}'
     execution_statuses:
-      blocked: Blocked
-      cancelled: Cancelled
-      error: Error
-      failure: Failed
-      not_executed: Not executed
-      not_found: Not found
-      not_run: Not run
-      ready: Ready
-      running: Running
-      settled: Settled
-      skipped: Skipped
-      success: Passed
-      untestable: Untestable
-      warning: Warning
+      blocked: Blockerad
+      cancelled: Avbruten
+      error: Fel
+      failure: Misslyckad
+      not_executed: Inte utfört
+      not_found: Hittades inte
+      not_run: Inte kört
+      ready: Redo
+      running: Körs
+      settled: Avgjort
+      skipped: Överhoppat
+      success: Godkänt
+      untestable: Kan inte testas
+      warning: Varning
     project_settings:
       delete_project_link_dialog_component:
-        confirm: Unlink
-        description: Work packages of this project will no longer show SquashTM test results.
-        heading: Unlink the SquashTM project %{name}?
-        no_work_packages_linked: No work package is currently linked to a SquashTM requirement.
-        title: Unlink SquashTM project
+        confirm: Koppla från
+        description: Projektets arbetspaket visar inte längre SquashTM-testresultat.
+        heading: Koppla från SquashTM-projektet %{name}?
+        no_work_packages_linked: Inget arbetspaket är för närvarande länkat till ett SquashTM-krav.
+        title: Koppla från SquashTM-projekt
         unlink_work_packages:
-          one: Remove the SquashTM requirement link and unlink project
-          other: Remove all %{count} SquashTM requirement links and unlink project
+          one: Ta bort länken till SquashTM-kravet och koppla från projektet
+          other: Ta bort alla %{count} länkar till SquashTM-krav och koppla från projektet
       linked_project_component:
-        linked_to_html: This project is linked to the SquashTM project %{name}.
-        unlink: Unlink
+        linked_to_html: Det här projektet är länkat till SquashTM-projektet %{name}.
+        unlink: Koppla från
       linked_work_packages_component:
         linked:
-          one: '1 work package is still linked to a SquashTM requirement:'
-          other: "%{count} work packages are still linked to SquashTM requirements:"
+          one: '1 arbetspaket är fortfarande länkat till ett SquashTM-krav:'
+          other: "%{count} arbetspaket är fortfarande länkade till SquashTM-krav:"
         more:
-          one: and 1 more work package
-          other: and %{count} more work packages
+          one: och 1 arbetspaket till
+          other: och %{count} arbetspaket till
       project_link_form:
-        squashtm_project_caption: Only projects visible to the SquashTM account used by OpenProject are listed.
-        squashtm_project_prompt: Select a SquashTM project
+        squashtm_project_caption: Endast projekt som är synliga för det SquashTM-konto som OpenProject använder visas.
+        squashtm_project_prompt: Välj ett SquashTM-projekt
       project_links:
         destroy:
-          success: The SquashTM project was unlinked.
+          success: SquashTM-projektet kopplades från.
         show:
-          description: Link this project to a SquashTM project to show its test cases, executions and results on work packages.
-          not_linked: This project is not linked to a SquashTM project.
+          description: Länka det här projektet till ett SquashTM-projekt för att visa dess testfall, körningar och resultat i arbetspaket.
+          not_linked: Det här projektet är inte länkat till något SquashTM-projekt.
       status_banner_component:
-        linked_project_missing: The linked SquashTM project %{name} is no longer visible in SquashTM. It may have been deleted, or the SquashTM account used by OpenProject may have lost access to it.
-        projects_unavailable: The SquashTM projects could not be loaded because the SquashTM server is not reachable. Please try again later or contact your instance administrator.
-        server_not_configured: No SquashTM server is configured for this OpenProject instance. Please contact your instance administrator to set up the SquashTM integration.
+        linked_project_missing: Det länkade SquashTM-projektet %{name} är inte längre synligt i SquashTM. Det kan ha tagits bort eller så kan det SquashTM-konto som OpenProject använder ha förlorat åtkomsten.
+        projects_unavailable: SquashTM-projekten kunde inte läsas in eftersom servern inte kan nås. Försök igen senare eller kontakta instansadministratören.
+        server_not_configured: Ingen SquashTM-server har konfigurerats för den här OpenProject-instansen. Kontakta instansadministratören för att konfigurera SquashTM-integrationen.
     requirement_statuses:
-      approved: Approved
-      obsolete: Obsolete
-      under_review: Under review
-      work_in_progress: Work in progress
+      approved: Godkänt
+      obsolete: Föråldrat
+      under_review: Under granskning
+      work_in_progress: Pågående arbete
     work_package_tab:
       delete_requirement_link_dialog_component:
-        confirm: Unlink
-        description: The test cases of this requirement will no longer be shown on this work package.
-        heading: Unlink the SquashTM requirement %{name}?
-        title: Unlink SquashTM requirement
+        confirm: Koppla från
+        description: Testfallen för det här kravet visas inte längre i arbetspaketet.
+        heading: Koppla från SquashTM-kravet %{name}?
+        title: Koppla från SquashTM-krav
       lazy_frame_component:
-        loading: Loading from SquashTM…
+        loading: Läser in från SquashTM …
       linked_requirement_component:
         no_test_cases:
-          description: No test case in SquashTM verifies this requirement yet.
-          title: No test cases
-        requirement: Requirement
-        requirement_missing: The linked SquashTM requirement is no longer visible in SquashTM. It may have been deleted, or the SquashTM account used by OpenProject may have lost access to it.
-        test_cases: Test cases
-        unavailable: The test cases could not be loaded because the SquashTM server is not reachable. Please try again later.
+          description: Inget testfall i SquashTM verifierar ännu det här kravet.
+          title: Inga testfall
+        requirement: Krav
+        requirement_missing: Det länkade SquashTM-kravet är inte längre synligt i SquashTM. Det kan ha tagits bort eller så kan det SquashTM-konto som OpenProject använder ha förlorat åtkomsten.
+        test_cases: Testfall
+        unavailable: Testfallen kunde inte läsas in eftersom SquashTM-servern inte kan nås. Försök igen senare.
       no_server_component:
-        admin_description: No SquashTM server is configured for this OpenProject instance. Configure one in the administration to show SquashTM test results here.
-        configure: Configure SquashTM
-        description: No SquashTM server is configured for this OpenProject instance. Please contact your instance administrator to set up the SquashTM integration.
-        heading: SquashTM is not available
+        admin_description: Ingen SquashTM-server har konfigurerats för den här OpenProject-instansen. Konfigurera en i administrationen för att visa SquashTM-testresultat här.
+        configure: Konfigurera SquashTM
+        description: Ingen SquashTM-server har konfigurerats för den här OpenProject-instansen. Kontakta instansadministratören för att konfigurera SquashTM-integrationen.
+        heading: SquashTM är inte tillgängligt
       not_linked_component:
         blankslate:
-          description: Link a SquashTM requirement to see its test cases and their latest results here.
-          heading: No SquashTM requirement linked
-        requirement: Requirement
+          description: Länka ett SquashTM-krav för att se dess testfall och senaste resultat här.
+          heading: Inget SquashTM-krav länkat
+        requirement: Krav
       project_not_linked_component:
-        configure: Link SquashTM project
-        description: This project is not linked to a SquashTM project yet. Please contact a project administrator to set up the link.
-        heading: No SquashTM project linked
-        manager_description: Link this project to a SquashTM project to link its requirements to work packages.
+        configure: Länka SquashTM-projekt
+        description: Det här projektet är ännu inte länkat till något SquashTM-projekt. Kontakta en projektadministratör för att skapa länken.
+        heading: Inget SquashTM-projekt länkat
+        manager_description: Länka det här projektet till ett SquashTM-projekt för att kunna länka dess krav till arbetspaket.
       requirement_component:
-        unlink: Unlink
+        unlink: Koppla från
       requirement_link_form:
-        prompt: Select a SquashTM requirement
-        submit: Link requirement
+        prompt: Välj ett SquashTM-krav
+        submit: Länka krav
       requirement_link_form_component:
-        requirements_unavailable: The SquashTM requirements could not be loaded because the SquashTM server is not reachable. Please try again later.
+        requirements_unavailable: SquashTM-kraven kunde inte läsas in eftersom servern inte kan nås. Försök igen senare.
       test_case_component:
-        last_execution: Last executed by %{user} on %{date_time}
-        not_executed: Not executed yet
+        last_execution: Senast kört av %{user} den %{date_time}
+        not_executed: Inte kört ännu

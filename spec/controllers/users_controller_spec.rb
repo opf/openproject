@@ -351,7 +351,7 @@ RSpec.describe UsersController do
         context "when the setting users_deletable_by_self is set to true",
                 with_settings: { users_deletable_by_self: true } do
           before do
-            post :destroy, params:
+            post :destroy, params:, session: session_value_for(user)
           end
 
           it do
@@ -359,6 +359,27 @@ RSpec.describe UsersController do
           end
 
           it { expect(flash[:notice]).to eq(I18n.t("account.deletion_pending")) }
+
+          it "logs the user out" do
+            expect(session[:user_id]).to be_nil
+          end
+
+          it "clears the site data" do
+            expect(response.headers["Clear-Site-Data"]).to eq('"storage"')
+          end
+        end
+
+        context "when the setting users_deletable_by_self is set to true and a relative URL root is configured",
+                with_config: { rails_relative_url_root: "/openproject" },
+                with_settings: { users_deletable_by_self: true } do
+          before do
+            post :destroy, params:, session: session_value_for(user)
+          end
+
+          it "logs the user out without clearing the site data" do
+            expect(session[:user_id]).to be_nil
+            expect(response.headers).not_to have_key("Clear-Site-Data")
+          end
         end
 
         context "when the setting users_deletable_by_self is set to false",
@@ -404,7 +425,9 @@ RSpec.describe UsersController do
         context "when the given password does match and the setting users_deletable_by_admins is set to true",
                 with_settings: { users_deletable_by_admins: true } do
           before do
-            post :destroy, params: params.merge(_password_confirmation: "adminADMIN!")
+            post :destroy,
+                 params: params.merge(_password_confirmation: "adminADMIN!"),
+                 session: session_value_for(admin)
           end
 
           it do
@@ -412,6 +435,14 @@ RSpec.describe UsersController do
           end
 
           it { expect(flash[:notice]).to eq(I18n.t("account.deletion_pending")) }
+
+          it "keeps the admin logged in" do
+            expect(session[:user_id]).to eq(admin.id)
+          end
+
+          it "does not clear the site data" do
+            expect(response.headers).not_to have_key("Clear-Site-Data")
+          end
         end
 
         context "when the setting users_deletable_by_admins is set to false",
@@ -1013,7 +1044,7 @@ RSpec.describe UsersController do
 
         it "renders the edit template with errors", :aggregate_failures do
           expect(response)
-            .to have_http_status(:unprocessable_entity)
+            .to have_http_status(:unprocessable_content)
           expect(response)
             .to have_rendered("edit")
           expect(assigns(:user).errors.first)

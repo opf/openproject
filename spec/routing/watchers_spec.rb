@@ -57,4 +57,31 @@ RSpec.describe WatchersController do
       it_behaves_like "watched model routes"
     end
   end
+
+  describe "routing the work package watchers tab" do
+    it "connects GET /work_packages/:work_package_id/watchers_tab to work_package_watchers_tab#index" do
+      expect(get("/work_packages/1/watchers_tab")).to route_to(controller: "work_package_watchers_tab",
+                                                               action: "index",
+                                                               work_package_id: "1")
+    end
+
+    it "connects GET /work_packages/:work_package_id/watchers/new to work_package_watchers#new" do
+      expect(get("/work_packages/1/watchers/new")).to route_to(controller: "work_package_watchers",
+                                                               action: "new",
+                                                               work_package_id: "1")
+    end
+
+    it "connects POST /work_packages/:work_package_id/watchers to work_package_watchers#create" do
+      expect(post("/work_packages/1/watchers")).to route_to(controller: "work_package_watchers",
+                                                            action: "create",
+                                                            work_package_id: "1")
+    end
+
+    it "connects DELETE /work_packages/:work_package_id/watchers/:id to work_package_watchers#destroy" do
+      expect(delete("/work_packages/1/watchers/2")).to route_to(controller: "work_package_watchers",
+                                                                action: "destroy",
+                                                                work_package_id: "1",
+                                                                id: "2")
+    end
+  end
 end

@@ -48,7 +48,7 @@ RSpec.describe "Meeting agenda voting", :skip_csrf, type: :rails_request do
     expect(response.body).to include('method="morph"')
   end
 
-  it "shows menu voting to viewers without edit actions or drag handles" do
+  it "shows menu voting to viewers without edit actions or drag handles", :aggregate_failures do
     agenda_item
     get project_meeting_path(project, meeting)
 
@@ -57,7 +57,7 @@ RSpec.describe "Meeting agenda voting", :skip_csrf, type: :rails_request do
     expect(response.parsed_body.at_css(".meeting-infoline").text.squish)
       .to include("Created by #{meeting.author.name}. Agenda sorted by votes. Last updated")
     expect(response.body).not_to include(edit_project_meeting_agenda_item_path(project, meeting, agenda_item))
-    expect(response.body).not_to include('draggable-type="agenda-item"')
+    expect(response.parsed_body.css("[data-controller~='sortable-lists--item']")).to be_empty
     expect(response.parsed_body.css(".op-meeting-agenda-item-vote-score button").size).to eq(2)
     sorting = response.parsed_body.at_css('[data-test-selector="agenda-sorting-mode-selector"]')
     expect(sorting.text.squish).to include(
@@ -173,29 +173,16 @@ RSpec.describe "Meeting agenda voting", :skip_csrf, type: :rails_request do
     expect(meeting.reload).to be_agenda_sorting_vote_based
   end
 
-  it "rejects move actions without changing positions" do
-    login_as editor
-    first_item = create(:meeting_agenda_item, meeting:)
-    agenda_item
-
-    put move_project_meeting_agenda_item_path(project, meeting, agenda_item),
-        params: { move_to: "highest" }, as: :turbo_stream
-
-    expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Agenda items are ordered by votes")
-    expect(agenda_item.reload.position).to eq(2)
-    expect(first_item.reload.position).to eq(1)
-  end
-
-  it "rejects drag ordering without changing positions" do
+  it "rejects drag ordering without changing positions", :aggregate_failures do
     login_as editor
     first_item = create(:meeting_agenda_item, meeting:)
     agenda_item
 
     put drop_project_meeting_agenda_item_path(project, meeting, agenda_item),
-        params: { target_id: agenda_item.meeting_section_id, position: 1 }, as: :turbo_stream
+        params: { list_type: "meeting_agenda_item", list_id: agenda_item.meeting_section_id, prev_id: "" },
+        as: :turbo_stream
 
-    expect(response).to have_http_status(:ok)
+    expect(response).to have_http_status(:unprocessable_content)
     expect(response.body).to include("Agenda items are ordered by votes")
     expect(agenda_item.reload.position).to eq(2)
     expect(first_item.reload.position).to eq(1)

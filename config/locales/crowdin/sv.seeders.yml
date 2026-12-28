@@ -73,27 +73,27 @@ sv:
           name: Global standardroll
       ai_text_actions:
         item_0:
-          label: Structure
+          label: Strukturera
         item_1:
-          label: Proofread
+          label: Korrekturläs
         item_2:
-          label: Rewrite
+          label: Skriv om
         item_3:
-          label: Friendly
+          label: Vänlig
         item_4:
-          label: Professional
+          label: Professionell
         item_5:
-          label: Concise
+          label: Kortfattad
         item_6:
-          label: Summarize
+          label: Sammanfatta
         item_7:
-          label: Key points
+          label: Huvudpunkter
         item_8:
-          label: List
+          label: Lista
         item_9:
-          label: Table
+          label: Tabell
         item_10:
-          label: Suggest subject
+          label: Föreslå ämne
     standard:
       project_phases:
         item_0:
@@ -133,13 +133,13 @@ sv:
           name: Kvalitetssäkring
       labels:
         item_0:
-          name: Website
+          name: Webbplats
         item_1:
-          name: Marketing
+          name: Marknadsföring
         item_2:
-          name: Speakers
+          name: Talare
         item_3:
-          name: Security
+          name: Säkerhet
         item_4:
           name: UX
       projects:
@@ -190,21 +190,21 @@ sv:
                 options:
                   name: Komma igång
                   text: |
-                    Vi är glada att du är med! Vi föreslår att du provar några saker för att komma igång med OpenProject.
+                    Vad roligt att du är med! Vi föreslår några saker du kan prova för att komma igång med OpenProject.
 
-                    Upptäck de viktigaste funktionerna med vår [guidade rundtur]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true).
+                    Upptäck de viktigaste funktionerna med vår [guidad rundtur]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
-                    _Prova följande steg:_
+                    _Välj bland följande steg:_
 
-                    1. *Bjud in nya medlemmar till projektet*: &rightarrow; Gå till [Medlemmar]({{opSetting:base_url}}/projects/demo-project/members) i projektnavigeringen.
-                    2. *Visa arbetet i projektet*: &rightarrow; Gå till [Arbetspaket]({{opSetting:base_url}}/projects/demo-project/work_packages) i projektnavigeringen.
-                    3. *Skapa ett nytt arbetspaket*: &rightarrow; Gå till [Arbetspaket &rightarrow; Skapa]({{opSetting:base_url}}/projects/demo-project/work_packages/new).
-                    4. *Skapa och uppdatera en projektplan*: &rightarrow; Gå till [Projektplan]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) i projektnavigeringen.
-                    5. *Aktivera fler moduler*: &rightarrow; Gå till [Projektinställningar &rightarrow; Moduler]({{opSetting:base_url}}/projects/demo-project/settings/modules).
-                    6. *Slutför dina uppgifter i projektet*: &rightarrow; Gå till [Arbetspaket &rightarrow; Uppgifter]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Bjud in nya medlemmar till projektet*: &rightarrow; Gå till [Medlemmar]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) i projektmenyn.
+                    2. *Visa arbetet i projektet*: &rightarrow; Gå till [Arbetspaket]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) i projektmenyn.
+                    3. *Skapa ett nytt arbetspaket*: &rightarrow; Gå till [Arbetspaket &rightarrow; Skapa]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Skapa och uppdatera en projektplan*: &rightarrow; Gå till [Projektplan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) i projektmenyn.
+                    5. *Aktivera fler moduler*: &rightarrow; Gå till [Projektinställningar &rightarrow; Moduler]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Slutför dina uppgifter i projektet*: &rightarrow; Gå till [Arbetspaket &rightarrow; Uppgifter]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
-                    Här hittar du våra [användarguider](https://www.openproject.org/docs/user-guide/).
-                    Kontakta oss om du har frågor eller behöver support: [support[at]openproject.com](mailto:support@openproject.com).
+                    Här hittar du våra [användarhandböcker](https://www.openproject.org/docs/user-guide/).
+                    Hör gärna av dig om du har frågor eller behöver hjälp. Kontakta oss på [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Arbetspaket
@@ -278,14 +278,14 @@ sv:
               wiki:
                 title: Utgåva 1.0
                 content: |
-                  ### Utgåva 1.0
+                  ### Version 1.0
 
-                  _Dokumentera här vad den här utgåvan innehåller._
+                  _Dokumentera vad den här versionen innehåller._
 
-                  * Arbetspaketen i den här utgåvan är de som har målversion 1.0.
-                  * Utgivningsdatumet är datumet för milstolpen *Utgåva v1.0*.
-                  * Öppna [Färdplan]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) för att följa utvecklingen för alla versioner.
-                  * Öppna [Projektinställningar &rightarrow; Versioner]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) för att koppla en annan wikisida till en version.
+                  * Arbetspaketen i den här versionen är de som har målversion 1.0.
+                  * Utgivningsdatumet är datumet för milstolpen *Release v1.0*.
+                  * Öppna [Färdplan]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) för att följa alla versioners utveckling.
+                  * Öppna [Projektinställningar &rightarrow; Versioner]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) för att länka en annan wikisida till en version.
           categories:
             item_0: Kategori 1 (ändras i Projektinställningar)
           queries:
@@ -320,21 +320,21 @@ sv:
                 options:
                   name: Komma igång
                   text: |
-                    Vad roligt att du är med! Vi föreslår att du provar några saker för att komma i gång med OpenProject.
+                    Vad roligt att du är med! Vi föreslår några saker du kan prova för att komma igång med OpenProject.
 
-                    _Prova följande steg:_
+                    _Välj bland följande steg:_
 
-                    1. *Bjud in nya medlemmar till projektet*: &rightarrow; Gå till [Medlemmar]({{opSetting:base_url}}/projects/your-scrum-project/members) i projektnavigeringen.
-                    2. *Visa produktbackloggen och sprintbackloggarna*: &rightarrow; Gå till [Backloggar]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) i projektnavigeringen.
-                    3. *Skapa en sprint*: &rightarrow; Gå till [Backloggar]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) och klicka på ”+ Sprint” för att skapa en ny sprint. Flytta arbetspaket från backloggen till sprinten för att planera arbetet. Klicka på ”Starta sprint” när du är redo.
-                    4. *Visa sprinttavlan*: &rightarrow; Gå till [Tavlor]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Öppna sprintens tavla genom att klicka på sprintens namn.
-                    5. *Skapa ett nytt arbetspaket*: &rightarrow; Gå till [Arbetspaket &rightarrow; Skapa]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
-                    6. *Skapa och uppdatera en projektplan*: &rightarrow; Gå till [Projektplan](##query:scrum_project__query__project_plan) i projektnavigeringen.
-                    7. *Aktivera fler moduler*: &rightarrow; Gå till [Projektinställningar &rightarrow; Moduler]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    1. *Bjud in nya medlemmar till projektet*: &rightarrow; Gå till [Medlemmar]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) i projektmenyn.
+                    2. *Visa produktbackloggen och sprintbackloggarna*: &rightarrow; Gå till [Backloggar]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) i projektmenyn.
+                    3. *Skapa en sprint*: &rightarrow; Gå till [Backloggar]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) och klicka på ”+ Sprint” för att skapa en ny sprint. Flytta arbetspaket från backloggen till sprinten för att planera arbetet. Klicka på ”Starta sprint” när du är klar.
+                    4. *Visa sprintens tavla*: &rightarrow; Gå till [Tavlor]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Öppna sprintens tavla genom att klicka på sprintens namn.
+                    5. *Skapa ett nytt arbetspaket*: &rightarrow; Gå till [Arbetspaket &rightarrow; Skapa]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
+                    6. *Skapa och uppdatera en projektplan*: &rightarrow; Gå till [Projektplan](##query:scrum_project__query__project_plan) i projektmenyn.
+                    7. *Aktivera fler moduler*: &rightarrow; Gå till [Projektinställningar &rightarrow; Moduler]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
-                    Här hittar du våra [användarguider](https://www.openproject.org/docs/user-guide/).
-                    Hör av dig om du har frågor eller behöver hjälp. Kontakta oss: [support[at]openproject.com](mailto:support@openproject.com).
+                    Här hittar du våra [användarhandböcker](https://www.openproject.org/docs/user-guide/).
+                    Hör gärna av dig om du har frågor eller behöver hjälp. Kontakta oss på [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Arbetspaket
@@ -395,47 +395,49 @@ sv:
           wiki: |
             ### Sprintplaneringsmöte
 
-            _Dokumentera ämnen för sprintplaneringsmötet här_
+            _Dokumentera ämnena för sprintplaneringsmötet._
 
-            * Tidsbegränsat (8 tim)
+            * Tidsram 8 h
             * Indata: Produktbacklogg
             * Utdata: Sprintbacklogg
 
-            * Uppdelat i ytterligare två tidsblock om 4 tim:
+            * Delas upp i två ytterligare tidsramar på 4 h:
+                * Produktägaren presenterar [produktbackloggen]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) och prioriteringarna för teamet samt förklarar sprintmålet, som teamet måste ställa sig bakom. Tillsammans prioriterar de ämnen i produktbackloggen som teamet ska arbeta med under nästa sprint. Teamet förbinder sig att leverera det som diskuterats.
+                * Teamet detaljplanerar självständigt (utan produktägaren) och delar upp de diskuterade kraven i uppgifter för att sammanställa en [sprintbacklogg]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
-                * Produktägaren presenterar [Produktbackloggen]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) och prioriteringarna för teamet och förklarar sprintmålet, som teamet måste enas om. Tillsammans prioriterar de ämnen från produktbackloggen som teamet ska arbeta med under nästa sprint. Teamet förbinder sig till den diskuterade leveransen.
-                * Teamet planerar självständigt (utan produktägaren) i detalj och bryter ned uppgifterna från de diskuterade kraven för att sammanställa en [Sprintbacklogg]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
 
-            ### Dagligt Scrum-möte
 
-            _Dokumentera ämnen för det dagliga Scrum-mötet här_
+            ### Dagligt scrummöte
 
-            * Kort, dagligt statusmöte för teamet.
-            * Tidsbegränsat (högst 15 min).
-            * Ståmöte för att diskutera följande ämnen från uppgiftstavlan.
-                * Vad planerar jag att göra till nästa Daily Scrum?
-                * Vad har hindrat mitt arbete (hinder)?
-            * Scrum Mastern modererar och antecknar sprinthinder.
+            _Dokumentera ämnena för det dagliga scrummötet._
+
+            * Kort dagligt statusmöte för teamet.
+            * Tidsram högst 15 min.
+            * Ståmöte där följande ämnen från uppgiftstavlan diskuteras.
+                * Vad planerar jag att göra före nästa dagliga scrummöte?
+                * Vad har hindrat mitt arbete?
+            * Scrumledaren leder mötet och antecknar hinder för sprinten.
             * Produktägaren kan delta för att hålla sig informerad.
 
-            ### Sprintgranskningsmöte
+            ### Sprintgranskning
 
-            _Dokumentera ämnen för sprintgranskningsmötet här_
+            _Dokumentera ämnena för sprintgranskningen._
 
-            * Tidsbegränsat (4 tim).
-            * Högst en timmes förberedelsetid per person.
+            * Tidsram 4 h
+            * Högst en timmes förberedelse per person.
             * Teamet visar produktägaren och andra intresserade vad som har uppnåtts under sprinten.
-            * Viktigt: inga attrapper och ingen PowerPoint! Endast färdig produktfunktionalitet (inkrement) ska demonstreras.
-            * Feedback från produktägaren, intressenter och andra är önskvärd och tas med i det fortsatta arbetet.
-            * Utifrån de demonstrerade funktionerna beslutar produktägaren om inkrementet ska tas i drift eller utvecklas vidare. Denna möjlighet ger tidig avkastning på investeringen.
+            * Viktigt: inga attrapper eller PowerPoint-presentationer! Visa endast färdig produktfunktionalitet (inkrement).
+            * Synpunkter från produktägaren, intressenter och andra är välkomna och tas med i det fortsatta arbetet.
+            * Utifrån den visade funktionaliteten beslutar produktägaren om inkrementet ska tas i drift eller vidareutvecklas. Det ger möjlighet till tidig avkastning på investeringen.
+
 
             ### Sprintretrospektiv
 
-            _Dokumentera ämnen för sprintretrospektivet här_
+            _Dokumentera ämnena för sprintretrospektivet._
 
-            * Tidsbegränsat (3 tim).
-            * Efter sprintgranskningen och modererat av Scrum Mastern.
-            * Teamet diskuterar sprinten: vad gick bra, vad behöver förbättras för att vara mer produktiva under nästa sprint eller till och med ha roligare.
+            * Tidsram 3 h
+            * Hålls efter sprintgranskningen och leds av scrumledaren.
+            * Teamet diskuterar sprinten, vad som gick bra och vad som behöver förbättras för att bli mer produktivt eller ha ännu roligare.
       statuses:
         item_0:
           name: Ny

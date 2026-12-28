@@ -60,17 +60,6 @@ module ResourceManagement
         @scheduled_principal_ids ||= UserWorkingHours.for_user(users).distinct.pluck(:user_id).to_set
       end
 
-      # Users without a schedule are skipped, as their capacity is unknown.
-      def availabilities_by_principal
-        @availabilities_by_principal ||=
-          users.each_with_object({}) do |user, by_id|
-            booked = allocations_by_principal.fetch(user.id, [])
-            next if booked.empty? || scheduled_principal_ids.exclude?(user.id)
-
-            by_id[user.id] = ResourceAllocations::Availability.new(user:)
-          end
-      end
-
       # The inclusive range of days the request wants rendered, or nil on the
       # initial load that carries no window yet. FullCalendar sends the end
       # exclusive, so the last visible day is one before it.

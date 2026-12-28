@@ -42,7 +42,12 @@ import { HalResourceEditingService } from 'core-app/shared/components/fields/edi
 import { ToastService } from 'core-app/shared/components/toaster/toast.service';
 import { WorkPackageNotificationService } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
-import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
+import {
+  PrimerButtonComponent,
+  PrimerButtonLeadingVisualDirective,
+  PrimerButtonTrailingActionDirective,
+} from 'core-app/shared/components/primer/button.component';
+import { LockIconComponent, TriangleDownIconComponent } from '@openproject/octicons-angular';
 import { OpActionMenuComponent } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu.component';
 import { OpActionMenuTriggerDirective } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu-trigger.directive';
 import { WorkPackageStatusDropdownDirective } from 'core-app/shared/components/op-context-menu/handlers/wp-status-dropdown-menu.directive';
@@ -435,6 +440,10 @@ describe('status menu inside a single card', () => {
           CommonModule,
           OpTooltipDirective,
           PrimerButtonComponent,
+          PrimerButtonLeadingVisualDirective,
+          PrimerButtonTrailingActionDirective,
+          LockIconComponent,
+          TriangleDownIconComponent,
           OpActionMenuComponent,
           OpActionMenuTriggerDirective,
           WorkPackageStatusDropdownDirective,

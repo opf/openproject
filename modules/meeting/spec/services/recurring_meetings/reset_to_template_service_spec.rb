@@ -135,6 +135,53 @@ RSpec.describe RecurringMeetings::ResetToTemplateService, type: :model do
     end
   end
 
+  context "when a template agenda item references an attachment of the template in its notes" do
+    let!(:attachment) { create(:attachment, container: series.template, filename: "test.png", author: user) }
+    let!(:unreferenced_attachment) { create(:attachment, container: series.template, author: user) }
+
+    before do
+      series.template.agenda_items.first
+        .update_column(:notes, "![test](/api/v3/attachments/#{attachment.id}/content)")
+    end
+
+    it "copies only the referenced attachment to the occurrence and references the copy", :aggregate_failures do
+      expect(service_result).to be_success
+
+      copy = cancelled_occurrence.attachments.sole
+      expect(copy.filename).to eq("test.png")
+      expect(cancelled_occurrence.agenda_items.reload.first.notes)
+        .to eq("![test](/api/v3/attachments/#{copy.id}/content)")
+      expect(series.template.attachments.reload).to contain_exactly(attachment, unreferenced_attachment)
+    end
+
+    context "and its file cannot be copied" do
+      before do
+        allow_any_instance_of(LocalFileUploader) # rubocop:disable RSpec/AnyInstance
+          .to receive(:copy_to).and_raise(Errno::ENOENT)
+      end
+
+      it "still resets the occurrence, keeping the reference to the template's attachment", :aggregate_failures do
+        expect(service_result).to be_success
+
+        expect(cancelled_occurrence.attachments.reload).to be_empty
+        expect(cancelled_occurrence.agenda_items.reload.first.notes)
+          .to eq("![test](/api/v3/attachments/#{attachment.id}/content)")
+      end
+    end
+
+    context "and the occurrence still holds a copy of it from when it was created" do
+      let!(:existing) { create(:attachment, container: cancelled_occurrence, filename: "test.png", author: user) }
+
+      it "references the existing copy instead of copying it again", :aggregate_failures do
+        expect(service_result).to be_success
+
+        expect(cancelled_occurrence.attachments.reload).to contain_exactly(existing)
+        expect(cancelled_occurrence.agenda_items.reload.first.notes)
+          .to eq("![test](/api/v3/attachments/#{existing.id}/content)")
+      end
+    end
+  end
+
   context "when the template has a work package agenda item whose work package was deleted" do
     before do
       template_section = series.template.sections.first
@@ -149,6 +196,23 @@ RSpec.describe RecurringMeetings::ResetToTemplateService, type: :model do
 
       # Simulate the work package being destroyed (dependent: :nullify)
       wp_item.update_columns(work_package_id: nil)
+    end
+
+    context "and its notes reference an attachment of the template" do
+      let!(:attachment) { create(:attachment, container: series.template, author: user) }
+
+      before do
+        series.template.agenda_items.find_by(work_package_id: nil, item_type: :work_package)
+          .update_column(:notes, "![test](/api/v3/attachments/#{attachment.id}/content)")
+      end
+
+      it "copies the attachment and references it from the copied item", :aggregate_failures do
+        expect(service_result).to be_success
+
+        copy = cancelled_occurrence.attachments.sole
+        expect(cancelled_occurrence.reload.agenda_items.last.notes)
+          .to eq("![test](/api/v3/attachments/#{copy.id}/content)")
+      end
     end
 
     it "returns a successful service result" do

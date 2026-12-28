@@ -21,7 +21,7 @@ async function renderCardsBetweenParagraphs() {
   return shadowRoot;
 }
 
-describe('selection styles inside a shadow root', () => {
+describe('selection styles inside a shadow root', { tags: ['webkit'] }, () => {
   it('hides the text caret while a work package card is selected', async () => {
     const shadowRoot = await renderCardsBetweenParagraphs();
 

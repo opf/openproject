@@ -16,16 +16,20 @@
             }
           ) %>
 
-      <%= render Primer::Beta::Text.new(
-            display: :none,
-            classes: "op-submenu--search-no-results-container",
-            data: {
-              "test-selector": "op-submenu--search-no-results",
-              "filter--filter-list-target": "noResultsText"
-            }
-          ) do
-            I18n.t("js.autocompleter.notFoundText")
-          end %>
+      <div role="status" aria-live="polite">
+        <%= render Primer::Box.new(
+              display: :none,
+              mt: 3,
+              data: {
+                "test-selector": "op-submenu--search-no-results",
+                "filter--filter-list-target": "noResultsText"
+              }
+            ) do
+              render(Primer::Beta::Blankslate.new(p: 2)) do |blankslate|
+                blankslate.with_heading(tag: :h3).with_content(I18n.t("js.autocompleter.notFoundText"))
+              end
+            end %>
+      </div>
     </div>
   <% end %>
 
@@ -35,7 +39,11 @@
         <% top_level_sidebar_menu_items.first.children.each do |menu_item| %>
           <li class="op-submenu--item" data-filter--filter-list-target="searchItem">
             <% selected = menu_item.selected ? "selected" : "" %>
-            <a class="op-submenu--item-action <%= selected %>" href="<%= menu_item.href %>" data-test-selector="op-submenu--item-action">
+            <%= render Primer::Beta::Link.new(
+                  href: menu_item.href,
+                  classes: "op-submenu--item-action #{selected}",
+                  test_selector: "op-submenu--item-action"
+                ) do %>
               <% if menu_item.icon %>
                 <%= render Primer::Beta::Octicon.new(icon: menu_item.icon, classes: "op-submenu--item-icon") %>
               <% end %>
@@ -56,7 +64,7 @@
                       test_selector: "op-submenu--item-count"
                     ) %>
               <% end %>
-            </a>
+            <% end %>
           </li>
         <% end %>
       </ul>
@@ -79,7 +87,11 @@
           <% menu_item.children.each do |child_item| %>
             <li class="op-submenu--item" data-filter--filter-list-target="searchItem">
               <% selected = child_item.selected ? "selected" : "" %>
-              <a class="op-submenu--item-action <%= selected %>" href="<%= child_item.href %>" data-test-selector="op-submenu--item-action">
+              <%= render Primer::Beta::Link.new(
+                    href: child_item.href,
+                    classes: "op-submenu--item-action #{selected}",
+                    test_selector: "op-submenu--item-action"
+                  ) do %>
                 <% if child_item.icon %>
                   <%= render Primer::Beta::Octicon.new(icon: child_item.icon, classes: "op-submenu--item-icon") %>
                 <% end %>
@@ -104,7 +116,7 @@
                         test_selector: "op-submenu--item-count"
                       ) %>
                 <% end %>
-              </a>
+              <% end %>
             </li>
           <% end %>
         </ul>

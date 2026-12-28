@@ -153,6 +153,39 @@ RSpec.describe RecurringMeeting,
     end
   end
 
+  describe "monthly_day_of_month without a monthly_day" do
+    subject do
+      build(:recurring_meeting,
+            start_time: Time.zone.tomorrow + 10.hours,
+            frequency: "monthly_day_of_month",
+            monthly_day: nil,
+            end_after: "never")
+    end
+
+    it "does not cause an error when trying the schedule methods" do
+      expect(subject.schedule).to be_nil
+      expect(subject.first_occurrence).to be_nil
+      expect(subject.actual_start_differs?).to be(false)
+    end
+  end
+
+  describe "monthly_nth_weekday without a monthly_weekday" do
+    subject do
+      build(:recurring_meeting,
+            start_time: Time.zone.tomorrow + 10.hours,
+            frequency: "monthly_nth_weekday",
+            monthly_weekday: nil,
+            monthly_ordinal: nil,
+            end_after: "never")
+    end
+
+    it "does not cause an error when trying the schedule methods" do
+      expect(subject.schedule).to be_nil
+      expect(subject.first_occurrence).to be_nil
+      expect(subject.actual_start_differs?).to be(false)
+    end
+  end
+
   describe "daily schedule" do
     subject do
       build(:recurring_meeting,

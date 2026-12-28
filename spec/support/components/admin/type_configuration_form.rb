@@ -214,7 +214,7 @@ module Components
 
       def group_order
         page.within_test_selector("type-form-configuration-groups-container") do
-          all(":scope > [data-group-key] .Box-header span.text-bold", visible: :visible).map(&:text)
+          all(":scope > [data-group-key] .Box-header h3.text-bold", visible: :visible).map(&:text)
         end
       end
 
@@ -307,7 +307,7 @@ module Components
       def group_xpath(name)
         <<~XPATH.squish
           //*[@data-group-key]
-            [.//span[contains(concat(' ', normalize-space(@class), ' '), ' text-bold ')
+            [.//h3[contains(concat(' ', normalize-space(@class), ' '), ' text-bold ')
             and normalize-space()=#{xpath_literal(name)}]]
         XPATH
       end

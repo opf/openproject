@@ -38,7 +38,7 @@ See COPYRIGHT and LICENSE files for more details.
     )
   end
 %>
-<ul>
+<ul class="pl-4">
   <% @work_packages.each do |wp| %>
     <li>
       <%= link_to(h("#{wp.type} #{wp.formatted_id}"), work_package_path(wp)) %>:

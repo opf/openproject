@@ -12,17 +12,17 @@ hy:
       models:
         grids/grid:
           end_before_start: ավարտի արժեքը պետք է մեծ լինի սկզբի արժեքից։
-          invalid_query: reference a query that does not belong to you and the project.
-          query_unchangeable: cannot have their query replaced once it is set.
+          invalid_query: հղում են անում մի հարցման, որը չի պատկանում ձեզ և նախագծին։
+          query_unchangeable: չեն կարող փոխարինել արդեն սահմանված հարցումը։
           outside: ցանցի սահմաններից դուրս է։
-          overlaps: վերածածկվում են։
+          overlaps: համընկնում են։
     models:
       grids/grid:
-        one: Grid
-        other: Grids
+        one: Ցանց
+        other: Ցանցեր
       grids/widget:
-        one: Widget
-        other: Widgets
+        one: Վիջեթ
+        other: Վիջեթներ
   grids:
     label_widget_in_grid: "%{grid_name} ցանցում պարունակվող վիջեթ"
     widgets:
@@ -33,10 +33,10 @@ hy:
         title: Անդամներ
         view_all_members: Դիտել բոլոր անդամներին
         x_more:
-          one: and %{count} more member.
-          other: and %{count} more members.
+          one: և ևս %{count} անդամ։
+          other: և ևս %{count} անդամ։
       news:
-        no_results: Նոր նորություններ չկան։
+        no_results: Նորություն չկա։
       not_available: Այս վիջեթը հասանելի չէ։
       project_timeline:
         footer_actions_label: Տեսնել ավելի մանրամասն

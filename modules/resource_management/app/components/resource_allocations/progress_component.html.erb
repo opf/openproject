@@ -27,23 +27,7 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <% if work_scheduled? %>
-  <%= flex_layout do |column| %>
-    <%= column.with_row(mb: 1) do %>
-      <%= flex_layout(justify_content: :space_between, align_items: :center) do |line| %>
-        <%= line.with_column do %>
-          <%= render(Primer::Beta::Text.new(font_size: :small)) { summary } %>
-        <% end %>
-        <%= line.with_column do %>
-          <%= render(Primer::Beta::Text.new(font_size: :small, color: :muted)) { percentage_label } %>
-        <% end %>
-      <% end %>
-    <% end %>
-    <%= column.with_row do %>
-      <%= render(Primer::Beta::ProgressBar.new) do |bar| %>
-        <% bar.with_item(percentage: bar_percentage, bg: bar_color, aria: { label: percentage_label }) %>
-      <% end %>
-    <% end %>
-  <% end %>
+  <%= render(ResourceAllocations::HoursProgressComponent.new(value_hours: allocated_hours, total_hours: scheduled_hours)) %>
 <% else %>
   <%= render Primer::Beta::Octicon.new(
         icon: :"alert-fill",

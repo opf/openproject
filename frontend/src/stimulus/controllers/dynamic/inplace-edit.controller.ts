@@ -44,6 +44,8 @@ export default class extends Controller {
 
   private boundFormDataHandler:((e:FormDataEvent) => void) | null = null;
 
+  private cancelled = false;
+
   connect() {
     const form = this.element.closest('form');
     if (form) {
@@ -108,7 +110,19 @@ export default class extends Controller {
     this.dispatch('open-dialog', { detail: { url: this.dialogUrlValue } });
   }
 
+  async cancel(e:Event):Promise<void> {
+    e.preventDefault();
+    this.cancelled = true;
+    await this.request(e).catch(() => { this.cancelled = false; });
+  }
+
   submitForm() {
+    // Replacing the focused input with the display field blurs it,
+    // which fires a change event for an edited value and would save it.
+    if (this.cancelled) {
+      return;
+    }
+
     const form = this.element.closest('form');
     if (form) {
       form.requestSubmit();

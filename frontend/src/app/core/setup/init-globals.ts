@@ -25,8 +25,6 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import 'hammerjs';
-
 // Global scripts previously part of the application.js
 // Avoid require.context since that crashes angular regularly
 import './globals/openproject';

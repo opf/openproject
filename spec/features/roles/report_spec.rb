@@ -31,28 +31,14 @@ require "rails_helper"
 
 RSpec.describe "Roles report", :js do
   shared_let(:admin) { create(:admin) }
-  let(:project) { create(:project, name: "Project 1", identifier: "project1") }
+  let(:project) { create(:project, name: "Project 1") }
   let(:permissions) { %i[view_project permission1 permission2] }
   let!(:role1) { create(:global_role, permissions:, name: "Global IT MGMT") }
   let!(:role2) { create(:global_role, permissions:, name: "Unsure Off-Shore") }
 
   current_user { admin }
 
-  around do |example|
-    configuration = Axe::Configuration.instance
-    previous_legacy_mode = configuration.legacy_mode
-    Capybara::Cuprite::Browser.class_eval do
-      define_method(:execute_async_script) do |script, *args|
-        evaluate_async(script, 120, *args)
-      end
-    end
-    configuration.legacy_mode = true
-    begin
-      example.run
-    ensure
-      configuration.legacy_mode = previous_legacy_mode
-    end
-  end
+  include_context "with axe on Cuprite"
 
   before do
     visit report_roles_path

@@ -158,7 +158,7 @@ class WikiController < ApplicationController
       flash[:notice] = I18n.t(:notice_successful_create)
       redirect_to_show
     else
-      render action: :new, status: :unprocessable_entity, layout: "no_menu"
+      render action: :new, status: :unprocessable_content, layout: "no_menu"
     end
   end
 
@@ -184,12 +184,12 @@ class WikiController < ApplicationController
       flash[:notice] = I18n.t(:notice_successful_update)
       redirect_to_show
     else
-      render action: :edit, status: :unprocessable_entity
+      render action: :edit, status: :unprocessable_content
     end
   rescue ActiveRecord::StaleObjectError
     # Optimistic locking exception
     flash.now[:error] = I18n.t(:notice_locking_conflict)
-    render action: :edit, status: :unprocessable_entity
+    render action: :edit, status: :unprocessable_content
   end
 
   # rename a page
@@ -263,11 +263,11 @@ class WikiController < ApplicationController
   # show page history
   def history
     # don't load text
-    @versions = @page.journals
-                     .select(:id, :user_id, :notes, :created_at, :version)
-                     .order(version: :desc)
-                     .page(page_param)
-                     .per_page(per_page_param)
+    @versions = paginate_within_bounds(
+      @page.journals
+           .select(:id, :user_id, :notes, :created_at, :version)
+           .order(version: :desc)
+    )
 
     render layout: !request.xhr?
   end

@@ -42,7 +42,7 @@ See COPYRIGHT and LICENSE files for more details.
       flex_layout do |flex|
         flex.with_row { t(".description_html", provider: content_tag(:strong, @provider.name)) }
         flex.with_row do
-          content_tag(:ul) do
+          content_tag(:ul, class: "pl-4") do
             safe_join(
               %i[issues merge_requests branches_and_commits].map { content_tag(:li, t(".delete_result.#{it}")) }
             )

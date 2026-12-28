@@ -27,18 +27,18 @@ es:
         author: Autor
         available: Disponible
         base_amount: Importe base
-        budget: Planeado
-        budget_ratio: Gastado (proporción)
+        budget: Planificado
+        budget_ratio: Gastado (ratio)
         description: Descripción
-        labor_budget: Costos laborales planeados
+        labor_budget: Costos de mano de obra planificados
         labor_budget_items: Costos laborales previstos
-        material_budget: Costos unitarios planeados
+        material_budget: Costos unitarios planificados
         spent: Gastado
         status: Estado
         subject: Asunto
         type: Tipo de costo
       work_package:
-        budget_subject: Título de presupuesto
+        budget_subject: Título del presupuesto
     errors:
       models:
         labor_budget_item:
@@ -97,11 +97,11 @@ es:
         total_actual_costs: Costes reales totales
         total_planned_budget: Presupuesto total previsto
   budgets_title: Presupuestos
-  button_add_budget: Añadir presupuesto
-  button_add_budget_item: Añadir los costos previstos
+  button_add_budget: Agregar presupuesto
+  button_add_budget_item: Agregar costos planificados
   button_add_cost_type: Agregar tipo de costo
-  button_cancel_edit_budget: Cancelar edicion de presupuesto
-  button_cancel_edit_costs: Cancelar edición de los costos
+  button_cancel_edit_budget: Cancelar edición del presupuesto
+  button_cancel_edit_costs: Cancelar edición de costos
   caption_labor: Mano de obra
   caption_labor_costs: Costos laborales actuales
   caption_material_costs: Costos unitarios actuales

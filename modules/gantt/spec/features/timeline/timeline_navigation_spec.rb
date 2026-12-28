@@ -427,7 +427,7 @@ RSpec.describe "Work package timeline navigation",
       wp_table.visit_query(query)
       group_by.enable_via_menu "Project"
 
-      send_keys_without_click(find(:button, accessible_name: "Collapse or expand groups", exact: true), :enter)
+      find(:button, accessible_name: "Collapse or expand groups", exact: true).send_keys(:enter)
       expect(page).to have_selector(:menuitem, "Collapse all", focused: true)
 
       Components::WorkPackages::ContextMenu.new.press_escape

@@ -54,22 +54,16 @@ module ResourcePlannerViews::UserCardList
       I18n.t("resource_management.user_allocations_dialog.title")
     end
 
-    def availability
-      @availability ||= ResourceAllocations::Availability.new(user:)
-    end
-
     def utilization
-      return @utilization if defined?(@utilization)
-
-      @utilization = timeframe && availability.utilization_ratio(timeframe)
+      @utilization ||= ResourceAllocations::Utilization.new(users: [user], range: timeframe)
     end
 
-    def utilization?
-      !utilization.nil?
+    def scheduled_hours
+      utilization.scheduled_minutes(user) / 60.0
     end
 
-    def utilization_label
-      helpers.number_to_percentage(utilization, precision: 0)
+    def capacity_hours
+      capacity_minutes / 60.0
     end
 
     def timeframe_label
@@ -79,16 +73,11 @@ module ResourcePlannerViews::UserCardList
     end
 
     def capacity_known?
-      timeframe.present? && capacity_minutes.positive?
-    end
-
-    def capacity_label
-      t("resource_management.user_allocations_dialog.total_time",
-        hours: DurationConverter.output(capacity_minutes / 60.0))
+      timeframe.present? && capacity_minutes&.positive?
     end
 
     def capacity_minutes
-      @capacity_minutes ||= availability.capacity_minutes_within(timeframe)
+      utilization.capacity_minutes(user)
     end
 
     def blank_label

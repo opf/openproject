@@ -24,14 +24,14 @@ sv:
         one: Reservkod
         other: Reservkoder
       two_factor_authentication/device:
-        one: 2FA enhet
-        other: 2FA enheter
+        one: 2FA-enhet
+        other: 2FA-enheter
       two_factor_authentication/device/sms:
         one: Mobiltelefon
         other: Mobiltelefoner
       two_factor_authentication/device/totp:
-        one: Autentiseringsprogram
-        other: Autentiseringsprogram
+        one: Autentiseringsapp
+        other: Autentiseringsappar
       two_factor_authentication/device/webauthn:
         one: WebAuthn
         other: WebAuthn
@@ -135,7 +135,7 @@ sv:
     error_invalid_backup_code: Ogiltig 2FA reservkod
     error_is_enforced_not_active: 'Konfigurationsfel: tvåfaktorsautentisering har verkställts, men inga aktiva strategier finns.'
     error_no_device: Ingen registrerad 2FA enhet hittades för den här användaren, trots att det krävs för den här instansen.
-    error_no_matching_strategy: No matching 2FA strategy available for this user. Please contact your administrator.
+    error_no_matching_strategy: Det finns ingen metod för 2FA som passar den här användaren. Kontakta din administratör.
     forced_registration:
       required_to_add_device: Administratören har gjort tvåfaktorsautentisering obligatorisk för den här instansen. Lägg till en metod för tvåfaktorsautentisering för att logga in.
     label_2fa_disabled: Tvåfaktorsautentisering är inaktiverad

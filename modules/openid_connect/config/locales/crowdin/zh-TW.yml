@@ -6,6 +6,7 @@ zh-TW:
         oidc_group_name: OpenID 群組識別碼
       openid_connect/provider:
         acr_values: ACR 值
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: 授權端點
         claims: 要求
         client_id: 客戶端 ID
@@ -67,6 +68,9 @@ zh-TW:
         title: 測試正則表達式
     instructions:
       acr_values: '以更簡易的格式要求非必要的資料。更多資訊請參閱 [我們的 acr_values 文件](docs_url)。
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: '您可以為使用者資訊與 id 令牌端點請求額外的聲明（claims）。詳細資訊請參考我們的 OpenID Connect 文件。

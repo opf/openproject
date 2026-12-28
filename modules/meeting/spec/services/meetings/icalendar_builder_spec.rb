@@ -805,15 +805,16 @@ RSpec.describe Meetings::IcalendarBuilder,
       expect(parsed_calendar.timezones.size).to eq(1)
     end
 
-    it "contains multiple STANDARD and/or DAYLIGHT components (DST transitions)" do
+    it "describes the DST transitions with one yearly recurring STANDARD and DAYLIGHT component each" do
       meetings.each { |m| builder.add_single_meeting_event(meeting: m) }
-      ics = builder.to_ical
-      vtimezone_block = ics[/BEGIN:VTIMEZONE.*?END:VTIMEZONE/m]
-      expect(vtimezone_block).to be_present
-      standard_count = vtimezone_block.scan("BEGIN:STANDARD").size
-      daylight_count = vtimezone_block.scan("BEGIN:DAYLIGHT").size
-      expect(standard_count).to eq(3)
-      expect(daylight_count).to eq(4)
+      tz = parsed_calendar.timezones.first
+
+      expect(tz.daylights.size).to eq(1)
+      expect(tz.daylights.first.dtstart.value_ical).to eq("20250330T020000")
+      expect(tz.daylights.first.rrule.map(&:value_ical)).to eq(["FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3"])
+      expect(tz.standards.size).to eq(1)
+      expect(tz.standards.first.dtstart.value_ical).to eq("20251026T030000")
+      expect(tz.standards.first.rrule.map(&:value_ical)).to eq(["FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10"])
     end
 
     it "does not add the timezone multiple times when `to_ical` is called multiple times" do
@@ -899,6 +900,32 @@ RSpec.describe Meetings::IcalendarBuilder,
 
       expect(tokyo_event.dtstart.ical_params["tzid"].first).to eq("Asia/Tokyo")
       expect(tokyo_event.dtstart.value).to eq(ActiveSupport::TimeZone["Asia/Tokyo"].parse("2025-08-25 09:00"))
+    end
+
+    it "emits a VTIMEZONE with the rules of each timezone the events refer to" do
+      parsed_calendar = Icalendar::Calendar.parse(builder.to_ical).first
+      timezones = parsed_calendar.timezones.index_by { |tz| tz.tzid.to_s }
+
+      event_tzids = parsed_calendar.events.map { |e| e.dtstart.ical_params["tzid"].first }
+      expect(timezones.keys).to match_array(event_tzids)
+
+      new_york = timezones["America/New_York"]
+      expect(new_york.daylights.size).to eq(1)
+      expect(new_york.daylights.first.dtstart.value_ical).to eq("20250309T020000")
+      expect(new_york.daylights.first.tzoffsetfrom.value_ical).to eq("-0500")
+      expect(new_york.daylights.first.tzoffsetto.value_ical).to eq("-0400")
+      expect(new_york.daylights.first.rrule.map(&:value_ical)).to eq(["FREQ=YEARLY;BYDAY=2SU;BYMONTH=3"])
+      expect(new_york.standards.size).to eq(1)
+      expect(new_york.standards.first.dtstart.value_ical).to eq("20251102T020000")
+      expect(new_york.standards.first.tzoffsetfrom.value_ical).to eq("-0400")
+      expect(new_york.standards.first.tzoffsetto.value_ical).to eq("-0500")
+      expect(new_york.standards.first.rrule.map(&:value_ical)).to eq(["FREQ=YEARLY;BYDAY=1SU;BYMONTH=11"])
+
+      tokyo = timezones["Asia/Tokyo"]
+      expect(tokyo.daylights).to be_empty
+      expect(tokyo.standards.size).to eq(1)
+      expect(tokyo.standards.first.tzoffsetto.value_ical).to eq("+0900")
+      expect(tokyo.standards.first.rrule).to be_empty
     end
   end
 end

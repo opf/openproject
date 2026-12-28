@@ -66,6 +66,10 @@ export class WorkPackageReminderContextMenuDirective extends OpActionMenuItems {
       },
       false,
       true,
+      undefined,
+      // The menu item that triggered this is gone once the menu closes,
+      // so focus the button that opened the menu instead.
+      this.menu.menuElement.invokerElement ?? undefined,
     );
   }
 }

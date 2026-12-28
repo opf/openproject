@@ -47,11 +47,12 @@ See COPYRIGHT and LICENSE files for more details.
       OpPrimer::BorderBoxListComponent.new(
         container: "text-actions",
         empty_state_behavior: :dynamic,
+        interactive: true,
         test_selector: "text-actions-list",
         data: list_data
       )
     ) do |list|
-      list.with_header(title: t(".title")) do |header|
+      list.with_header(title: t(".title"), title_tag: :h3) do |header|
         header.with_action_button(
           tag: :a,
           href: enable_all_admin_text_actions_path,

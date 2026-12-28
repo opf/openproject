@@ -28,10 +28,9 @@
 /* eslint-disable @angular-eslint/component-selector */
 
 import { Component, input } from '@angular/core';
-import { IconModule } from '../icon/icon.module';
 import { PrimerBaseButtonDirective } from './base-button.directive';
-import { DynamicIconName } from './dynamic-icon-map';
-import { DynamicIconDirective } from './dynamic-icon.directive';
+import { OcticonComponentType } from '@openproject/octicons-angular';
+import { OcticonOutletDirective } from './octicon-outlet.directive';
 import { OpTooltipDirective } from './tooltip.directive';
 
 export type PrimerIconButtonScheme = 'default' | 'primary' | 'secondary' | 'danger' | 'invisible';
@@ -39,8 +38,8 @@ type Size = 'small' | 'medium' | 'large';
 
 @Component({
   selector: 'button[primerIconButton]',
-  template: '<svg octicon size="small" class="Button-visual" [icon]="icon()"></svg>',
-  imports: [DynamicIconDirective, IconModule],
+  template: '<ng-container [opOcticonOutlet]="icon()" iconClass="Button-visual" />',
+  imports: [OcticonOutletDirective],
   hostDirectives: [
     { directive: PrimerBaseButtonDirective, inputs: ['type', 'block', 'disabled', 'inactive'] },
     { directive: OpTooltipDirective, inputs: ['label', 'description', 'showTooltip', 'tooltipId', 'tooltip-direction'] },
@@ -57,7 +56,7 @@ type Size = 'small' | 'medium' | 'large';
   },
 })
 export class PrimerIconButtonComponent {
-  readonly icon = input.required<DynamicIconName>();
+  readonly icon = input.required<OcticonComponentType>();
   readonly scheme = input<PrimerIconButtonScheme>('default');
   readonly size = input<Size>('medium');
 

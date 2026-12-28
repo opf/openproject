@@ -30,7 +30,7 @@ zh-CN:
         sprint_sharing: 冲刺共享
         statuses_considered_closed: 被视为已关闭的状态
       sprint:
-        duration: 持续时间
+        duration: 时长
         finish_date: 结束日期
         goal: 冲刺目标
         name: 冲刺名称
@@ -231,20 +231,20 @@ zh-CN:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: 一旦冲刺包含已估算时间的未完成工作包，燃尽图将显示在此处。
               heading: 没有可显示的工作
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: 一旦冲刺包含已估算故事点的未完成工作包，燃尽图将显示在此处。
               heading: 没有可显示的工作
             not_started:
               description: 冲刺开始后，燃尽图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: 一旦冲刺包含已估算时间的未完成工作包，冲刺开始后，燃尽图将显示在此处。
+              heading: 没有可显示的工作
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: 一旦冲刺包含已估算故事点的未完成工作包，冲刺开始后，燃尽图将显示在此处。
+              heading: 没有可显示的工作
             too_long:
               description: 冲刺持续时间超过了燃尽图 1 年的时间跨度限制。
               heading: 没有可显示的图表
@@ -260,20 +260,20 @@ zh-CN:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: 一旦冲刺包含已估算时间的工作包，燃起图将显示在此处。
               heading: 没有可显示的工作
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: 一旦冲刺包含已估算故事点的工作包，燃起图将显示在此处。
               heading: 没有可显示的工作
             not_started:
               description: 冲刺开始后，燃起图将显示在此处。
               heading: 没有可显示的工作
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: 一旦冲刺包含已估算时间的工作包，冲刺开始后，燃起图将显示在此处。
+              heading: 没有可显示的工作
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: 一旦冲刺包含已估算故事点的工作包，冲刺开始后，燃起图将显示在此处。
+              heading: 没有可显示的工作
             too_long:
               description: 冲刺持续时间超过了燃起图 1 年的时间跨度限制。
               heading: 没有可显示的图表
@@ -325,6 +325,8 @@ zh-CN:
             time:
               other: 最近 %{count} 个冲刺的已提交和已完成预估时间的条形图。
           summary_average: 平均速率：%{average}。
+          summary_story_points:
+            other: "%{value} 个故事点"
           title: 速率图
           velocity: "%{sprint}："
           y_axis_title:
@@ -344,7 +346,7 @@ zh-CN:
             changed_after_start:
               change_html: "+%{added} %{divider} -%{removed}"
               heading: 范围更改
-              story_points_change_html: "+%{added} %{divider} -%{removed} 故事点"
+              story_points_change_html: "+%{added} %{divider} -%{removed} 个故事点"
             completed:
               heading: 已完成
             initially_planned:
@@ -356,7 +358,7 @@ zh-CN:
               show_all: 查看全部
               show_all_label: 查看全部：%{heading}
           closed_work_packages: 已关闭的工作包
-          completed_estimated_time: 已完成的预估时间
+          completed_estimated_time: 已完成的估计时间
           completed_story_points: 已完成的故事点
           progress_summary:
             story_points:
@@ -369,7 +371,7 @@ zh-CN:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: 在冲刺开始后添加的工作包将显示在此处。
               not_started:
                 description: 冲刺开始后，添加的工作包将显示在此处。
             title: 冲刺开始后范围增大
@@ -385,7 +387,7 @@ zh-CN:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: 在冲刺开始后移除的工作包将显示在此处。
               not_started:
                 description: 在冲刺开始后移除的工作包将显示在此处。
             title: 冲刺开始后范围缩小
@@ -523,8 +525,8 @@ zh-CN:
             caption: 卡片和图表将显示故事点。
             label: 故事点
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: 卡片和图表将显示估计时间。
+            label: 估计时间
       backlog_sharing:
         options:
           no_sharing:

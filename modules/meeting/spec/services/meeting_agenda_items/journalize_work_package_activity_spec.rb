@@ -120,8 +120,8 @@ RSpec.describe "Journalizing work package meeting activity", type: :model do
     it "records a cause-only journal referencing the destination meeting" do
       expect do
         MeetingAgendaItems::DropService
-          .new(user:, meeting_agenda_item: agenda_item)
-          .call(target_id: occurrence.backlog.id, position: 1)
+          .new(user:, meeting_agenda_item: agenda_item, page_meeting: occurrence)
+          .call(list_id: occurrence.backlog.id.to_s, prev_id: "")
       end.to change { work_package.journals.reload.count }.by(1)
 
       journal = work_package.journals.last

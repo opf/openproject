@@ -31,21 +31,21 @@ require_module_spec_helper
 
 RSpec.describe LlmModels::CreateService do
   let(:admin) { create(:admin) }
-  let(:connection) { create(:llm_connection) }
-  let(:params) { { llm_connection: connection, external_id: "bge-m3" } }
+  let(:provider) { create(:inference_provider) }
+  let(:params) { { inference_provider: provider, external_id: "bge-m3" } }
 
   subject(:result) { described_class.new(user: admin).call(**params) }
 
   it "adds a model entered by hand" do
     expect(result).to be_success
-    expect(result.result).to have_attributes(external_id: "bge-m3", manual: true, llm_connection: connection)
+    expect(result.result).to have_attributes(external_id: "bge-m3", manual: true, inference_provider: provider)
     expect(result.result).to be_persisted
   end
 
   it "asserts no type when none was chosen" do
-    expect(connection.capability_verdicts.for_model("bge-m3")).to be_empty
+    expect(provider.capability_verdicts.for_model("bge-m3")).to be_empty
     result
-    expect(connection.capability_verdicts.for_model("bge-m3")).to be_empty
+    expect(provider.capability_verdicts.for_model("bge-m3")).to be_empty
   end
 
   context "with a chosen type and capabilities" do
@@ -53,7 +53,7 @@ RSpec.describe LlmModels::CreateService do
 
     it "stores them as the administrator's verdicts" do
       expect(result).to be_success
-      expect(connection.capability_verdicts.for_model("bge-m3").pluck(:capability, :state, :source))
+      expect(provider.capability_verdicts.for_model("bge-m3").pluck(:capability, :state, :source))
         .to contain_exactly(%w[embeddings unsupported admin], %w[vision supported admin])
     end
   end
@@ -64,13 +64,13 @@ RSpec.describe LlmModels::CreateService do
     it "persists nothing" do
       expect(result).to be_failure
       expect(result.errors.symbols_for(:capability_vision)).to eq([:inclusion])
-      expect(connection.models).to be_empty
+      expect(provider.models).to be_empty
     end
   end
 
   context "when the identifier is taken after the uniqueness validation passed" do
     before do
-      create(:llm_model, llm_connection: connection, external_id: "bge-m3")
+      create(:llm_model, inference_provider: provider, external_id: "bge-m3")
       uniqueness = LlmModel.validators_on(:external_id).grep(ActiveRecord::Validations::UniquenessValidator).first
       allow(uniqueness).to receive(:validate_each)
     end
@@ -78,7 +78,7 @@ RSpec.describe LlmModels::CreateService do
     it "reports the identifier as taken" do
       expect(result).to be_failure
       expect(result.errors.symbols_for(:external_id)).to eq([:taken])
-      expect(connection.models.count).to eq(1)
+      expect(provider.models.count).to eq(1)
     end
   end
 
@@ -87,7 +87,7 @@ RSpec.describe LlmModels::CreateService do
 
     it "persists nothing" do
       expect(result).to be_failure
-      expect(connection.models).to be_empty
+      expect(provider.models).to be_empty
     end
   end
 end

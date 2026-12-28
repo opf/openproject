@@ -6,6 +6,6 @@ sv:
       create_placeholder_user: Skapa platshållaranvändare med filterkriterier
       hidden_user: Dold användare
       my_time_management:
-        finish_by: Finish by %{date}
-        finish_today: Finish today
+        finish_by: Slutför senast %{date}
+        finish_today: Slutför i dag
       show_allocations: Visa resurstilldelningar

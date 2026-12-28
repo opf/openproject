@@ -192,16 +192,16 @@ zh-TW:
                   text: |
                     很高興您的加入！建議您先嘗試以下幾件事，開始使用 OpenProject。
 
-                    透過我們的[導覽]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true)探索最重要的功能。
+                    透過我們的[導覽]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true)探索最重要的功能。
 
                     _請嘗試以下步驟：_
 
-                    1. *邀請新成員加入專案*：&rightarrow; 在專案導覽中前往[成員]({{opSetting:base_url}}/projects/demo-project/members)。
-                    2. *檢視專案中的工作*：&rightarrow; 在專案導覽中前往[任務]({{opSetting:base_url}}/projects/demo-project/work_packages)。
-                    3. *建立新任務*：&rightarrow; 前往[任務 &rightarrow; 建立]({{opSetting:base_url}}/projects/demo-project/work_packages/new)。
-                    4. *建立並更新專案計畫*：&rightarrow; 在專案導覽中前往[專案計畫]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan)。
-                    5. *啟用更多模組*：&rightarrow; 前往[專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/demo-project/settings/modules)。
-                    6. *完成專案中的任務*：&rightarrow; 前往[任務 &rightarrow; 任務]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks)。
+                    1. *邀請新成員加入專案*：&rightarrow; 在專案導覽中前往[成員]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members)。
+                    2. *檢視專案中的工作*：&rightarrow; 在專案導覽中前往[任務]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages)。
+                    3. *建立新任務*：&rightarrow; 前往[任務 &rightarrow; 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new)。
+                    4. *建立並更新專案計畫*：&rightarrow; 在專案導覽中前往[專案計畫]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan)。
+                    5. *啟用更多模組*：&rightarrow; 前往[專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules)。
+                    6. *完成專案中的任務*：&rightarrow; 前往[任務 &rightarrow; 任務]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks)。
 
                     您可以在此找到我們的[使用手冊](https://www.openproject.org/docs/user-guide/)。
                     如有任何問題或需要支援，請與我們聯絡：[support[at]openproject.com](mailto:support@openproject.com)。
@@ -291,8 +291,8 @@ zh-TW:
 
                   * 此版本的任務，是目標版本為 1.0 的任務。
                   * 發布日期為 *Release v1.0* 里程碑的日期。
-                  * 開啟[路線圖]({{opSetting:base_url}}/projects/your-scrum-project/roadmap)以追蹤所有版本的進度。
-                  * 開啟[專案設定 &rightarrow; 版本]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions)，將其他 Wiki 頁面連結到版本。
+                  * 開啟[路線圖]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap)以追蹤所有版本的進度。
+                  * 開啟[專案設定 &rightarrow; 版本]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions)，將其他 Wiki 頁面連結到版本。
           categories:
             item_0: 類別 1 ( 將於專案設定變更 )
           queries:
@@ -331,13 +331,13 @@ zh-TW:
 
                     _請嘗試以下步驟：_
 
-                    1. *邀請新成員加入專案*：&rightarrow; 在專案導覽中前往[成員]({{opSetting:base_url}}/projects/your-scrum-project/members)。
-                    2. *檢視產品待辦事項與衝刺待辦事項*：&rightarrow; 在專案導覽中前往[待辦事項]({{opSetting:base_url}}/projects/your-scrum-project/backlogs)。
-                    3. *建立衝刺*：&rightarrow; 前往[待辦事項]({{opSetting:base_url}}/projects/your-scrum-project/backlogs)，按一下「+ 衝刺」建立新的衝刺。將任務從待辦事項移至衝刺，以規劃要完成的工作。準備就緒後，按一下「開始衝刺」。
-                    4. *檢視衝刺看板*：&rightarrow; 前往[看板]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; 按一下衝刺名稱以開啟該衝刺的看板。
-                    5. *建立新任務*：&rightarrow; 前往[任務 &rightarrow; 建立]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new)。
+                    1. *邀請新成員加入專案*：&rightarrow; 在專案導覽中前往[成員]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members)。
+                    2. *檢視產品待辦事項與衝刺待辦事項*：&rightarrow; 在專案導覽中前往[待辦事項]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。
+                    3. *建立衝刺*：&rightarrow; 前往[待辦事項]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)，按一下「+ 衝刺」建立新的衝刺。將任務從待辦事項移至衝刺，以規劃要完成的工作。準備就緒後，按一下「開始衝刺」。
+                    4. *檢視衝刺看板*：&rightarrow; 前往[看板]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; 按一下衝刺名稱以開啟該衝刺的看板。
+                    5. *建立新任務*：&rightarrow; 前往[任務 &rightarrow; 建立]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new)。
                     6. *建立並更新專案計畫*：&rightarrow; 在專案導覽中前往[專案計畫](##query:scrum_project__query__project_plan)。
-                    7. *啟用更多模組*：&rightarrow; 前往[專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules)。
+                    7. *啟用更多模組*：&rightarrow; 前往[專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules)。
 
 
                     您可以在此找到我們的[使用手冊](https://www.openproject.org/docs/user-guide/)。
@@ -410,8 +410,8 @@ zh-TW:
 
             * 分為兩個各 4 小時的時間盒：
 
-                * 產品負責人向團隊說明[產品待辦事項]({{opSetting:base_url}}/projects/your-scrum-project/backlogs)與優先順序，並解釋衝刺目標，團隊須對此達成共識。雙方一同排定團隊在下一個衝刺中要處理的產品待辦事項優先順序。團隊承諾完成所討論的交付內容。
-                * 團隊自主（不含產品負責人）進行詳細規劃，將所討論的需求拆解為任務，整合成[衝刺待辦事項]({{opSetting:base_url}}/projects/your-scrum-project/backlogs)。
+                * 產品負責人向團隊說明[產品待辦事項]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)與優先順序，並解釋衝刺目標，團隊須對此達成共識。雙方一同排定團隊在下一個衝刺中要處理的產品待辦事項優先順序。團隊承諾完成所討論的交付內容。
+                * 團隊自主（不含產品負責人）進行詳細規劃，將所討論的需求拆解為任務，整合成[衝刺待辦事項]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。
 
 
             ### 每日站會

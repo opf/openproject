@@ -78,6 +78,17 @@ RSpec.describe MeetingAgendaItems::UpdateService do
         expect(journal.agenda_item_journals.find_by(agenda_item_id: agenda_item.id).notes)
           .to include("/api/v3/attachments/#{new_attachment.id}/content")
       end
+
+      context "and in the notes of an outcome" do
+        let!(:outcome) { create(:meeting_outcome, meeting_agenda_item: agenda_item, notes: initial_notes) }
+
+        it "references the same copy from the outcome" do
+          service_call
+
+          copy = meeting_b.attachments.sole
+          expect(outcome.reload.notes).to eq("Here is an image: ![test](/api/v3/attachments/#{copy.id}/content)")
+        end
+      end
     end
 
     context "when agenda item has no attachments" do

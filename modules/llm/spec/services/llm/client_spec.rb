@@ -103,6 +103,27 @@ RSpec.describe Llm::Client, :llm_server_helpers, :webmock do
     end
   end
 
+  describe "a socket error httpx raises instead of answering with" do
+    let(:session) { instance_double(HTTPX::Session) }
+
+    before do
+      allow(OpenProject).to receive(:httpx).and_return(session)
+      allow(session).to receive(:with).and_return(session)
+    end
+
+    it "reports a refused connection as a connection error" do
+      allow(session).to receive(:get).and_raise(Errno::ECONNREFUSED)
+
+      expect { client.models }.to raise_error(Llm::Errors::ConnectionError, "Errno::ECONNREFUSED")
+    end
+
+    it "reports a connection that timed out as a timeout" do
+      allow(session).to receive(:get).and_raise(Errno::ETIMEDOUT)
+
+      expect { client.models }.to raise_error(Llm::Errors::TimeoutError)
+    end
+  end
+
   it "tells a base URL that does not parse apart from an unreachable server" do
     expect { described_class.new(base_url: "https://exa mple.com/v1").models }
       .to raise_error(Llm::Errors::InvalidUrlError)

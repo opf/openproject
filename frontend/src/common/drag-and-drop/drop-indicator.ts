@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { type Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+import { type Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/types';
 
 // Shared drop-indicator contract: the closest edge is written to a
 // `data-drop-position` attribute, with `data-drop-position-owner` tracking

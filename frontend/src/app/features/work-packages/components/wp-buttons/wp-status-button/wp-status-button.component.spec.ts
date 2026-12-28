@@ -47,7 +47,12 @@ import { ToastService } from 'core-app/shared/components/toaster/toast.service';
 import {
   WorkPackageNotificationService,
 } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
-import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
+import {
+  PrimerButtonComponent,
+  PrimerButtonLeadingVisualDirective,
+  PrimerButtonTrailingActionDirective,
+} from 'core-app/shared/components/primer/button.component';
+import { LockIconComponent, TriangleDownIconComponent } from '@openproject/octicons-angular';
 import { WorkPackageStatusButtonComponent } from './wp-status-button.component';
 
 const translations:Record<string, string> = {
@@ -70,7 +75,17 @@ describe('WorkPackageStatusButtonComponent', () => {
 
     await TestBed
       .configureTestingModule({
-        imports: [OpTooltipDirective, PrimerButtonComponent, OpActionMenuComponent, OpActionMenuTriggerDirective, WorkPackageStatusDropdownDirective],
+        imports: [
+          OpTooltipDirective,
+          PrimerButtonComponent,
+          PrimerButtonLeadingVisualDirective,
+          PrimerButtonTrailingActionDirective,
+          LockIconComponent,
+          TriangleDownIconComponent,
+          OpActionMenuComponent,
+          OpActionMenuTriggerDirective,
+          WorkPackageStatusDropdownDirective,
+        ],
         declarations: [WorkPackageStatusButtonComponent],
         schemas: [NO_ERRORS_SCHEMA],
         providers: [
@@ -134,7 +149,7 @@ describe('WorkPackageStatusButtonComponent', () => {
 
     const button = screen.getByRole('button', { name: 'Status Waiting for customer feedback' });
     expect(button).toHaveClass('Button', 'Button--medium', '__hl_background');
-    expect(button.querySelector('.Button-trailingAction svg')).not.toBeNull();
+    expect(button.querySelector('.Button-trailingAction svg[triangle-down-icon] path')?.getAttribute('d')).toBeTruthy();
   });
 
   it('renders a small Primer button with 12px icons on cards', async () => {
@@ -151,7 +166,7 @@ describe('WorkPackageStatusButtonComponent', () => {
   it('leads with a lock while the work package is read-only', async () => {
     await render({ readonly: true });
 
-    expect(screen.getByRole('button').querySelector('.Button-leadingVisual svg')).not.toBeNull();
+    expect(screen.getByRole('button').querySelector('.Button-leadingVisual svg[lock-icon] path')?.getAttribute('d')).toBeTruthy();
   });
 
   it('shows no lock while the work package is editable', async () => {
@@ -163,12 +178,12 @@ describe('WorkPackageStatusButtonComponent', () => {
   it('shows the lock with a read-only status before the schema follows', async () => {
     await render({ statusReadonly: true });
 
-    expect(screen.getByRole('button').querySelector('.Button-leadingVisual svg')).not.toBeNull();
+    expect(screen.getByRole('button').querySelector('.Button-leadingVisual svg[lock-icon] path')?.getAttribute('d')).toBeTruthy();
   });
 
   it('falls back to the schema for the lock while the status is not loaded', async () => {
     await render({ readonly: true, statusReadonly: null });
 
-    expect(screen.getByRole('button').querySelector('.Button-leadingVisual svg')).not.toBeNull();
+    expect(screen.getByRole('button').querySelector('.Button-leadingVisual svg[lock-icon] path')?.getAttribute('d')).toBeTruthy();
   });
 });

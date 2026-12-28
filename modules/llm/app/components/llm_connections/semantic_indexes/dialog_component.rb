@@ -37,9 +37,9 @@ module LlmConnections
 
       alias_method :semantic_index, :model
 
-      options :connection
-
       private
+
+      def limit_reached? = semantic_index.new_record? && SemanticIndex.limit_reached?
 
       def title
         if semantic_index.persisted?

@@ -190,21 +190,21 @@ pt-BR:
                 options:
                   name: Guia de introdução
                   text: |
-                    Estamos felizes que você tenha se juntado a nós! Aqui estão algumas sugestões para começar a usar o OpenProject.
+                    Estamos felizes por você ter se juntado a nós! Sugerimos algumas coisas para começar a usar o OpenProject.
 
-                    Descubra os principais recursos com o nosso [Tour Guiado]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true).
+                    Descubra os recursos mais importantes com nosso [tour guiado]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
-                    Tente as seguintes etapas:
+                    _Tente seguir estas etapas:_
 
-                    1. *Convide novos membros para o seu projeto*: &rightarrow; Vá para [Membros]({{opSetting:base_url}}/projects/demo-project/members) na navegação do projeto.
-                    2. *Veja as tarefas do seu projeto*: &rightarrow; Vá para [Pacotes de trabalho]({{opSetting:base_url}}/projects/demo-project/work_packages) na navegação do projeto.
-                    3. *Crie um novo pacote de trabalho*: &rightarrow; Vá para [Pacotes de trabalho &rightarrow; Criar]({{opSetting:base_url}}/projects/demo-project/work_packages/new).
-                    4. *Crie e atualize o plano do projeto*: &rightarrow; Vá para [Plano de projeto]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) na navegação do projeto.
-                    5. *Ative módulos adicionais*: &rightarrow; Vá para [Configurações do projeto &rightarrow; Módulos]({{opSetting:base_url}}/projects/demo-project/settings/modules).
-                    6. *Conclua suas tarefas no projeto*: &rightarrow; Vá para [Pacotes de trabalho &rightarrow; Tarefas]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Convide novos membros para seu projeto*: &rightarrow; Acesse [Membros]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) na navegação do projeto.
+                    2. *Visualize o trabalho do seu projeto*: &rightarrow; Acesse [Pacotes de trabalho]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) na navegação do projeto.
+                    3. *Crie um novo pacote de trabalho*: &rightarrow; Acesse [Pacotes de trabalho &rightarrow; Criar]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Crie e atualize um plano de projeto*: &rightarrow; Acesse [Plano do projeto]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) na navegação do projeto.
+                    5. *Ative outros módulos*: &rightarrow; Acesse [Configurações do projeto &rightarrow; Módulos]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Conclua suas tarefas no projeto*: &rightarrow; Acesse [Pacotes de trabalho &rightarrow; Tarefas]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
-                    Aqui você encontra nossos Guias do usuário.
-                    Se tiver alguma dúvida ou precisar de ajuda, entre em contato conosco: [support[at]openproject.com](mailto:support@openproject.com).
+                    Aqui você encontrará nossos [Guias do usuário](https://www.openproject.org/docs/user-guide/).
+                    Se tiver alguma dúvida ou precisar de suporte, fale conosco. Entre em contato: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Pacotes de trabalho
@@ -284,8 +284,8 @@ pt-BR:
 
                   * Os pacotes de trabalho desta versão são aqueles cuja versão de destino é 1.0.
                   * A data de lançamento é a data do marco *Release v1.0*.
-                  * Abra o [Planejamento]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) para acompanhar o progresso de todas as versões.
-                  * Abra [Configurações do projeto &rightarrow; Versões]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) para vincular outra página do wiki a uma versão.
+                  * Abra o [Planejamento]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) para acompanhar o progresso de todas as versões.
+                  * Abra [Configurações do projeto &rightarrow; Versões]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) para vincular outra página do wiki a uma versão.
           categories:
             item_0: Categoria 1 (a ser alterada nas configurações do projeto)
           queries:
@@ -324,13 +324,13 @@ pt-BR:
 
                     _Tente seguir estas etapas:_
 
-                    1. *Convide novos membros para o seu projeto*: &rightarrow; Acesse [Membros]({{opSetting:base_url}}/projects/your-scrum-project/members) na navegação do projeto.
-                    2. *Visualize o backlog do produto e os backlogs das sprints*: &rightarrow; Acesse [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) na navegação do projeto.
-                    3. *Crie uma sprint*: &rightarrow; Acesse [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) e clique em "+ Sprint" para criar uma nova sprint. Mova os pacotes de trabalho do backlog para a sprint para planejar o trabalho a ser realizado. Quando estiver pronto, clique em "Iniciar sprint".
-                    4. *Visualize o quadro da sua sprint*: &rightarrow; Acesse [Quadros]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Abra o quadro da sprint clicando no nome da sprint.
-                    5. *Crie um novo pacote de trabalho*: &rightarrow; Acesse [Pacotes de trabalho &rightarrow; Criar]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
+                    1. *Convide novos membros para seu projeto*: &rightarrow; Acesse [Membros]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) na navegação do projeto.
+                    2. *Visualize o backlog do produto e os backlogs das sprints*: &rightarrow; Acesse [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) na navegação do projeto.
+                    3. *Crie uma sprint*: &rightarrow; Acesse [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) e clique em "+ Sprint" para criar uma nova sprint. Mova pacotes de trabalho do backlog para a sprint para planejar o trabalho a ser realizado. Quando tudo estiver pronto, clique em "Iniciar sprint".
+                    4. *Visualize o quadro da sua sprint*: &rightarrow; Acesse [Quadros]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Abra o quadro da sprint clicando no nome da sprint.
+                    5. *Crie um novo pacote de trabalho*: &rightarrow; Acesse [Pacotes de trabalho &rightarrow; Criar]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
                     6. *Crie e atualize um plano de projeto*: &rightarrow; Acesse [Plano do projeto](##query:scrum_project__query__project_plan) na navegação do projeto.
-                    7. *Ative outros módulos*: &rightarrow; Acesse [Configurações do projeto &rightarrow; Módulos]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    7. *Ative outros módulos*: &rightarrow; Acesse [Configurações do projeto &rightarrow; Módulos]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
                     Aqui você encontrará nossos [Guias do usuário](https://www.openproject.org/docs/user-guide/).
@@ -395,49 +395,49 @@ pt-BR:
           wiki: |
             ### Reunião de planejamento da sprint
 
-            _Documente aqui os tópicos para a reunião de planejamento da Sprint_
+            _Documente aqui os tópicos da reunião de planejamento da sprint_
 
-            * Intervalo de tempo fixo (8 h)
-            * Entrada: Backlog de produto
-            * Saída: Backlog da sprint
+            * Duração fixa (8 h)
+            * Entrada: backlog do produto
+            * Saída: backlog da sprint
 
-            * Dividido em dois intervalos de tempo fixos adicionais de 4 h:
+            * Dividida em dois blocos adicionais de duração fixa de 4 h:
 
-                * O proprietário do produto apresenta o [Backlog do produto]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) e as prioridades para a equipe e explica a Sprint objetivo, com o qual a equipe deve concordar. Juntos, eles priorizam os tópicos do Backlog de produto que a equipe cuidará no próxima sprint. A equipe se compromete com a entrega discutida.
-                * A equipe planeja de forma autônoma (sem o proprietário do produto) em detalhes e divide as tarefas dos requisitos discutidos para consolidar um [Backlog da sprint]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
-
-
-            ### Reunião diária do Scrum
-
-            _Documente aqui os tópicos para a reunião Scrum diário_
-
-            * Reunião curta e diária de status da equipe.
-            * Intervalo de tempo fixo (máx. 15 min).
-            * Reunião diária para discutir os seguintes tópicos do quadro de tarefas.
-                 * O que pretendo fazer até o próximo Scrum diário?
-                 * O que tem bloqueado meu trabalho (impedimentos)?
-            * O Scrum Master modera e anota os Impedimentos da Sprint.
-            * O proprietário do produto pode participar para se manter informado.
-
-            ### Reunião de revisão da Sprint
-
-            _Documente aqui os tópicos para a reunião de Revisão da Sprint_
-
-            * Intervalo de tempo fixo (4h).
-            * Máximo de uma hora de preparo por pessoa.
-            * A equipe mostra ao proprietário do produto e outras pessoas interessadas o que foi alcançado nesta sprint.
-            * Importante: sem manequins e sem PowerPoint! A funcionalidade do produto recém-acabado (incrementos) deve ser demonstrada.
-            * Comentários do proprietário do produto, partes interessadas e outros são desejados e serão incluídos em trabalhos futuros.
-            * Com base nas funcionalidades demonstradas, o proprietário do produto decide ativar esse incremento ou desenvolvê-lo ainda mais. Esta possibilidade permite um ROI antecipado.
+                * O Product Owner apresenta o [backlog do produto]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) e as prioridades à equipe e explica a meta da sprint, com a qual a equipe deve concordar. Juntos, priorizam os tópicos do backlog do produto dos quais a equipe cuidará na próxima sprint. A equipe se compromete com a entrega discutida.
+                * A equipe planeja de forma autônoma (sem o Product Owner) e em detalhes, dividindo os requisitos discutidos em tarefas para consolidar um [backlog da sprint]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
-            ### Retrospectiva da Sprint
+            ### Reunião Daily Scrum
 
-            _Documente aqui os tópicos para a reunião de Retrospectiva da Sprint_
+            _Documente aqui os tópicos da reunião Daily Scrum_
 
-            * Intervalo de tempo fixo (3h).
-            * Após a revisão da Sprint, será moderado pelo Scrum Master.
-            * A equipe discute a sprint: o que deu certo, o que precisa ser melhorado para ser mais produtivo para a próxima sprint ou até mesmo se divertir mais.
+            * Reunião curta e diária da equipe sobre o estado do trabalho.
+            * Duração fixa (máx. 15 min).
+            * Reunião em pé para discutir os seguintes tópicos do quadro de tarefas.
+                * O que pretendo fazer até o próximo Daily Scrum?
+                * O que bloqueou meu trabalho (impedimentos)?
+            * O Scrum Master modera e anota os impedimentos da sprint.
+            * O Product Owner pode participar para acompanhar o andamento.
+
+            ### Reunião de revisão da sprint
+
+            _Documente aqui os tópicos da reunião de revisão da sprint_
+
+            * Duração fixa (4 h).
+            * No máximo uma hora de preparação por pessoa.
+            * A equipe mostra ao Product Owner e a outras pessoas interessadas o que foi alcançado nesta sprint.
+            * Importante: sem protótipos fictícios e sem PowerPoint! Apenas funcionalidades concluídas do produto (incrementos) devem ser demonstradas.
+            * O feedback do Product Owner, das partes interessadas e de outras pessoas é bem-vindo e será incorporado ao trabalho futuro.
+            * Com base nas funcionalidades demonstradas, o Product Owner decide colocar esse incremento em produção ou continuar desenvolvendo-o. Essa possibilidade permite um ROI antecipado.
+
+
+            ### Retrospectiva da sprint
+
+            _Documente aqui os tópicos da reunião de retrospectiva da sprint_
+
+            * Duração fixa (3 h).
+            * Ocorre após a revisão da sprint e é moderada pelo Scrum Master.
+            * A equipe discute a sprint: o que deu certo e o que precisa ser melhorado para ser mais produtiva na próxima sprint ou até mesmo se divertir mais.
       statuses:
         item_0:
           name: Novo

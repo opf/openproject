@@ -91,7 +91,7 @@ OpenProject 17.9 brings several improvements to PDF exports, providing more comp
 
 ### Faster Jira migrations with real-time progress
 
-OpenProject 17.9 improves the performance and transparency of **[migrations from Jira to OpenProject](../../../installation-and-operations/jira-migration/)**.
+OpenProject 17.9 improves the performance and transparency of **[migrations from Jira to OpenProject](../../../jira-migration/jira-migrator/)**.
 
 Project data can now be imported using **concurrent jobs**, allowing the Jira Migrator to process work in parallel. The migration interface displays progress in real time, including concurrent jobs, so administrators can see that a longer-running migration is actively progressing.
 

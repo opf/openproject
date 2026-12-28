@@ -9,13 +9,14 @@ keywords: Avatars
 
 Administrators can configure which avatar types are available to users and groups in OpenProject.
 
+You can choose whether to allow user gravatars or enable custom avatars upload. 
 To manage avatar settings, navigate to **Administration → Users and permissions → Avatars**.
 
 ## Available avatar options
 
 The following settings determine which avatar types are available in the **Edit avatar** dialog:
 
-- **Enable user gravatars**: Allows users to display their Gravatar image associated with their email address. Gravatars are not available for groups.
+- **Enable user gravatars**: Allows users to display their Gravatar image associated with their email address. Gravatars are not available for groups and are disabled by default.
 - **Enable user custom avatars**: Allows users to upload their own avatar images. Administrators can also upload custom avatars for users and groups.
 
 ![OpenProject gravatar and custom avatars settings in system administration](openproject_system_admin_guide_users_permissions_avatar.png)

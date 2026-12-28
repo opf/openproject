@@ -104,6 +104,16 @@ RSpec.describe WorkPackageTypes::Wizard::PageComponent, type: :component do
     end
   end
 
+  describe "the started form and workflow" do
+    it "carries them on from the start step" do
+      render_inline(described_class.new(type:, current_step: :start,
+                                        started_form_configuration_id: 7, started_workflow_id: 9))
+
+      next_href = page.find(".op-step-wizard-footer--actions-right").find_link("Start")[:href]
+      expect(next_href).to include("started_form_configuration_id=7", "started_workflow_id=9")
+    end
+  end
+
   describe "cancel and close targets" do
     let(:url_helpers) { Rails.application.routes.url_helpers }
 

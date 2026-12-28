@@ -1,0 +1,94 @@
+include:
+  - ./services/hocuspocus/docker-compose.yaml
+  - ./services/keycloak/docker-compose.yaml
+  - ./services/stepca/docker-compose.yaml
+  - ./services/traefik/docker-compose.yaml
+  - ./services/squashtm/docker-compose.yaml
+  - ./services/s3/docker-compose.yaml
+  - ./services/clamav/docker-compose.yaml
+volumes:
+  postgresql-data: {}
+networks:
+  openproject: {}
+services:
+  openproject:
+    profiles:
+      - base
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      ca-bundle:
+        condition: service_completed_successfully
+    labels:
+      - "traefik.enable=true"
+
+      - "traefik.http.routers.openproject-assets.rule=Host(`openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`) && PathPrefix(`/assets/frontend`)"
+      - "traefik.http.routers.openproject-assets.entrypoints=websecure"
+      - "traefik.http.routers.openproject-assets.service=openproject-assets"
+      - "traefik.http.services.openproject-assets.loadbalancer.server.port=4200"
+
+      - "traefik.http.routers.openproject.rule=Host(`openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`)"
+      - "traefik.http.routers.openproject.entrypoints=websecure"
+      - "traefik.http.routers.openproject.service=openproject"
+      - "traefik.http.services.openproject.loadbalancer.server.port=3000"
+    build:
+      context: ../
+      dockerfile: .devcontainer/Dockerfile
+    command: sleep infinity
+    networks:
+      openproject:
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:4200:4200"
+      - "[::1]:3000:3000"
+      - "[::1]:4200:4200"
+    volumes:
+      - ../:/home/dev/openproject:z
+      - /tmp/.X11-unix:/tmp/.X11-unix:z
+      - cacert:/tls:ro,z
+    environment:
+      SSL_CERT_FILE: /tls/ca-certificates.crt
+
+      DISPLAY: ${DISPLAY}
+      OPENPROJECT_DEV_EXTRA_HOSTS: openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+      OPENPROJECT_FE_DOMAIN: openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+      FE_HOST: 0.0.0.0
+      NG_SERVE_EXTRA_ARGS: --allowed-hosts=openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+      NG_ALLOWED_HOSTS: openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+      OPENPROJECT_DOCKER_DEV_TLD: "${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
+      OPENPROJECT_DB_URL: postgres://openproject:openproject@postgresql:5432/openproject
+      OPENPROJECT_TEST_DB_URL: postgres://openproject:openproject@postgresql:5432/openproject_test
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_DISPLAY__NAME: Keycloak
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_HOST: keycloak.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_IDENTIFIER: https://openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_SECRET: openproject
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_ISSUER: https://keycloak.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}/realms/master
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_AUTHORIZATION__ENDPOINT: /realms/master/protocol/openid-connect/auth
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_TOKEN__ENDPOINT: /realms/master/protocol/openid-connect/token
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_USERINFO__ENDPOINT: /realms/master/protocol/openid-connect/userinfo
+      OPENPROJECT_OPENID__CONNECT_KEYCLOAK_END__SESSION__ENDPOINT: https://keycloak.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}/realms/master/protocol/openid-connect/logout
+  postgresql:
+    image: pgvector/pgvector:pg17-trixie
+    restart: always
+    shm_size: 128mb
+    profiles:
+      - base
+    networks:
+      openproject:
+    environment:
+      POSTGRES_USER: openproject
+      POSTGRES_PASSWORD: openproject
+      POSTGRES_DB: openproject
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgresql-data:/var/lib/postgresql:Z
+        # Note: do not change this to /var/lib/postgresql/data!
+        # pgvector refuses to start if that specific directory is mounted!
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s

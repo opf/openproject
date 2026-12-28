@@ -46,7 +46,7 @@ module ITSM
     normalizes :aliases, with: EmailAddress::NORMALIZE_ALL
 
     validates :username, uniqueness: { scope: :mail_server_id, case_sensitive: false }
-    validates :email, presence: true, uniqueness: true
+    validates :email, presence: true, uniqueness: true, email: { allow_blank: true }
 
     def addresses = [email, *aliases]
 

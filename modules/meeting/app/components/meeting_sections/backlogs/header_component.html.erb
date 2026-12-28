@@ -4,6 +4,7 @@
       flex.with_column(flex: 1, pt: 1) do
         render(
           Primer::OpenProject::BorderBox::CollapsibleHeader.new(
+            id: "#{dom_id(@backlog)}-collapsible-header",
             collapsible_id: "#{dom_id(@backlog)}-list",
             collapsed: @collapsed
           )

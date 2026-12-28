@@ -35,7 +35,7 @@
           end
         end
         left.with_column(flex: 1) do
-          render(Primer::Beta::Text.new(font_weight: :bold)) { group_name }
+          render(Primer::Beta::Text.new(tag: :h3, font_weight: :bold, font_size: 5)) { group_name }
         end
       end
 

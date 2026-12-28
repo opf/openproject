@@ -127,7 +127,8 @@
         size: :medium_portrait,
         data: { "keep-open-on-submit": true }
       )
-    ) do |_dialog|
+    ) do |dialog|
+      dialog.with_header(variant: :large)
       render(Settings::ProjectCustomFieldSections::DialogBodyFormComponent.new(project_custom_field_section: @project_custom_field_section))
     end
   %>

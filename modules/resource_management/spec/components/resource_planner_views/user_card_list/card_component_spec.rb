@@ -41,13 +41,14 @@ RSpec.describe ResourcePlannerViews::UserCardList::CardComponent, type: :compone
 
   let(:details_path) { "/projects/x/users/#{card_user.id}/resource_allocations" }
   let(:remove_path) { nil }
-  let(:utilization) { nil }
+  let(:scheduled_minutes) { nil }
+  let(:capacity_minutes) { nil }
   let(:card_fields) { [] }
   let(:working_schedules) { [] }
 
   subject(:rendered) do
-    render_inline(described_class.new(user: card_user, details_path:, card_fields:, remove_path:, utilization:,
-                                      working_schedules:))
+    render_inline(described_class.new(user: card_user, details_path:, card_fields:, remove_path:,
+                                      scheduled_minutes:, capacity_minutes:, working_schedules:))
     page
   end
 
@@ -197,16 +198,27 @@ RSpec.describe ResourcePlannerViews::UserCardList::CardComponent, type: :compone
   end
 
   describe "the utilization section" do
-    context "with a utilization value" do
-      let(:utilization) { 75 }
+    context "with working time in the planner's window" do
+      let(:scheduled_minutes) { 1800 }
+      let(:capacity_minutes) { 2400 }
 
-      it "renders the utilization label and percentage" do
+      it "renders the utilization title, the hours and the percentage" do
         expect(rendered).to have_text(I18n.t("resource_management.user_card_list.utilization.label"))
+        expect(rendered).to have_text("30h / 40h")
         expect(rendered).to have_text("75%")
       end
     end
 
-    context "without a utilization value" do
+    context "without working time in the planner's window" do
+      let(:scheduled_minutes) { 0 }
+      let(:capacity_minutes) { 0 }
+
+      it "omits the utilization section" do
+        expect(rendered).to have_no_text(I18n.t("resource_management.user_card_list.utilization.label"))
+      end
+    end
+
+    context "without a working schedule" do
       it "omits the utilization section" do
         expect(rendered).to have_no_text(I18n.t("resource_management.user_card_list.utilization.label"))
       end
