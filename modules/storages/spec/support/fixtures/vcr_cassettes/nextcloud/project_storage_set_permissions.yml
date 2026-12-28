@@ -1,0 +1,387 @@
+---
+http_interactions:
+- request:
+    method: mkcol
+    uri: https://nextcloud.local/remote.php/dav/files/OpenProject/OpenProject/Not%20a%20Moon%20(-273)
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - OpenProject 18.2.0 HTTPX Client
+      Accept:
+      - "*/*"
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - Basic <SECRET>
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Content-Security-Policy:
+      - default-src 'none';
+      Content-Type:
+      - text/html; charset=UTF-8
+      Date:
+      - Mon, 28 Dec 2026 18:01:24 GMT
+      Oc-Fileid:
+      - '00034792ochd3wwnv6pc'
+      Referrer-Policy:
+      - no-referrer
+      Server:
+      - Apache/2.4.71 (Debian)
+      Set-Cookie:
+      - ochd3wwnv6pc=5f233608f4e922e7525d3dd63394e995; path=/; secure; HttpOnly; SameSite=Lax,
+        oc_sessionPassphrase=WuIu8SVlo5FQxfXWsCjDE%2FNOAqLBg4CnIUID%2BDX9TLXpbFpmm3j65p7uukblbQzA1DtLEwumjHCikE5aTYl8tJ5iUOzSkduZOlK9tLhG9TyB9Fkpfk25ZwfYFI89jDqe;
+        path=/; secure; HttpOnly; SameSite=Lax, __Host-nc_sameSiteCookielax=true;
+        path=/; httponly;secure; expires=Fri, 31-Dec-2100 23:59:59 GMT; SameSite=lax,
+        __Host-nc_sameSiteCookiestrict=true; path=/; httponly;secure; expires=Fri,
+        31-Dec-2100 23:59:59 GMT; SameSite=strict, ochd3wwnv6pc=5f233608f4e922e7525d3dd63394e995;
+        path=/; secure; HttpOnly; SameSite=Lax, ochd3wwnv6pc=0845a1b4a6cb9e10784a1939a2c2064b;
+        path=/; secure; HttpOnly; SameSite=Lax
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Powered-By:
+      - PHP/8.5.13
+      X-Request-Id:
+      - yBfIkY9Dlk6Z0q3nOqUg
+      X-Robots-Tag:
+      - noindex, nofollow
+      X-User-Id:
+      - OpenProject
+      Content-Length:
+      - '0'
+    body:
+      encoding: UTF-8
+      string: ''
+  recorded_at: Mon, 28 Dec 2026 18:01:25 GMT
+- request:
+    method: propfind
+    uri: https://nextcloud.local/remote.php/dav/files/OpenProject/OpenProject/Not%20a%20Moon%20(-273)
+    body:
+      encoding: UTF-8
+      string: |
+        <?xml version="1.0"?>
+        <d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">
+          <d:prop>
+            <oc:fileid/>
+            <oc:size/>
+            <d:getcontenttype/>
+            <d:getlastmodified/>
+            <oc:permissions/>
+            <oc:owner-display-name/>
+          </d:prop>
+        </d:propfind>
+    headers:
+      User-Agent:
+      - OpenProject 18.2.0 HTTPX Client
+      Accept:
+      - "*/*"
+      Accept-Encoding:
+      - gzip, deflate
+      Depth:
+      - '1'
+      Content-Type:
+      - application/xml; charset=utf-8
+      Content-Length:
+      - '253'
+      Authorization:
+      - Basic <SECRET>
+  response:
+    status:
+      code: 207
+      message: Multi-Status
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Security-Policy:
+      - default-src 'none';
+      Content-Type:
+      - application/xml; charset=utf-8
+      Date:
+      - Mon, 28 Dec 2026 18:01:25 GMT
+      Dav:
+      - 1, 3, extended-mkcol, access-control, calendarserver-principal-property-search,
+        nc-paginate, nextcloud-checksum-update, nc-calendar-search, nc-enable-birthday-calendar,
+        2
+      Referrer-Policy:
+      - no-referrer
+      Server:
+      - Apache/2.4.71 (Debian)
+      Set-Cookie:
+      - ochd3wwnv6pc=96b453c92431e87bcff1b6ec35949614; path=/; secure; HttpOnly; SameSite=Lax,
+        oc_sessionPassphrase=a4tekYGPx17FNtdVkef8d8iFve%2B%2BZxFFile6NQa4avshW5z0WSWOwbzEegfG5LaT%2FU4heDrWTeklkAnQ43k5WtGoi8J0FE2tYB%2BxrxtM7yJmofPy3SfOMvaBfqFAZ9oh;
+        path=/; secure; HttpOnly; SameSite=Lax, __Host-nc_sameSiteCookielax=true;
+        path=/; httponly;secure; expires=Fri, 31-Dec-2100 23:59:59 GMT; SameSite=lax,
+        __Host-nc_sameSiteCookiestrict=true; path=/; httponly;secure; expires=Fri,
+        31-Dec-2100 23:59:59 GMT; SameSite=strict, ochd3wwnv6pc=96b453c92431e87bcff1b6ec35949614;
+        path=/; secure; HttpOnly; SameSite=Lax, ochd3wwnv6pc=8072424fdcacac701d80ab1068a1f91b;
+        path=/; secure; HttpOnly; SameSite=Lax
+      Vary:
+      - Brief,Prefer
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Powered-By:
+      - PHP/8.5.13
+      X-Request-Id:
+      - OTAD9IMauOd1H459SFDx
+      X-Robots-Tag:
+      - noindex, nofollow
+      X-User-Id:
+      - OpenProject
+      Content-Length:
+      - '372'
+    body:
+      encoding: UTF-8
+      string: |
+        <?xml version="1.0"?>
+        <d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns"><d:response><d:href>/remote.php/dav/files/OpenProject/OpenProject/Not%20a%20Moon%20(-273)/</d:href><d:propstat><d:prop><oc:fileid>34792</oc:fileid><oc:size>0</oc:size><d:getlastmodified>Mon, 28 Dec 2026 18:01:25 GMT</d:getlastmodified><oc:permissions>RMGDNVCK</oc:permissions><oc:owner-display-name>OpenProject</oc:owner-display-name></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat><d:propstat><d:prop><d:getcontenttype/></d:prop><d:status>HTTP/1.1 404 Not Found</d:status></d:propstat></d:response></d:multistatus>
+  recorded_at: Mon, 28 Dec 2026 18:01:25 GMT
+- request:
+    method: get
+    uri: https://nextcloud.local/ocs/v1.php/apps/integration_openproject/fileinfo/34792
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - OpenProject 18.2.0 HTTPX Client
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Ocs-Apirequest:
+      - 'true'
+      Authorization:
+      - Basic <SECRET>
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Content-Encoding:
+      - gzip
+      Content-Security-Policy:
+      - default-src 'none';base-uri 'none';manifest-src 'self';frame-ancestors 'none'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 28 Dec 2026 18:01:25 GMT
+      Feature-Policy:
+      - autoplay 'none';camera 'none';fullscreen 'none';geolocation 'none';microphone
+        'none';payment 'none'
+      Referrer-Policy:
+      - no-referrer
+      Server:
+      - Apache/2.4.71 (Debian)
+      Set-Cookie:
+      - ochd3wwnv6pc=5bd4c2423d05e3d8037924b9f2a02892; path=/; secure; HttpOnly; SameSite=Lax,
+        oc_sessionPassphrase=dwZ7Y3rwa4hPW5QvFpC3D0z62Gn7TOPx8EeH4CbpyHDuAwmBCgQHUI2ImN67S6RxxrGnrVOblW7ER8O32iCD66Yqtrwads9Rq%2BKR2Kc%2B12qDqpp3rP6LdZQUAWyfXTOk;
+        path=/; secure; HttpOnly; SameSite=Lax, __Host-nc_sameSiteCookielax=true;
+        path=/; httponly;secure; expires=Fri, 31-Dec-2100 23:59:59 GMT; SameSite=lax,
+        __Host-nc_sameSiteCookiestrict=true; path=/; httponly;secure; expires=Fri,
+        31-Dec-2100 23:59:59 GMT; SameSite=strict, ochd3wwnv6pc=5bd4c2423d05e3d8037924b9f2a02892;
+        path=/; secure; HttpOnly; SameSite=Lax, ochd3wwnv6pc=6ff26b4ddc12fd926f4f329f77f73294;
+        path=/; secure; HttpOnly; SameSite=Lax
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Powered-By:
+      - PHP/8.5.13
+      X-Request-Id:
+      - c1volrzLlrnl1Ye9hUsE
+      X-Robots-Tag:
+      - noindex, nofollow
+      X-User-Id:
+      - OpenProject
+      Content-Length:
+      - '276'
+    body:
+      encoding: UTF-8
+      string: '{"ocs":{"meta":{"status":"ok","statuscode":100,"message":"OK","totalitems":"","itemsperpage":""},"data":{"status":"OK","statuscode":200,"id":34792,"name":"Not
+        a Moon (-273)","owner_file_name":"Not a Moon (-273)","mtime":1798480885,"ctime":0,"mimetype":"application\/x-op-directory","size":0,"owner_name":"OpenProject","owner_id":"OpenProject","modifier_name":"OpenProject","modifier_id":"OpenProject","dav_permissions":"RMGDNVCK","path":"files\/OpenProject\/Not
+        a Moon (-273)\/"}}}'
+  recorded_at: Mon, 28 Dec 2026 18:01:25 GMT
+- request:
+    method: proppatch
+    uri: https://nextcloud.local/remote.php/dav/files/OpenProject/OpenProject/Not%20a%20Moon%20(-273)
+    body:
+      encoding: UTF-8
+      string: |
+        <?xml version="1.0"?>
+        <d:propertyupdate xmlns:d="DAV:" xmlns:nc="http://nextcloud.org/ns">
+          <d:set>
+            <d:prop>
+              <nc:acl-list>
+                <nc:acl>
+                  <nc:acl-mapping-type>group</nc:acl-mapping-type>
+                  <nc:acl-mapping-id>OpenProject</nc:acl-mapping-id>
+                  <nc:acl-mask>31</nc:acl-mask>
+                  <nc:acl-permissions>0</nc:acl-permissions>
+                </nc:acl>
+                <nc:acl>
+                  <nc:acl-mapping-type>user</nc:acl-mapping-type>
+                  <nc:acl-mapping-id>OpenProject</nc:acl-mapping-id>
+                  <nc:acl-mask>31</nc:acl-mask>
+                  <nc:acl-permissions>31</nc:acl-permissions>
+                </nc:acl>
+                <nc:acl>
+                  <nc:acl-mapping-type>user</nc:acl-mapping-type>
+                  <nc:acl-mapping-id>user0001</nc:acl-mapping-id>
+                  <nc:acl-mask>31</nc:acl-mask>
+                  <nc:acl-permissions>31</nc:acl-permissions>
+                </nc:acl>
+                <nc:acl>
+                  <nc:acl-mapping-type>user</nc:acl-mapping-type>
+                  <nc:acl-mapping-id>user0002</nc:acl-mapping-id>
+                  <nc:acl-mask>31</nc:acl-mask>
+                  <nc:acl-permissions>31</nc:acl-permissions>
+                </nc:acl>
+                <nc:acl>
+                  <nc:acl-mapping-type>user</nc:acl-mapping-type>
+                  <nc:acl-mapping-id>user0003</nc:acl-mapping-id>
+                  <nc:acl-mask>31</nc:acl-mask>
+                  <nc:acl-permissions>1</nc:acl-permissions>
+                </nc:acl>
+                <nc:acl>
+                  <nc:acl-mapping-type>user</nc:acl-mapping-type>
+                  <nc:acl-mapping-id>user0004</nc:acl-mapping-id>
+                  <nc:acl-mask>31</nc:acl-mask>
+                  <nc:acl-permissions>3</nc:acl-permissions>
+                </nc:acl>
+              </nc:acl-list>
+            </d:prop>
+          </d:set>
+        </d:propertyupdate>
+    headers:
+      User-Agent:
+      - OpenProject 18.2.0 HTTPX Client
+      Accept:
+      - "*/*"
+      Accept-Encoding:
+      - gzip, deflate
+      Content-Type:
+      - application/xml; charset=utf-8
+      Content-Length:
+      - '1674'
+      Authorization:
+      - Basic <SECRET>
+  response:
+    status:
+      code: 207
+      message: Multi-Status
+    headers:
+      Content-Security-Policy:
+      - default-src 'none';
+      Content-Type:
+      - application/xml; charset=utf-8
+      Date:
+      - Mon, 28 Dec 2026 18:01:25 GMT
+      Referrer-Policy:
+      - no-referrer
+      Server:
+      - Apache/2.4.71 (Debian)
+      Set-Cookie:
+      - ochd3wwnv6pc=fbcf2c83bb5f6c927ae457b8376d1403; path=/; secure; HttpOnly; SameSite=Lax,
+        oc_sessionPassphrase=AwZNXznqXlN%2ByYTLr4fiHzVZG%2BlfBGw2g9vCr0o4%2BLhisXWk2gmaz5nIBntxnt2OWlPFq2O9r6BRtHK%2FuZS%2BmqJTuzH7jvxbytCD2dhI%2Fn7uEBX1WmNDoXi4v028cbAl;
+        path=/; secure; HttpOnly; SameSite=Lax, __Host-nc_sameSiteCookielax=true;
+        path=/; httponly;secure; expires=Fri, 31-Dec-2100 23:59:59 GMT; SameSite=lax,
+        __Host-nc_sameSiteCookiestrict=true; path=/; httponly;secure; expires=Fri,
+        31-Dec-2100 23:59:59 GMT; SameSite=strict, ochd3wwnv6pc=fbcf2c83bb5f6c927ae457b8376d1403;
+        path=/; secure; HttpOnly; SameSite=Lax, ochd3wwnv6pc=daeaa0e397bbf417258b6b6a7ec2028b;
+        path=/; secure; HttpOnly; SameSite=Lax
+      Vary:
+      - Brief,Prefer
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Powered-By:
+      - PHP/8.5.13
+      X-Request-Id:
+      - 43TRsJwLZTiN0J6aeT7F
+      X-Robots-Tag:
+      - noindex, nofollow
+      X-User-Id:
+      - OpenProject
+      Content-Length:
+      - '374'
+    body:
+      encoding: UTF-8
+      string: |
+        <?xml version="1.0"?>
+        <d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns"><d:response><d:href>/remote.php/dav/files/OpenProject/OpenProject/Not%20a%20Moon%20(-273)</d:href><d:propstat><d:prop><nc:acl-list/></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>
+  recorded_at: Mon, 28 Dec 2026 18:01:25 GMT
+- request:
+    method: delete
+    uri: https://nextcloud.local/remote.php/dav/files/OpenProject/OpenProject/Not%20a%20Moon%20(-273)
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - OpenProject 18.2.0 HTTPX Client
+      Accept:
+      - "*/*"
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - Basic <SECRET>
+  response:
+    status:
+      code: 204
+      message: No Content
+    headers:
+      Content-Security-Policy:
+      - default-src 'none';
+      Date:
+      - Mon, 28 Dec 2026 18:01:25 GMT
+      Referrer-Policy:
+      - no-referrer
+      Server:
+      - Apache/2.4.71 (Debian)
+      Set-Cookie:
+      - ochd3wwnv6pc=3dd3045d66f81ed0099fb64fb23065d7; path=/; secure; HttpOnly; SameSite=Lax,
+        oc_sessionPassphrase=ORs%2F3cPzjn8LJZkZonKDxCZG7WQRif8%2BGHHv55dqIM7FCOaUp%2Br5m3NN7RR99dBtKuzeITRIXwuzOm%2FXlbQgue7Uj9uxTfAXhTFNmrgblqNTTRQcOs2y8PRxllhJlCXI;
+        path=/; secure; HttpOnly; SameSite=Lax, __Host-nc_sameSiteCookielax=true;
+        path=/; httponly;secure; expires=Fri, 31-Dec-2100 23:59:59 GMT; SameSite=lax,
+        __Host-nc_sameSiteCookiestrict=true; path=/; httponly;secure; expires=Fri,
+        31-Dec-2100 23:59:59 GMT; SameSite=strict, ochd3wwnv6pc=3dd3045d66f81ed0099fb64fb23065d7;
+        path=/; secure; HttpOnly; SameSite=Lax, ochd3wwnv6pc=15ddbff597e2189cda15194e8d319eed;
+        path=/; secure; HttpOnly; SameSite=Lax
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Powered-By:
+      - PHP/8.5.13
+      X-Request-Id:
+      - lYLByQ0l0N34guk9uVhv
+      X-Robots-Tag:
+      - noindex, nofollow
+      X-User-Id:
+      - OpenProject
+    body:
+      encoding: UTF-8
+      string: ''
+  recorded_at: Mon, 28 Dec 2026 18:01:25 GMT
+recorded_with: VCR 6.4.1

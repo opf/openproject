@@ -61,7 +61,7 @@ module Storages
 
     def apply_permissions_to_folders
       info "Setting permissions to project folders"
-      remote_admins = admin_remote_identities.pluck(:origin_user_id)
+      remote_admins = admin_remote_identities.map(&:first)
 
       @project_storages.active.automatic.with_project_folder.order(:project_folder_id).find_each do |project_storage|
         set_folder_permissions(remote_admins, project_storage)
@@ -74,7 +74,7 @@ module Storages
       info "Updating user access on automatically managed project folders"
       remote_users = remote_group_users.value_or { return Failure() }
 
-      local_users = remote_identities.order(:id).pluck(:origin_user_id)
+      local_users = remote_identifier_permissions_query("").map(&:first)
 
       remove_users_from_remote_group(remote_users - local_users - [username])
       add_users_to_remote_group(local_users - remote_users - [username])
@@ -105,7 +105,7 @@ module Storages
       end
     end
 
-    # rubocop:disable Metrics/AbcSize
+    # rubocop:disable-next Metrics/AbcSize
     def set_folder_permissions(remote_admins, project_storage)
       project_folder_id = project_storage.project_folder_id
 
@@ -116,9 +116,8 @@ module Storages
       admin_permissions = remote_admins.to_set.map { |username| { user_id: username, permissions: FILE_PERMISSIONS } }
       base_permissions = base_remote_permissions(admin_permissions)
 
-      users_permissions = project_remote_identities(project_storage).map do |identity|
-        { user_id: identity.origin_user_id,
-          permissions: identity.user.all_permissions_for(project_storage.project) & FILE_PERMISSIONS }
+      users_permissions = project_remote_identities(project_storage).map do |(user_id, permissions)|
+        { user_id:, permissions: }
       end
 
       permissions = base_permissions + users_permissions
@@ -131,7 +130,6 @@ module Storages
         add_error(:set_folder_permission, error, options: { folder: project_folder_id })
       end
     end
-    # rubocop:enable Metrics/AbcSize
 
     def base_remote_permissions(admin_permissions)
       [{ user_id: @storage.username, permissions: FILE_PERMISSIONS },
@@ -139,12 +137,12 @@ module Storages
     end
 
     def project_remote_identities(project_storage)
-      user_remote_identities = remote_identities.where.not(id: admin_remote_identities).order(:id)
+      base_filter = " AND ri.user_id NOT IN (#{User.admin.active.select(:id).to_sql})"
 
       if project_storage.project.public? && ProjectRole.non_member.permissions.intersect?(FILE_PERMISSIONS)
-        user_remote_identities
+        remote_identifier_permissions_query(base_filter)
       else
-        user_remote_identities.where(user: project_storage.project.users)
+        remote_identifier_permissions_query(base_filter + " AND m.project_id = #{project_storage.project_id}")
       end
     end
 
@@ -178,12 +176,26 @@ module Storages
 
     ### Model Scopes
 
-    def remote_identities
-      RemoteIdentity.includes(:user).where(integration: @storage)
+    # @return [Array<string, Array<string>] A list of tuples of orgin_user_id and a list of permissions
+    def remote_identifier_permissions_query(user_filter_fragment)
+      query = <<~SQL.squish
+        select ri.origin_user_id,
+               array_agg(DISTINCT(rp.permission)) as permissions
+        from remote_identities ri
+                 inner join members m on ri.user_id = m.user_id
+                 inner join member_roles mr on m.id = mr.member_id
+                 inner join role_permissions rp on mr.role_id = rp.role_id
+        where ri.integration_id = #{@storage.id}
+          and rp.permission in ('read_files', 'write_files', 'create_files', 'delete_files', 'share_files')
+          #{user_filter_fragment}
+        group by ri.origin_user_id
+      SQL
+
+      ActiveRecord::Base.connection.select_all(query).cast_values
     end
 
     def admin_remote_identities
-      remote_identities.where(user: User.admin.active)
+      remote_identifier_permissions_query(" AND ri.user_id IN (#{User.admin.active.select(:id).to_sql})")
     end
 
     def auth_strategy
