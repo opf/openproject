@@ -253,6 +253,29 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           expect(rendered_component).to have_css(".Label", text: "Completed")
         end
       end
+
+      context "when the sprint is team managed and the project has started it",
+              with_flag: { team_managed_sprints: true } do
+        let(:owner) do
+          create(:project, types: [type_feature, type_task],
+                           sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                           sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+        end
+        let(:project) do
+          create(:project, parent: owner, types: [type_feature, type_task],
+                           sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+        end
+        let(:sprint) do
+          create(:sprint, :in_planning, project: owner, name: "Sprint 1",
+                                        start_date: Date.yesterday, finish_date: Date.tomorrow)
+        end
+
+        before { create(:sprint_execution, sprint:, project:) }
+
+        it "renders the project's status label" do
+          expect(rendered_component).to have_css(".Label", text: "Active")
+        end
+      end
     end
 
     describe "edit menu visibility for shared sprints" do
@@ -807,6 +830,28 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           expect(rendered_component).to have_element(:time, datetime: "2025-01-16T09:30:00Z")
           expect(rendered_component).to have_element(:time, datetime: "2025-01-30T17:45:00Z")
         end
+      end
+    end
+
+    context "when the sprint is team managed and the project has started it",
+            with_flag: { team_managed_sprints: true } do
+      let(:owner) do
+        create(:project, types: [type_feature, type_task],
+                         sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                         sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+      end
+      let(:project) do
+        create(:project, parent: owner, types: [type_feature, type_task],
+                         sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+      end
+      let(:sprint) { create(:sprint, :in_planning, project: owner, start_date:, finish_date:) }
+
+      before { create(:sprint_execution, sprint:, project:, started_at:) }
+
+      it "shows the project's actual start and the planned finish" do
+        expect(rendered_component).to have_element(:time, datetime: "2025-01-16T09:30:00Z", title: true)
+        expect(rendered_component).to have_element(:time, datetime: "2025-01-29")
+        expect(rendered_component).to have_no_element(:time, datetime: "2025-01-15")
       end
     end
   end

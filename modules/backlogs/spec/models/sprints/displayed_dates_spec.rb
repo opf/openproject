@@ -31,7 +31,9 @@
 require "spec_helper"
 
 RSpec.describe Sprints::DisplayedDates do
-  subject(:displayed_dates) { described_class.new(sprint) }
+  subject(:displayed_dates) { described_class.new(sprint, project) }
+
+  let(:project) { sprint.project }
 
   let(:start_date) { Date.new(2025, 1, 15) }
   let(:finish_date) { Date.new(2025, 1, 29) }
@@ -122,6 +124,33 @@ RSpec.describe Sprints::DisplayedDates do
 
     it "has no planned range" do
       expect(displayed_dates).not_to be_planned
+    end
+  end
+
+  context "when the sprint is team managed", with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    let(:sprint) { create(:sprint, :in_planning, project: owner, start_date:, finish_date:) }
+
+    context "when the project has not started it" do
+      before { create(:sprint_execution, sprint:, project: owner, started_at:) }
+
+      it_behaves_like "displays", start: :planned, finish: :planned
+    end
+
+    context "when the project has started it" do
+      before { create(:sprint_execution, sprint:, project:, started_at:) }
+
+      it_behaves_like "displays", start: :actual, finish: :planned
+    end
+
+    context "when the project has completed it" do
+      before { create(:sprint_execution, sprint:, project:, started_at:, completed_at:) }
+
+      it_behaves_like "displays", start: :actual, finish: :actual
     end
   end
 end

@@ -31,17 +31,17 @@ module Backlogs
   class SprintStatusLabelComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
 
-    def initialize(sprint:, **system_arguments)
+    def initialize(sprint:, project:, **system_arguments)
       super()
 
-      @sprint = sprint
+      @status = sprint.status_for(project)
       @system_arguments = system_arguments.merge(bg: status_color)
     end
 
     private
 
     def status_color
-      case @sprint.status
+      case @status
       when "active" then :success
       when "completed" then :done
       else :default

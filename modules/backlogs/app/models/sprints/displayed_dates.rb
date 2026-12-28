@@ -31,17 +31,14 @@ module Sprints
   class DisplayedDates
     delegate :any?, to: :range
 
-    def initialize(sprint)
+    def initialize(sprint, project)
       @sprint = sprint
+      @project = project
     end
 
-    def actual_start
-      sprint.started_at unless sprint.in_planning?
-    end
+    def actual_start = sprint.started_at_for(project)
 
-    def actual_finish
-      sprint.completed_at if sprint.completed?
-    end
+    def actual_finish = sprint.completed_at_for(project)
 
     def start = actual_start || sprint.start_date
 
@@ -63,6 +60,6 @@ module Sprints
 
     private
 
-    attr_reader :sprint
+    attr_reader :sprint, :project
   end
 end
