@@ -1,7 +1,8 @@
 import type { Project } from '../openProjectTypes';
+import { createBatchLoader } from '../utils/batchLoader';
 import { track } from '../utils/inFlight';
 import { OpenProjectApiError } from './openProjectApi/errors';
-import { fetchProject, fetchProjectSchema } from './openProjectApi/projects';
+import { fetchProject, fetchProjects, fetchProjectSchema } from './openProjectApi/projects';
 
 type ProjectSchema = Record<string, unknown>;
 
@@ -37,6 +38,22 @@ function enabledSchemaOf(project:Project, schema:ProjectSchema):ProjectSchema {
   );
 }
 
+const loadInBatch = createBatchLoader(async (ids) => (
+  new Map((await fetchProjects(ids)).map((project) => [project.id, project]))
+));
+
+async function projectOf(reference:string):Promise<Project> {
+  const project = /^\d+$/.test(reference)
+    ? (await loadInBatch(Number(reference))).get(Number(reference))
+    : await fetchProject(reference);
+
+  // A macro may say `schema`, which the API answers with the schema instead of a project.
+  if (typeof project?.id !== 'number') {
+    throw new OpenProjectApiError(`Project ${reference} not found or not visible`, 404);
+  }
+  return project;
+}
+
 export function cachedProject(id:string):LoadedProject | undefined {
   return cache.get(id);
 }
@@ -48,12 +65,8 @@ export function loadProject(id:string):Promise<LoadedProject> {
   return inFlight.get(id) ?? track(
     inFlight,
     id,
-    Promise.all([fetchProject(id), loadSchema()])
-      .then(([project, schema]) => {
-        // A macro may say `schema`, which the API answers with the schema instead of a project.
-        if (typeof project.id !== 'number') throw new OpenProjectApiError('Not a project', 404);
-        return { project, schema: enabledSchemaOf(project, schema) };
-      }),
+    Promise.all([projectOf(id), loadSchema()])
+      .then(([project, schema]) => ({ project, schema: enabledSchemaOf(project, schema) })),
     (loaded) => {
       cache.set(id, loaded);
       // A macro may name the project by its identifier, while its nodes ask by id.
