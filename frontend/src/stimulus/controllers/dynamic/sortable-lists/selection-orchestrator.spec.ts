@@ -179,6 +179,23 @@ describe('SelectionOrchestrator', () => {
       orchestrator.reconcile();
       expect(orchestrator.selectForAction(item('3'))).toMatchObject({ kind: 'indexed', ids: ['3', '4'] });
     });
+
+    it('blocks a batch, but not a single card, while the list is known to be out of date', () => {
+      const orchestrator = new SelectionOrchestrator(hostFor(root));
+      setIndex(['1', '2', '3']);
+      const list = item('3').closest('ul')!.parentElement!;
+      orchestrator.handleClick(clickOn(item('1'), { ctrlKey: true }));
+      orchestrator.handleClick(clickOn(item('3'), { ctrlKey: true }));
+
+      Object.assign(list, { stale: true });
+      expect(orchestrator.selectForAction(item('3'))).toEqual({ kind: 'blocked', items: [] });
+      expect(isSelected(item('1'))).toBe(true);
+      expect(orchestrator.selectForAction(item('2'))).toMatchObject({ kind: 'indexed', ids: ['2'] });
+
+      Object.assign(list, { stale: false });
+      orchestrator.handleClick(clickOn(item('3'), { ctrlKey: true }));
+      expect(orchestrator.selectForAction(item('3'))).toMatchObject({ kind: 'indexed', ids: ['2', '3'] });
+    });
   });
 
   it('selects the clicked card without any Stimulus wiring', () => {

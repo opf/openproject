@@ -123,6 +123,13 @@ export function indexedLists(root:HTMLElement) {
     });
 }
 
+// A list that is known to be out of date may name rows that have moved or gone.
+export function selectionOutdated(root:HTMLElement, keys:ReadonlySet<SelectionKey>):boolean {
+  return indexedLists(root).some(({ list, index }) => (
+    (list as TurboVirtualListElement).stale && [...keys].some((key) => index.keys.has(key))
+  ));
+}
+
 export function indexedActionIds(root:HTMLElement, keys:ReadonlySet<SelectionKey>):string[]|null {
   if (!indexedLists(root).some(({ index }) => [...keys].some((key) => index.keys.has(key)))) return null;
 

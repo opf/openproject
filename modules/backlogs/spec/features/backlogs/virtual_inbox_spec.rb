@@ -124,6 +124,42 @@ RSpec.describe "Virtual backlog inbox", :js do
     expect(page).to have_css(%[#work_package_#{others.last.id}[aria-setsize="#{first_page.size + others.size}"] article])
   end
 
+  it "blocks batch moves on an outdated list until a retry has brought the new order" do
+    create(:sprint, project:)
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+    expect(page).to have_css('li[aria-posinset="1"] article')
+    first, second = first_page
+    backlogs_page.toggle_card(first)
+    backlogs_page.toggle_card(second)
+
+    create(:work_package, project:, sprint: nil)
+    ferrum_page = page.driver.browser.page
+    failing = true
+    ferrum_page.network.intercept
+    ferrum_page.on(:request) do |request|
+      if failing && request.url.include?("/backlogs/backlog?")
+        request.respond(responseCode: 500, responseHeaders: { "Content-Type" => "text/html" }, body: "Broken")
+      else
+        request.continue
+      end
+    end
+
+    click_button "Last"
+    expect(page).to have_css('[role="alert"]', text: "Could not load cards.")
+    click_button "First"
+    backlogs_page.work_package_card(first).find(:button, accessible_name: "Work package actions").click
+    expect(page).to have_no_css("action-menu :popover-open")
+
+    failing = false
+    click_button "Retry"
+    expect(page).to have_css(%[li[aria-setsize="#{first_page.size + 2}"]])
+    expect(page).to have_no_css('[role="alert"]', text: "Could not load cards.")
+    expect(page).to have_text("2 work packages selected.")
+    backlogs_page.open_destination_dialog(first, "Move to sprint")
+    backlogs_page.expect_destination_dialog("Move to sprint", work_packages: [first, second])
+  end
+
   it "extends a keyboard range past the mounted window and clears it with Escape" do
     backlogs_page.visit!
     click_link "Try virtual inbox"
