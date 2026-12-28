@@ -7,7 +7,7 @@ import {
   openProjectWorkPackageAttributeBlockSpec,
   openProjectWorkPackageAttributeInlineSpec,
 } from '../../../../lib';
-import { pasteFromCKEditor, type EditorDocument } from '../../../helpers/attributeHelpers';
+import { pasteFromCKEditor, pasteHtml, type EditorDocument } from '../../../helpers/attributeHelpers';
 import { renderEditor } from '../../../helpers/renderEditor';
 
 const INLINE = 'openProjectProjectAttributeInline';
@@ -65,6 +65,15 @@ describe('Pasting project attribute macros from CKEditor', () => {
     pasteFromCKEditor(`${unresolved} projectValue:apollo:status`);
 
     await vi.waitFor(() => expect(lines(editor)).toEqual([`${unresolved} [${INLINE}]`]));
+  });
+
+  it('keeps a macro in inline code as text, as OpenProject does', async () => {
+    const editor = await renderEmptyEditor();
+    const macro = 'projectValue:apollo:status';
+
+    pasteHtml(`<p><code>${macro}</code> shows ${macro}</p>`, `${macro} shows ${macro}`);
+
+    await vi.waitFor(() => expect(lines(editor)).toEqual([`${macro} shows [${INLINE}]`]));
   });
 
   it('converts macros of projects and work packages in one line, around a long text', async () => {

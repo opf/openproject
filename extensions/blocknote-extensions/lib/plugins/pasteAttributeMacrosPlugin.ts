@@ -68,6 +68,10 @@ function isMacroHost(node:Node):boolean {
   return node.isTextblock && !node.type.spec.code;
 }
 
+function isInlineCode(node:Node):boolean {
+  return node.marks.some((mark) => mark.type.name === 'code');
+}
+
 // Positions do not survive collaboration updates, which replace the whole
 // document, so a line is known by its block and its place in it: a table
 // cell has no id of its own.
@@ -118,6 +122,7 @@ function macrosInHosts(doc:Node, keys:Set<string>):MacroOccurrence[] {
   forEachMacroHost(doc, ({ key, node, position }) => {
     if (!keys.has(key)) return;
     node.forEach((child, offset) => {
+      if (isInlineCode(child)) return;
       for (const { macro, target } of convertibleMacros(child)) {
         const from = position + 1 + offset + macro.start;
         occurrences.push({ macro, target, from, to: from + macro.end - macro.start });
