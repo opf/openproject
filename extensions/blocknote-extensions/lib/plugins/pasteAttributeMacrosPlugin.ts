@@ -4,6 +4,7 @@ import type { AnyEditor } from '../editorTypes';
 import { findAttributeMacros, type AttributeMacro } from '../components/Attribute/Shared/macros';
 import type { MacroTarget, ResolvedReference } from '../components/Attribute/Shared/macroTarget';
 import type { MacroModel } from '../components/Attribute/Shared/types';
+import { projectMacroTarget } from '../components/Attribute/Project/macroTarget';
 import { workPackageMacroTarget } from '../components/Attribute/WorkPackage/macroTarget';
 import { blockIdOf, placeBlockInLine } from '../utils/blockInLine';
 
@@ -12,8 +13,9 @@ export interface PastedRange { from:number; to:number }
 interface ConvertibleMacro { macro:AttributeMacro; target:MacroTarget }
 interface MacroOccurrence extends ConvertibleMacro { from:number; to:number }
 
-const TARGETS:Partial<Record<MacroModel, MacroTarget>> = {
+const TARGETS:Record<MacroModel, MacroTarget> = {
   workPackage: workPackageMacroTarget,
+  project: projectMacroTarget,
 };
 
 export const pasteAttributeMacrosPluginKey = new PluginKey<PastedRange | null>('pasteAttributeMacros');
@@ -92,10 +94,9 @@ function forEachMacroHost(doc:Node, visit:(host:MacroHost) => void):void {
 }
 
 function convertibleMacros(node:Node):ConvertibleMacro[] {
-  return findAttributeMacros(node.textContent).flatMap((macro) => {
-    const target = TARGETS[macro.model];
-    return target && target.inlineType in node.type.schema.nodes ? [{ macro, target }] : [];
-  });
+  return findAttributeMacros(node.textContent)
+    .map((macro) => ({ macro, target: TARGETS[macro.model] }))
+    .filter(({ target }) => target.inlineType in node.type.schema.nodes);
 }
 
 function referenceKey({ model, reference, attribute }:AttributeMacro):string {

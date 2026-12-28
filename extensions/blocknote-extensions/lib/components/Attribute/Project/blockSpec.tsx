@@ -3,6 +3,7 @@ import { BlockAttribute } from '../Block/BlockAttribute';
 import { projectAttributeBlockConfig } from './blockConfig';
 import { computeProjectAttributeExternalData, parseProjectAttributeExternalHTML } from './externalHtml';
 import { projectAttributes, referenceOf } from './source';
+import { PasteAttributeMacrosExtension } from '../../../plugins/pasteAttributeMacrosExtension';
 
 export const openProjectProjectAttributeBlockSpec = createReactBlockSpec(
   projectAttributeBlockConfig,
@@ -24,5 +25,7 @@ export const openProjectProjectAttributeBlockSpec = createReactBlockSpec(
     },
 
     parse: (element) => parseProjectAttributeExternalHTML(element, 'block'),
-  }
+  },
+
+  [PasteAttributeMacrosExtension]
 );

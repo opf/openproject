@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { http, HttpResponse } from 'msw';
 import { renderEditor } from '../../../helpers/renderEditor';
+import { pasteFromCKEditor } from '../../../helpers/attributeHelpers';
 import { openEditorAndType } from '../../../helpers/editorHelpers';
 import { worker } from '../../../mocks/browser';
 import { mockAttributeWorkPackage } from '../../../mocks/workPackageAttributes';
@@ -13,16 +14,6 @@ interface Editor { document:Node[] }
 
 const ATTRIBUTE = 'openProjectWorkPackageAttributeInline';
 const ATTRIBUTE_BLOCK = 'openProjectWorkPackageAttributeBlock';
-
-// CKEditor keeps attribute macros as plain text, so that is what it copies.
-function pasteFromCKEditor(text:string) {
-  const editable = document.querySelector('.bn-editor');
-  if (!(editable instanceof HTMLElement)) throw new Error('No [contenteditable] to paste into');
-  const data = new DataTransfer();
-  data.setData('text/html', text.split('\n').map((line) => `<p>${line.replace(/"/g, '&quot;')}</p>`).join(''));
-  data.setData('text/plain', text);
-  editable.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
-}
 
 async function renderEmptyEditor(text = '') {
   let editor:Editor | undefined;

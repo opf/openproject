@@ -1,5 +1,6 @@
 import type { Project } from '../openProjectTypes';
 import { track } from '../utils/inFlight';
+import { OpenProjectApiError } from './openProjectApi/errors';
 import { fetchProject, fetchProjectSchema } from './openProjectApi/projects';
 
 type ProjectSchema = Record<string, unknown>;
@@ -48,7 +49,15 @@ export function loadProject(id:string):Promise<LoadedProject> {
     inFlight,
     id,
     Promise.all([fetchProject(id), loadSchema()])
-      .then(([project, schema]) => ({ project, schema: enabledSchemaOf(project, schema) })),
-    (loaded) => cache.set(id, loaded),
+      .then(([project, schema]) => {
+        // A macro may say `schema`, which the API answers with the schema instead of a project.
+        if (typeof project.id !== 'number') throw new OpenProjectApiError('Not a project', 404);
+        return { project, schema: enabledSchemaOf(project, schema) };
+      }),
+    (loaded) => {
+      cache.set(id, loaded);
+      // A macro may name the project by its identifier, while its nodes ask by id.
+      cache.set(String(loaded.project.id), loaded);
+    },
   );
 }

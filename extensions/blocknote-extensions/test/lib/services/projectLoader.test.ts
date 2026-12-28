@@ -34,6 +34,15 @@ describe('projectLoader', () => {
     expect(cachedProject('11')?.project).toBe(mockProject);
   });
 
+  it('does not ask by id again for a project loaded by its identifier', async () => {
+    fetchProject.mockResolvedValue(mockProject);
+
+    await loadProject('apollo');
+
+    await expect(loadProject('11')).resolves.toMatchObject({ project: mockProject });
+    expect(fetchProject).toHaveBeenCalledTimes(1);
+  });
+
   it('asks again after a failed load', async () => {
     fetchProjectSchema.mockRejectedValueOnce(new Error('offline'));
 

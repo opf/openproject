@@ -327,7 +327,7 @@ export const handlers = [
   http.get('http://localhost:3000/api/v3/workspaces/schema', () => HttpResponse.json(mockProjectSchema)),
 
   http.get('http://localhost:3000/api/v3/workspaces/:id', ({ params }) => {
-    const project = mockProjects.find(({ id }) => String(id) === params.id);
+    const project = mockProjects.find(({ id, identifier }) => [String(id), identifier].includes(params.id as string));
     return project ? HttpResponse.json(project) : HttpResponse.json({ _type: 'Error' }, { status: 404 });
   }),
 
