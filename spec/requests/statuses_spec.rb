@@ -54,6 +54,12 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
   end
 
   describe "GET /statuses" do
+    it "renders the subheader in the content header" do
+      get statuses_path
+
+      expect(response.body).to have_css("#content-header [data-test-selector='add-status-button']")
+    end
+
     context "with more statuses than fit a page", with_settings: { per_page_options: "2, 100" } do
       shared_let(:statuses) { create_list(:status, 3) }
 

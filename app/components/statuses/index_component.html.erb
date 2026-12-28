@@ -28,19 +28,11 @@ See COPYRIGHT and LICENSE files for more details.
 
 <%=
   component_wrapper do
-    flex_layout do |flex|
-      flex.with_row do
-        render(Statuses::SubHeaderComponent.new(query:))
-      end
-
-      flex.with_row do
-        render(
-          Statuses::TableComponent.new(
-            rows: statuses, query:,
-            workflow_counts: Status.workflow_counts(statuses)
-          )
-        )
-      end
-    end
+    render(
+      Statuses::TableComponent.new(
+        rows: statuses, query:,
+        workflow_counts: Status.workflow_counts(statuses)
+      )
+    )
   end
 %>

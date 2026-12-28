@@ -48,10 +48,10 @@ RSpec.describe InferenceProviders::UpdateContract, :check_errors_i18n, :llm_serv
 
     include_examples "contract is valid"
 
-    it "does not contact the server" do
+    it "probes the server exactly once" do
       contract.validate
 
-      expect(models_request).not_to have_been_made
+      expect(models_request).to have_been_made.once
     end
   end
 
@@ -104,6 +104,30 @@ RSpec.describe InferenceProviders::UpdateContract, :check_errors_i18n, :llm_serv
       let!(:models_request) { mock_llm_models_response(base_url, timeout: true) }
 
       include_examples "contract is invalid", base_url: :request_timed_out
+
+      it "notes that the probe failed" do
+        contract.validate
+
+        expect(provider.probe_failed?).to be(true)
+      end
+
+      context "when asked to save anyway" do
+        before { provider.save_unverified = "1" }
+
+        include_examples "contract is valid"
+
+        it "does not contact the server" do
+          contract.validate
+
+          expect(models_request).not_to have_been_made
+        end
+
+        context "with a provider a feature uses" do
+          before { create(:llm_feature_binding, llm_model: create(:llm_model, inference_provider: provider)) }
+
+          include_examples "contract is invalid", base_url: :request_timed_out
+        end
+      end
     end
   end
 

@@ -38,19 +38,30 @@ module McpTools
         @pagination_enabled = true
       end
 
+      PAGE = {
+        type: "integer",
+        minimum: 1,
+        default: 1,
+        description: "Page number for pagination. If no page is defined, the first result set is returned. " \
+                     "To get the rest of the results, use a page number of 2 or higher."
+      }.freeze
+
+      LEVEL_OF_DETAIL = {
+        type: "string",
+        enum: %w[reduced full],
+        description: "How much information to return per result item. 'reduced' is the default where a tool offers " \
+                     "one, 'full' returns every attribute and link available."
+      }.freeze
+
       def input_schema(schema = nil)
-        if schema && pagination_enabled?
-          page = {
-            type: "number",
-            default: 1,
-            description: "Page number for pagination. If no page is defined, the first result set is returned. " \
-                         "To get the rest of the results, use a page number of 2 or higher."
-          }
+        return super unless schema
 
-          return super(schema.deep_merge({ properties: { page: } }))
-        end
+        shared = { properties: { level_of_detail: LEVEL_OF_DETAIL } }
+        shared[:properties][:page] = PAGE if pagination_enabled?
 
-        super
+        # The arguments of the shared search shape are always offered. A tool may document one of
+        # them in more detail than this, but not leave it out.
+        super(schema.deep_merge(shared) { |_key, documented, _| documented })
       end
 
       ##
@@ -94,7 +105,7 @@ module McpTools
 
     private
 
-    def call(page: nil, level_of_detail: "condensed", **filters_and_scope_params)
+    def call(page: nil, level_of_detail: "reduced", **filters_and_scope_params)
       scope_params = filters_and_scope_params.slice(*scope_param_names)
       filters = filters_and_scope_params.except(*scope_param_names).reverse_merge(default_filters)
       base_scope(**scope_params).bind do |scope|

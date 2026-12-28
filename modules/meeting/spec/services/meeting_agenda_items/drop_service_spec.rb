@@ -61,6 +61,14 @@ RSpec.describe MeetingAgendaItems::DropService do
                                                old_section: section_one)
       end
 
+      it "closes the gap in the old section" do
+        lower_item = create(:meeting_agenda_item, meeting:, meeting_section: section_one)
+
+        expect(service_call).to be_success
+        expect(section_one.agenda_items.reload.map { [it.id, it.position] })
+          .to eq([[first_item.id, 1], [lower_item.id, 2]])
+      end
+
       it "journals the meeting with the agenda item in its new section", :aggregate_failures,
          with_settings: { journal_aggregation_time_minutes: 0 } do
         meeting.touch_and_save_journals
@@ -182,6 +190,19 @@ RSpec.describe MeetingAgendaItems::DropService do
       it "fails without mutation", :aggregate_failures do
         expect(service_call).to be_failure
         expect(meeting_agenda_item.reload.position).to eq(2)
+      end
+    end
+
+    context "when the item belongs to another meeting than the page" do
+      let(:other_meeting) { create(:meeting, project:) }
+      let!(:meeting_agenda_item) do
+        create(:meeting_agenda_item, meeting: other_meeting, meeting_section: create(:meeting_section, meeting: other_meeting))
+      end
+
+      it "fails on the update contract without moving the item", :aggregate_failures do
+        expect { service_call }.not_to change { meeting_agenda_item.reload.attributes }
+        expect(service_call).to be_failure
+        expect(service_call.errors.symbols_for(:meeting_section)).to include(:invalid)
       end
     end
 

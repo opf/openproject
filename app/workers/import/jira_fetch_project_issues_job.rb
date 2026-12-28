@@ -70,25 +70,22 @@ module Import
 
           break if issues.empty?
 
+          start_at += issues.size
           new_cursor = { "start_at" => start_at, "total" => total }
-          issues_and_total = { "issues" => issues, "total" => total }
+          issues_and_cursor = { "issues" => issues, "cursor" => new_cursor }
 
-          @jira_import.set_job_cursor(self, new_cursor)
-
-          Rails.logger.debug { "Fetched #{start_at + issues.size} of #{total} issues" }
+          Rails.logger.debug { "Fetched #{start_at} of #{total} issues" }
 
           yielder.yield(
-            issues_and_total,
+            issues_and_cursor,
             new_cursor
           )
-
-          start_at += issues.size
         end
       end
     end
 
-    def each_iteration(issues_and_total, jira_import_id, jira_project_id)
-      issues = issues_and_total["issues"]
+    def each_iteration(issues_and_cursor, jira_import_id, jira_project_id)
+      issues = issues_and_cursor["issues"]
       issues.each do |payload|
         with_log_context(jira_issue_key: payload["key"]) do
           Rails.logger.debug "Fetched issue"
@@ -108,6 +105,8 @@ module Import
         }
       end
       Import::JiraIssue.upsert_all(issues_upsert_data, unique_by: %i[jira_import_id origin_id])
+
+      @jira_import.set_job_cursor(self, issues_and_cursor["cursor"])
     end
     # rubocop:enable Metrics/AbcSize
 

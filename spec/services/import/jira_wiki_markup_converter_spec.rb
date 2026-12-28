@@ -30,9 +30,10 @@
 require "spec_helper"
 
 RSpec.describe Import::JiraWikiMarkupConverter do
-  subject(:result) { described_class.new(input, attachment_paths_by_name:).convert }
+  subject(:result) { described_class.new(attachment_paths_by_name:, users_by_username:).convert(input) }
 
   let(:attachment_paths_by_name) { {} }
+  let(:users_by_username) { {} }
 
   describe "edge cases" do
     context "with nil-like blank input" do
@@ -57,31 +58,31 @@ RSpec.describe Import::JiraWikiMarkupConverter do
       it "drops a stray invalid byte and keeps the surrounding text" do
         input = "Hello \xFF world".dup
         expect(input.valid_encoding?).to be(false)
-        expect(described_class.new(input).convert).to eq("Hello ? world")
+        expect(described_class.new.convert(input)).to eq("Hello ? world")
       end
 
       it "drops a stray continuation byte" do
         input = "abc \x80 def".dup
         expect(input.valid_encoding?).to be(false)
-        expect(described_class.new(input).convert).to eq("abc ? def")
+        expect(described_class.new.convert(input)).to eq("abc ? def")
       end
 
       it "drops a truncated multi-byte sequence" do
         input = "pre \xC3 post".dup
         expect(input.valid_encoding?).to be(false)
-        expect(described_class.new(input).convert).to eq("pre ? post")
+        expect(described_class.new.convert(input)).to eq("pre ? post")
       end
 
       it "preserves valid multi-byte characters while dropping only the invalid byte" do
         input = "héllo \xFF world".dup
         expect(input.valid_encoding?).to be(false)
-        expect(described_class.new(input).convert).to eq("héllo ? world")
+        expect(described_class.new.convert(input)).to eq("héllo ? world")
       end
 
       it "still parses formatting around invalid bytes inside delimiters" do
         input = "*bold\xFFtext*".dup
         expect(input.valid_encoding?).to be(false)
-        expect(described_class.new(input).convert).to eq("**bold?text**")
+        expect(described_class.new.convert(input)).to eq("**bold?text**")
       end
     end
 
@@ -226,8 +227,9 @@ RSpec.describe Import::JiraWikiMarkupConverter do
   end
 
   describe "user mentions" do
-    context "when the user exists" do
-      let!(:user) { create(:user, login: "john.doe", firstname: "John", lastname: "Doe") }
+    context "when the user was imported" do
+      let(:user) { build_stubbed(:user, firstname: "John", lastname: "Doe") }
+      let(:users_by_username) { { "john.doe" => user } }
       let(:input) { "Assigned to [~john.doe] for review." }
 
       it "converts to an OpenProject mention tag" do
@@ -237,9 +239,17 @@ RSpec.describe Import::JiraWikiMarkupConverter do
         expect(result).to include('data-text="@John Doe"')
         expect(result).to include(">@John Doe</mention>")
       end
+
+      context "with the mention in a table cell" do
+        let(:input) { "|[~john.doe]|reviewer|" }
+
+        it "converts to an OpenProject mention tag" do
+          expect(result).to include(%(data-id="#{user.id}"))
+        end
+      end
     end
 
-    context "when the user does not exist" do
+    context "when the user was not imported" do
       let(:input) { "Assigned to [~unknown.user] for review." }
 
       it "falls back to @username" do
@@ -309,65 +319,65 @@ RSpec.describe Import::JiraWikiMarkupConverter do
 
     context "with multi-byte UTF-8 characters inside formatting delimiters" do
       it "handles bold with multi-byte characters" do
-        expect(described_class.new("This is *héllo* text.").convert)
+        expect(described_class.new.convert("This is *héllo* text."))
           .to eq("This is **héllo** text.")
       end
 
       it "handles italic with multi-byte characters" do
-        expect(described_class.new("This is _äöü_ text.").convert)
+        expect(described_class.new.convert("This is _äöü_ text."))
           .to eq("This is *äöü* text.")
       end
 
       it "handles strikethrough with multi-byte characters" do
-        expect(described_class.new("This is -déléted- text.").convert)
+        expect(described_class.new.convert("This is -déléted- text."))
           .to eq("This is ~~déléted~~ text.")
       end
 
       it "handles underline with multi-byte characters" do
-        expect(described_class.new("This is +éàü+ text.").convert)
+        expect(described_class.new.convert("This is +éàü+ text."))
           .to eq("This is <u>éàü</u> text.")
       end
 
       it "handles subscript with multi-byte characters" do
-        expect(described_class.new("H~äö~O").convert)
+        expect(described_class.new.convert("H~äö~O"))
           .to eq("H<sub>äö</sub>O")
       end
 
       it "handles multiple formatted multi-byte segments in one line" do
-        expect(described_class.new("*éé* and _öü_").convert)
+        expect(described_class.new.convert("*éé* and _öü_"))
           .to eq("**éé** and *öü*")
       end
 
       it "handles Arabic inside bold" do
-        expect(described_class.new("*مرحبا*").convert).to eq("**مرحبا**")
+        expect(described_class.new.convert("*مرحبا*")).to eq("**مرحبا**")
       end
 
       it "handles Chinese inside bold" do
-        expect(described_class.new("*你好*").convert).to eq("**你好**")
+        expect(described_class.new.convert("*你好*")).to eq("**你好**")
       end
 
       it "handles Japanese inside italic" do
-        expect(described_class.new("_日本語_").convert).to eq("*日本語*")
+        expect(described_class.new.convert("_日本語_")).to eq("*日本語*")
       end
 
       it "handles Cyrillic inside bold" do
-        expect(described_class.new("*Привет*").convert).to eq("**Привет**")
+        expect(described_class.new.convert("*Привет*")).to eq("**Привет**")
       end
 
       it "handles Hebrew inside bold" do
-        expect(described_class.new("*שלום*").convert).to eq("**שלום**")
+        expect(described_class.new.convert("*שלום*")).to eq("**שלום**")
       end
 
       it "handles 4-byte emoji inside bold" do
-        expect(described_class.new("*🎉*").convert).to eq("**🎉**")
+        expect(described_class.new.convert("*🎉*")).to eq("**🎉**")
       end
 
       it "handles subscript after a macro preceded by a multi-byte character" do
         # Regression: scanner.string[0...scanner.pos] mixed byte-pos with char-slicing,
         # causing "é*x*~2~" to spuriously "see" the closing ~ in the already-scanned
         # prefix and skip subscript parsing.
-        expect(described_class.new("é*x*~2~").convert).to eq("é**x**<sub>2</sub>")
-        expect(described_class.new("🎉*x*~2~").convert).to eq("🎉**x**<sub>2</sub>")
+        expect(described_class.new.convert("é*x*~2~")).to eq("é**x**<sub>2</sub>")
+        expect(described_class.new.convert("🎉*x*~2~")).to eq("🎉**x**<sub>2</sub>")
       end
     end
   end
@@ -1403,9 +1413,9 @@ RSpec.describe Import::JiraWikiMarkupConverter do
 
     context "with markup in the body of every panel form" do
       it "converts all of them alike" do
-        expect(described_class.new("{panel}\n*bold*\n{panel}").convert).to eq("**bold**")
-        expect(described_class.new("{panel}*bold*{panel}").convert).to eq("**bold**")
-        expect(described_class.new("text {panel}*bold*{panel} more").convert).to eq("text **bold** more")
+        expect(described_class.new.convert("{panel}\n*bold*\n{panel}")).to eq("**bold**")
+        expect(described_class.new.convert("{panel}*bold*{panel}")).to eq("**bold**")
+        expect(described_class.new.convert("text {panel}*bold*{panel} more")).to eq("text **bold** more")
       end
     end
 

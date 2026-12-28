@@ -83,7 +83,7 @@ RSpec.describe Repositories::Admin::RepositoryProvidersController do
       end
 
       it "generates the webhook secret when reaching the webhook step" do
-        provider.update!(gitlab_user_id: nil)
+        provider.update!(webhook_user_id: nil)
 
         get :new, params: { continue_wizard: provider.id }
 
@@ -93,7 +93,7 @@ RSpec.describe Repositories::Admin::RepositoryProvidersController do
       end
 
       it "redirects to the provider once all steps are completed" do
-        provider.update!(gitlab_user_id: nil, webhook_secret: "secret")
+        provider.update!(webhook_user_id: nil, webhook_secret: "secret")
 
         get :new, params: { continue_wizard: provider.id }
 
@@ -129,7 +129,7 @@ RSpec.describe Repositories::Admin::RepositoryProvidersController do
   end
 
   describe "GET #edit" do
-    let(:provider) { create(:repository_provider, gitlab_user_id: admin.id, webhook_secret: "s3cret-value") }
+    let(:provider) { create(:repository_provider, webhook_user_id: admin.id, webhook_secret: "s3cret-value") }
 
     it "renders all steps" do
       get :edit, params: { id: provider.id }
@@ -158,7 +158,7 @@ RSpec.describe Repositories::Admin::RepositoryProvidersController do
   end
 
   describe "PATCH #update" do
-    let(:provider) { create(:repository_provider, gitlab_user_id: admin.id) }
+    let(:provider) { create(:repository_provider, webhook_user_id: admin.id) }
 
     it "updates the attributes of the step and redirects to the provider" do
       patch :update, params: { id: provider.id, step: "general_information",
@@ -171,13 +171,13 @@ RSpec.describe Repositories::Admin::RepositoryProvidersController do
     it "clears the webhook user when the autocompleter submits nothing" do
       patch :update, params: { id: provider.id, step: "webhook_user" }
 
-      expect(provider.reload.gitlab_user_id).to be_nil
+      expect(provider.reload.webhook_user_id).to be_nil
       expect(provider).to be_webhook_user_configured
     end
 
     it "ignores attributes of other steps" do
       patch :update, params: { id: provider.id, step: "webhook_user",
-                               repositories_gitlab_provider: { gitlab_user_id: admin.id, name: "Renamed" } }
+                               repositories_gitlab_provider: { webhook_user_id: admin.id, name: "Renamed" } }
 
       expect(provider.reload.name).not_to eq("Renamed")
     end

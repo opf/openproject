@@ -84,7 +84,7 @@ After pressing **CREATE** you will see a following pop-up window.
 1. Login as OpenProject Administrator
 2. Navigate to _Administration_ -> _Authentication_ and choose -> _OpenID providers_.
    - **Click** the green _+ OpenID Connect provider_ button
-   - **Choose** Choose the Option Google
+   - **Choose** the Option Google
    - Set a **Display Name**, this is the name of the login button shown to users.
    - On the next section, set **Client ID** and **Client Secret** (from step 2)
    - Enable **Limit self registration** option if you want users that create accounts with this provider to bypass the configured limit for self-registration.
@@ -163,7 +163,7 @@ Next, you need to create the OpenID Connect provider in OpenProject:
 1. Login as OpenProject Administrator
 2. Navigate to _Administration_ -> _Authentication_ and choose -> _OpenID providers_.
    - **Click** the green _+ OpenID Connect provider_ button
-   - **Choose** Choose the option **Microsoft Entra**
+   - **Choose** the option **Microsoft Entra**
    - Set display name **Microsoft Entra**. Please note that if you change this value, the redirect URI in step 1) might change. The redirect URI is shown in the side panel on the right side once you saved the configuration.
    - Set the **Tenant**: By default, OpenProject will use the Microsoft Graph API endpoint to perform user info requests.
      For that, you will need to enter the correct tenant identifier for your Azure instance.

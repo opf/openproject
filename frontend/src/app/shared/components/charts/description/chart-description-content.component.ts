@@ -31,11 +31,7 @@ import { ChartDescription } from 'core-app/shared/components/charts/description/
 @Component({
   selector: 'op-chart-description-content',
   templateUrl: './chart-description-content.component.html',
-  styles: `
-    :host
-      inset-block-start: 0
-      inset-inline-start: 0
-  `,
+  styleUrl: './chart-description-content.component.sass',
   host: { class: 'sr-only' },
 })
 export class ChartDescriptionContentComponent {

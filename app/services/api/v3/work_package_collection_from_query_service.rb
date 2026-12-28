@@ -44,19 +44,20 @@ module API
                  .new(query, current_user)
                  .call(params, valid_subset:)
 
-        if update.success?
-          representer = results_to_representer(params)
-
-          ServiceResult.success(result: representer)
-        else
+        if update.failure?
           update
+        elsif params["select"] && query.historic?
+          query.errors.add(:timestamps, :not_combinable_with_select)
+          ServiceResult.failure(errors: query.errors)
+        else
+          ServiceResult.success(result: results_to_representer(params))
         end
       end
 
       private
 
       def results_to_representer(params)
-        results_scope = query.results.work_packages
+        results_scope = query.results.work_packages_including_formerly_visible
 
         if scope
           results_scope = results_scope.where(id: scope.select(:id))

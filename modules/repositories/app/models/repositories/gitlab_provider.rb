@@ -30,31 +30,12 @@
 
 module Repositories
   class GitlabProvider < Provider
-    store_attribute :options, :url, :string
-    store_attribute :options, :gitlab_user_id, :integer
     store_attribute :options, :webhook_secret, :string
 
     class << self
       def registry_prefix = "gitlab"
       def icon = :"op-logo-gitlab"
       def generate_webhook_secret = SecureRandom.hex(32)
-
-      def for_web_url(url)
-        all.find { UrlTools.same_base_path?(base: it.url, url: url) }
-      end
-    end
-
-    # The webhook user is optional. Storing the key even for a blank user records that an admin chose
-    # not to restrict the user, which the setup wizard uses to tell a skipped step from a pending one.
-    def gitlab_user_id=(value)
-      super
-      options["gitlab_user_id"] = gitlab_user_id
-    end
-
-    def webhook_user_configured? = options.key?("gitlab_user_id")
-
-    def webhook_user
-      ::User.find_by(id: gitlab_user_id) if gitlab_user_id
     end
   end
 end

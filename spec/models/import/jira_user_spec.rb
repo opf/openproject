@@ -32,6 +32,17 @@ require "spec_helper"
 RSpec.describe Import::JiraUser do
   let(:jira_user) { described_class.new(payload:) }
 
+  describe ".with_username" do
+    let(:jira_import) { create(:jira_import, jira: create(:jira), author: create(:user)) }
+    let!(:jira_user) { create(:jira_user, jira_import:, payload: { "name" => "jdoe" }) }
+
+    before { create(:jira_user, jira_import:, payload: { "name" => "jdoe2" }) }
+
+    it "finds the user regardless of the username's case" do
+      expect(described_class.with_username("JDoe")).to contain_exactly(jira_user)
+    end
+  end
+
   describe "#to_op_attributes" do
     subject(:attributes) { jira_user.to_op_attributes }
 

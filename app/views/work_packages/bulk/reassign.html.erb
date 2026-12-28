@@ -95,6 +95,7 @@ See COPYRIGHT and LICENSE files for more details.
                 input_width: :large,
                 autocomplete_options: {
                   url: ::API::V3::Utilities::PathHelper::ApiV3Path.work_packages,
+                  filters: [{ name: "id", operator: "!", values: excluded_ids.map(&:to_s) }],
                   openDirectly: false,
                   focusDirectly: false
                 }

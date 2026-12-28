@@ -124,7 +124,7 @@ See COPYRIGHT and LICENSE files for more details.
           data: row_instance.row_data,
           tabindex: row_instance.row_tabindex,
           role: :row,
-          aria: { rowindex: row_index(index) }
+          aria: row_instance.row_aria.merge(rowindex: row_index(index))
         ) do
           render(row_instance)
         end

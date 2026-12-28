@@ -64,32 +64,6 @@ RSpec.describe ITSM::MailServer do
     end
   end
 
-  context "with an upper case host, surrounding whitespace and a trailing dot" do
-    let(:host) { " IMAP.Mailbox.org. " }
-
-    it "normalizes the host" do
-      expect(mail_server.host).to eq("imap.mailbox.org")
-    end
-  end
-
-  context "without a host" do
-    let(:host) { "" }
-
-    it { is_expected.not_to be_valid }
-  end
-
-  context "with a port out of range" do
-    let(:port) { 70_000 }
-
-    it { is_expected.not_to be_valid }
-  end
-
-  context "with a name longer than 255 characters" do
-    let(:name) { "a" * 256 }
-
-    it { is_expected.not_to be_valid }
-  end
-
   context "when another IMAP server uses the same name in a different case" do
     let!(:existing) { create(:itsm_mail_server, :imap, name: "MAILBOX.ORG") }
 

@@ -381,5 +381,17 @@ RSpec.describe McpTools::SearchWorkPackages do
         expect(parsed_results.dig("structuredContent", "items").count).to eq(overspilling_work_packages)
       end
     end
+
+    context "if the page is smaller than 1" do
+      let(:call_args) { { subject: "Stormtrooper", page: 0 } }
+
+      it_behaves_like "MCP tool execution error response"
+    end
+
+    context "if the page is not an integer" do
+      let(:call_args) { { subject: "Stormtrooper", page: 1.5 } }
+
+      it_behaves_like "MCP tool execution error response"
+    end
   end
 end

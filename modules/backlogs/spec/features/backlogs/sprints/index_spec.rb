@@ -263,15 +263,6 @@ RSpec.describe "Sprint index", :js do
              start_date: Date.new(2025, 8, 1),
              finish_date: Date.new(2025, 8, 10))
     end
-    let!(:invalid_status_sprint) do
-      create(:sprint,
-             project:,
-             name: "Invalid status sprint",
-             start_date: Date.new(2025, 10, 3),
-             finish_date: Date.new(2025, 10, 8)).tap do |sprint|
-        sprint.update_column(:status, "invalid")
-      end
-    end
 
     it "links the sprint name according to status" do
       sprints_page.visit!
@@ -294,7 +285,14 @@ RSpec.describe "Sprint index", :js do
       )
 
       sprints_page.expect_sprint_name_link(completed_sprint, href: completed_link)
-      sprints_page.expect_sprint_name_not_linked(invalid_status_sprint)
+    end
+
+    it "does not link an active sprint without task board" do
+      active_board.destroy
+
+      sprints_page.visit!
+
+      sprints_page.expect_sprint_name_not_linked(active_sprint)
     end
   end
 end

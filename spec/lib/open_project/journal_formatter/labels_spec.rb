@@ -88,26 +88,13 @@ RSpec.describe OpenProject::JournalFormatter::Labels do
       end
     end
 
-    context "when the journal was written for a label deletion" do
-      let(:cause) { Journal::CausedByLabelDeletion.new(label_ids: [label.id], label_names: [label.name]).to_hash }
-      let(:journal) { build_stubbed(:work_package_journal, journable: work_package, cause:) }
-
-      it "renders nothing when only that label was removed" do
-        expect(instance.render(:labels, [label.id.to_s, nil])).to be_nil
-      end
-
-      it "renders the change when another label was removed as well" do
-        expect(instance.render(:labels, ["#{label.id},#{other_label.id}", nil]))
-          .to eq(I18n.t(:text_journal_deleted, label: label_text, old: "<strike><i>A, B</i></strike>"))
-      end
-
-      it "renders the change when another label was added as well" do
-        expect(instance.render(:labels, [label.id.to_s, other_label.id.to_s]))
-          .to eq(I18n.t(:text_journal_changed_plain,
-                        label: label_text,
-                        linebreak: nil,
-                        old: "<i>A</i>",
-                        new: "<i>B</i>"))
+    it_behaves_like "a formatter suppressing records named by the deletion cause" do
+      let(:field) { :labels }
+      let(:field_label) { label_text }
+      let(:record) { label }
+      let(:other_record) { other_label }
+      let(:deletion_cause) do
+        Journal::CausedByLabelDeletion.new(label_ids: [label.id], label_names: [label.name]).to_hash
       end
     end
 

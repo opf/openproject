@@ -141,6 +141,52 @@ describe('WorkPackage', () => {
     });
   });
 
+  describe('push', () => {
+    let updateWorkPackage:ReturnType<typeof vi.fn>;
+    let refresh:ReturnType<typeof vi.fn>;
+    let id:ReturnType<typeof vi.fn>;
+
+    beforeEach(() => {
+      updateWorkPackage = vi.fn(() => Promise.resolve());
+      refresh = vi.fn(() => Promise.resolve());
+      id = vi.fn(() => ({ refresh }));
+      const workPackages = TestBed.inject(ApiV3Service).work_packages;
+      vi.spyOn(workPackages, 'cache', 'get').mockReturnValue({ updateWorkPackage } as never);
+      vi.spyOn(workPackages, 'id').mockImplementation(id as never);
+      vi.spyOn(TestBed.inject(WorkPackagesActivityService), 'clear').mockImplementation(() => undefined);
+    });
+    afterEach(() => { source = undefined; });
+
+    it('caches an embedded parent instead of refetching it', async () => {
+      source = {
+        id: 42,
+        _links: { self: { href: '/api/v3/work_packages/42' }, parent: { href: '/api/v3/work_packages/7' } },
+        _embedded: {
+          parent: { _type: 'WorkPackage', id: 7, _links: { self: { href: '/api/v3/work_packages/7' } } },
+        },
+      };
+      createWorkPackage();
+
+      await workPackage.push(workPackage);
+
+      expect(updateWorkPackage).toHaveBeenCalledWith(expect.objectContaining({ id: '7' }));
+      expect(refresh).not.toHaveBeenCalled();
+    });
+
+    it('refetches a parent that is only linked', async () => {
+      source = {
+        id: 42,
+        _links: { self: { href: '/api/v3/work_packages/42' }, parent: { href: '/api/v3/work_packages/7' } },
+      };
+      createWorkPackage();
+
+      await workPackage.push(workPackage);
+
+      expect(refresh).toHaveBeenCalledOnce();
+      expect(updateWorkPackage).toHaveBeenCalledExactlyOnceWith(workPackage);
+    });
+  });
+
   describe('displayId', () => {
     afterEach(() => {
       source = undefined;

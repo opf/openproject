@@ -82,11 +82,13 @@ export default class WorkflowCheckboxStateController extends Controller<HTMLElem
   // to the form is no longer possible.
   private form:HTMLFormElement | null = null;
 
-  connect() {
+  initialize() {
     // Populates this.csrfToken from the page's meta tag; without it the background save
     // is rejected as a forgery and the session is reset.
     useMeta(this, { suffix: false });
+  }
 
+  connect() {
     this.form = this.element.closest('form');
 
     this.element.addEventListener('change', this.onCheckboxChange);

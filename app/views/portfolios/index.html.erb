@@ -26,7 +26,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 <% html_title(t(:label_portfolio_plural)) -%>
-<div class="portfolios-page">
+<% content_for :content_header do %>
   <%=
     render(
       Portfolios::IndexPageHeaderComponent.new(
@@ -36,6 +36,12 @@ See COPYRIGHT and LICENSE files for more details.
       )
     )
   %>
+  <% if EnterpriseToken.allows_to?(:portfolio_management) %>
+    <%= render Portfolios::IndexSubHeaderComponent.new(query:, current_user:, disable_buttons: false) %>
+  <% end %>
+<% end %>
+
+<div class="portfolios-page">
   <%=
     with_enterprise_banner_guard(
       :portfolio_management,
@@ -43,7 +49,6 @@ See COPYRIGHT and LICENSE files for more details.
       image: "enterprise/portfolio-management.png"
     ) do
   %>
-    <%= render Portfolios::IndexSubHeaderComponent.new(query:, current_user:, disable_buttons: false) %>
     <%= render Portfolios::IndexComponent.new(query:, current_user:) %>
   <% end %>
 </div>

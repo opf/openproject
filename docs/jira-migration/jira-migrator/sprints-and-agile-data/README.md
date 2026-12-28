@@ -16,15 +16,29 @@ Sprints are only imported when your Jira instance and the import's token user me
 | Jira sprint     | Becomes in OpenProject | What you should know                                         |
 | --------------- | ---------------------- | ------------------------------------------------------------ |
 | Name            | Name                   | A sprint without a name is called `Sprint <Jira sprint id>`  |
-| State: future   | Status: in planning    | -                                                            |
-| State: active   | Status: active         | An active sprint without a start or end date is imported as in planning, since an active sprint in OpenProject needs both |
-| State: closed   | Status: completed      | -                                                            |
+| State           | Status                 | Derived from the activated and complete dates, see [Sprint status](#sprint-status) |
 | Start date      | Start date             | -                                                            |
 | End date        | Finish date            | An end date before the start date is set to the start date   |
-| Activated date  | Started at             | -                                                            |
+| Activated date  | Started at             | A completed sprint without an activated date is started at its start date, otherwise at its complete date |
 | Complete date   | Completed at           | -                                                            |
 | Goal            | Sprint goal            | Stored as the goal of the owning project. Goals longer than 500 characters are shortened |
 | Board           | **Currently not migrated**       | See [Agile data that is currently not migrated](#agile-data-that-is-currently-not-migrated) |
+
+## Sprint status
+
+OpenProject derives the status of a sprint from when it was started and completed. The importer therefore sets the status from the Jira activated and complete dates, not from the Jira state:
+
+| Jira sprint                                            | Status in OpenProject |
+| ------------------------------------------------------ | --------------------- |
+| Has a complete date                                    | Completed             |
+| Has an activated date, a start date and an end date, but no complete date | Active |
+| Anything else                                          | In planning           |
+
+For regular Jira data this matches the state: future sprints are in planning, active sprints are active and closed sprints are completed. When the dates contradict the state, the dates win and a warning is logged for the sprint, for example:
+
+- An active sprint without an activated date is imported as in planning.
+- An active sprint without a start or end date is imported as in planning, since an active sprint in OpenProject needs both. Its activated date is not kept.
+- A closed sprint without a complete date is imported as active, or as in planning if it also lacks an activated date, a start date or an end date.
 
 ## Which sprints are imported
 

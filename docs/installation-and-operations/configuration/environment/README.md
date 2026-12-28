@@ -152,6 +152,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_ATTACHMENTS__GRACE__PERIOD` | `180` | Time in minutes to wait before uploaded files not attached to any container are removed |
 | `OPENPROJECT_ATTACHMENTS__STORAGE` | `:file` | File storage configuration |
 | `OPENPROJECT_ATTACHMENTS__STORAGE__PATH` | `nil` | File storage disk location (only applicable for local file storage) |
+| `OPENPROJECT_AUTH__PROVIDER__LOGIN__LOG__RETENTION__SECONDS` | `86400` | How long successful and failed logins through external authentication providers are kept before a cron job removes them. Set to 0 to turn off the login log. |
 | `OPENPROJECT_AUTH__SOURCE__SSO` | `nil` | Configuration for Header-based Single Sign-On |
 | `OPENPROJECT_AUTHENTICATION` | `nil` | Configuration options for global basic auth |
 | `OPENPROJECT_AUTOFETCH__CHANGESETS` | `true` | Autofetch repository changes |
@@ -447,7 +448,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_WORK__PACKAGE__STARTDATE__IS__ADDDATE` | `false` | Use current date as start date for new work packages |
 | `OPENPROJECT_WORK__PACKAGES__ACTIVITIES__TAB__POLLING__INTERVAL__IN__MS` | `10000` | Interval in milliseconds at which the work package activities tab polls for updates. |
 | `OPENPROJECT_WORK__PACKAGES__BULK__REQUEST__LIMIT` | `10` |  |
-| `OPENPROJECT_WORK__PACKAGES__IDENTIFIER` | `"classic"` | Defines how work packages are identified in the UI (e.g. in links and titles). The 'classic' option uses the work package numerical ID, while 'semantic' uses the project identifier and the work package ID separated by a dash (e.g. 'PROJA-123'). |
+| `OPENPROJECT_WORK__PACKAGES__IDENTIFIER` | `"semantic"` | Defines how work packages are identified in the UI (e.g. in links and titles). The 'classic' option uses the work package numerical ID, while 'semantic' uses the project identifier and the work package ID separated by a dash (e.g. 'PROJA-123'). |
 | `OPENPROJECT_WORK__PACKAGES__PROJECTS__EXPORT__LIMIT` | `500` | Work packages / Projects export limit |
 | `OPENPROJECT_WORKING__DAYS` | `[1, 2, 3, 4, 5]` | Set working days of the week (Array of 1 to 7, where 1=Monday, 7=Sunday) |
 | `OPENPROJECT_YOUTUBE__CHANNEL` | `"https://www.youtube.com/c/OpenProjectCommunity"` | Link to YouTube channel in help menu |

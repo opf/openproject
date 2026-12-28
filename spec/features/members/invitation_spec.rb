@@ -126,7 +126,7 @@ RSpec.describe "invite user via email", :js do
 
         retry_block do
           members_page.open_new_member!
-          find_by_id("members_add_form")
+          find_by_id(Members::AddFormComponent::FORM_ID)
         end
 
         dropdown = members_page.search_principal! "hugo@openproject.com"
@@ -143,7 +143,7 @@ RSpec.describe "invite user via email", :js do
 
         retry_block do
           members_page.open_new_member!
-          find_by_id("members_add_form")
+          find_by_id(Members::AddFormComponent::FORM_ID)
         end
 
         members_page.search_and_select_principal! "hugo@openproject.com",
@@ -178,7 +178,7 @@ RSpec.describe "invite user via email", :js do
 
       retry_block do
         members_page.open_new_member!
-        find_by_id("members_add_form")
+        find_by_id(Members::AddFormComponent::FORM_ID)
       end
 
       members_page.search_and_select_principal! "hugo@openproject.com",

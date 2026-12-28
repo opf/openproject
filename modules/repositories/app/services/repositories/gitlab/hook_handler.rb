@@ -67,7 +67,7 @@ module Repositories::Gitlab
     def authorized?(request, user, provider)
       valid_token?(request, provider) &&
         user.present? &&
-        (provider.gitlab_user_id.blank? || user.id == provider.gitlab_user_id)
+        (provider.webhook_user_id.blank? || user.id == provider.webhook_user_id)
     end
 
     def notify(params, user, provider, event_type)

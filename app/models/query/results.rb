@@ -45,10 +45,26 @@ class Query::Results
     self.query = query
   end
 
-  # Returns the work packages adhering to the filters and ordered by the provided criteria (grouping and sorting)
+  # Returns the work packages that match the filters, in the sort and group order of the query.
+  # The current user can see all of these work packages now.
+  # For a historic query, a work package is included if it matches the filters at one or more timestamps.
+  # Use this method by default.
   def work_packages
     if query.historic?
-      sorted_work_packages_matching_the_filters_at_any_of_the_given_timestamps
+      work_packages_including_formerly_visible.visible
+    else
+      sorted_work_packages_matching_the_filters_today
+    end
+  end
+
+  # Returns the same work packages as #work_packages.
+  # For a historic query, it also returns work packages that the current user could see at a timestamp,
+  # but cannot see now.
+  # Do not show the current attributes of these work packages.
+  # The API shows them as deleted rows in the baseline comparison.
+  def work_packages_including_formerly_visible
+    if query.historic?
+      sorted_work_packages.where(id: filtered_work_packages.visible.at_timestamp(query.timestamps))
     else
       sorted_work_packages_matching_the_filters_today
     end
@@ -60,17 +76,6 @@ class Query::Results
     sorted_work_packages
       .merge(filtered_work_packages.merge(filter_merges))
       .visible
-  end
-
-  # For filtering on historic data, this returns the work packages
-  # matching the filters for any of the timestamps provided in the query.
-  # Visibility (permissions) are checked at all of the times. In combination with the `or`
-  # concatenation that means that a user has to have no permission to see a work package
-  # at any of the timestamps. This has to be used with care. Callers will have to
-  # ensure to not reveal information.
-  def sorted_work_packages_matching_the_filters_at_any_of_the_given_timestamps
-    sorted_work_packages
-      .where(id: filtered_work_packages.visible.at_timestamp(query.timestamps))
   end
 
   # Returns an active-record relation that applies the filters to find the matching

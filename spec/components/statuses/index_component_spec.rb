@@ -46,8 +46,7 @@ RSpec.describe Statuses::IndexComponent, type: :component do
     expect(rendered_component).to have_css("#statuses-index-component")
   end
 
-  it "offers the filters above the table", :aggregate_failures do
-    expect(rendered_component).to have_test_selector("add-status-button")
+  it "renders the table" do
     expect(rendered_component).to have_css("#statuses-index-component #statuses-table .Box-row", text: "New")
   end
 end

@@ -34,8 +34,9 @@ const Block = styled.div.attrs({ className: 'op-bn-extensions', 'data-testid': '
   ${defaultWpVariables}
   background-color: ${({ $pending }) => ($pending ? 'transparent' : 'var(--op-chip-bg)')};
   ${nonSelectableStyles}
-  border-radius: var(--bn-border-radius);
+  border-radius: ${CHIP_STYLES.radius};
   box-shadow: ${({ $selected, $pending }) => ($selected && !$pending ? CHIP_STYLES.focusShadow : 'none')};
+  background-image: ${({ $selected, $pending }) => ($selected && !$pending ? CHIP_STYLES.focusFill : 'none')};
   ${({ $pending }) => $pending && 'position: relative;'}
   ${hideBlockNoteSelectionOverlay}
 `;

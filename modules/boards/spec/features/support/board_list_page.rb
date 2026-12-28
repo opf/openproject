@@ -45,6 +45,7 @@ module Pages
       within "#content-wrapper" do
         boards.each do |board|
           expect(page).to have_css "[data-test-selector='board-remove-#{board.id}']"
+          expect(page).to have_link(accessible_name: "Delete #{board.name}", exact: true)
         end
       end
     end

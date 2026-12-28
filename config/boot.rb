@@ -35,7 +35,14 @@ if File.exist?(File.join(File.dirname(__FILE__), "additional_boot.rb"))
   instance_eval File.read(File.join(File.dirname(__FILE__), "additional_boot.rb"))
 end
 
-require "bundler/setup" # Set up gems listed in the Gemfile.
+require "bundler/setup"
+
+if %w[development test].include?(ENV["RAILS_ENV"] || ENV["RACK_ENV"] || "development")
+  begin
+    require "bootsnap/setup"
+  rescue LoadError
+  end
+end
 
 env = ENV.fetch("RAILS_ENV", nil)
 # Disable deprecation warnings early on (before loading gems), which behaves as RUBYOPT="-w0"

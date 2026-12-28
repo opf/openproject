@@ -50,6 +50,7 @@ module Repositories
       end
 
       import Repositories::Gitlab::Registry
+      import Repositories::Github::Registry
     end
   end
 end

@@ -99,7 +99,8 @@ module Versions
       helpers.link_to_if_authorized "",
                                     { controller: "/versions", action: "edit", id: version },
                                     class: "icon icon-edit",
-                                    title: t(:button_edit)
+                                    title: t(:button_edit),
+                                    aria: { label: t(:button_edit_item, item: version.name) }
     end
 
     def delete_link
@@ -109,7 +110,8 @@ module Versions
                                     { controller: "/versions", action: "destroy", id: version },
                                     data: { turbo_method: :delete, turbo_confirm: t(:text_are_you_sure) },
                                     class: "icon icon-delete",
-                                    title: t(:button_delete)
+                                    title: t(:button_delete),
+                                    aria: { label: t(:button_delete_item, item: version.name) }
     end
 
     def column_css_class(column)

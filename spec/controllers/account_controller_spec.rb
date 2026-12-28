@@ -1281,6 +1281,30 @@ RSpec.describe AccountController, :skip_2fa_stage do
       end
     end
 
+    context "with an ongoing invitation activation and a HEAD request",
+            with_settings: { self_registration: Setting::SelfRegistration.disabled } do
+      let(:user) { create(:invited_user, mail: "invited@example.com") }
+      let(:token) { Token::Invitation.create!(user:) }
+
+      before do
+        session[:invitation_token] = token.value
+
+        head :register,
+             params: {
+               user: {
+                 password: "adminADMIN!",
+                 password_confirmation: "adminADMIN!",
+                 firstname: "John",
+                 lastname: "Doe"
+               }
+             }
+      end
+
+      it "does not activate the account" do
+        expect(user.reload).not_to be_active
+      end
+    end
+
     context "with self registration and no invitation",
             with_settings: { self_registration: Setting::SelfRegistration.automatic } do
       before do

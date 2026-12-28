@@ -55,15 +55,7 @@ RSpec.describe Labels::JournalizeDeletionJob, type: :job, with_settings: { journ
     label.destroy!
   end
 
-  it "writes one journal per work package, authored by the admin" do
-    expect { perform }.to change(Journal, :count).by(2)
-
-    work_packages.each do |work_package|
-      journal = work_package.reload.last_journal
-      expect(journal.user).to eq(admin)
-      expect(journal.cause).to eq(cause)
-    end
-  end
+  it_behaves_like "a job journalizing a record deletion"
 
   it "records the label as removed but renders only the cause" do
     perform
@@ -73,22 +65,6 @@ RSpec.describe Labels::JournalizeDeletionJob, type: :job, with_settings: { journ
     expect(old_ids).to include(label_id)
     expect(new_ids).not_to include(label_id)
     expect(journal.render_detail(["labels", journal.details["labels"]], html: false)).to be_nil
-  end
-
-  it "adds no further journal when run again with the same arguments" do
-    perform
-
-    expect { perform }.not_to change(Journal, :count)
-  end
-
-  context "when the admin no longer exists" do
-    let(:user_id) { 0 }
-
-    it "authors the journals as the deleted user" do
-      perform
-
-      expect(work_packages.first.reload.last_journal.user).to eq(DeletedUser.first)
-    end
   end
 
   context "when the same admin deletes another label within the aggregation time",

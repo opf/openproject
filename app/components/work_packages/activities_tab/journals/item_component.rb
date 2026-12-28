@@ -37,6 +37,11 @@ module WorkPackages
         include WorkPackages::ActivitiesTab::SharedHelpers
         include WorkPackages::ActivitiesTab::StimulusControllers
 
+        HIGHLIGHT_ICON_COLORS = {
+          internal: :attention,
+          external: :severe
+        }.freeze
+
         def initialize(journal:, filter:, grouped_emoji_reactions:, state: :show)
           super
 
@@ -58,28 +63,23 @@ module WorkPackages
           journal.id
         end
 
-        def container_classes
-          [].tap do |classes|
-            if journal.internal?
-              classes << "work-packages-activities-tab-journals-item-component--container__internal-comment"
-            end
-          end
-        end
+        def container_classes = highlight_classes("container")
 
-        def comment_header_classes
-          [].tap do |classes|
-            if journal.internal?
-              classes << "work-packages-activities-tab-journals-item-component--header__internal-comment"
-            end
-          end
-        end
+        def comment_header_classes = highlight_classes("header")
 
         def comment_body_classes
-          ["work-packages-activities-tab-journals-item-component--journal-notes-body"].tap do |classes|
-            if journal.internal?
-              classes << "work-packages-activities-tab-journals-item-component--journal-notes-body__internal-comment"
-            end
-          end
+          ["work-packages-activities-tab-journals-item-component--journal-notes-body", *highlight_classes("journal-notes-body")]
+        end
+
+        def highlight_classes(element)
+          highlight = comment_audience.highlight
+          return [] unless highlight
+
+          ["work-packages-activities-tab-journals-item-component--#{element}__#{highlight}-comment"]
+        end
+
+        def comment_audience
+          @comment_audience ||= WorkPackages::CommentAudiences.of(journal)
         end
 
         def show_comment_container?

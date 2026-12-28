@@ -153,6 +153,9 @@ description: |-
   * `urn:openproject-org:api:v3:errors:MissingPermission` (**HTTP 403**)
   The client does not have the needed permissions to perform the requested action
 
+  * `urn:openproject-org:api:v3:errors:InsufficientScope` (**HTTP 403**)
+  The OAuth access token used for the request does not grant a scope that the requested resource accepts
+
   * `urn:openproject-org:api:v3:errors:NotFound` (**HTTP 404**)
   Default for HTTP 404 when no further information is available
 

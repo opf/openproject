@@ -61,14 +61,16 @@ module Storages::ProjectStorages
               project_settings_project_storage_members_path(project_id: project_storage.project,
                                                             project_storage_id: project_storage),
               class: "icon icon-group",
-              title: I18n.t(:"storages.page_titles.project_settings.members_connection_status")
+              title: I18n.t(:"storages.page_titles.project_settings.members_connection_status"),
+              aria: { label: t(:"storages.page_titles.project_settings.members_connection_status_for_storage", storage: name) }
     end
 
     def edit_link
       link_to "",
               edit_project_settings_project_storage_path(project_id: project_storage.project, id: project_storage),
               class: "icon icon-edit",
-              title: I18n.t(:button_edit)
+              title: I18n.t(:button_edit),
+              aria: { label: t(:button_edit_item, item: name) }
     end
 
     def delete_link
@@ -77,7 +79,8 @@ module Storages::ProjectStorages
               class: "icon icon-delete",
               title: I18n.t(:button_delete),
               data: { controller: "async-dialog" },
-              method: :get
+              method: :get,
+              aria: { label: t(:button_delete_item, item: name) }
     end
   end
 end

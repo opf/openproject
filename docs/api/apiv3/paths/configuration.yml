@@ -5,7 +5,11 @@ get:
   operationId: get_configuration
   tags:
     - Configuration
-  description: Returns an object containing information about the global configuration.
+  security: []
+  description: |-
+    Returns the instance configuration and the current user's preferences.
+    Clients can access this endpoint without credentials even when the instance requires login.
+    In that case, the response includes the anonymous user's preferences.
   responses:
     '200':
       description: OK

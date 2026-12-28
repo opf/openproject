@@ -34,6 +34,6 @@ See COPYRIGHT and LICENSE files for more details.
   <% end %>
 <% end %>
 
-<span>
+<%= render(Primer::Beta::Text.new(tag: :span, font_size: :small, color: :muted)) do %>
   <%= enabled? ? model[:on_description] : model[:off_description] %>
-</span>
+<% end %>

@@ -38,7 +38,7 @@ module OpenProject
         def verify(token)
           return {} unless token.is_a?(String)
 
-          (verifier.verified(token) || {}).symbolize_keys
+          (verifier.verified(token) || {}).deep_symbolize_keys
         end
 
         private

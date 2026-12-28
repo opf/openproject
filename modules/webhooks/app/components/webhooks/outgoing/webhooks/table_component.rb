@@ -30,41 +30,37 @@
 module ::Webhooks
   module Outgoing
     module Webhooks
-      class TableComponent < ::TableComponent
-        columns :name, :enabled, :selected_projects, :events, :description
+      class TableComponent < OpPrimer::BorderBoxTableComponent
+        columns :name, :enabled, :selected_projects, :events
+        main_column :name
+        mobile_columns :name, :enabled, :selected_projects
+        mobile_labels :enabled, :selected_projects
 
-        def initial_sort
-          %i[id asc]
-        end
+        def has_actions? = true
 
-        def target_controller
-          "webhooks/outgoing/admin"
-        end
-
-        def sortable?
-          false
-        end
-
-        def inline_create_link
-          link_to({ controller: target_controller, action: :new },
-                  class: "webhooks--add-row wp-inline-create--add-link",
-                  title: I18n.t("webhooks.outgoing.label_add_new")) do
-            helpers.op_icon("icon icon-add")
-          end
-        end
-
-        def empty_row_message
-          I18n.t "webhooks.outgoing.no_results_table"
+        def row_class
+          RowComponent
         end
 
         def headers
           [
-            ["name", { caption: I18n.t("attributes.name") }],
-            ["enabled", { caption: I18n.t(:label_active) }],
-            ["selected_projects", { caption: ::Webhooks::Webhook.human_attribute_name(:projects) }],
-            ["events", { caption: ::Webhooks::Webhook.human_attribute_name(:events) }],
-            ["description", { caption: I18n.t("attributes.description") }]
+            [:name, { caption: I18n.t("attributes.name") }],
+            [:enabled, { caption: I18n.t(:label_active) }],
+            [:selected_projects, { caption: ::Webhooks::Webhook.human_attribute_name(:projects) }],
+            [:events, { caption: ::Webhooks::Webhook.human_attribute_name(:events) }]
           ]
+        end
+
+        def mobile_title
+          I18n.t("webhooks.plural")
+        end
+
+        def blank_title
+          I18n.t("webhooks.outgoing.no_results_table")
+        end
+
+        def blank_icon
+          :webhook
         end
       end
     end

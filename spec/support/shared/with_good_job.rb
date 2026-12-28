@@ -31,41 +31,26 @@
 # allowing GoodJob to handle execution and scheduling,
 # which in turn allows us to check concurrency controls etc.
 RSpec.configure do |config|
-  config.around(:example, :with_good_job) do |example|
-    original_adapter = ActiveJob::Base.queue_adapter
-    good_job_adapter = GoodJob::Adapter.new(execution_mode: :inline)
+  { with_good_job: :inline, with_good_job_batches: :external }.each do |helper, execution_mode|
+    config.around(:example, helper) do |example|
+      original_adapter = ActiveJob::Base.queue_adapter
+      good_job_adapter = GoodJob::Adapter.new(execution_mode:)
 
-    begin
-      classes = Array(example.metadata[:with_good_job])
-      unless classes.all? { |cls| cls <= ApplicationJob }
-        raise ArgumentError.new("Pass the ApplicationJob subclasses you want to disable the test adapter on.")
-      end
-
-      classes.each(&:disable_test_adapter)
       ActiveJob::Base.queue_adapter = good_job_adapter
       example.run
     ensure
       ActiveJob::Base.queue_adapter = original_adapter
-      classes.each { |cls| cls.enable_test_adapter(original_adapter) }
       good_job_adapter&.shutdown
     end
-  end
 
-  config.around(:example, :with_good_job_batches) do |example|
-    original_adapter = ActiveJob::Base.queue_adapter
-    good_job_adapter = GoodJob::Adapter.new(execution_mode: :external)
+    config.before(:example, helper) do |example|
+      classes = Array(example.metadata[helper])
+      unless classes.all? { |cls| cls <= ApplicationJob }
+        raise ArgumentError.new("Pass the ApplicationJob subclasses you want to disable the test adapter on.")
+      end
 
-    classes = Array(example.metadata[:with_good_job_batches])
-    unless classes.all? { |cls| cls <= ApplicationJob }
-      raise ArgumentError.new("Pass the ApplicationJob subclasses you want to disable the test adapter on.")
+      # Assigning the class attribute would stop the class from inheriting it in later examples.
+      classes.each { |cls| allow(cls).to receive(:_test_adapter).and_return(nil) }
     end
-
-    classes.each(&:disable_test_adapter)
-    ActiveJob::Base.queue_adapter = good_job_adapter
-    example.run
-  ensure
-    ActiveJob::Base.queue_adapter = original_adapter
-    classes.each { |cls| cls.enable_test_adapter(original_adapter) }
-    good_job_adapter.shutdown
   end
 end

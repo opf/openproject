@@ -1,0 +1,60 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%=
+  render(
+    Primer::Alpha::Dialog.new(
+      id: "project-enablement-preview-dialog",
+      title: I18n.t(:label_add_projects),
+      size: :medium_portrait
+    )
+  ) do |dialog|
+    dialog.with_show_button(scheme: :primary) { I18n.t(:label_add_projects) }
+    dialog.with_header(variant: :large)
+
+    dialog.with_body(classes: "Overlay-body_autocomplete_height") do
+      render(Primer::OpenProject::FilterableTreeView.new) do |tree|
+        tree.with_sub_tree(label: "Space programs", select_strategy: :self, expanded: true) do |programs|
+          programs.with_leaf(label: "Apollo", disabled: true)
+          programs.with_leaf(label: "Gemini", disabled: true)
+          programs.with_sub_tree(label: "Artemis", select_strategy: :self, expanded: true) do |artemis|
+            artemis.with_leaf(label: "Artemis I")
+            artemis.with_leaf(label: "Artemis II")
+          end
+        end
+        tree.with_leaf(label: "Mercury", disabled: true)
+        tree.with_leaf(label: "Voyager")
+      end
+    end
+
+    dialog.with_footer(show_divider: true) do
+      concat(render(Primer::Beta::Button.new(data: { "close-dialog-id": "project-enablement-preview-dialog" })) { I18n.t(:button_cancel) })
+      concat(render(Primer::Beta::Button.new(scheme: :primary)) { I18n.t(:button_add) })
+    end
+  end
+%>

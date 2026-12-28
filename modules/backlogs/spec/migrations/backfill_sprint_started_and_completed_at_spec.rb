@@ -29,9 +29,19 @@
 
 require "spec_helper"
 require Rails.root.join("modules/backlogs/db/migrate/20260825103847_backfill_sprint_started_and_completed_at")
+require Rails.root.join("modules/backlogs/db/migrate/20261204160209_remove_status_from_sprints")
 
 RSpec.describe BackfillSprintStartedAndCompletedAt, type: :model do
   subject(:migrate) { ActiveRecord::Migration.suppress_messages { described_class.migrate(:up) } }
+
+  # In this test: RemoveStatusFromSprints has already run.
+  # In production: it runs after BackfillSprintStartedAndCompletedAt.
+  before do
+    ActiveRecord::Migration.suppress_messages { RemoveStatusFromSprints.migrate(:down) }
+    Sprint.reset_column_information
+  end
+
+  after { Sprint.reset_column_information }
 
   let(:project) { create(:project) }
 

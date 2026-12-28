@@ -751,6 +751,70 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
     end
   end
 
+  context "when the change was caused by the deletion of a category" do
+    subject(:cause) do
+      Journal::CausedByCategoryDeletion.new(category_ids: [42], category_names: ["Bug triage"]).to_hash
+    end
+
+    context "with multiple categories disabled",
+            with_flag: { work_package_multiple_categories: false },
+            with_settings: { work_package_multiple_categories: false } do
+      it do
+        expect(cause).to render_html_variant("<strong>Category removed:</strong> 'Bug triage' was deleted")
+      end
+
+      it do
+        expect(cause).to render_raw_variant("Category removed: 'Bug triage' was deleted")
+      end
+
+      context "when several categories were deleted" do
+        subject(:cause) do
+          Journal::CausedByCategoryDeletion.new(category_ids: [1, 2], category_names: %w[Frontend Backend]).to_hash
+        end
+
+        it "lists every name and keeps the singular heading" do
+          expect(cause).to render_html_variant("<strong>Category removed:</strong> 'Frontend', 'Backend' were deleted")
+        end
+      end
+    end
+
+    context "with multiple categories enabled",
+            with_flag: { work_package_multiple_categories: true },
+            with_settings: { work_package_multiple_categories: true } do
+      it "keeps the singular heading for one category" do
+        expect(cause).to render_html_variant("<strong>Category removed:</strong> 'Bug triage' was deleted")
+      end
+
+      context "when several categories were deleted" do
+        subject(:cause) do
+          Journal::CausedByCategoryDeletion.new(category_ids: [1, 2], category_names: %w[Frontend Backend]).to_hash
+        end
+
+        it "pluralizes the heading and the verb" do
+          expect(cause).to render_html_variant("<strong>Categories removed:</strong> 'Frontend', 'Backend' were deleted")
+        end
+      end
+
+      context "when the cause has no names" do
+        subject(:cause) { { "type" => "category_deleted", "category_ids" => [42] } }
+
+        it "renders the heading" do
+          expect(cause).to render_html_variant(a_string_including("<strong>Category removed:</strong>"))
+        end
+      end
+    end
+
+    context "when the category name contains HTML" do
+      subject(:cause) do
+        Journal::CausedByCategoryDeletion.new(category_ids: [42], category_names: ["<script>alert('x')</script>"]).to_hash
+      end
+
+      it "escapes the name in HTML output" do
+        expect(cause).to render_html_variant(a_string_including("&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt;"))
+      end
+    end
+  end
+
   context "when the change was caused by an import" do
     subject(:cause) do
       {

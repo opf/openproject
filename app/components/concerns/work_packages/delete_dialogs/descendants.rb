@@ -37,21 +37,12 @@ module WorkPackages
     module Descendants
       extend ActiveSupport::Concern
 
-      # DeletionPlanning is the module that computes the work packages
-      # and puts them into the categories deletable/unlinked.
-      # We need this here for the preview and the DeleteService later, so it's another separate module.
-      include ::WorkPackages::Shared::DeletionPlanning
-
       private
-
-      def deletion_user
-        User.current
-      end
 
       # The dialogs always show the full cascade, the user's actual choice is applied later by
       # WorkPackages::DeleteService.
-      def include_descendants?
-        true
+      def deletion_plan
+        @deletion_plan ||= WorkPackages::DeletionPlan.new(roots: deletion_roots, user: User.current, include_descendants: true)
       end
 
       def render_descendants_choice
@@ -74,18 +65,18 @@ module WorkPackages
       def variant
         @variant ||=
           if !has_descendants? then :none
-          elsif !unlinked_descendants? then :all
-          elsif visible_unlinked_descendants.none? then :hidden
+          elsif !deletion_plan.unlinked_descendants? then :all
+          elsif deletion_plan.visible_unlinked_descendants.none? then :hidden
           else :undeletable
           end
       end
 
       def has_descendants?
-        deleted_descendants.any? || unlinked_descendants?
+        deletion_plan.deleted_descendants.any? || deletion_plan.unlinked_descendants?
       end
 
       def nothing_deleted?
-        deleted_descendants.none?
+        deletion_plan.deleted_descendants.none?
       end
 
       def hidden_warning_key
@@ -95,17 +86,17 @@ module WorkPackages
       def undeletable_warning_key
         base = "undeletable_descendants_warning"
 
-        hidden_unlinked_count.zero? ? "#{base}_html" : base
+        deletion_plan.hidden_unlinked_count.zero? ? "#{base}_html" : base
       end
 
       def undeletable_count
-        unlinked_descendants.size
+        deletion_plan.unlinked_descendants.size
       end
 
       # Filter the visible descendants to gather the project names,
       # as we cannot show any other projects the user has no access to.
       def undeletable_project_links
-        link_to_projects(visible_unlinked_descendants.filter_map(&:project).uniq)
+        link_to_projects(deletion_plan.visible_unlinked_descendants.filter_map(&:project).uniq)
       end
 
       def link_to_projects(projects)

@@ -1,0 +1,164 @@
+Many objects in the administration are only enabled in a subset of projects: work package
+types, custom fields, project attributes, users and more. Administrators need a way to see in which projects such an
+object is enabled in, to add it to further projects and to disable it again.
+
+This page describes the pattern to use for that. The reference implementation is the *Projects* tab of a work
+package type (`/admin/types/:id/projects/edit`, see `app/components/work_package_types/projects_tab`).
+
+## Anatomy
+
+The pattern consists of two parts:
+
+1. **SubHeader** with
+   - a search field to filter the list,
+   - a primary "+ Project" button that opens the **add dialog**, containing a `FilterableTreeView` to select
+     further projects,
+   - a secondary "Enable for all projects" button.
+2. **Table** (`OpPrimer::BorderBoxTableComponent`) listing the projects the object is assigned to.
+
+<%= embed Patterns::ProjectEnablementPreview, :table, panels: %i[source] %>
+
+### SubHeader
+
+Use `Primer::OpenProject::SubHeader` (or `OpPrimer::QuickFilter::SubHeader` when the search field should filter the
+table via a query, as in the reference implementation).
+
+- **Search field**: filters the table by project name and identifier.
+- **Primary action**: a button with a `plus` icon and the visible text "Project". Its `label` (used as the accessible
+  name) is "Add project": it has to contain the visible text, otherwise screen reader and voice control users cannot
+  address the button by what they see. It opens the [add dialog](#add-dialog) asynchronously, see
+  [Dialogs](/lookbook/pages/patterns/dialogs).
+- **Secondary action**: "Enable for all projects" enables the object in every active project in one step. If the
+  object is enabled in all active projects, the button changes to "Disable for all projects" (icon `x-circle` instead
+  of `check-circle`), which removes the object from all of them. Archived projects are not affected by either action.
+
+Leave out the secondary action where enabling everywhere makes no sense for the object.
+
+### Table
+
+- Projects are listed **flat**, without a hierarchy. Searching and sorting a long, nested list is hard to read in a
+  table.
+- The project name is rendered with `Projects::InfoLineComponent`. It links to the project, shows a **hover card**
+  with the project's details and marks archived projects with an "Archived" label.
+- Each row has an action menu with at least "Remove from project" (`scheme: :danger`, icon `trash`). Archived
+  projects cannot be changed, so their rows have no actions.
+- The same menu opens on **right-click** on the row and via Shift+F10 or the Context Menu key, see
+  [Contextual action menu](/lookbook/pages/patterns/contextual_action_menu).
+- Further columns are optional and only added when they carry object-specific information (e.g. the variant of a
+  type that is enabled in that project).
+- Provide a blankslate. Distinguish an empty table ("Not used in any project yet" with a hint to add a project)
+  from an empty search result ("No matching projects."), since inviting to add a project is misleading when the table is only
+  empty because of the search.
+
+### Add dialog
+
+<%= embed Patterns::ProjectEnablementPreview, :add_dialog, panels: %i[preview source] %>
+
+- Render a `Primer::Alpha::Dialog` with `size: :medium_portrait`, title "Add projects" and footer buttons "Cancel" and
+  "Add".
+- The body contains a form with a single `filterable_tree_view` input. Unlike the table, the tree **shows the project
+  hierarchy**, so administrators can find projects by their parents.
+- Load the tree lazily via `src:`, so the dialog opens quickly even for instances with many projects. The endpoint
+  returns the nodes for the given search term, including the ancestors of matching projects.
+- Projects that already have the object are shown as **disabled** nodes, so the hierarchy stays complete but they
+  cannot be selected twice.
+- The tree is a **multi-select** (`select_variant: :multiple`, the default), so several projects can be added in
+  one go. Selections survive changing the search term.
+- Use `select_strategy: :self` on sub trees: selecting a parent does not implicitly select its children. Users who
+  want a whole branch tick the tree's "Include sub-items" checkbox instead. The form then submits
+  `include_sub_items=1` and the controller expands each chosen project to its active descendants.
+- Each selected node is submitted as a JSON payload (`{"nodeId":"42"}`), not as a bare id. Parse the `nodeId` on the
+  server and ignore payloads that do not parse.
+- Set `data: { keep_open_on_submit: true }` on the dialog. If the submission fails, re-render the form with a danger
+  banner on top instead of closing the dialog. On success, close the dialog and refresh the table via turbo stream.
+
+See the [FilterableTreeView documentation](/lookbook/pages/components/tree_view/filterable_tree_view) for the
+details of the tree and [TreeView](/lookbook/pages/components/tree_view/tree_view#submitting-selections-in-a-form)
+for how selected nodes are submitted.
+
+## Selecting projects in the table
+The table described above can also support selecting rows so that administrators can act on several projects at once.
+This is separate from choosing projects in the add dialog. The preview above does not include selection; see the *Projects* tab of a work package type for a working example.
+
+**Behavior**
+
+| Gesture                                   | Result                                                          |
+|-------------------------------------------|-----------------------------------------------------------------|
+| Click on a row                            | Selects this row only, replacing any previous selection         |
+| Ctrl/Cmd + click                          | Adds the row to the selection or removes it                     |
+| Shift + click, Shift + Space, Shift + ↑/↓ | Selects the range from the last selected row                    |
+| Ctrl/Cmd + A                              | Selects all rows on the current page                            |
+| Space                                     | Toggles the focused row                                         |
+| ↑/↓, Home/End                             | Move the focus between rows                                     |
+| Escape                                    | Clears the selection                                            |
+| Right-click, Shift+F10, Context Menu key  | Opens the row menu, applying to the selection (see below)       |
+
+- Only rows on the current page can be selected; the selection does not span pagination.
+- Opening the action menu of a **selected** row applies its actions to the whole selection. The menu button is then
+  labeled "Actions for 3 selected projects", and items switch to the plural ("Remove from projects").
+- Opening the menu of an **unselected** row makes that row the selection first, so its actions only affect it.
+  This holds for the menu button as well as for a right-click on the row.
+- Destructive actions on a selection ask for confirmation in a `Primer::OpenProject::DangerDialog` that lists every
+  affected project, see `BulkRemoveDialogComponent`.
+- Changes to the selection are announced to screen readers ("3 projects selected.", "Selection cleared.").
+
+**Implementation**
+
+Selection is provided by the `sortable-lists` Stimulus controllers with dragging switched off. The table container
+attaches the root, list and menu source controllers:
+
+```ruby
+def container_data
+  {
+    controller: "sortable-lists sortable-lists--list sortable-lists--menu-source",
+    sortable_lists_selection_enabled_value: true,
+    sortable_lists_drag_disabled: true,
+    sortable_lists_announcement_scope_value: "js.types.projects.selection",
+    sortable_lists__menu_source_url_value: variant_projects_menu_path(variant),
+    sortable_lists__menu_source_menu_label_key_value: "js.types.projects.action_menu.menu_label",
+    sortable_lists__list_type_value: RowComponent::SELECTION_TYPE,
+    sortable_lists__list_accepted_type_value: RowComponent::SELECTION_TYPE,
+    # plus the outlets and the rows container, see WorkPackageTypes::ProjectsTab::TableComponent
+  }
+end
+```
+
+Each row is a selectable item. The `contextual-action-menu` controller on the same element opens the row's
+`ActionMenu` on right-click. The row needs to be focusable for the keyboard gestures:
+
+```ruby
+def row_data
+  {
+    controller: "sortable-lists--item contextual-action-menu",
+    sortable_lists__item_id_value: project.id,
+    sortable_lists__item_type_value: SELECTION_TYPE,
+    sortable_lists__item_label_value: project.name
+  }
+end
+
+def row_tabindex = 0
+
+def row_aria = project.archived? ? {} : { keyshortcuts: "Shift+F10" }
+```
+
+- The row menu is a deferred `Primer::Alpha::ActionMenu` with a `src:`. When it opens, the menu source controller
+  rewrites the URL with the current selection as `ids[]` and the row as `invoker_id`. The menu controller renders the
+  items for exactly these projects and marks the list with `data-sortable-lists--menu-source-target="menu"`.
+- Menu items pass the selection on as `project_ids[]` to the async dialogs they open.
+- **Never trust the submitted ids.** Restrict them on the server to projects the object is actually enabled in, as
+  `WorkPackageTypes::ProjectsTab::SelectedProjects` does, so a crafted request cannot act on other projects.
+- Provide the translations under the announcement scope (`selection.selected`, `selection.cleared`, …) and a
+  pluralized `menu_label` (`one`/`other`); see `js.types.projects` in `js-en.yml`.
+
+## Reference implementation
+
+| Part                 | Class                                                                          |
+|----------------------|--------------------------------------------------------------------------------|
+| SubHeader            | `WorkPackageTypes::ProjectsTab::SubHeaderComponent`                            |
+| Table and rows       | `WorkPackageTypes::ProjectsTab::TableComponent`, `RowComponent`                |
+| Row actions          | `WorkPackageTypes::ProjectsTab::RowMenuComponent`                              |
+| Selection scope      | `WorkPackageTypes::ProjectsTab::MenusController`, `SelectedProjects`           |
+| Add dialog           | `WorkPackageTypes::ProjectsTab::AddDialogComponent`, `AddFormComponent`        |
+| Tree form input      | `WorkPackageTypes::ProjectsTab::AddProjectsForm`                               |
+| Tree nodes (via src) | `WorkPackageTypes::ProjectsTab::TreeComponent`, `Links::CandidatesController`  |
+| Bulk removal         | `WorkPackageTypes::ProjectsTab::BulkRemoveDialogComponent`                     |

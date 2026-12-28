@@ -59,17 +59,11 @@ module McpTools
     filter :version_id, filter_proc: FILTER_ON_TARGET_VERSIONS
     filter :target_version_id, filter_proc: FILTER_ON_TARGET_VERSIONS
     filter :label_id, filter_proc: ->(wps, label_id) { label_id.nil? ? wps.without_labels : wps.labeled_with(label_id) }
-    filter :subject, filter_proc: ->(wps, v) { wps.where("subject ILIKE '%#{OpenProject::SqlSanitization.quoted_sanitized_sql_like(v)}%'") }
+    filter :subject, filter_proc: ->(wps, v) { wps.where("subject ILIKE ?", "%#{WorkPackage.sanitize_sql_like(v)}%") }
 
     input_schema(
       additionalProperties: false,
       properties: {
-        level_of_detail: {
-          type: :string,
-          enum: %w[reduced full],
-          description: "Defines how much information is returned per work package. By default a reduced representation " \
-                       "is returned, but passing 'full' can return all information."
-        },
         assigned_to_id: {
           type: %w[number null],
           description: "The ID of the user or group that is assigned to this work package. " \

@@ -153,6 +153,7 @@ RSpec.describe McpTools::ListWorkPackageComments do
       it "shows an error response" do
         mcp_request
         expect(parsed_results.dig("structuredContent", "error")).to eq("Can't find given work package.")
+        expect(parsed_results.fetch("isError")).to be(true)
       end
     end
 

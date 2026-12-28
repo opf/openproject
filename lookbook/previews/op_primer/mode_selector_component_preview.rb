@@ -28,6 +28,7 @@
 #++
 
 module OpPrimer
+  # @logical_path OpenProject/Primer
   class ModeSelectorComponentPreview < Lookbook::Preview
     def manual
       render_mode("manual")

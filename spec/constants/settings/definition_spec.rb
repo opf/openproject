@@ -203,6 +203,12 @@ RSpec.describe Settings::Definition, :settings_reset do
         expect { reset(:user_default_timezone) }.to raise_error(ArgumentError)
       end
 
+      it "overriding range configuration from ENV with a value out of range",
+         with_env: { "OPENPROJECT_AUTH__PROVIDER__LOGIN__LOG__RETENTION__SECONDS" => "-1" } do
+        expect { reset(:auth_provider_login_log_retention_seconds) }
+          .to raise_error(ArgumentError, /must be at least 0 but is -1/)
+      end
+
       it "overriding configuration from ENV will set it to non writable",
          with_env: { "OPENPROJECT_EDITION" => "bim" } do
         reset(:edition)

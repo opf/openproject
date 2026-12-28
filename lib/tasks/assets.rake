@@ -59,7 +59,7 @@ namespace :assets do
       end
     end
 
-    stats_path = OpenProject::Assets.frontend_asset_path.join("stats.json")
+    stats_path = OpenProject::Assets.frontend_asset_path.join("browser-stats.json")
     begin
       OpenProject::Plugins::FrontendLinking.verify_bundle!(stats_path)
     ensure

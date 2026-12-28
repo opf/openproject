@@ -73,25 +73,22 @@ module Import
 
           break if versions.empty?
 
+          start_at += versions.size
           new_cursor = { "start_at" => start_at, "total" => total }
-          versions_and_total = { "versions" => versions, "total" => total }
+          versions_and_cursor = { "versions" => versions, "cursor" => new_cursor }
 
-          @jira_import.set_job_cursor(self, new_cursor)
-
-          Rails.logger.debug { "Fetched #{start_at + versions.size} of #{total} project versions" }
+          Rails.logger.debug { "Fetched #{start_at} of #{total} project versions" }
 
           yielder.yield(
-            versions_and_total,
+            versions_and_cursor,
             new_cursor
           )
-
-          start_at += versions.size
         end
       end
     end
 
-    def each_iteration(versions_and_total, jira_import_id, jira_project_id)
-      versions = versions_and_total["versions"]
+    def each_iteration(versions_and_cursor, jira_import_id, jira_project_id)
+      versions = versions_and_cursor["versions"]
       versions_upsert_data = versions.map do |payload|
         with_log_context(jira_object_id_or_name: payload["name"]) do
           Rails.logger.debug "Fetched project version"
@@ -106,6 +103,8 @@ module Import
         }
       end
       Import::JiraVersion.upsert_all(versions_upsert_data, unique_by: %i[jira_import_id origin_id])
+
+      @jira_import.set_job_cursor(self, versions_and_cursor["cursor"])
     end
     # rubocop:enable Metrics/AbcSize
   end

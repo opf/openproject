@@ -65,6 +65,7 @@ RSpec.describe "model management", :js, with_config: { edition: "bim" } do
       index_page.add_model_allowed true
       index_page.edit_model_allowed model.title, true
       index_page.delete_model_allowed model.title, true
+      index_page.expect_download_link model.title
 
       index_page.edit_model model.title, "My super cool new name"
       index_page.delete_model "My super cool new name"
@@ -101,6 +102,7 @@ RSpec.describe "model management", :js, with_config: { edition: "bim" } do
       index_page.add_model_allowed false
       index_page.edit_model_allowed model.title, false
       index_page.delete_model_allowed model.title, false
+      index_page.expect_download_link model.title
     end
 
     it "I can see single models and the defaults" do

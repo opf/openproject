@@ -72,6 +72,16 @@ RSpec.describe OpenProject::JournalFormatter::Categories do
       end
     end
 
+    it_behaves_like "a formatter suppressing records named by the deletion cause" do
+      let(:field) { :categories }
+      let(:field_label) { label }
+      let(:record) { category }
+      let(:other_record) { other_category }
+      let(:deletion_cause) do
+        Journal::CausedByCategoryDeletion.new(category_ids: [category.id], category_names: [category.name]).to_hash
+      end
+    end
+
     context "when the multiple categories feature is active",
             with_flag: { work_package_multiple_categories: true },
             with_settings: { work_package_multiple_categories: true } do

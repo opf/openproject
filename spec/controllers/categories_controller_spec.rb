@@ -212,6 +212,24 @@ RSpec.describe CategoriesController do
       end
     end
 
+    # TODO: remove on FND-288, without category_id this is the same as "in use".
+    context "when only used as a further category of a work package" do
+      let(:first_category) { create(:category, project:, name: "Aaa") }
+      let(:category) { create(:category, project:, name: "Zzz") }
+
+      before do
+        work_package.category_ids_replacements = [first_category.id, category.id]
+        work_package.save!
+
+        delete :destroy, params: { id: category.id }
+      end
+
+      it "asks what to do with the work packages instead of deleting" do
+        expect(Category.find_by(id: category.id)).not_to be_nil
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+    end
+
     describe "#reassign" do
       let(:target) do
         create(:category,

@@ -87,6 +87,10 @@ module OpenProject::ITSM
 
     include_module "Projects::HelpdeskMailboxes", into: "Project"
 
+    config.to_prepare do
+      WorkPackages::CommentAudiences.register(ITSM::OutboundEmails::ReplyAudience.new)
+    end
+
     add_cron_jobs do
       {
         "ITSM::Mailboxes::ScheduleFetchesJob": {

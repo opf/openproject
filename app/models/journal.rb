@@ -91,6 +91,8 @@ class Journal < ApplicationRecord
                    status_name
                    status_id
                    status_changes
+                   category_ids
+                   category_names
                    label_ids
                    label_names
                    meeting_id
@@ -115,6 +117,7 @@ class Journal < ApplicationRecord
   ].freeze
 
   VALID_CAUSE_TYPES = (%w[
+    category_deleted
     comment_retracted
     default_attribute_written
     email

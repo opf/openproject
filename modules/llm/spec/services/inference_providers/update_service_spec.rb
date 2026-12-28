@@ -45,6 +45,20 @@ RSpec.describe InferenceProviders::UpdateService, :llm_server_helpers, :webmock 
     expect(provider.reload.api_key).to eq("sk-rotated")
   end
 
+  it "checks the provider again in the background" do
+    expect { result }.to have_enqueued_job(Llm::CheckProviderHealthJob).with(provider.id)
+  end
+
+  context "with a new title only" do
+    let(:params) { { title: "Renamed" } }
+
+    it "checks the provider again as well" do
+      expect { result }.to have_enqueued_job(Llm::CheckProviderHealthJob).with(provider.id)
+
+      expect(result).to be_success
+    end
+  end
+
   context "without a title" do
     let(:params) { { title: "" } }
 
@@ -62,6 +76,31 @@ RSpec.describe InferenceProviders::UpdateService, :llm_server_helpers, :webmock 
       expect(result).to be_failure
 
       expect(provider.reload.api_key).to eq("sk-original")
+    end
+
+    it "checks nothing" do
+      expect { result }.not_to have_enqueued_job(Llm::CheckProviderHealthJob)
+    end
+
+    context "when asked to save anyway" do
+      let(:params) { { api_key: "sk-rotated", save_unverified: "1" } }
+
+      it "stores the key and checks the provider" do
+        expect { result }.to have_enqueued_job(Llm::CheckProviderHealthJob).with(provider.id)
+
+        expect(result).to be_success
+        expect(provider.reload.api_key).to eq("sk-rotated")
+      end
+
+      context "with a provider a feature uses" do
+        before { create(:llm_feature_binding, llm_model: create(:llm_model, inference_provider: provider)) }
+
+        it "keeps the previous key" do
+          expect(result).to be_failure
+
+          expect(provider.reload.api_key).to eq("sk-original")
+        end
+      end
     end
   end
 end

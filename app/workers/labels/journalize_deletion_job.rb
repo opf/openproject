@@ -27,31 +27,10 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class Labels::JournalizeDeletionJob < ApplicationJob
-  queue_with_priority :below_normal
-
+class Labels::JournalizeDeletionJob < WorkPackages::JournalizeRecordDeletionJob
   def perform(work_package_ids:, label_id:, label_name:, user_id:)
-    user = User.find_by(id: user_id) || DeletedUser.first
     cause = Journal::CausedByLabelDeletion.new(label_ids: [label_id], label_names: [label_name])
 
-    WorkPackage.where(id: work_package_ids).find_each(batch_size: 100) do |work_package|
-      journalize(work_package, user, cause, label_id)
-    end
-  end
-
-  private
-
-  def journalize(work_package, user, cause, label_id)
-    OpenProject::Mutex.with_advisory_lock_transaction(work_package) do
-      next if journalized?(work_package, label_id)
-
-      # Like other admin-driven bulk updates, this journals without publishing journal events,
-      # so watchers get no notifications and webhooks do not fire.
-      Journals::CreateService.new(work_package, user).call(cause:)
-    end
-  end
-
-  def journalized?(work_package, label_id)
-    work_package.journals.exists?(["journals.cause @> ?", { type: "label_deleted", label_ids: [label_id] }.to_json])
+    journalize_all(work_package_ids:, user_id:, cause:)
   end
 end

@@ -63,9 +63,9 @@ module Storages
       end
 
       def create_health_status_report
-        report = create_and_store_report
+        create_and_store_report
 
-        update_via_turbo_stream(component: SidePanel::ValidationResultComponent.new(storage: @storage, result: report))
+        update_via_turbo_stream(component: SidePanel::HealthStatusComponent.new(@storage))
         respond_to_with_turbo_streams
       end
 

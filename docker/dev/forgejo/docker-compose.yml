@@ -1,0 +1,27 @@
+services:
+  server:
+    image: codeberg.org/forgejo/forgejo:17
+    environment:
+      FORGEJO__database__DB_TYPE: "sqlite3"
+      FORGEJO__server__DISABLE_SSH: "true"
+      FORGEJO__server__DOMAIN: "forgejo.${OPENPROJECT_DOCKER_DEV_TLD:-local}"
+      FORGEJO__server__ROOT_URL: "https://forgejo.${OPENPROJECT_DOCKER_DEV_TLD:-local}/"
+      FORGEJO__webhook__ALLOWED_HOST_LIST: "external,private"
+      USER_UID: "1000"
+      USER_GID: "1000"
+    restart: unless-stopped
+    networks:
+      - external
+    volumes:
+      - ./data:/data
+      - /etc/localtime:/etc/localtime:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.forgejo.rule=Host(`forgejo.${OPENPROJECT_DOCKER_DEV_TLD:-local}`)"
+      - "traefik.http.routers.forgejo.entrypoints=websecure"
+      - "traefik.http.services.forgejo.loadbalancer.server.port=3000"
+
+networks:
+  external:
+    name: gateway
+    external: true

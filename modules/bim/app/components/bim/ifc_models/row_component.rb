@@ -99,7 +99,8 @@ module Bim
                 bcf_project_ifc_model_path(model.project, model),
                 class: "icon icon-delete",
                 data: { turbo_method: :delete, turbo_confirm: I18n.t(:text_are_you_sure) },
-                title: I18n.t(:button_delete)
+                title: I18n.t(:button_delete),
+                aria: { label: t(:button_delete_item, item: model.title) }
       end
 
       def download_link
@@ -107,7 +108,8 @@ module Bim
                 API::V3::Utilities::PathHelper::ApiV3Path.attachment_content(model.ifc_attachment&.id),
                 class: "icon icon-download",
                 title: I18n.t(:button_download),
-                download: true
+                download: true,
+                aria: { label: t(:button_download_item, item: model.title) }
       end
 
       def edit_link
@@ -115,7 +117,8 @@ module Bim
                 edit_bcf_project_ifc_model_path(model.project, model),
                 class: "icon icon-edit",
                 accesskey: helpers.accesskey(:edit),
-                title: I18n.t(:button_edit)
+                title: I18n.t(:button_edit),
+                aria: { label: t(:button_edit_item, item: model.title) }
       end
     end
   end

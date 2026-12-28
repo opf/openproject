@@ -35,6 +35,8 @@ module Import
 
     belongs_to :jira_import, class_name: "Import::JiraImport"
 
+    scope :with_username, ->(username) { where("LOWER(jira_users.payload ->> 'name') = LOWER(?)", username) }
+
     def to_op_attributes
       firstname, lastname = split_display_name(payload["displayName"])
       mail = payload["emailAddress"]

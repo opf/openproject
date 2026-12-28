@@ -30,15 +30,17 @@
 module ::Webhooks
   module Outgoing
     module Deliveries
-      class RowComponent < ::RowComponent
-        property :id, :description, :event_name
+      class RowComponent < OpPrimer::BorderBoxRowComponent
+        alias_method :log, :model
 
-        def log
-          model
+        delegate :id, :event_name, to: :log
+
+        def row_data
+          { test_selector: "webhook-delivery-row-#{log.id}" }
         end
 
         def time
-          model.updated_at.to_s # Force ISO8601
+          log.updated_at.iso8601
         end
 
         def response_code
@@ -50,7 +52,7 @@ module ::Webhooks
         end
 
         def response_body
-          render ResponseComponent.new(log)
+          render ResponseDialogComponent.new(log)
         end
       end
     end

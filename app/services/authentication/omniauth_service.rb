@@ -235,9 +235,9 @@ module Authentication
 
     def update_admin_flag_success(new_admin)
       if new_admin
-        OpenProject.logger.info { "[OmniAuth strategy #{strategy.name}] Granted user##{update.result.id} admin permissions" }
+        OpenProject.logger.info { "[OmniAuth strategy #{strategy.name}] Granted user##{user.id} admin permissions" }
       else
-        OpenProject.logger.info { "[OmniAuth strategy #{strategy.name}] Revoked user##{update.result.id} admin permissions" }
+        OpenProject.logger.info { "[OmniAuth strategy #{strategy.name}] Revoked user##{user.id} admin permissions" }
       end
     end
 

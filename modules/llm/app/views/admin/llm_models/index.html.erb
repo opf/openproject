@@ -41,7 +41,24 @@ See COPYRIGHT and LICENSE files for more details.
   end
 %>
 
-<%= render(LlmConnections::DefaultModelsComponent.new(@connection, listed_provider: @provider)) %>
+<% if @provider.nil? %>
+  <%=
+    render(Primer::Beta::Blankslate.new(border: true, test_selector: "llm-models--no-provider")) do |blankslate|
+      blankslate.with_visual_icon(icon: :server, size: :medium)
+      blankslate.with_heading(tag: :h2) { t("admin.inference_providers.box.empty_title") }
+      blankslate.with_description { t("admin.llm_models.no_provider") }
+      blankslate.with_primary_action(
+        href: new_inference_provider_path,
+        aria: { label: t("admin.inference_providers.box.new_label") }
+      ) do |button|
+        button.with_leading_visual_icon(icon: :plus)
+        t("admin.inference_providers.box.new")
+      end
+    end
+  %>
+<% else %>
+  <%= render(LlmConnections::DefaultModelsComponent.new(@connection, listed_provider: @provider)) %>
 
-<%= render(LlmConnections::Models::SubHeaderComponent.new(@query, provider: @provider)) %>
-<%= render(LlmConnections::ModelsTableComponent.new(rows: @models, provider: @provider)) %>
+  <%= render(LlmConnections::Models::SubHeaderComponent.new(@query, provider: @provider)) %>
+  <%= render(LlmConnections::ModelsTableComponent.new(rows: @models, provider: @provider)) %>
+<% end %>

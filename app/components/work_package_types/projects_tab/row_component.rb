@@ -48,6 +48,8 @@ module WorkPackageTypes
 
       def row_tabindex = 0
 
+      def row_aria = project.archived? ? {} : { keyshortcuts: "Shift+F10" }
+
       def name
         render(Projects::InfoLineComponent.new(project:))
       end

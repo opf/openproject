@@ -113,9 +113,6 @@ export default class MyTimeManagementController extends Controller {
 
   initialize() {
     useAngularServices(this);
-  }
-
-  connect() {
     useMeta(this, { suffix: false });
   }
 
