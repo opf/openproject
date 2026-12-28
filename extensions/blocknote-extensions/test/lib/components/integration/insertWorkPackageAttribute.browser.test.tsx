@@ -11,7 +11,7 @@ import { worker } from '../../../mocks/browser';
 import { requestedWorkPackageIds } from '../../../mocks/handlers';
 import { mockAttributeWorkPackage, mockMilestoneWorkPackage, mockSpentUnits, SPENT_UNITS_HREF } from '../../../mocks/workPackageAttributes';
 import { loadServerErrorWorkPackages, requestsDuring } from '../../../helpers/requestHelpers';
-import { recordFrames, untilStill } from '../../../helpers/animationHelpers';
+import { holdNextAnimation, untilStill } from '../../../helpers/animationHelpers';
 
 let editor:EditorDocument & {
   insertBlocks:(blocks:unknown[], reference:unknown, placement:'before' | 'after') => void,
@@ -713,15 +713,17 @@ describe('Insert work package attribute', () => {
       await untilStill(panel);
       const before = panel.getBoundingClientRect().height;
 
-      const recorded = recordFrames(() => panel.getBoundingClientRect().height);
+      const growthStarted = holdNextAnimation(panel);
       await pickAttribute('Description');
-      await expect.element(attributePreview().getByText('notes')).toBeVisible();
-      await untilStill(panel);
-      recorded.stop();
+      const growth = await growthStarted();
 
-      const after = panel.getBoundingClientRect().height;
-      expect(after).toBeGreaterThan(before);
-      expect(recorded.frames.filter((height) => height > before && height < after).length).toBeGreaterThan(0);
+      expect(growth.heightAt(0)).toBeCloseTo(before);
+      const halfway = growth.heightAt(0.5);
+      expect(halfway).toBeGreaterThan(before);
+
+      await expect.element(attributePreview().getByText('notes')).toBeVisible();
+      await growth.finish();
+      expect(panel.getBoundingClientRect().height).toBeGreaterThan(halfway);
     });
 
     it('takes the place of an empty line', async () => {
