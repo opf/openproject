@@ -54,9 +54,18 @@ jobs:
             DEPLOY=""
           fi
           echo "deploy_target=$DEPLOY" >> "$GITHUB_OUTPUT"
+      - name: Create Flavours workflow token
+        id: flavours-token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ vars.CI_DISPATCH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_DISPATCH_APP_PRIVATE_KEY }}
+          owner: opf
+          repositories: openproject-flavours
+          permission-actions: write
       - name: Dispatch flavours hocuspocus build
         env:
-          TOKEN: ${{ secrets.OPENPROJECTCI_FLAVOUR_TRIGGER_TOKEN }}
+          TOKEN: ${{ steps.flavours-token.outputs.token }}
           REPOSITORY: opf/openproject-flavours
           WORKFLOW_ID: hocuspocus-docker.yml
           BRANCH: ${{ inputs.branch || github.ref_name }}

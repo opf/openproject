@@ -26,9 +26,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Create Flavours workflow token
+        id: flavours-token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ vars.CI_DISPATCH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_DISPATCH_APP_PRIVATE_KEY }}
+          owner: opf
+          repositories: openproject-flavours
+          permission-actions: write
       - name: Dispatch flavours core-docker-release workflow
         env:
-          TOKEN: ${{ secrets.OPENPROJECTCI_FLAVOUR_TRIGGER_TOKEN }}
+          TOKEN: ${{ steps.flavours-token.outputs.token }}
           REPOSITORY: opf/openproject-flavours
           WORKFLOW_ID: core-docker-release.yml
           # On a tag push github.ref_name is the tag (e.g. v16.3.0); inputs.tag overrides on manual runs.
