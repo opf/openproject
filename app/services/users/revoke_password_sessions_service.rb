@@ -40,6 +40,8 @@ module Users
         else
           ::Sessions::DropAllSessionsService.call!(user)
         end
+
+        OpenProject::Notifications.send(OpenProject::Events::USER_PASSWORD_SESSIONS_REVOKED, user:)
       end
     end
   end

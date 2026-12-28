@@ -140,4 +140,25 @@ RSpec.describe "Login with 2FA remember cookie",
       login_with_cookie
     end
   end
+
+  context "when the user changes the password" do
+    let(:new_password) { "resu!resu!" }
+
+    it "asks for the second factor again on the next login" do
+      login_with_cookie
+
+      visit my_password_path
+      fill_in "password", with: user_password
+      fill_in "new_password", with: new_password
+      fill_in "new_password_confirmation", with: new_password
+      click_button I18n.t(:button_change_password)
+      expect_flash(type: :info, message: I18n.t(:notice_account_password_updated))
+
+      visit signout_path
+      login_with user.login, new_password
+
+      expect(page).to have_field("otp")
+      expect_not_logged_in
+    end
+  end
 end
