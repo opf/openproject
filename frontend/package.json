@@ -182,7 +182,7 @@
     "ts-action": "^11.0.0",
     "ts-action-operators": "^9.1.2",
     "turbo_power": "^0.7.1",
-    "turbo-virtual": "^0.1.0",
+    "turbo-virtual": "^0.1.1",
     "typedjson": "^1.5.1",
     "urijs": "^1.19.11",
     "url-template": "^3.1.1",

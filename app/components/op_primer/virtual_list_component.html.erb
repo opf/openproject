@@ -53,7 +53,7 @@ See COPYRIGHT and LICENSE files for more details.
       <%= render(Primer::Beta::Button.new(size: :small, data: { action: "virtual-list#retry" })) { t(".retry") } %>
     </div>
     <%= render(Primer::BaseComponent.new(**list_arguments)) do %>
-      <%# Without an id, a morph replaces the list when one of its rows has moved elsewhere on the page. %>
+      <%# turbo-virtual requires an id that stays the same across morphs. %>
       <ul id="<%= @id %>-rows" class="Box-list" role="list" data-turbo-virtual-list>
         <% items.each do |item| %>
           <%= render(Primer::BaseComponent.new(**row_arguments(item))) do %>

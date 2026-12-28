@@ -90,6 +90,24 @@ RSpec.describe "Virtual backlog inbox", :js do
     JS
   end
 
+  it "focuses the next card when a frame refresh removes the focused one" do
+    next_card = create(:work_package, project:, sprint: nil)
+    create_list(:work_package, OpPrimer::VirtualListComponent::PAGE_SIZE, project:, sprint: nil)
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+    expect(page).to have_css('li[aria-posinset="1"] article')
+    click_button "Middle"
+    backlogs_page.focus_work_package_card(matching)
+
+    matching.destroy!
+    wait_for_turbo_frame(frame: "backlogs_container") do
+      page.execute_script("document.querySelector('#backlogs_container').reload()")
+    end
+
+    expect(page).to have_no_css("#work_package_#{matching.id}")
+    expect(page).to have_css("turbo-virtual-list #work_package_#{next_card.id} article:focus")
+  end
+
   it "keeps its place when a card far down the list moves to a sprint" do
     destination = create(:sprint, project:, name: "Destination sprint")
     others = create_list(:work_package, OpPrimer::VirtualListComponent::PAGE_SIZE * 2, project:, sprint: nil)

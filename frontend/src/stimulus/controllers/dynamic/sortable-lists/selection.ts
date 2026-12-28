@@ -248,9 +248,7 @@ export function indexedFocusTarget(
   const virtualList = list as TurboVirtualListElement;
   if (!virtualList.reveal) return Promise.resolve(null);
 
-  // turbo-virtual 0.1.0 cancels a reveal on keydown, also on the one that is being handled here.
-  return new Promise((resolve) => { setTimeout(resolve); })
-    .then(() => virtualList.reveal(`${index.type}_${id}`, { align: 'center' }))
+  return virtualList.reveal(`${index.type}_${id}`, { align: 'center' })
     .then((row) => {
       if (!row || resolveItemId(row) !== id || ownerList(root, row) !== list) return null;
       if (document.activeElement !== list && !candidate.itemElement.contains(document.activeElement)) return null;
