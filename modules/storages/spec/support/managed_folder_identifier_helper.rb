@@ -28,7 +28,7 @@
 #++
 
 module Storages
-  module TestManagedFolderIdentifierHelper
+  module ManagedFolderIdentifierHelper
     FakeProject = Data.define(:id, :name)
 
     class NextcloudTestIdentifier < Adapters::Providers::Nextcloud::ManagedFolderIdentifier

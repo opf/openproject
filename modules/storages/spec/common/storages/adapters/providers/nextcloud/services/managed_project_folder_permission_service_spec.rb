@@ -70,7 +70,7 @@ module Storages
             subject(:service) { described_class }
 
             before do
-              Adapters::Registry.stub("nextcloud.models.managed_folder_identifier", TestManagedFolderIdentifierHelper::NextcloudTestIdentifier)
+              Adapters::Registry.stub("nextcloud.models.managed_folder_identifier", ManagedFolderIdentifierHelper::NextcloudTestIdentifier)
             end
 
             context "when the project_storage isn't automatically managed" do

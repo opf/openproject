@@ -93,7 +93,7 @@ module Storages
     end
 
     before do
-      Adapters::Registry.stub("nextcloud.models.managed_folder_identifier", TestManagedFolderIdentifierHelper::NextcloudTestIdentifier)
+      Adapters::Registry.stub("nextcloud.models.managed_folder_identifier", ManagedFolderIdentifierHelper::NextcloudTestIdentifier)
       setup_remote_folders
     end
 

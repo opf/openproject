@@ -31,18 +31,9 @@ require "spec_helper"
 require_module_spec_helper
 
 module Storages
-  FakeProject = Data.define(:id, :name)
-
-  class TestIdentifier < Adapters::Providers::Nextcloud::ManagedFolderIdentifier
-    def initialize(project_storage)
-      super
-      @project = FakeProject.new(-273, project_storage.project.name)
-    end
-  end
-
   RSpec.describe NextcloudManagedFolderCreateService, :disable_ssrf_filter, :webmock do
     before do
-      Adapters::Registry.stub("nextcloud.models.managed_folder_identifier", TestIdentifier)
+      Adapters::Registry.stub("nextcloud.models.managed_folder_identifier", ManagedFolderIdentifierHelper::NextcloudTestIdentifier)
     end
 
     after { delete_created_folders }
