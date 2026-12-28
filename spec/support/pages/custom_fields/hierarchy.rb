@@ -63,6 +63,41 @@ module Pages
         end
       end
 
+      def expect_items_in_order(*labels)
+        labels.each_with_index do |label, index|
+          expect(page).to have_css("#{item_row_selector}:nth-child(#{index + 1})", text: label)
+        end
+        expect(page).to have_css(item_row_selector, count: labels.size)
+        expect(page).to have_no_css("[data-sortable-lists-busy]")
+      end
+
+      def drag_item(label, after:)
+        target = item_row(after)
+        height = target.native.rect.height
+
+        drag_handle_to(label, target:, offset_y: ((height / 2) - [6, height / 4].min).round)
+      end
+
+      def drag_item_to_list_header(label)
+        drag_handle_to(label, target: page.find("[data-controller~='sortable-lists--list'] > .Box-header"))
+      end
+
+      def drag_handle_to(label, target:, offset_y: 0)
+        handle = item_row(label).find(:button, accessible_name: I18n.t("drag_handle.button_drag"))
+
+        perform_native_drag(source: handle, target:, offset_y:)
+
+        expect(page).to have_no_css("[data-pdnd-honey-pot]", wait: 2, visible: :all)
+      end
+
+      def item_row(label)
+        page.find(item_row_selector, text: label)
+      end
+
+      def item_row_selector
+        "[data-controller~='sortable-lists--item']"
+      end
+
       def open_action_menu_for(label)
         within_test_selector("op-custom-fields--hierarchy-item", text: label) do
           within_test_selector("op-hierarchy-item--action-menu") do

@@ -26,10 +26,8 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<% helpers.content_controller "admin--hierarchy-item" %>
-
 <%=
-  component_wrapper(tag: "turbo-frame", class: "custom-fields-hierarchy-page--wrapper", refresh: :morph, data: { turbo_action: :advance }) do
+  component_wrapper(tag: "turbo-frame", class: "custom-fields-hierarchy-page--wrapper", refresh: :morph, data: wrapper_data_attributes) do
     render(Primer::Alpha::Layout.new(stacking_breakpoint: :md, overflow: :hidden, h: :full, classes: "custom-fields-hierarchy-page")) do |content|
       content.with_main(overflow: :auto) do
         flex_layout do |container|
@@ -50,47 +48,32 @@ See COPYRIGHT and LICENSE files for more details.
           end
 
           container.with_row(mb: 3) do
-            render(Primer::Beta::BorderBox.new) do |box|
-              box.with_header { item_header }
-
-              if children.empty?
-                box.with_row do
-                  render(Primer::Beta::Blankslate.new(test_selector: "op-custom-fields--hierarchy-items-blankslate")) do |component|
-                    component.with_visual_icon(icon: blank_icon)
-
-                    component.with_heading(tag: :h3).with_content(I18n.t(blank_header_text))
-                    component.with_description { blank_description_text }
-                    if items_addable?
-                      component.with_primary_action(href: new_item_path) do |button|
-                        button.with_leading_visual_icon(icon: :plus)
-                        I18n.t(:label_value)
-                      end
-                    end
+            render(
+              OpPrimer::BorderBoxListComponent.new(
+                container: "#{wrapper_key}-box",
+                position: :relative,
+                data: list_data
+              )
+            ) do |list|
+              list.with_header(title: list_title, title_tag: :h3) do |header|
+                header.with_breadcrumbs(data: { test_selector: "hierarchy-breadcrumbs" }) do |loaf|
+                  slices.each do |slice|
+                    loaf.with_item(href: slice[:href], target: nil) { slice[:label] }
                   end
                 end
-              else
-                children.each do |item|
-                  drag_controls = if item.persisted?
-                                    {
-                                      "data-controller": "admin--hierarchy-item",
-                                      "data-action": "dragstart->admin--hierarchy-item#dragstart
-                                                  dragenter->admin--hierarchy-item#dragenter
-                                                  dragleave->admin--hierarchy-item#dragleave
-                                                  dragend->admin--hierarchy-item#dragend
-                                                  drop->admin--hierarchy-item#drop",
-                                      "data-hierarchy-item-id": item.id,
-                                      "data-sort-order": item.sort_order,
-                                      "data-frame-id": Admin::CustomFields::Hierarchy::ItemsComponent.wrapper_key,
-                                      "data-move-url": move_custom_field_item_url(root.custom_field_id, item),
-                                      "data-index-url": custom_field_item_url(root.custom_field_id, item.parent)
-                                    }
-                                  else
-                                    {}
-                                  end
+              end
 
-                  box.with_row(**drag_controls) do
-                    render Admin::CustomFields::Hierarchy::ItemComponent.new(item: item, custom_field: root.custom_field)
-                  end
+              list.with_empty_state(
+                title: I18n.t(blank_header_text),
+                description: blank_description_text,
+                icon: blank_icon,
+                test_selector: "op-custom-fields--hierarchy-items-blankslate",
+                **blank_action_arguments
+              )
+
+              children.each do |item|
+                list.with_item(data: item_data(item)) do
+                  render Admin::CustomFields::Hierarchy::ItemComponent.new(item: item, custom_field: root.custom_field)
                 end
               end
             end

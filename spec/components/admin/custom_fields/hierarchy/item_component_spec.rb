@@ -44,6 +44,18 @@ RSpec.describe Admin::CustomFields::Hierarchy::ItemComponent, type: :component,
     end
   end
 
+  context "when showing the edit form" do
+    let(:item) { germany }
+
+    before { render_inline(described_class.new(item:, custom_field:, show_edit_form: true)) }
+
+    it "offers no visible handle, so that the form itself cannot be dragged", :aggregate_failures do
+      expect(page).to have_test_selector("op-custom-fields--new-item-form")
+      expect(page).to have_css("[hidden][data-sortable-lists--item-target='handle']", visible: :all, count: 1)
+      expect(page).to have_no_css(".DragHandle", visible: :all)
+    end
+  end
+
   context "for a project item" do
     let(:item) { create(:hierarchy_item, parent: germany, label: "Cologne", project: create(:project, name: "Scrum project")) }
 

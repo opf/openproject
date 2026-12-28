@@ -84,7 +84,14 @@ module CustomFields
         end
 
         def requested_position(item)
-          item.sort_order unless item.parent_id_changed?
+          return if item.parent_id_changed?
+          return item.sort_order if item.project_id.nil?
+
+          [item.sort_order, first_project_position(item)].compact.max
+        end
+
+        def first_project_position(item)
+          item.siblings.where.not(project_id: nil).minimum(:sort_order)
         end
       end
     end

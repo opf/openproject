@@ -26,15 +26,18 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<%=
-  component_wrapper(tag: "turbo-frame", refresh: :morph) do
-    if show_form?
-      render Admin::CustomFields::Hierarchy::ItemFormComponent.new(model)
-    else
+<%= component_wrapper(tag: "turbo-frame", refresh: :morph) do %>
+  <% if show_form? %>
+    <%# An item without a handle target is draggable by its whole row, so the
+        edit form keeps a hidden one to not be dragged itself. %>
+    <span hidden data-sortable-lists--item-target="handle"></span>
+    <%= render(Admin::CustomFields::Hierarchy::ItemFormComponent.new(model)) %>
+  <% else %>
+    <%=
       flex_layout(align_items: :center, justify_content: :space_between, test_selector: "op-custom-fields--hierarchy-item") do |item_container|
         item_container.with_column(flex_layout: true) do |item_information|
           item_information.with_column(mr: 2) do
-            render(Primer::OpenProject::DragHandle.new(draggable: true))
+            render(Primer::OpenProject::DragHandle.new(data: { sortable_lists__item_target: "handle" }))
           end
           item_information.with_column(mr: 2) do
             render(
@@ -86,6 +89,6 @@ See COPYRIGHT and LICENSE files for more details.
           end
         end
       end
-    end
-  end
-%>
+    %>
+  <% end %>
+<% end %>

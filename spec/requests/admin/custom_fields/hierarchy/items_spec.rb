@@ -79,7 +79,7 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
       end
 
       it "forbids reordering an item" do
-        post "#{items_path}/#{han.id}/move", params: { new_sort_order: 0 }
+        put "#{items_path}/#{han.id}/drop", params: { list_type: "custom_field_hierarchy_item", prev_id: "" }
 
         expect(response).to have_http_status(:forbidden)
         expect(han.reload.sort_order).to eq(2)
@@ -377,18 +377,32 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
         end
       end
 
-      describe "POST move" do
+      describe "PUT drop" do
         let(:moved_item) { han }
-        let(:new_sort_order) { 0 }
+        let(:prev_id) { "" }
+        let(:list_id) { moved_item.parent_id }
+        let(:move_params) { { list_type: "custom_field_hierarchy_item", list_id:, prev_id: } }
 
-        subject(:move_request) { post "#{items_path}/#{moved_item.id}/move", params: { new_sort_order: } }
+        subject(:move_request) do
+          put "#{items_path}/#{moved_item.id}/drop", params: move_params, headers: turbo_stream_headers
+        end
 
-        it "moves the item before the sibling at the position and redirects to the parent" do
+        shared_examples "rejecting the move" do
+          it "keeps the order and responds with an error", :aggregate_failures do
+            move_request
+
+            expect(response).to have_http_status(:unprocessable_content)
+            expect(response.body).to include("The item cannot be moved to the requested position.")
+            expect(root.reload.children.pluck(:label)).to eq(%w[Luke Leia Han])
+          end
+        end
+
+        it "moves the item to the top and morphs the list", :aggregate_failures do
           move_request
 
           expect(root.reload.children.pluck(:label)).to eq(%w[Han Luke Leia])
-          expect(response).to redirect_to("#{items_path}/#{root.id}")
-          expect(response).to have_http_status(:see_other)
+          expect(response).to have_http_status(:ok)
+          expect(response).to have_turbo_stream(action: "update", target: "admin-custom-fields-hierarchy-items-component")
         end
 
         it "updates the position cache of the whole tree" do
@@ -410,9 +424,9 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
 
         context "when moving down" do
           let(:moved_item) { luke }
-          let(:new_sort_order) { 2 }
+          let(:prev_id) { leia.id }
 
-          it "moves the item before the sibling at the position" do
+          it "moves the item below the anchor" do
             move_request
 
             expect(root.reload.children.pluck(:label)).to eq(%w[Leia Luke Han])
@@ -420,9 +434,19 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
           end
         end
 
-        context "with a position after the last sibling" do
+        context "when moving up" do
+          let(:prev_id) { luke.id }
+
+          it "moves the item below the anchor" do
+            move_request
+
+            expect(root.reload.children.pluck(:label)).to eq(%w[Luke Han Leia])
+          end
+        end
+
+        context "with the last sibling as anchor" do
           let(:moved_item) { luke }
-          let(:new_sort_order) { 99 }
+          let(:prev_id) { han.id }
 
           it "moves the item to the end" do
             move_request
@@ -431,24 +455,14 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
           end
         end
 
-        context "with a negative position" do
-          let(:new_sort_order) { -5 }
-
-          it "moves the item to the start" do
-            move_request
-
-            expect(root.reload.children.pluck(:label)).to eq(%w[Han Luke Leia])
-          end
-        end
-
-        context "with the current position" do
-          let(:new_sort_order) { 2 }
+        context "with the current predecessor as anchor" do
+          let(:prev_id) { leia.id }
 
           it "keeps the order" do
             move_request
 
             expect(root.reload.children.pluck(:label)).to eq(%w[Luke Leia Han])
-            expect(response).to have_http_status(:see_other)
+            expect(response).to have_http_status(:ok)
           end
         end
 
@@ -459,18 +473,110 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
             move_request
 
             expect(mara.reload).to have_attributes(parent: luke, sort_order: 0)
-            expect(response).to redirect_to("#{items_path}/#{luke.id}")
+            expect(response).to have_http_status(:ok)
           end
         end
 
-        context "without a position" do
-          subject(:move_request) { post "#{items_path}/#{moved_item.id}/move" }
+        context "when a project item follows the global items" do
+          let!(:project_item) { create(:hierarchy_item, parent: root, label: "Rey", project: create(:project)) }
+          let(:moved_item) { luke }
+          let(:prev_id) { project_item.id }
 
-          it "responds with bad request" do
+          it "keeps the global item before the project item" do
             move_request
 
-            expect(response).to have_http_status(:bad_request)
-            expect(root.reload.children.pluck(:label)).to eq(%w[Luke Leia Han])
+            expect(root.reload.children.pluck(:label)).to eq(%w[Leia Han Luke Rey])
+          end
+        end
+
+        context "when moving a project item",
+                with_ee: %i[custom_field_hierarchies weighted_item_lists project_specific_list_values] do
+          let(:project) { create(:project) }
+          let!(:rey) { create(:hierarchy_item, parent: root, label: "Rey", project:) }
+          let!(:finn) { create(:hierarchy_item, parent: root, label: "Finn", project:) }
+
+          before { custom_field.update!(allow_additional_project_values: true) }
+
+          context "to the top" do
+            let(:moved_item) { finn }
+
+            it "moves it before the other project items, but after the global items" do
+              move_request
+
+              expect(root.reload.children.pluck(:label)).to eq(%w[Luke Leia Han Finn Rey])
+            end
+          end
+
+          context "to a position between global items" do
+            let(:moved_item) { rey }
+            let(:prev_id) { luke.id }
+
+            it "keeps it as the first project item" do
+              move_request
+
+              expect(root.reload.children.pluck(:label)).to eq(%w[Luke Leia Han Rey Finn])
+            end
+          end
+
+          context "to the end" do
+            let(:moved_item) { rey }
+            let(:prev_id) { finn.id }
+
+            it "moves it after the other project items" do
+              move_request
+
+              expect(root.reload.children.pluck(:label)).to eq(%w[Luke Leia Han Finn Rey])
+            end
+          end
+        end
+
+        context "with an anchor from another level" do
+          let(:prev_id) { mara.id }
+
+          it_behaves_like "rejecting the move"
+        end
+
+        context "with the item itself as anchor" do
+          let(:prev_id) { han.id }
+
+          it_behaves_like "rejecting the move"
+        end
+
+        context "with a malformed anchor" do
+          let(:prev_id) { "#{luke.id}junk" }
+
+          it_behaves_like "rejecting the move"
+        end
+
+        context "with another list type" do
+          let(:move_params) { { list_type: "custom_field", list_id:, prev_id: } }
+
+          it_behaves_like "rejecting the move"
+        end
+
+        context "without an anchor" do
+          let(:move_params) { { list_type: "custom_field_hierarchy_item", list_id: } }
+
+          it_behaves_like "rejecting the move"
+        end
+
+        context "without a list" do
+          let(:move_params) { { list_type: "custom_field_hierarchy_item", prev_id: } }
+
+          it_behaves_like "rejecting the move"
+        end
+
+        context "when the item got another parent in the meantime" do
+          let!(:ben) { create(:hierarchy_item, parent: luke, label: "Ben") }
+          let(:moved_item) { ben }
+          let(:list_id) { root.id }
+
+          it_behaves_like "rejecting the move"
+
+          it "keeps the order below the new parent" do
+            move_request
+
+            expect(luke.reload.children.pluck(:label)).to eq(%w[Mara Ben])
           end
         end
       end
@@ -779,7 +885,8 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
         end
 
         it "does not reorder the item" do
-          post "#{items_path}/#{foreign_item.id}/move", params: { new_sort_order: 5 }
+          put "#{items_path}/#{foreign_item.id}/drop",
+              params: { list_type: "custom_field_hierarchy_item", prev_id: luke.id }
 
           expect(response).to have_http_status(:not_found)
           expect(foreign_item.reload.sort_order).to eq(0)
