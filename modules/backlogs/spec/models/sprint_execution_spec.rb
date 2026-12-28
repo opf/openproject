@@ -74,6 +74,57 @@ RSpec.describe SprintExecution do
 
       expect(execution).to validate_uniqueness_of(:project_id).scoped_to(:sprint_id)
     end
+
+    describe "only one active execution per project" do
+      let(:owner) do
+        create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                         sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+      end
+      let(:team) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+      let(:other_sprint) { create(:sprint, project: owner) }
+      let(:sprint) { create(:sprint, project: owner) }
+      let(:project) { team }
+
+      it "is invalid while the project runs another sprint of its sprint source" do
+        create(:sprint_execution, sprint: other_sprint, project: team)
+
+        expect(execution).not_to be_valid
+        expect(execution.errors).to be_added(:status, :only_one_active_sprint_allowed)
+      end
+
+      it "is valid once the project completed the other sprint" do
+        create(:sprint_execution, :completed, sprint: other_sprint, project: team)
+
+        expect(execution).to be_valid
+      end
+
+      it "is valid while another project runs the other sprint" do
+        create(:sprint_execution, sprint: other_sprint, project: owner)
+
+        expect(execution).to be_valid
+      end
+
+      it "is valid when the execution itself is completed" do
+        create(:sprint_execution, sprint: other_sprint, project: team)
+        execution.completed_at = 1.day.ago
+
+        expect(execution).to be_valid
+      end
+
+      it "is valid when revalidating the active execution itself" do
+        execution.save!
+
+        expect(execution.reload).to be_valid
+      end
+
+      it "ignores active executions of sprints the project no longer receives" do
+        former_owner = create(:project)
+        leftover = create(:sprint, project: former_owner)
+        create(:sprint_execution, sprint: leftover, project: team)
+
+        expect(execution).to be_valid
+      end
+    end
   end
 
   describe "database constraints" do

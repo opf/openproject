@@ -37,4 +37,21 @@ class SprintExecution < ApplicationRecord
             allow_nil: true,
             if: :started_at?
   validates :project_id, uniqueness: { scope: :sprint_id }
+  validate :validate_only_one_active_execution, if: -> { project && active? }
+
+  scope :active, -> { where(completed_at: nil) }
+
+  def active? = !completed_at?
+
+  private
+
+  # Leftover sprints, that the project no longer receives, do not count.
+  def validate_only_one_active_execution
+    others = self.class.active
+                       .where(project:, sprint: Sprint.native_to_sprint_source(project))
+                       .where.not(sprint_id:)
+    return unless others.exists?
+
+    errors.add :status, :only_one_active_sprint_allowed
+  end
 end

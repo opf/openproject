@@ -326,7 +326,8 @@ RSpec.describe Projects::CopyService, "integration", type: :model do
       context "when more than one of its sprints is started" do
         before do
           other_sprint = create(:sprint, project: source, name: "Sprint B")
-          create(:sprint_execution, sprint: other_sprint, project: source, started_at:)
+          # A second active execution is invalid; simulates data predating that rule.
+          create(:sprint_execution, :skip_validations, sprint: other_sprint, project: source, started_at:)
         end
 
         it "reports the sprint that cannot be active centrally as well" do
@@ -351,7 +352,8 @@ RSpec.describe Projects::CopyService, "integration", type: :model do
 
       before do
         create(:sprint_execution, sprint: source_sprint, project: source, started_at:)
-        create(:sprint_execution, sprint: other_sprint, project: source, started_at:)
+        # A second active execution is invalid; simulates data predating that rule.
+        create(:sprint_execution, :skip_validations, sprint: other_sprint, project: source, started_at:)
       end
 
       it "copies every sprint, keeping the state in the executions only" do
