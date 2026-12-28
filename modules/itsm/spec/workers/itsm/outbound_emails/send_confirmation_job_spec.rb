@@ -51,8 +51,12 @@ RSpec.describe ITSM::OutboundEmails::SendConfirmationJob, type: :job do
   end
 
   it "runs one confirmation per thread at a time" do
-    expect(described_class.good_job_concurrency_config).to include(perform_limit: 1)
-    expect(described_class.new(thread).good_job_concurrency_key).to eq("#{described_class.name}-#{thread.id}")
+    rule = described_class.good_job_concurrency_rules.detect { it.perform_limit == 1 }
+    expect(rule).to be_a(GoodJob::ActiveJobExtensions::Concurrency::Rule)
+
+    job = described_class.new(thread)
+
+    expect(job.good_job_labels).to include("#{described_class.name}-#{thread.id}")
   end
 
   it "logs tagged with the thread" do

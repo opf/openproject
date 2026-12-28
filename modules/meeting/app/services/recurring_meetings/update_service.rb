@@ -326,7 +326,7 @@ module RecurringMeetings
       concurrency_key = InitNextOccurrenceJob.unique_key(recurring_meeting)
 
       # Delete all scheduled jobs for this meeting
-      GoodJob::Job.where(finished_at: nil, concurrency_key:).delete_all
+      GoodJob::Job.where(finished_at: nil).where("labels && ARRAY[?]::text[]", [concurrency_key]).delete_all
 
       # Don't init the next meeting in draft mode
       return if recurring_meeting.template.draft?
