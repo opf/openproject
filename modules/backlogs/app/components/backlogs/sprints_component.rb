@@ -54,6 +54,24 @@ module Backlogs
       @visible_sprint_ids ||= sprints.map(&:id)
     end
 
+    def native_sprint_ids
+      return unless team_managed_sprints?
+
+      @native_sprint_ids ||= Sprint.native_to_sprint_source(project).pluck(:id)
+    end
+
+    def native_active_sprint_ids
+      return unless team_managed_sprints?
+
+      @native_active_sprint_ids ||= Sprint.native_to_sprint_source(project).active_in(project).pluck(:id)
+    end
+
+    def team_managed_sprints?
+      return @team_managed_sprints if defined?(@team_managed_sprints)
+
+      @team_managed_sprints = sprints.any?(&:team_managed?)
+    end
+
     def total
       @total ||= work_packages_by_sprint_id.values.sum(&:count)
     end

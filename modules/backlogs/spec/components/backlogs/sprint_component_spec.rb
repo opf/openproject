@@ -660,6 +660,97 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           end
         end
       end
+
+      context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+        let(:owner) do
+          create(:project, types: [type_feature, type_task],
+                           sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                           sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+        end
+        let(:project) do
+          create(:project, parent: owner, types: [type_feature, type_task],
+                           sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+        end
+        let(:sprint_status) { :in_planning }
+        let(:sprint) do
+          create(:sprint, sprint_status, project: owner, name: "Sprint 1",
+                                         start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
+        end
+
+        it "renders the start-sprint link enabled" do
+          expect(rendered_component).to have_link("Start sprint")
+        end
+
+        context "when the user may start sprints only in the owning project" do
+          let(:user) do
+            create(:user, member_with_permissions: { owner => %i[view_sprints start_complete_sprint show_board_views] })
+          end
+
+          it "does not render the start-sprint action" do
+            expect(rendered_component).to have_text("Sprint 1")
+            expect(rendered_component).to have_no_selector(:link_or_button, "Start sprint")
+          end
+        end
+
+        context "when another project started the sprint" do
+          before { create(:sprint_execution, sprint:, project: owner) }
+
+          it "renders the start-sprint link enabled" do
+            expect(rendered_component).to have_link("Start sprint")
+          end
+        end
+
+        context "when the sprint is active centrally" do
+          let(:sprint_status) { :active }
+
+          it "renders the start-sprint link enabled and no complete-sprint action", :aggregate_failures do
+            expect(rendered_component).to have_link("Start sprint")
+            expect(rendered_component).to have_no_selector(:link_or_button, "Complete sprint")
+          end
+        end
+
+        context "when the project started the sprint" do
+          before { create(:sprint_execution, sprint:, project:) }
+
+          it "renders neither the start- nor the complete-sprint action", :aggregate_failures do
+            expect(rendered_component).to have_text("Sprint 1")
+            expect(rendered_component).to have_no_selector(:link_or_button, "Start sprint")
+            expect(rendered_component).to have_no_selector(:link_or_button, "Complete sprint")
+          end
+        end
+
+        context "when the project runs another sprint of the owner" do
+          before { create(:sprint_execution, sprint: create(:sprint, project: owner), project:) }
+
+          it "disables the start-sprint button" do
+            expect(rendered_component).to have_selector(:link_or_button, "Start sprint", aria: { disabled: true })
+          end
+
+          it "gives the active-sprint reason" do
+            expect(rendered_component).to have_element(
+              "tool-tip",
+              text: I18n.t("backlogs.sprint_component.start_sprint_disabled_reason_active_sprint")
+            )
+          end
+        end
+
+        context "when another project runs another sprint of the owner" do
+          before { create(:sprint_execution, sprint: create(:sprint, project: owner), project: owner) }
+
+          it "renders the start-sprint link enabled" do
+            expect(rendered_component).to have_link("Start sprint")
+          end
+        end
+
+        context "when the project no longer receives the sprint" do
+          let(:project) { create(:project, types: [type_feature, type_task]) }
+
+          it "does not render the start-sprint action" do
+            expect(rendered_component).to have_text("Sprint 1")
+            expect(rendered_component).to have_no_selector(:link_or_button, "Start sprint")
+          end
+        end
+      end
     end
   end
 
