@@ -216,7 +216,7 @@ zh-CN:
         column_count: 列数
         page: 页
         row_count: 行数
-        widgets: 微件
+        widgets: 小部件
       group:
         avatar_color: 备用颜色
         avatar_text: 头像文本
@@ -945,6 +945,7 @@ zh-CN:
               forbidden: '时间戳包含禁用值: %{values}'
               format: "%{message}"
               invalid: '时间戳包含无效值: %{values}'
+              not_combinable_with_select: Timestamps in the past cannot be combined with select.
           can_only_be_modified_by_owner: 查询只能由其所有者修改
           filters:
             custom_fields:
@@ -1389,6 +1390,7 @@ zh-CN:
           description: 您的评论将对任何能够访问此工作包的人可见。您确定要这样做吗？
           heading: 公开此评论吗？
           title: 公开此评论吗？
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: 隐藏会议动态
         label_activity_show_all: 显示所有
         label_activity_show_only_changes: 仅显示更改
@@ -1401,6 +1403,8 @@ zh-CN:
         label_who: 谁？
         no_results_description_text: 选择 "显示所有 "可以显示所有活动和评论
         no_results_title_text: 没有显示的活动
+        regular_comment: Regular comment
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: 确定要关闭您的评论吗？您编写的内容将丢失。
   activity:
     filter:
@@ -1447,6 +1451,18 @@ zh-CN:
       removed_date: 删除日期%{date}
       status_changed: 阶段从“%{from}”更改为“%{to}”
   admin:
+    auth_providers:
+      login_log:
+        button_show_failures:
+          other: Inspect %{count} recent login errors
+        failures_title: Login errors
+        forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
+        last_success: 'Last successful login: %{time}'
+        no_failures: No login errors recorded.
+        no_success: No successful login recorded.
+        retention: Entries are kept for %{retention}.
+        showing_newest: Showing the newest %{count} of %{total} login errors.
+        title: Last logins
     banners:
       environment_configured_readonly: 这些值通过环境变量配置，无法在此处编辑。
     custom_fields:
@@ -1538,7 +1554,7 @@ zh-CN:
         title: 删除企业令牌
       enterprise_link: 如需了解详细信息，请单击此处。
       get_quote: 获取报价
-      order: 订购本地部署版的 Enterprise edition
+      order: 订购本地部署的 Enterprise edition
       paste: 粘贴您企业版的支持令牌
       replace_token: 替换您当前的支持令牌
       required_for_feature: 此功能仅限具激活的企业版支持令牌的订阅者使用。
@@ -1696,7 +1712,7 @@ zh-CN:
             title: 创建自定义字段
           JiraCreateLabelsJob:
             title: 创建标签
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: 为 '%{jira_project_name}' 创建父子关系
           JiraCreatePrioritiesJob:
             title: 创建优先级
@@ -1715,7 +1731,7 @@ zh-CN:
           JiraCreateProjectWorkPackagesJob:
             title: 为 '%{jira_project_name}' 创建工作包
           JiraCreateRelationsJob:
-            title: 为 '%{jira_project_name}' 创建关系
+            title: 为 '%{jira_project_name}' 创建其他关系
           JiraCreateSprintsJob:
             title: 创建冲刺
           JiraCreateStatusesJob:
@@ -1728,6 +1744,8 @@ zh-CN:
             title: 下载 '%{jira_project_name}' 的工作包附件
           JiraFetchCustomFieldJob:
             title: 获取自定义字段
+          JiraFetchEpicChildrenJob:
+            title: 获取史诗子项
           JiraFetchIssueTypesJob:
             title: 获取问题类型
           JiraFetchPrioritiesJob:
@@ -1945,8 +1963,8 @@ zh-CN:
               title: 获取 Jira 配置
             '10':
               rest_line_text:
-                other: Creating relations for %{count} more projects
-              title: 创建关系
+                other: Creating other relations for %{count} more projects
+              title: 创建其他关系
             '11':
               rest_line_text:
                 other: Creating time entries for %{count} more projects
@@ -1979,8 +1997,8 @@ zh-CN:
               title: 创建工作包
             '9':
               rest_line_text:
-                other: Creating parent-child relations from subtasks for %{count} more projects
-              title: 基于子任务创建父子关系
+                other: Creating parent-child relations for %{count} more projects
+              title: 创建父子关系
       test:
         basic_auth_password_invalid: 基本身份验证密码无效。请检查配置中的凭据。
         basic_auth_username_invalid: 基本身份验证用户名无效。请检查配置中的凭据。
@@ -2195,12 +2213,44 @@ zh-CN:
           button_more_information: 更多信息
           message: 版本和类别方面即将进行重要调整。请仔细检查以下设置。
         categories:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+            not_writable_hint: These settings are configured via environment variables. If you would like to manually run the conversion to enable multiple values before the automatic migration, update your configuration.yml file.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value Category field to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple categories?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple categories
           heading: 类别
           planned_changes:
             heading: 未来版本中的计划变更
             renamed: "“Category”（类别）字段将更名为“Categories”（类别）。"
-            single_value: 此字段目前为单值字段。它也将转换为允许多个值。
+            single_value: This field is currently single-value. It will be converted to allow multiple values.
             upcoming_choice: 您可以选择在进行此自动转换之前启用多个值。
+          recent_changes:
+            documentation_html: For more information on this change and how to update API clients, please refer to <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+            heading: Recent changes
+            multiple_values: The “Categories” field now allows multiple values.
+            renamed: The “Category” field has now been renamed “Categories”.
+        combined:
+          action_required:
+            button: Enable multiple values
+            heading: Action required
+            manual_conversion_hint: You can choose to manually run the conversion to enable multiple values before this automatic migration happens.
+          dialog:
+            checkbox_label: I understand that this action is not reversible
+            confirm_button: Enable
+            description_html: This will convert the existing single-value “Version” and “Category” fields to accept multiple values. No data will be lost but this may affect custom integrations. Please refer to the <a href="%{link}" target="_blank" rel="noopener">documentation</a> before proceeding.
+            heading: Enable multiple values?
+            irreversible_notice: Once enabled, it will not be possible to go back to single values.
+            title: Enable multiple values
+          planned_changes:
+            heading: Planned changes in a future release
+            single_value: Both of these fields are currently single-value. They will both be converted to allow multiple values in a future release.
         dialog:
           checkbox_label: 我明白此操作无法撤消
           confirm_button: 启用
@@ -2208,6 +2258,11 @@ zh-CN:
           heading: 是否启用多个目标版本？
           irreversible_notice: 启用后，将无法再切换回单个值。
           title: 启用多个目标版本
+        recent_changes:
+          categories: The “Category” field has now been renamed “Categories” and allows multiple values.
+          documentation_html: For more information on this change and how to update API clients, please read <a href="%{link}" target="_blank" rel="noopener">our documentation</a>.
+          heading: Recent changes
+          target_versions: The “Version” field has now been renamed “Target versions” and allows multiple values.
         target_versions:
           action_required:
             button: 启用多个值
@@ -2451,6 +2506,8 @@ zh-CN:
         date: YYYY-MM-DD（仅适用于 ISO 8601 日期）
         datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm]（任何兼容的 ISO 8601 日期时间）
         duration: ISO 8601 持续时间
+      insufficient_scope: 此请求使用的访问令牌未授予对此资源的访问权限。该令牌仅授予范围 %{granted}，但此请求需要范围 '%{required}'。
+      insufficient_scope_any: 此请求使用的访问令牌未授予对此资源的访问权限。该令牌仅授予范围 %{granted}，但此请求需要范围 %{accepted} 之一。
       invalid_content_type: 预期CONTENT-TYPE为%{content_type}，但是获得了'%{actual}'。
       invalid_format: "'%{property}' 属性的格式无效: 需要的格式是 '%{expected_format}'，但得到的是 '%{actual}'。"
       invalid_json: 请求无法被解析成JSON格式。
@@ -2675,11 +2732,9 @@ zh-CN:
   button_add_item_above: 在上方添加值
   button_add_item_below: 在下方添加值
   button_add_member: 添加成员
-  button_add_menu_entry: 添加菜单项
   button_add_non_working_time: 休息时间
   button_add_sub_item: 添加子项目
   button_add_sub_value: 添加子值
-  button_add_watcher: 添加关注者
   button_all_filters: 所有筛选器
   button_annotate: 批注
   button_apply: 应用
@@ -2693,12 +2748,10 @@ zh-CN:
   button_change_password: 更改密码
   button_check_all: 全选
   button_clear: 清除
-  button_click_to_reveal: 单击以显示
   button_close: 关闭
   button_collapse_all: 全部折叠
   button_complete: 完成
   button_configure: 配置
-  button_configure_menu_entry: 配置菜单项
   button_confirm: 确认
   button_continue: 继续
   button_copy: 复制
@@ -2708,23 +2761,21 @@ zh-CN:
   button_create_and_continue: 创建并继续
   button_decline: 拒绝
   button_delete: 删除
-  button_delete_menu_entry: 删除菜单项
+  button_delete_item: Delete %{item}
   button_delete_permanently: 永久删除
-  button_delete_watcher: 删除关注者 %{name}
   button_disable: 禁用
   button_download: 下载
+  button_download_item: Download %{item}
   button_duplicate: 复制
   button_duplicate_and_follow: 复制并跟踪
   button_edit: 编辑
   button_edit_associated_wikipage: 编辑关联的 WiKi 页面：%{page_title}
+  button_edit_item: Edit %{item}
   button_edit_non_working_time: 编辑休息时间
   button_enable: 启用
   button_expand_all: 全部展开
   button_favorite: 添加至收藏夹
-  button_filter: 筛选器
   button_finish_setup: 完成设置
-  button_generate: 生成
-  button_list: 列表
   button_lock: 锁定
   button_login: 登录
   button_manage_menu_entry: 配置菜单项
@@ -2734,7 +2785,6 @@ zh-CN:
   button_next: 下一步
   button_print: 打印
   button_publish: 设为公开
-  button_quote: 引用
   button_remove: 移除
   button_remove_member: 删除成员
   button_remove_member_and_shares: 删除成员和共享
@@ -2752,7 +2802,6 @@ zh-CN:
   button_rollback: 回滚到此版本
   button_save: 保存
   button_save_as: 另存为
-  button_save_back: 保存并返回
   button_select: 选择
   button_set_reminder: 设置提醒
   button_show: 显示
@@ -2768,7 +2817,6 @@ zh-CN:
   button_unwatch: 取消关注
   button_update: 更新
   button_upgrade: 升级
-  button_upload: 上传
   button_view: 查看
   button_view_shared_work_packages: 查看共享工作包
   button_watch: 关注
@@ -3019,6 +3067,8 @@ zh-CN:
       visible_on_user_card:
         all: 选中后，在应用程序中将鼠标悬停在某个用户上时，此字段的值会显示在用户信息卡中。
     is_enabled_globally: 已全局启用
+    is_optional: This field is optional
+    is_required: This field is required
     multi_value_more:
       other: 和其他 %{count} 个
     no_results_title_text: 目前没有自定义字段。
@@ -3218,13 +3268,6 @@ zh-CN:
       managed_heading: 无法移动此用户
       managed_title: 由 LDAP 管理的用户
       title: 用户已经在一个部门
-  description_active: 激活？
-  description_attachment_toggle: 显示/隐藏附件
-  description_autocomplete: '此字段使用自动完成。在输入工作包标题时您将收到一份可能的候选名单。使用向上向下键选择它并且用tab或回车选择。或者你可以直接输入工作包编号。
-
-    '
-  description_available_columns: 可用的列
-  description_category_reassign: 选择类别
   description_choose_project: 项目
   description_compare_changeset_from: 比较开始于变更集
   description_compare_changeset_to: 比较截止于变更集
@@ -3233,24 +3276,9 @@ zh-CN:
   description_compare_version_from: 比较开始于版本
   description_compare_version_to: 比较截止于版本
   description_current_position: 您现在的位置：
-  description_date_from: 输入开始日期
-  description_date_to: 输入结束日期
-  description_enter_number: 输入数字
-  description_enter_text: 输入文本
   description_filter: 筛选器
-  description_filter_toggle: 显示/隐藏筛选器
   description_message_content: 消息内容
   description_my_project: 您是成员
-  description_notes: 备注
-  description_parent_work_package: 当前的父工作包
-  description_project_scope: 搜索范围
-  description_query_sort_criteria_attribute: 排序属性
-  description_query_sort_criteria_direction: 排序方向
-  description_search: 搜索字段
-  description_select_work_package: 选择工作包
-  description_selected_columns: 选定的列
-  description_sub_work_package: 当前的子工作包
-  description_toc_toggle: 显示/隐藏表的内容
   description_wiki_subpages_reassign: 选择新的父级页面
   direction: 从左向右
   doorkeeper:
@@ -3452,9 +3480,7 @@ zh-CN:
       title: 企业版试用
   enumeration_activities: 时间跟踪活动
   enumeration_caption_order_changed: 顺序修改成功。
-  enumeration_could_not_be_moved: 无法移动枚举。
   enumeration_default_value_caption: 将此 %{model} 设为默认值会覆盖之前的默认 %{model}。
-  enumeration_reported_project_statuses: 报告的状态
   enumeration_work_package_priorities: 工作包优先级
   error_attribute_not_highlightable: 未高亮显示的属性：%{attributes}
   error_auth_source_sso_failed: 用户 "%{value}" 的单次登录 (SSO) 失败
@@ -3472,28 +3498,19 @@ zh-CN:
   error_can_not_remove_type_from_project: 无法从项目“%{project}”中移除“%{name}”，因为它仍在被 %{work_packages_link} 使用
   error_can_not_reopen_work_package_on_closed_version: 不能重新打开一个已经分配给已关闭版本的工作包
   error_can_not_unarchive_project: 此项目无法取消存档：%{errors}
-  error_check_user_and_role: 请选择用户和角色。
   error_code: 错误 %{code}
-  error_color_could_not_be_saved: 无法保存颜色
   error_cookie_missing: OpenProject cookie 丢失。请确保已启用 cookie，因为如果不启用，此应用程序将无法正常运行。
-  error_custom_option_not_found: 选项不存在。
   error_enterprise_activation_user_limit: 无法激活您的帐户 (已达到用户限制)。请与管理员联系以获取访问权限。
   error_enterprise_plan_needed: 您需要 %{plan}企业版方案才能执行此操作。
-  error_enterprise_token_invalid_domain: 企业版未激活。您的企业版令牌的域名（%{actual}）与系统的主机名（%{expected}）不匹配。
-  error_external_authentication_failed_message: 外部身份验证过程中发生错误： %{message}
+  error_external_authentication_failed: Login with the external authentication provider failed. Please contact your administrator.
   error_failed_to_delete_entry: 无法删除此条目。
   error_in_dependent: '尝试更改依赖对象时出错：%{dependent_class} #%{related_id} - %{related_subject}：%{error}'
   error_in_new_dependent: '尝试创建依赖对象时出错：%{dependent_class} - %{related_subject}: %{error}'
   error_invalid_list_move_anchor: 无法将该条目移动到请求的位置。请刷新页面并重试。
-  error_invalid_selected_value: 选中的值无效。
   error_journal_attribute_not_present: 日志不包含 %{attribute} 属性。
-  error_menu_item_not_created: 不能添加菜单项
-  error_menu_item_not_saved: 不能保存菜单项
   error_migrations_are_pending: 您的 OpenProject 安装具有待定的数据库迁移。您可能在上次升级时错过了迁移。请查阅升级指南，正确升级您的安装。
   error_migrations_visit_upgrade_guides: 请访问我们的升级指南文档
   error_must_be_project_member: 必须是项目成员
-  error_no_default_work_package_status: 没有定义默认的工作包状态。请检查您的配置 （转到"管理-> 工作包状态"）。
-  error_no_type_in_project: 没有类型与此项目关联。请检查的项目设置。
   error_omniauth_invalid_auth: 从身份提供程序返回的身份验证信息无效。请联系您的管理员获取更多帮助。
   error_omniauth_provider_incomplete: 您目前无法使用 %{provider} 登录，因为此登录方式尚未完成设置。请联系您的管理员。
   error_omniauth_registration_timed_out: 通过外部身份验证提供程序注册超时。请再试一次。
@@ -3515,7 +3532,6 @@ zh-CN:
 
     '
   error_work_package_id_not_found: 工作包未找到
-  error_work_package_not_found_in_project: 工作包找不到或不属于此项目
   error_workflow_copy_source: 请选择源类型或角色
   error_workflow_copy_target: 请选择目标类型和角色
   errors:
@@ -3812,11 +3828,9 @@ zh-CN:
       started_html: "%{time}开始"
       view_work_package: 查看 %{id}
       with_accepted_solution: 包含已采纳的解决方案
-  general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
   general_first_day_of_week: '7'
-  general_pdf_encoding: ISO-8859-1
   general_text_No: 否
   general_text_Yes: 是
   general_text_false: 非
@@ -3854,8 +3868,6 @@ zh-CN:
       user_count: 用户数
     users:
       no_results_title_text: 这个组目前没有用户。
-  gui_validation_error: 1 错误
-  gui_validation_error_plural: "%{count} 错误"
   header:
     project_select_component:
       all_projects: 所有项目
@@ -3885,6 +3897,10 @@ zh-CN:
         passed: 通过
         skipped: 已跳过
         warning: 警告
+    summary_component:
+      last_check: 上次检查时间：%{datetime}
+      open_report: 打开完整的健康报告
+      run_checks: 立即运行检查
   help_texts:
     views:
       favoured: 将此视图标记为收藏项，并添加到左侧的已保存视图边栏中。
@@ -3965,6 +3981,8 @@ zh-CN:
   journals:
     cause_descriptions:
       budget_deleted: 预算已删除
+      category_deleted:
+        other: "%{category_names} were deleted"
       forum_message_deleted: "（已删除）"
       import:
         changed_with_diff: "“%{field}”已更改 (%{link})"
@@ -4020,6 +4038,8 @@ zh-CN:
           working: "%{day}现在是工作日"
     caused_changes:
       budget_deleted: 预算已删除
+      category_deleted:
+        other: 'Categories removed:'
       comment_retracted: 评论已撤回
       dates_changed: 日期已更改
       default_attribute_written: 已写入只读属性
@@ -4055,21 +4075,15 @@ zh-CN:
       time_entry_activity: 一个不可见的活动
       version: 一个不可见的版本
       work_package: 一个不可见的工作包
-  label_accessibility: 辅助功能
   label_account: 帐户
   label_actions: 操作
   label_activate_user: 激活用户
   label_active: 激活
-  label_active_in_new_projects: 新项目动态
   label_activity: 活动
-  label_add_another_file: 添加另一个文件
   label_add_column: 添加列
-  label_add_columns: 添加所选的列
   label_add_edit_translations: 添加和编辑翻译
-  label_add_note: 添加注释
+  label_add_project: Add project
   label_add_projects: 添加项目
-  label_add_related_work_packages: 添加相关的工作包
-  label_add_subtask: 添加子任务
   label_added: 已添加
   label_added_by: 由%{author}添加
   label_added_by_on: 由 %{author} 添加 %{date}
@@ -4082,36 +4096,21 @@ zh-CN:
   label_ago: 天前
   label_all: 所有
   label_all_open_wps: 全部打开
-  label_all_time: 所有的时间
   label_all_uppercase: 全部
-  label_all_words: 所有的词
-  label_always_visible: 总是显示
-  label_angular: AngularJS
   label_announcement: 公告
-  label_api_access_key: API 访问键
-  label_api_access_key_created_on: API 访问密钥创建于 %{value}前
   label_api_access_key_type: API
   label_api_doc: API 文档
-  label_app_modules: "%{app_title} 模块"
   label_applied_status: 应用的状态
-  label_archive_project: 归档项目
   label_ascending: 升序
-  label_assigned_to_me_work_packages: 分配给我的工作包
-  label_associated_revisions: 关联的修订版本
   label_attachment_plural: 附件
   label_attribute: 属性
   label_attribute_expand_text: "%{attribute}的完整文本"
-  label_attribute_plural: 属性
   label_authentication: 身份验证
   label_auto_option: "（自动）"
   label_available_custom_fields_projects: 可用的自定义字段项目
   label_available_global_roles: 可用的全局角色
   label_available_project_attributes: 可用的项目属性
-  label_available_project_forums: 可用论坛
   label_available_project_repositories: 可用存储库
-  label_available_project_versions: 可用版本
-  label_available_project_work_package_categories: 可用的工作包类别
-  label_available_project_work_package_types: 可用的工作包类型
   label_available_projects: 可用的项目
   label_backtrace: 回溯
   label_backup: 备份
@@ -4119,47 +4118,34 @@ zh-CN:
   label_between: 介于
   label_blocked_by: 阻止于
   label_blocks: 阻止
-  label_blog: 博客
-  label_board_plural: 面板
   label_boolean: 布尔值
   label_boolean_false: 为否
   label_boolean_true: 为是
   label_branch: 分支
-  label_browse: 浏览
   label_builtin: 内置
   label_bulk_edit_selected_work_packages: 批量编辑所选工作包
   label_bundled: "(捆绑包)"
   label_calculated_value: 计算值
   label_calendar: 日历
-  label_calendar_show: 显示日历
   label_calendar_subscriptions: 日历订阅
   label_calendars_and_dates: 日历和日期
   label_change_parent: 更改父级
   label_change_password: 更改密码
   label_change_plural: 更改
   label_change_properties: 更改属性
-  label_change_status: 更改状态
   label_change_status_of_user: 更改#{username} 的状态
-  label_change_view_all: 查看所有更改
   label_changes_details: 所有更改的详细信息
   label_changeset_id: 更改集ID
   label_changeset_plural: 更改集
   label_changeset_versions: 变更集版本
-  label_check_uncheck_all_in_column: 选中/取消选中所有列
-  label_check_uncheck_all_in_row: 选中/取消选中所有行
   label_checked: 已选
-  label_child_element: 子元素
-  label_choices: 选择
   label_close_versions: 关闭已完成版本
   label_closed: 已关闭
   label_closed_work_packages: 关闭
-  label_collapse: 折叠
   label_collapsed_click_to_show: 折叠。点击显示
   label_color_plural: 颜色
   label_columns: 列
-  label_comment_add: 添加评论
   label_comment_added: 添加备注
-  label_comment_delete: 删除评论
   label_comment_plural: 评论
   label_commits_per_author: 提交每作者
   label_commits_per_month: 每月提交
@@ -4167,7 +4153,6 @@ zh-CN:
   label_committed_link: 提交了修订 %{revision_identifier}
   label_completed: 已完成
   label_configuration: 配置
-  label_confirmation: 确认
   label_consent_settings: 用户同意
   label_constant_plural: 常量
   label_contains: 包含
@@ -4176,9 +4161,6 @@ zh-CN:
   label_continues_into_next_year: 继续到明年
   label_copied: 已复制
   label_copy_project: 复制项目
-  label_copy_same_as_target: 目标相同
-  label_copy_source: 源
-  label_copy_target: 目标
   label_copy_workflow_from: 复制工作流自
   label_copy_workflow_from_role: 复制到其他角色
   label_core_build: 核心构建
@@ -4186,7 +4168,6 @@ zh-CN:
   label_created_by: 由 %{user} 创建
   label_criteria: 条件
   label_current_status: 当前状态
-  label_current_version: 当前版本
   label_custom_comment: "%{name}注释"
   label_custom_export_cover: 封面背景
   label_custom_export_cover_text_color: 封面背景文字颜色
@@ -4198,35 +4179,25 @@ zh-CN:
   label_custom_export_font_regular: 常规
   label_custom_export_footer: 页脚图像
   label_custom_export_logo: 徽标
-  label_custom_favicon: 自定义图标
   label_custom_field_add_no_form: 将此字段添加到表单
-  label_custom_field_default_type: 空类型
   label_custom_field_new: 新的自定义字段
   label_custom_field_plural: 自定义字段
   label_custom_field_values_all: 所有自定义字段
   label_custom_field_values_customizable: 在此项目中可自定义
   label_custom_field_values_customized: 已在此项目中自定义
   label_custom_field_values_uniform: 所有项目中使用相同的值
-  label_custom_pdf_export_settings: 自定义 PDF 导出设置
   label_custom_style: 设计
   label_custom_style_description: 选择主题来定制OpenProject的外观，选择应用中的默认颜色以及导出的样式。
-  label_custom_touch_icon: 自定义触摸图标
   label_custom_value_no_longer_available: "（值不再可用）"
-  label_dashboard: 仪表板
   label_database_version: PostgreSQL 版本
   label_date: 日期
   label_date_and_time: 日期和时间
   label_date_and_time_formats: 日期和时间格式
-  label_date_from: 从
   label_date_from_to: 从 %{start} 到 %{end}
-  label_date_to: 到
   label_dates: 日期
   label_day: 天
   label_day_plural: 天
   label_default: 默认
-  label_defaults: 默认
-  label_delete: 删除
-  label_delete_project: 删除项目
   label_delete_user: 删除用户
   label_deleted: 已删除
   label_deleted_category: "（已删除的类别）"
@@ -4249,12 +4220,6 @@ zh-CN:
   label_digital_accessibility: 数字可访问性 (DE)
   label_disabled: 已禁用
   label_disabled_uppercase: 已禁用
-  label_display: 显示
-  label_display_per_page: '每页: %{value}'
-  label_display_used_statuses_only: 仅显示该类型使用的状态
-  label_download: "%{count} 下载"
-  label_download_plural: "%{count} 下载"
-  label_downloads_abbr: D/L
   label_duplicate: 重复
   label_duplicated_by: 复制于
   label_duplicates: 复制
@@ -4262,46 +4227,29 @@ zh-CN:
   label_edit_x: 编辑：%{x}
   label_empty_element: "（空）"
   label_enable_multi_select: 切换多选
-  label_enabled_project_activities: 启用的时间跟踪活动
-  label_enabled_project_custom_fields: 启用自定义字段
-  label_enabled_project_modules: 启用的模块
   label_end_date: 完成日期
-  label_end_to_end: 结束结束
-  label_end_to_start: 结束开始
   label_enterprise: 企业
   label_enterprise_active_users: "%{current}/%{limit} 已预订的活跃用户"
   label_enterprise_edition: 企业版
   label_enterprise_support: 企业支持
   label_enumeration_new: 新的枚举值
-  label_enumeration_value: 枚举值
-  label_enumerations: 枚举
-  label_environment: 环境
   label_equals: 是
   label_equals_with_descendants: 是任何与子节点相关的
   label_estimates_and_progress: 预估和进度
   label_everywhere: 任何位置
   label_example: 示例
-  label_expand: 展开
   label_expanded_click_to_collapse: 展开。点击折叠
   label_experimental: 实验
   label_export_plural: 导出
   label_export_to: 同时支持：
   label_external_links: 外部链接
-  label_f_hour: "%{value} 小时"
   label_f_hour_plural: "%{value} 小时"
   label_favorite: 收藏夹
-  label_feed_plural: 订阅源
-  label_feeds_access_key: RSS 访问密钥
-  label_feeds_access_key_created_on: RSS 访问密钥创建于 %{value}前
-  label_feeds_access_key_type: RSS 订阅
   label_file: 文件
-  label_file_plural: 文件
-  label_filter: 筛选器
   label_filter_add: 添加筛选器
   label_filter_any_name_attribute: 名称属性
   label_filter_by_column: 按 %{column} 筛选
   label_filter_plural: 筛选器
-  label_filters_toggle: 显示/隐藏筛选器
   label_float: 浮点数
   label_folder: 文件夹
   label_follows: 跟踪
@@ -4309,14 +4257,9 @@ zh-CN:
   label_formula: 公式
   label_forum_new: 新论坛
   label_forum_plural: 论坛
-  label_forum_sticky: 置顶
-  label_forums_locked: 锁定
   label_function_plural: 函数
-  label_gantt_chart: 甘特图
   label_gantt_chart_plural: 甘特图
   label_general: 通用
-  label_generate_key: 生成密钥
-  label_git_path: ".git 目录的路径"
   label_global: 全局
   label_global_modules: 全局模块
   label_global_roles: 全局角色
@@ -4330,22 +4273,12 @@ zh-CN:
   label_group_new: 新的组
   label_group_plural: 组
   label_help: 帮助
-  label_here: 这里
-  label_hide: 隐藏
   label_hierarchy: 层次
   label_hierarchy_leaf: 层次结构叶
   label_history: 历史
   label_home: 首页
   label_i_am_member: 我是成员
-  label_ical_access_key_description: iCalendar令牌"%{token_name}" 为"%{calendar_name}" 属于 "%{project_name}"
-  label_ical_access_key_generation_hint: 订阅日历时自动生成的。
-  label_ical_access_key_latest: 最近
-  label_ical_access_key_not_present: iCalendar 令牌不存在。
-  label_ical_access_key_revoke: 撤消
-  label_ical_access_key_type: iCalendar
   label_identifier: 标识符
-  label_ifc_model_plural: Ifc 模型
-  label_ifc_viewer: Ifc 查看器
   label_import: 导入
   label_in: 在
   label_in_less_than: 在小于
@@ -4356,7 +4289,6 @@ zh-CN:
   label_includes: 包括
   label_incoming_emails: 传入电子邮件
   label_incomplete: 未完成
-  label_index_by_date: 按日期索引
   label_index_by_title: 按标题索引
   label_information: 信息
   label_information_plural: 信息
@@ -4369,28 +4301,16 @@ zh-CN:
   label_internal: 内部
   label_introduction_video: 入门指南视频
   label_invalid_file_type: 不支持此文件类型。
-  label_invitation: 邀请
   label_invite_user: 邀请用户
   label_jira_import: Jira Migrator
   label_journal: 日志
-  label_journal_diff: 描述的对比
-  label_jump_to_a_project: 跳转到一个项目...
   label_keyword_plural: 关键词
   label_label_plural: 标签
-  label_language: 语言
   label_languages: 语言
-  label_last_activity: 最近一次活动
   label_last_change_on: 最后一次修改时间
-  label_last_changes: 最后 %{count} 更改
-  label_last_login: 上次登录
-  label_last_month: 上个月
-  label_last_n_days: "%{count} 天前"
   label_last_week: 上个星期
-  label_latest_revision: 最新修订版本
-  label_latest_revision_plural: 最新修订版本
   label_ldap_auth_source_new: 新建 LDAP 连接
   label_ldap_auth_source_plural: LDAP 连接
-  label_ldap_authentication: LDAP 身份验证
   label_learn_more: 了解更多信息
   label_less_or_equal: "<="
   label_less_than_ago: 小于数日前
@@ -4402,7 +4322,6 @@ zh-CN:
   label_locale_based: 使用用户语言区域的默认设置
   label_lock_user: 锁定用户
   label_locked: 已锁定
-  label_logged_as: 登录用户名
   label_login: 登录
   label_logout: 注销
   label_main_menu: 侧边菜单
@@ -4412,16 +4331,12 @@ zh-CN:
   label_managed_repositories_vendor: 托管的 %{vendor} 存储库
   label_mapping_for: 映射： %{attribute}
   label_markdown_version: Markdown 版本
-  label_max_size: 最大
   label_me: 我
   label_member_all_admin: "（所有角色都由管理员状态决定）"
-  label_member_new: 新成员
   label_member_of_group: 群组成员
   label_member_of_project: 项目成员
   label_member_plural: 成员
-  label_membership_added: 成员已添加
   label_membership_plural: 成员资格
-  label_membership_updated: 成员已更新
   label_menu: 菜单
   label_menu_badge:
     alpha: alpha
@@ -4431,29 +4346,18 @@ zh-CN:
   label_message: 消息
   label_message_last: 最后一条消息
   label_message_plural: 消息
-  label_message_posted: 添加消息
   label_minute_plural: 分钟
-  label_missing_api_access_key: 失效的 API 访问键
-  label_missing_feeds_access_key: 缺少一个 RSS 访问键
   label_missing_or_hidden_custom_option: "（缺少值或缺少访问权限）"
-  label_modification: "%{count} 更改"
   label_modified: 修改
   label_module_plural: 模块
-  label_modules: 模块
-  label_modules_and_plugins: 模块和插件
   label_month: 月
-  label_months_from: 月份从
   label_more: 更多
   label_more_information: 更多信息
   label_more_than_ago: 更多天前
   label_move_column_left: 左移列
   label_move_column_right: 右移列
-  label_move_work_package: 移动工作包
   label_my_account: 帐户设置
-  label_my_account_data: 我的账户数据
   label_my_activity: 我的活动
-  label_my_avatar: 我的头像
-  label_my_queries: 我的自定义查询
   label_my_security: 安全性
   label_my_time: 我的时间
   label_name: 名称
@@ -4461,14 +4365,10 @@ zh-CN:
   label_new: 新增
   label_new_features: 新功能
   label_new_statuses_allowed: 允许的新状态
-  label_news_added: 添加新闻
-  label_news_comment_added: 评论添加到新闻
   label_news_edit: 编辑新闻
-  label_news_latest: 最新消息
   label_news_new: 添加新闻
   label_news_plural: 新闻
   label_news_singular: 新闻
-  label_news_view_all: 查看所有新闻
   label_next: 下一个
   label_next_day: 后一天
   label_next_month: 下个月
@@ -4484,8 +4384,6 @@ zh-CN:
   label_no_time: 无时间追踪
   label_nobody: 没人
   label_non_working_days: 空闲日历
-  label_non_working_days_summary: 摘要
-  label_non_working_days_with_count: 非工作日数 (%{count})
   label_non_working_times_summary: "%{year} 年摘要"
   label_non_working_times_with_count: "%{year} 年休息天数 (%{count})"
   label_none: 无
@@ -4501,7 +4399,6 @@ zh-CN:
   label_open: 打开
   label_open_menu: 打开菜单
   label_open_work_packages: 未完成（待办 + 进行中）
-  label_open_work_packages_plural: 打开
   label_openproject_website: OpenProject 网站
   label_operator_all: 不为空
   label_operator_equals_all: 是 (AND)
@@ -4509,7 +4406,6 @@ zh-CN:
   label_operator_none: 为空
   label_operator_plural: 运算符
   label_operator_shared_with_user_any: 任一
-  label_optional_description: 描述
   label_options: 选项
   label_other: 其他
   label_overall_activity: 总体活动
@@ -4528,24 +4424,19 @@ zh-CN:
   label_password_rule_special: 特殊字符
   label_password_rule_uppercase: 大写字母
   label_past: 过往
-  label_path_encoding: 路径编码
   label_people: 人员
   label_per_page: 每页：
   label_percent_complete: "% 完成"
   label_permissions: 权限
   label_permissions_report: 权限报告
-  label_personalize_page: 对此页面进行个性化设置
   label_placeholder_user_new: 新占位符用户
   label_placeholder_user_plural: 占位符用户
-  label_planning: 规划
-  label_please_login: 请登录
   label_plugins: 插件
   label_portfolio: 项目组合
   label_portfolio_new: 新项目组合
   label_portfolio_plural: 项目组合
   label_precedes: 之前
   label_preferences: 首选项
-  label_preview: 预览
   label_preview_not_available: 预览不可用
   label_previous: 上一个
   label_previous_day: 前一天
@@ -4566,60 +4457,39 @@ zh-CN:
   label_project_attribute_manage_link: 管理项目属性
   label_project_attribute_plural: 项目属性
   label_project_attributes_plural: 项目属性
-  label_project_attributes_settings: 项目属性设置
   label_project_copy_notifications: 在项目复制期间发送电子邮件通知
-  label_project_count: 项目总数
-  label_project_custom_field_plural: 项目属性
-  label_project_default_type: 允许为空类型
-  label_project_hide_details: 隐藏项目详细信息
   label_project_hierarchy: 项目层次结构
-  label_project_identifier: 项目标识符
   label_project_initiation_export_pdf: 将 %{project_creation_name} 导出为 PDF
-  label_project_latest: 最新的项目
   label_project_life_cycle: 项目生命周期
   label_project_list_plural: 项目列表
   label_project_mappings: 项目
   label_project_new: 新的项目
   label_project_plural: 项目
   label_project_settings: 项目设置
-  label_project_show_details: 显示项目详细信息
   label_project_storage_plural: 文件存储
   label_project_storage_project_folder: 文件存储：项目文件夹
   label_project_view_all: 查看所有项目
   label_projects_disk_usage_information: "%{count} 个项目正在使用 %{used_disk_space} 磁盘空间"
   label_projects_menu: 项目
-  label_public_projects: 公开项目
   label_punctuation: 标点符号
-  label_query_new: 新的查询
-  label_query_plural: 自定义查询
-  label_read: 阅读...
   label_read_documentation: 阅读文档
   label_register: 创建一个新帐户
-  label_register_with_developer: 注册成为开发人员
-  label_registered_on: 注册于
   label_related_work_packages: 相关的工作包
   label_relates: 关于
   label_relates_to: 关于
   label_relation_actions: 关联操作
   label_relation_delete: 删除关系
   label_relation_edit: 编辑关系
-  label_relation_new: 新的关系
   label_release_notes: 更新日志
   label_remaining_work: 剩余工时
   label_remove_column: 移除列
-  label_remove_columns: 删除选定的列
   label_renamed: 重命名
   label_reply_plural: 答复
-  label_report: 报告
   label_report_bug: 报告缺陷
   label_report_plural: 报告
   label_reported_work_packages: 报告的工作包
-  label_reporting: 报告
-  label_reporting_plural: 报告
   label_repository: 存储库
   label_repository_plural: 存储库
-  label_repository_remove: 移除存储库
-  label_repository_root: 存储库根
   label_request_submission: 请求提交
   label_required: 必填
   label_required_disk_storage: 所需的磁盘空间
@@ -4631,8 +4501,6 @@ zh-CN:
   label_revision_plural: 修订
   label_roadmap: 路线图
   label_roadmap_due_in: "%{value} 到期"
-  label_roadmap_edit: 编辑路线图%{name}
-  label_roadmap_no_work_packages: 该版本没有工作包。
   label_roadmap_overdue: "%{value} 超时"
   label_role_and_permissions: 角色和权限
   label_role_grantable: 可授予的角色
@@ -4642,7 +4510,6 @@ zh-CN:
   label_role_search: 将角色分配给新成员
   label_role_type: 类型
   label_schedule_and_availability: 时间表和空闲
-  label_scm: SCM
   label_scroll_left: 向左滚动
   label_scroll_right: 向右滚动
   label_search: 搜索
@@ -4671,8 +4538,6 @@ zh-CN:
   label_sorted_by: 排序按 %{value}
   label_spent_time: 已耗工时
   label_stack: 堆叠
-  label_start_to_end: 开始结束
-  label_start_to_start: 开始开始
   label_starts_with: 开始为
   label_statistics: 统计数据
   label_status: 状态
@@ -4687,23 +4552,17 @@ zh-CN:
   label_subproject: 子项目
   label_subproject_add: 添加子项目
   label_subproject_plural: 子项目
-  label_subtask_plural: 子任务
   label_summary: 摘要
   label_system: 系统
   label_system_or_language_default: 使用基于系统或语言的默认设置
   label_system_settings: 系统设置
-  label_system_storage: 存储信息
   label_table_of_contents: 目录
   label_tag: 标记
-  label_team_planner: 工作组规划器
   label_template: 模板
   label_templates: 模板
   label_text: 长文本
-  label_this_month: 这个月
   label_this_week: 这一周
-  label_this_year: 这一年
   label_time: 时间
-  label_time_entry_activity_plural: 花费时间的活动
   label_time_entry_plural: 已耗工时
   label_timer_since: "%{time} 开始"
   label_title: 标题
@@ -4713,7 +4572,6 @@ zh-CN:
   label_today_as_due_date: 选择今天为结束日期。
   label_today_as_start_date: 选择今天为开始日期。
   label_today_capitalized: 今天
-  label_token_version: 令牌版本
   label_top_menu: 顶部的菜单
   label_topic_plural: 主题
   label_total: 共
@@ -4722,14 +4580,10 @@ zh-CN:
   label_total_user_non_working_times: 个人非工作日
   label_type_new: 新类型
   label_type_plural: 类型
-  label_ui: 用户界面
   label_upcoming: 即将推出
   label_updated_time: "%{value}前更新"
-  label_updated_time_at: "%{author} %{age}"
   label_updated_time_by: "%{author} 于 %{age}前更新"
   label_upgrade_guides: 升级指南
-  label_used_by: 使用于
-  label_used_by_types: 用于类型
   label_used_in_projects: 用于项目
   label_user_activity_html: "%{value} 的活动"
   label_user_and_permission: 用户和权限
@@ -4759,47 +4613,29 @@ zh-CN:
   label_view_all_revisions: 查看所有修订版本
   label_view_diff: 查看差异
   label_view_mode_switcher: 更改视图
-  label_view_revisions: 查看修订版本
-  label_view_x: 查看：%{x}
-  label_watched_work_packages: 受关注的工作包
   label_week: 周
   label_weighted_item_list: 加权列表
   label_what_is_this: 这是什么?
   label_widget_new: 添加微件
-  label_wiki_content_added: 添加维基页面
-  label_wiki_content_updated: 更新维基页面
   label_wiki_dont_show_menu_item: 在项目导航中不显示此维基页面
-  label_wiki_edit: 维基编辑
   label_wiki_edit_plural: 维基编辑
-  label_wiki_navigation: 维基导航
-  label_wiki_page_attachments: 维基页面附件
   label_wiki_page_id: 维基页面ID
   label_wiki_page_plural: 维基页面
   label_wiki_page_versions: Wiki 页面版本
-  label_wiki_show_index_page_link: 显示‘目录’子菜单项
   label_wiki_show_menu_item: 显示为项目导航中的菜单项
-  label_wiki_show_new_page_link: 显示‘创建新的子页面’子菜单项
-  label_wiki_start: 起始页
   label_wiki_toc: 目录
   label_wiki_toc_empty: 目录为空，因为没有标题。
   label_with_criteria: 带有条件
   label_without_criteria: 不带条件
   label_work: 工时
   label_work_package: 工作包
-  label_work_package_attachments: 工作包附件
   label_work_package_category_new: 新的类别
   label_work_package_category_plural: 工作包类别
   label_work_package_comments: 工作包评论
-  label_work_package_edit: 编辑工作包 %{name}
-  label_work_package_hierarchy: 工作包的层次结构
   label_work_package_new: 新工作包
   label_work_package_plural: 工作包
   label_work_package_status_new: 新状态
-  label_work_package_status_plural: 工作包状态
-  label_work_package_tracking: 工作包跟踪
   label_work_package_types: 工作包类型
-  label_work_package_view_all: 查看所有工作包
-  label_workflow: 工作流
   label_workflow_copy: 复制工作流
   label_workflow_plural: 工作流
   label_workflow_summary: 工作流摘要
@@ -4934,7 +4770,6 @@ zh-CN:
       failure: 无法保存修改后的列表： %{errors}
       success: 已保存修改后的列表
   macro_execution_error: 执行宏 %{macro_name} 出错
-  macro_unavailable: 无法显示宏 %{macro_name} 。
   macro_unknown: 未知或不支持的宏。
   macros:
     create_work_package_link:
@@ -5040,12 +4875,10 @@ zh-CN:
   mail_body_account_information_external: 你可以使用 %{value} 帐号登录。
   mail_body_backup_ready: 您请求的备份已就绪。您可以在此处下载：
   mail_body_backup_ready_incomplete: "%{file_count} 个文件无法读取，并且已从从此备份中排除。已下载的归档文件已命名，并添加了“-incomplete”后缀，以表示其缺少部分附件。\n"
-  mail_body_backup_token_info: 之前的令牌不再有效。
   mail_body_backup_token_reset_admin_info: 用户“%{user}”的备份令牌已重置。
   mail_body_backup_token_reset_user_info: 您的备份令牌已重置。
   mail_body_backup_token_warning: 如果不是您在操作，请立即登录 OpenProject 并重置。
   mail_body_backup_waiting_period: 新令牌将在 %{hours} 小时后启用。
-  mail_body_group_reminder: "%{count} 个分配给组“%{group}”的工作包将在 %{days} 天后到期："
   mail_body_incoming_email_error: 无法处理您发送给 OpenProject 的电子邮件。
   mail_body_incoming_email_error_in_reply_to: "%{from_email} 在 %{received_at} 撰写"
   mail_body_incoming_email_error_logs: 日志
@@ -5059,7 +4892,6 @@ zh-CN:
     <br />
     如果您有任何其他疑问，请参阅我们的文档 (%{documentation_link}) 或与您的管理员联系。
   mail_body_register_user: "%{name}，您好："
-  mail_body_reminder: "%{count} 个分配给您的工作包将在 %{days} 天后到期："
   mail_body_wiki_page_added: "'%{id}' 维基页面已经由%{author} 添加。"
   mail_body_wiki_page_updated: "'%{id}' 维基页面已经由%{author} 更新。"
   mail_member_added_project:
@@ -5401,8 +5233,6 @@ zh-CN:
   noscript_learn_more: 了解更多信息
   note: 请注意
   note_password_login_disabled_link: 密码登录已通过[配置设置](configuration_url)禁用。
-  nothing_to_preview: 没有什么要预览
-  notice_accessibility_mode: 可以在您的 [account settings](url) 中启用辅助功能模式。
   notice_account_activated: 您的帐户已激活。您现在可以登录。
   notice_account_already_activated: 已激活该帐户。
   notice_account_invalid_credentials: 无效的用户名或密码
@@ -5417,7 +5247,6 @@ zh-CN:
   notice_account_pending: 您的帐户已创建，正在等待管理员的批准。
   notice_account_register_done: 帐户已成功创建。要激活您的帐户，请单击通过电子邮件发送到您的链接。
   notice_account_registered_and_logged_in: 欢迎，您的帐户已激活。您现在已登录。
-  notice_account_unknown_email: 未知用户。
   notice_account_update_failed: 帐户设置无法保存。请看查看您的帐户页面。
   notice_account_updated: 帐户已成功更新。
   notice_account_wrong_password: 密码错误
@@ -5434,8 +5263,6 @@ zh-CN:
   notice_deletion_scheduled: 删除已安排并且将异步执行。
   notice_email_error: 发送邮件 (%{value}) 时出错
   notice_email_sent: 电子邮件被发送到 %{value}
-  notice_failed_to_save_members: 成员保存失败： %{errors} 。
-  notice_failed_to_save_work_packages: "%{total} 个选定工作包中的 %{count} 保存失败： %{ids} 。"
   notice_file_not_found: 你想要访问的页面不存在或已被删除。
   notice_forced_logout: "%{ttl_time} 分钟不活动后，您已经被自动注销。"
   notice_internal_server_error: 你想要访问的页面上出错。如果您继续遇到问题请联系您 %{app_title} 管理员寻求帮助。
@@ -5447,7 +5274,6 @@ zh-CN:
   notice_locking_conflict_warning: 本页面已由他人更新。为了不丢失您的编辑内容，请将其复制到本地并重新加载，以查看更新后的版本。
   notice_logged_out: 您已被注销。
   notice_member_added: 向项目添加 %{name}。
-  notice_member_deleted: "%{user} 已从项目中移除并删除。"
   notice_member_removed: 已从项目删除 %{user}。
   notice_members_added: 添加了 %{number} 个用户到该项目。
   notice_no_principals_found: 没有找到结果。
@@ -5461,7 +5287,6 @@ zh-CN:
   notice_principals_found_single: |-
     这有一个结果。
     点击来关注它。
-  notice_project_not_deleted: 项目没有被删除
   notice_project_not_found: 未找到项目。
   notice_requires_enterprise_token: 企业令牌缺失或不允许访问此页面。
   notice_smtp_address_unsafe_env_hint: SMTP 地址 %{address} 不安全。请使用 %{env_name} 环境变量将其添加到白名单。
@@ -5816,6 +5641,7 @@ zh-CN:
   permission_export_work_packages: 导出工作包
   permission_header_for_project_module_work_package_tracking: 工作包和甘特图
   permission_import_work_packages: 导入工作包
+  permission_introspection: 读取运行 OpenProject 核心版本并编译SHA
   permission_invite_members_by_email: 通过电子邮件邀请成员
   permission_invite_members_by_email_explanation: '允许用户通过电子邮件邀请新会员。邀请用户将收到一封包含链接的电子邮件来设置密码并激活他们的帐户。 依赖于管理会员的权限
 
@@ -5948,7 +5774,6 @@ zh-CN:
       archived: 归档的项目组合
       favorited: 收藏的项目组合
       my: 我的项目组合
-  present_access_key_value: '你的 %{key_name} 是: %{value}'
   priorities:
     edit:
       priority_color_text: |
@@ -6417,7 +6242,7 @@ zh-CN:
       setup_documentation_details: 如果您在配置新文件存储方面需要帮助，请查看文档：
       setup_documentation_details_link_text: 文件存储设置
       show_warning_details: 要使用此文件存储，请记得在每个所需项目的项目设置中激活模块和特定存储。
-      update_timeout: 在 N 分钟内保留存储库最后所需的磁盘空间信息。由于计算存储库所需的磁盘空间可能增加系统开销，增加该值可以减少性能影响。
+      update_timeout: 在 N 分钟内保留存储库最后所需磁盘空间的信息。由于计算存储库所需的磁盘空间可能增加系统开销，增加该值可以减少性能影响。
     subversion:
       existing_introduction: 如果您已有本地 Git 存储库，可以将其链接到 OpenProject 来访问。
       existing_title: 现有的 Subversion 存储库
@@ -6485,7 +6310,6 @@ zh-CN:
   scheduling:
     automatic: 设为自动
     manual: 设为手动
-  search_input_placeholder: 搜索
   setting_accessibility_mode_for_anonymous: 为匿名用户启用辅助功能模式
   setting_activity_days_default: 项目活动显示的天数
   setting_after_first_login_redirect_url: 首次登录重定向
@@ -6696,7 +6520,7 @@ zh-CN:
   setting_smtp_user_name: SMTP 用户名
   setting_start_of_week: 一周起始日
   setting_sys_api_description: 存储库管理网页服务提供了集成的，用户授权的存储库访问。
-  setting_sys_api_enabled: 启用存储库管理网页服务
+  setting_sys_api_enabled: 启用版本库管理 web 服务
   setting_sys_api_key: API 密钥
   setting_time_format: 时间
   setting_total_percent_complete_mode: 计算 完成% 层次结构总数
@@ -6729,6 +6553,7 @@ zh-CN:
   setting_work_package_done_ratio_status_caption_html: 每个状态都有一个与之相关的<i>完成%</i>值。更改状态将改变<i>完成%</i>。
   setting_work_package_list_default_highlighted_attributes: 默认内联突出显示属性
   setting_work_package_list_default_highlighting_mode: 默认突出显示模式
+  setting_work_package_multiple_categories: Multiple categories
   setting_work_package_multiple_versions: 多个目标版本
   setting_work_package_properties: 工作包属性
   setting_work_package_startdate_is_adddate: 使用当前日期作为新工作包的开始日期
@@ -7085,15 +6910,11 @@ zh-CN:
     array:
       sentence_connector: 和
       skip_last_comma: 非
-  text_access_token_hint: 访问令牌允许你授予外部应用程序对 OpenProject 资源的访问权限。
   text_analyze: 进一步分析： %{subject}
   text_are_you_sure: 是否确定？
-  text_are_you_sure_continue: 确定要继续吗？
-  text_are_you_sure_with_children: 删除工作包和所有子工作包吗？
   text_are_you_sure_with_project_custom_fields: 删除该属性也会删除其在所有项目中的值。您确定要这样做吗？
   text_are_you_sure_with_project_life_cycle_step: 删除这个阶段也会删除它在所有项目中的使用。您确定要这样做吗？
   text_assign_to_project: 分配给项目
-  text_caracters_maximum: 最多 %{count} 字符。
   text_caracters_minimum: 必须至少为 %{count} 个字符长。
   text_comma_separated: 允许有多个值 （逗号分隔）。
   text_comment_wiki_page: 维基页面（%{page}）的评论
@@ -7118,22 +6939,14 @@ zh-CN:
   text_custom_export_logo_instructions: '这是在 PDF 导出文件中显示的徽标。它需要为 PNG 或 JPEG 图像文件。建议使用带有透明或白色背景的黑色或彩色徽标。
 
     '
-  text_custom_favicon_instructions: '这是显示在浏览器窗口/标签页中页面标题旁边的小图标。它需要是一个具有透明背景，大小为 32x32 像素的正方形 PNG 图像文件。
-
-    '
   text_custom_field_hint_activate_per_project: '使用自定义字段时：请记住，还需要按项目激活自定义字段。
 
     '
   text_custom_field_hint_activate_per_project_and_type: '需要按工作包类型和项目激活自定义字段。
 
     '
-  text_custom_field_possible_values_info: 每个值一行
-  text_custom_touch_icon_instructions: '这是当您在主屏幕上放置书签时，显示在手机或平板电脑中的图标。它需要是一个大小为 180x180 像素的正方形 PNG 图像文件。请确保图像的背景不是透明的，否则在 iOS 上看起来会很糟糕。
-
-    '
   text_database_allows_tsv: 数据库允许 TSVector (可选)
   text_default_administrator_account_changed: 更改默认管理员帐户
-  text_default_encoding: 默认值： UTF-8
   text_destroy: 删除
   text_destroy_what_to_do: 你想做什么？
   text_destroy_with_associated: 有额外的对象关联到要删除的工作包。这些对象是以下类型：
@@ -7148,19 +6961,14 @@ zh-CN:
   text_form_configuration: '您可以自定义哪些字段将显示在工作包窗体中。您可以自由地对字段进行分组, 以反映您的域的需求。
 
     '
-  text_form_configuration_required_attribute: 属性是非常需要的，因此一直都会显示。
   text_formatting:
     image_link: 图像：%{name}
     markdown: Markdown
     plain: 纯文本
-  text_git_repo_example: 一个裸的和本地的存储库例如： /gitrepo, c:\gitrepo)
   text_hint_date_format: 输入格式为 YYYY-MM-DD 的日期。其他格式可能会被更改为不需要的日期。
   text_hint_disable_with_0: '注意: 0被禁用'
-  text_hours_between: "%{min} 到 %{max} 小时。"
-  text_journal_added: "%{label} %{value} 已添加"
   text_journal_attachment_added: "%{label} %{value} 已添加为附件"
   text_journal_attachment_deleted: "%{label} %{old} 已从附件中移除"
-  text_journal_changed_no_detail: "%{label} 已更新"
   text_journal_changed_plain: "%{label} 已从 %{old} %{linebreak}更改为 %{new}"
   text_journal_changed_with_diff: "%{label} 已更改 (%{link})"
   text_journal_deleted: "%{label} 已删除 (%{old})"
@@ -7175,34 +6983,17 @@ zh-CN:
   text_journal_set_to: "%{label} 设置为 %{value}"
   text_journal_set_with_diff: "%{label} 设置 (%{link})"
   text_latest_note: '最新的注释是: %{note}'
-  text_length_between: 长度介于 %{min} 和 %{max} 个字符。
   text_line_separated: 允许有多个值 （每行一个值）。
-  text_load_default_configuration: 加载默认配置
   text_markdown_login_required: 请登录或发送 X-OpenProject-API-Key 标头以阅读此文档。
-  text_no_access_tokens_configurable: 没有可配置的访问令牌。
-  text_no_configuration_data: |-
-    角色、类型、工作包状态和工作流尚未配置。
-    强烈建议加载默认配置。之后您可以再进行修改。
   text_no_notes: 没有注释可用于此工作包。
   text_no_roles_defined: 没有定义的角色。
   text_notice_security_badge_displayed_html: '注：如果启用，这会在 <a href="%{information_panel_path}">%{information_panel_label}</a> 管理面板中和首页上显示一个包含您的安装状态的徽章。徽章仅向管理员显示。<br/>徽章将根据官方的 OpenProject 版本数据库检查您当前的 OpenProject 版本，提醒您是否存在任何更新或已知漏洞。如需详细了解检查可以提供哪些信息，需要哪些数据来提供可用更新，以及如何禁用此检查，请访问<a href="%{more_info_url}">配置文档</a>。
 
     '
   text_notice_too_many_values_are_inperformant: 注意： 每个页面显示超过 100 个项目会增加页面加载时间。
-  text_own_membership_delete_confirmation: |-
-    您要移除部分或全部权限，并且可能无法在此后编辑这个项目。
-    您确定要继续吗？
   text_permanent_delete_confirmation_checkbox_label: 我明白此删除无法撤消。
   text_permanent_remove_confirmation_checkbox_label: 我明白此移除无法撤消。
-  text_plugin_assets_writable: 插件资产目录可写
-  text_powered_by: Powered by %{link}
-  text_project_custom_field_html: '企业版将为项目的自定义字段添加以下其他附加组件：<br> <ul> <li><b>在项目列表中添加项目自定义字段，以创建项目组合视图</b></li> </ul>
-
-    '
   text_project_identifier_description: 项目标识符将附加到所有工作包 ID 的前面。例如，如果项目标识符为“PROJ”，则工作包标识符将为“PROJ-12”或“PROJ-246”。
-  text_project_identifier_format: 必须以小写字母开头。仅允许使用小写字母 (a-z)、数字、 短划线和下划线。
-  text_project_identifier_handle_format: 必须以字母开头，且仅包含大写字母、数字和下划线（最多 10 个字符）。
-  text_project_identifier_info: 只有小写字母 (a-z)、 数字、 短划线和下划线被允许，必须以小写字母开头。
   text_project_identifier_url_description: 项目标识符包含在项目的 URL 中。
   text_reassign: '重新分配工作包:'
   text_regexp_multiline: 以多行模式应用正则表达式，如 ^---\s+
@@ -7214,34 +7005,21 @@ zh-CN:
   text_status_changed_by_changeset: 被实施在更改集 %{value} 中。
   text_table_difference_description: 此表单展现了单个%{entries}。您可以先选择多选框，再点击表单下方的按钮来比较两项之间的差异。
   text_time_logged_by_changeset: 已应用在更改集 %{value} 中。
-  text_tip_work_package_begin_day: 这一天开始的工作包
-  text_tip_work_package_begin_end_day: 这一天开始和结束的工作包
-  text_tip_work_package_end_day: 这一天结束的工作包
-  text_type_no_workflow: 没有为此类型定义的工作流
-  text_unallowed_characters: 不允许的字符
   text_user_invited: 用户已被邀请，正在等待注册。
   text_user_wrote: "%{value} 写道："
-  text_warn_on_leaving_unsaved: 此工作包包含未保存的文本，如果您离开此页面未保存的文本将会丢失。
-  text_wiki_destroy_confirmation: 确实要删除此维基和它的所有内容吗?
   text_wiki_page_comment_caption: 此内容只会显示在 Wiki 历史记录中。
   text_wiki_page_comment_placeholder: 您做了什么更改吗？请添加注释
   text_wiki_page_destroy_children: 删除子页面和所有他们的派生页面
   text_wiki_page_destroy_question: 此页有 %{descendants} 子页面和派生页面。你想做什么？
   text_wiki_page_nullify_children: 保持子网页作为根页面
   text_wiki_page_reassign_children: 将子级页面重新分配给该父级页面
-  text_work_package_added: 工作包 %{id} 已经被 %{author} 报告。
   text_work_package_category_destroy_assignments: 删除类别分配
   text_work_package_category_destroy_question: 一些工作包 (%{count}) 被分配到这个类别。你想做什么？
   text_work_package_category_reassign_to: 重新分配工作包到此类别
-  text_work_package_updated: 工作包 %{id} 已经被 %{author} 更新。
   text_work_package_watcher_added: "%{watcher_changer} 已将您添加为工作包 %{id} 的一个关注者。"
   text_work_package_watcher_removed: "%{watcher_changer} 已将您从工作包 %{id} 的关注者中移除。"
-  text_work_packages_destroy_confirmation: 确实要删除所选的工作包吗?
   text_work_packages_ref_in_commit_messages: 引用和修复工作包中提交消息
-  text_workflow_edit: 选择编辑工作流的角色和类型
   text_wrote: 已编写
-  text_zoom_in: 放大
-  text_zoom_out: 缩小
   themes:
     dark: 暗黑
     light: 浅色模式
@@ -7262,7 +7040,6 @@ zh-CN:
     show: 显示时间段
     start: 从
   title_enterprise_upgrade: 升级以解锁更多用户。
-  title_remove_and_delete_user: 从项目中移除所邀请的用户并删除他/她。
   toggle_switch:
     label_off: 关闭
     label_on: 开启
@@ -7910,7 +7687,6 @@ zh-CN:
       no_results_title_text: 目前没有工作包分配给此版本。
       work_packages_in_archived_projects: 该版本与归档项目共享，这些项目仍然有分配给此版本的工作包。虽然这些工作包被计算在内，但不会显示在链接视图中。
   warning: 警告
-  warning_attachments_not_saved: "%{count} 文件不能被保存。"
   warning_bar:
     hostname_mismatch:
       text_html: '您的应用程序正在运行，并且主机名设置为 <code>%{set_hostname}</code>，但请求是 <code>%{actual_hostname}</code>。这将导致错误！转到<a href="%{setting_path}">系统设置</a>并更改“主机名”设置以纠正。
@@ -7925,7 +7701,6 @@ zh-CN:
   warning_imminent_user_limit_html: '您邀请的用户数超过了当前方案支持的用户数。受邀用户可能无法加入您的 OpenProject 环境。请[升级您的方案](upgrade_url)或阻止现有用户，以允许受邀用户和注册用户加入。
 
     '
-  warning_protocol_mismatch_html: ''
   warning_registration_token_expired: '激活邮件已过期，我们给您发送了一封新邮件到%{email}。请单击内部的链接以激活您的帐户。
 
     '
@@ -7935,7 +7710,7 @@ zh-CN:
   warning_user_limit_reached_admin_html: '添加额外的用户将超出当前限值。请[升级您的方案](upgrade_url)，以确保外部用户能够访问此实例。
 
     '
-  warning_user_limit_reached_instructions: '您已达到用户限制（%{current}/%{max} 活跃用户）。请联系 sales@openproject.com 升级您的企业版计划以添加额外用户。
+  warning_user_limit_reached_instructions: '您达到了用户限制（%{current}/%{max}活跃用户）。 请联系sales@openproject.com以升级您的Enterprise edition计划并添加其他用户。
 
     '
   wiki:
@@ -7945,7 +7720,6 @@ zh-CN:
     page_not_editable_index: 请求的页面（尚）不存在。您已被重定向到所有维基页面的索引。
     print_hint: 这将以不带任何导航栏的方式打印此维基页面的内容。
   wiki_menu_item_delete_not_permitted: 不能删除唯一维基页面的维基菜单项。
-  wiki_menu_item_for: 维基页面” %{title} “的菜单项
   wiki_menu_item_new_main_item_explanation: '您正在删除唯一的主维基菜单项。您现在需要选择一个维基页面生成新的主项目。若要删除维基，维基模块可以由管理员停用。
 
     '

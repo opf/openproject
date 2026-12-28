@@ -26,6 +26,8 @@ de:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Für diesen Webhook wurden in den letzten Tagen keine Zustellungen ausgeführt.
         time: Zustellzeit
         title: Letzte Zustellungen
@@ -46,6 +48,7 @@ de:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Aktivierte Ereignisse
         introduction: 'Senden Sie eine POST-Anfrage an die unten stehende Payload-URL für jedes Ereignis im Projekt, das Sie abonnieren. Der Inhalt entspricht der APIv3-Darstellung des modifizierten Objekts.
 

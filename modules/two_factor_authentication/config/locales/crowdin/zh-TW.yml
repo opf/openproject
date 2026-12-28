@@ -165,7 +165,7 @@ zh-TW:
       label_active_strategies: 已套用的 2FA 策略
       label_enforced: 強制使用 2FA
       label_remember: 記住2FA 登錄
-      text_configuration: '注意: 這些值表示當前應用程式範圍的配置。不能禁用由配置強制執行的設置或更改當前套用的策略, 因為它們需要重新開機伺服器。
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: 更多資訊，請參考設定指南．

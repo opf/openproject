@@ -385,7 +385,6 @@ zh-TW:
       label_pending: 待處理
       no_report: 沒有報告
       no_report_description: 現在執行檢查，查看此檔案儲存的完整健康報告。
-      open_report: 開啟完整健康報告
       project_folders:
         subtitle: 自動管理的專案資料夾
       since: 自 %{datetime} 起
@@ -520,6 +519,7 @@ zh-TW:
       project_settings:
         edit: 編輯此專案中的儲存空間
         members_connection_status: 成員連接狀態
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: 增加一個儲存空間至此專案
       project_storage_members:
         subtitle_html: 檢查所有專案成員對儲存空間 %{storage_name_link} 的連線狀態。

@@ -62,7 +62,6 @@ hy:
   label_github_webhook_secret: Վեբհուկի գաղտնի բանալի
   notice_deploy_target_created: Տեղակայման թիրախը ստեղծվել է
   notice_deploy_target_destroyed: Տեղակայման թիրախը ջնջվել է
-  permission_introspection: Ընթերցել OpenProject-ի աշխատող միջուկի տարբերակը և կառուցման SHA-ն
   permission_show_github_content: Ցուցադրել GitHub-ի բովանդակությունը
   plugin_openproject_github_integration:
     description: Ինտեգրում է OpenProject-ը և GitHub-ը՝ ավելի լավ աշխատանքային հոսքի համար

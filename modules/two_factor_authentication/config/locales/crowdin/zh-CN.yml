@@ -165,7 +165,7 @@ zh-CN:
       label_active_strategies: 激活双因子认证策略
       label_enforced: 强制双因子认证
       label_remember: 记住双因子认证登录信息
-      text_configuration: '注释：这些值表示当前应用级配置。您无法禁用由配置强制的设置或更改当前的有效策略，因为它们需要重启服务器。
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: 如需了解更多信息，请参阅配置指南。

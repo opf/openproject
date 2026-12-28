@@ -391,7 +391,6 @@ tr:
       label_pending: Bekliyor
       no_report: No report available
       no_report_description: Run the checks now for a full health status report for this file storage.
-      open_report: Tam sağlık raporunu açın
       project_folders:
         subtitle: Otomatik olarak yönetilen proje klasörleri
       since: "%{datetime} tarihinden beri"
@@ -528,6 +527,7 @@ tr:
       project_settings:
         edit: Dosya deposunu bu proje için düzenleyin
         members_connection_status: Üye bağlantı durumu
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Bu projeye bir dosya deposu ekle
       project_storage_members:
         subtitle_html: Check the connection status for the storage %{storage_name_link} of all project members.

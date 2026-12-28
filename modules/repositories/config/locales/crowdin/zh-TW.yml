@@ -3,12 +3,12 @@ zh-TW:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Webhook 使用者
         url: GitLab URL
         webhook_secret: Webhook 密鑰
       repositories/provider:
         created_at: 建立時間
         name: 名稱
+        webhook_user: Webhook user
     errors:
       models: {}
     models:

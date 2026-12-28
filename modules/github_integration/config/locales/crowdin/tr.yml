@@ -62,7 +62,6 @@ tr:
   label_github_webhook_secret: Webhook secret
   notice_deploy_target_created: Dağıtım hedefi oluşturuldu
   notice_deploy_target_destroyed: Dağıtım hedefi silindi
-  permission_introspection: Çalışan OpenProject çekirdek sürümünü okuyun ve SHA oluşturun
   permission_show_github_content: Github içeriğini göster
   plugin_openproject_github_integration:
     description: OpenProject'i ve GitHub'ı daha iyi iş akışları için birleştirir

@@ -24,6 +24,8 @@ zh-TW:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: 過去幾天內，此 webhook 沒有任何傳送記錄。
         time: 傳送時間
         title: 最近傳送記錄
@@ -44,6 +46,7 @@ zh-TW:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: 已啟用的事件
         introduction: '針對您訂閱的專案中的任何事件，傳送 POST 請求至下方的 payload URL。Payload 將對應於被修改物件的 APIv3 表示。
 

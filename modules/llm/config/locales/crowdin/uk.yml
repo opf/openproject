@@ -111,34 +111,31 @@ uk:
         none: Немає
         stored: Збережено
       box:
-        empty_description: Додайте постачальника інференсу, щоб підключити OpenProject до сервера LLM.
-        empty_title: Постачальників інференсу ще немає
-        new: Новий постачальник
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: Постачальники інференсу
-      delete_api_key:
-        description: OpenProject більше не надсилатиме ключ API на цей сервер. Функції працюватимуть лише за умови, що сервер не вимагає автентифікації. Новий ключ можна ввести будь-коли.
-        heading: Видалити збережений ключ API?
-        menu_label: Видалити ключ API
-        success: Ключ API видалено.
-        title: Видалити ключ API
       destroy:
         description: Його збережені налаштування, зокрема ключ API, а також список моделей буде видалено. Цю дію неможливо скасувати.
         heading: Видалити «%{title}»?
         title: Видалити постачальника інференсу
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Редагувати «%{title}»
-        new_title: Новий постачальник інференсу
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: API, який підтримує сервер. Для більшості шлюзів і серверів, розгорнутих самостійно, виберіть OpenAI.
         api_format_caption_stored: API, який підтримує сервер. Після зміни оновіть список моделей на вкладці «Моделі».
         api_key_caption: Ключ, за допомогою якого OpenProject проходить автентифікацію. Залиште поле порожнім, якщо сервер не вимагає автентифікації.
         api_key_caption_discarded: Введений ключ не збережено, і він більше не відображається. Введіть його ще раз, щоб зберегти.
-        api_key_remove: Видалити ключ
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: Базова URL-адреса сервера, наприклад https://example.com/v1.
         base_url_caption_locked: Щоб використовувати інший сервер, створіть нового постачальника.
+        save_anyway: Save anyway
         server_description: Підключіть OpenProject до сервера, який підтримує API %{api_format}, щоб функції ШІ могли його використовувати. URL-адреса нижче визначає, до якого сервера підключатися.
         title_caption: Залиште поле порожнім, щоб використати типове значення для сервера.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: Справність
         checking_models: Перевірка моделей…
@@ -159,6 +156,9 @@ uk:
         delete: Видалити
         results: Результати
         run_health_check: Запустити перевірку справності
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: Семантичний пошук одразу використовуватиме <b>%{title}</b>.
@@ -228,16 +228,24 @@ uk:
         llm_disabled_button: Go to LLM settings
         llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: Функції LLM потрібно ввімкнути й підключити до постачальника інференсу. Спершу налаштуйте це тут.
       form:
         env_applied: Змінні середовища застосовано %{time}. Під час наступного заповнення бази даних початковими даними їх буде застосовано знову.
         env_changed: Значення змінних середовища змінилися після того, як їх застосували %{time}. Нові значення наберуть чинності під час наступного заповнення бази даних початковими даними.
         env_pending: Змінні середовища налаштовують постачальника інференсу, але їх ще не застосовано. Їх буде застосовано під час наступного заповнення бази даних початковими даними.
         label_connecting: Підключення до сервера LLM…
-        llm_features_enabled_caption: Після вимкнення всі функції ШІ на основі LLM перестануть працювати. Постачальників інференсу буде збережено.
         llm_features_enabled_caption_env: Цей перемикач заблоковано, поки його стан визначається змінною середовища.
-        server_group: Сервер
       header_description: Підключіть OpenProject до сервера LLM і перегляньте доступні на ньому моделі.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: Постачальники інференсу
         models: Моделі
@@ -351,6 +359,7 @@ uk:
       new:
         description: Укажіть назву моделі, яку сервер може використовувати, але не включає до свого списку, й опишіть її можливості.
         title: Додати модель
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: Не вдалося оновити список моделей. Перевірте, чи сервер LLM досі доступний.
         success: Список моделей оновлено.

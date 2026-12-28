@@ -165,7 +165,7 @@ ja:
       label_active_strategies: 有効な2FA方法
       label_enforced: 2FAを強制
       label_remember: 2FAログインを保持
-      text_configuration: '注意: これらの値は現在のアプリケーション全体の構成を表します。構成によって強制される設定を無効にすることも、現在のアクティブな方法を変更することもできません。サーバーの再起動が必要なためです。
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: 詳細については、設定ガイドを参照してください。

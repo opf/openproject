@@ -57,7 +57,6 @@ zh-TW:
   label_github_webhook_secret: Webhook secret
   notice_deploy_target_created: 已建立部署目標
   notice_deploy_target_destroyed: 已刪除部署目標
-  permission_introspection: 讀取執行中的 OpenProject 核心版本和建立 SHA
   permission_show_github_content: 顯示 GitHub 內容
   plugin_openproject_github_integration:
     description: 將 OpenProject 和 GitHub 進行集成，以實現更好的工作流程。

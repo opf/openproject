@@ -3,12 +3,12 @@ fa:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: کاربر وب‌هوک
         url: نشانی وب GitLab
         webhook_secret: کلید محرمانه وب‌هوک
       repositories/provider:
         created_at: تاریخ ایجاد
         name: نام
+        webhook_user: کاربر وب‌هوک
     errors:
       models: {}
     models:

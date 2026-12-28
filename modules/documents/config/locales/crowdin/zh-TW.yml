@@ -84,7 +84,6 @@ zh-TW:
     collaboration_token:
       errors:
         collaboration_disabled: 未啟用即時協作。
-        collaboration_token_not_allowed: 以協作權杖驗證的請求無法再要求協作權杖。
         invalid_previous_token: 先前的協作權杖無效、已撤銷，或不屬於此文件與使用者。
         not_collaborative: 此文件不支援即時協作。
     delete_dialog:
@@ -162,6 +161,10 @@ zh-TW:
   label_document_title: 標題
   label_document_type: 類型
   label_documents: 文件
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: 管理文件
   permission_view_documents: 檢視文件
   plugin_openproject_documents:
