@@ -6,7 +6,7 @@ ko:
         api_format: API 형식
         api_key: API 키
         base_url: 호스트 URL
-        custom_headers: 사용자 정의 헤더
+        custom_headers: 사용자 지정 헤더
         title: 표시 이름
       llm_capability_verdict:
         capability: 기능
@@ -52,7 +52,7 @@ ko:
             api_format:
               not_supported: 개별 시크릿 키 또는 리전과 같이 OpenProject에 저장할 수 없는 자격 증명이 필요합니다.
             api_key:
-              invalid_api_key: "- LLM 서버에서 거부되었습니다."
+              invalid_api_key: "- LLM 서버에 의해 거부되었습니다."
             base:
               in_use: '이 공급자의 모델이 사용 중이므로 공급자를 삭제할 수 없습니다. 다음 색인을 삭제하거나 이동하고, 나머지 항목에는 다른 모델을 선택하세요: %{uses}'
             base_url:
@@ -68,16 +68,16 @@ ko:
           attributes:
             default_chat_model_id:
               cannot_chat: "- LLM 서버에 따르면 임베딩 모델이며 채팅에 사용할 수 없습니다."
-              not_available: "- 어떤 추론 공급자도 제공하지 않습니다."
+              not_available: "- 어떤 추론 공급자에서도 제공되지 않습니다."
             default_embedding_model_id:
               cannot_embed: "- LLM 서버에 따르면 임베딩을 생성하지 않는 것으로 알려져 있습니다."
-              not_available: "- 어떤 추론 공급자도 제공하지 않습니다."
+              not_available: "- 어떤 추론 공급자에서도 제공되지 않습니다."
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: "- 알려진 AI 기능에 속하지 않습니다."
             llm_model_id:
-              not_available: "- 어떤 추론 공급자도 제공하지 않습니다."
+              not_available: "- 어떤 추론 공급자에서도 제공되지 않습니다."
             semantic_index:
               not_for_chat_feature: "- 임베딩을 생성하는 기능에만 적용됩니다."
         llm_model:
@@ -120,9 +120,9 @@ ko:
         title: API 키 제거
       destroy:
         description: API 키를 포함하여 저장된 설정과 모델 목록이 제거됩니다. 이 작업은 실행 취소할 수 없습니다.
-        heading: "'%{title}' 공급자를 삭제하시겠습니까?"
+        heading: "%{title} 삭제?"
         title: 추론 공급자 삭제
-        use: "%{use} (%{model})"
+        use: "%{use}(%{model})"
       dialog:
         edit_title: '"%{title}" 편집'
         new_title: 새 추론 공급자
@@ -187,7 +187,7 @@ ko:
         fixed_parameters: 컨텍스트 길이 및 차원은 생성 후 변경할 수 없습니다. 이 매개변수와 호환되는 모델만 사용하세요.
         locked_while_indexing: 시맨틱 색인의 색인 작업이 진행되는 동안에는 모델, 컨텍스트 길이 및 차원을 변경할 수 없습니다.
         model_caption: 임베딩을 생성하는 것으로 알려진 모델만 제공됩니다.
-        option_too_large: "%{model} (벡터가 너무 큼)"
+        option_too_large: "%{model}(벡터가 너무 큼)"
         option_unqualified: "%{model}(더 이상 적합하지 않음)"
       indexing:
         failed_work_packages:
@@ -268,7 +268,7 @@ ko:
         success: 검사가 실행되었습니다.
       show:
         blankslate_description: OpenProject가 LLM 서버에 연결할 수 있는지, API 키를 수락하는지, 모든 AI 기능에 사용 가능한 모델이 있는지 확인하려면 검사를 실행하세요.
-        blankslate_heading: 이 공급자는 아직 검사되지 않았습니다
+        blankslate_heading: 이 공급자는 아직 확인되지 않았습니다
         download: 보고서 다운로드
         last_check: '마지막 검사: %{datetime}.'
         provider: '추론 공급자: %{title}.'

@@ -2263,7 +2263,7 @@ ko:
         heading: '"%{label}" 작업을 삭제하시겠습니까?'
         title: 작업 삭제
       form:
-        injects_type_template_caption: 선택하면 작업 패키지 유형의 설명 템플릿이 프롬프트에 자동으로 추가됩니다. 프롬프트에는 템플릿을 처리하는 방법에 대한 지침이 포함되어야 합니다.
+        injects_type_template_caption: 이 옵션을 선택하면 작업 패키지 유형의 설명 템플릿이 프롬프트에 자동으로 추가됩니다. 프롬프트에는 해당 템플릿을 어떻게 사용하는지에 대한 지침이 포함되어야 합니다.
         label_caption: 편집기에서 사용자에게 표시되는 이름입니다.
         result_mode_caption: 생성된 텍스트로 사용자가 할 수 있는 작업을 선택하세요.
         select_types: 유형 선택
@@ -2272,10 +2272,10 @@ ko:
         temperature_muted_by_thinking: 사고 기능이 켜져 있으면 전송되지 않습니다. 모델 공급자가 사고 강도와 온도의 동시 사용을 허용하지 않기 때문입니다.
         temperature_unsupported: 선택한 모델은 사용자 지정 온도를 허용하지 않습니다.
         types_caption: 이 작업을 사용할 수 있는 작업 패키지 유형을 추가합니다. 사용 가능한 모든 변형이 자동으로 포함됩니다.
-        usage_scope_caption: 이 작업이 표시되는 위치를 모든 위치(댓글, 위키 및 사용자 정의 필드 포함), 모든 작업 패키지 유형 또는 특정 작업 패키지 유형으로 제한할 수 있습니다.
+        usage_scope_caption: '이 작업이 표시되는 위치를 제한할 수 있습니다: 모든 위치(코멘트, 위키 및 사용자 지정 필드 포함), 모든 작업 패키지 유형 또는 특정 작업 패키지 유형에 대한 위치.'
       index:
         assistant_details_title: 어시스턴트 세부 정보
-        description: 텍스트 어시스턴트는 사용자가 작업 패키지 설명 텍스트를 작성, 정리 및 검토하는 데 도움이 되는 LLM 기반 작업을 제공합니다. 여기에서 직접 프롬프트와 지침을 사용하여 새 작업을 만들 수 있습니다.
+        description: 텍스트 어시스턴트는 사용자가 작업 패키지 설명 텍스트를 작성, 정리 및 검토하는 데 도움이 되는 LLM 기반 작업을 제공합니다. 여기에서 고유한 프롬프트와 지침을 사용하여 새 작업을 만들 수 있습니다.
         label_add_action: 작업
         label_aria_add_action: 작업 추가
         llm_disabled_button: LLM 설정으로 이동
@@ -2594,7 +2594,7 @@ ko:
     work_package_id: 작업 패키지
   authentication:
     instructions:
-      additional_form_action_urls: 'ID 제공자가 브라우저를 다른 서버로 리디렉션하여 로그인에 실패하는 경우에만 이 옵션을 사용하세요. 브라우저 콘솔에서 차단된 것으로 표시되는 주소 등을 한 줄에 URL 하나씩 입력하세요. 로그인하는 동안 OpenProject는 이러한 URL의 호스트로의 리디렉션을 허용합니다.
+      additional_form_action_urls: 'ID 제공자가 브라우저를 다른 서버로 리디렉션하여 로그인에 실패하는 경우에만 이 옵션을 사용하세요. 브라우저 콘솔에서 차단됨으로 표시되는 주소 등을 한 줄에 URL 하나씩 입력하세요. 로그인하는 동안 OpenProject는 이러한 URL의 호스트로의 리디렉션을 허용합니다.
 
         '
     login_and_registration: 로그인 및 등록
@@ -2779,17 +2779,17 @@ ko:
       background: 배경
       caption: 일반 텍스트에 대한 WCAG AA 최소 대비율 4.5:1을 기준으로 합니다.
       dark: 다크 모드
-      description: 이러한 색상은 테이블 및 백로그에서 작업 패키지 유형 및 상태와 같은 정보를 강조 표시합니다. 미리보기를 통해 표준 라이트 및 다크 테마에서 해당 색상을 텍스트 또는 배경으로 사용할 때 어떻게 표시되는지 확인할 수 있습니다.
+      description: 이러한 색상은 테이블 및 백로그에서 작업 패키지 유형 및 상태와 같은 정보를 강조 표시합니다. 미리 보기를 통해 표준 라이트 및 다크 테마에서 해당 색상을 텍스트 또는 배경으로 사용할 때 어떻게 표시되는지 확인할 수 있습니다.
       fail: 실패
       foreground: 전경
       light: 라이트 모드
       pass: 통과
       ratio: 대비율
-      sample: 예시 텍스트
+      sample: 샘플 텍스트
       text: 텍스트
-      title: 대비 미리보기
-      used_as_background: 배경으로 사용 시
-      used_as_foreground: 전경으로 사용 시
+      title: 대비 미리 보기
+      used_as_background: 배경으로 사용됨
+      used_as_foreground: 전경으로 사용됨
       wcag_rule: WCAG 1.4.3
     edit:
       label_edit_color: 색상 편집
@@ -3330,7 +3330,7 @@ ko:
       work_package_query_relation_columns: 작업 패키지 쿼리 관계 열
       work_package_sharing: 외부 사용자와 작업 패키지 공유
       work_package_subject_generation: 작업 패키지 제목 생성
-      xwiki_integration: XWiki 연동
+      xwiki_integration: XWiki 통합
     teaser:
       description_html: 모든 %{trial_plan} 기능에 액세스할 수 있습니다.
       title:
@@ -3779,7 +3779,7 @@ ko:
           caption: 미리 정의된 속성 그룹 세트가 있는 기존 양식을 이 유형에 사용합니다.
           label: 기존 양식 사용
         new:
-          caption: 이 변형에 표시할 새 섹션 및 필드 집합을 수동으로 정의합니다.
+          caption: 이 변형에 표시할 새로운 섹션 및 필드 세트를 수동으로 정의합니다.
           label: 새 양식 구성
   forums:
     index:
@@ -4032,7 +4032,7 @@ ko:
       comment_retracted: 댓글 철회됨
       dates_changed: 변경된 날짜
       default_attribute_written: 읽기 전용 특성 작성됨
-      email_html: "<strong>이메일 경유</strong> (보낸 사람: %{sender})"
+      email_html: "%{sender} 님이 <strong>이메일로 전송</strong>"
       forum_message_html: "<strong>포럼 메시지에서 생성됨:</strong> %{message_information}"
       import: 가져옴
       label_deleted: '레이블 제거됨:'
@@ -6093,7 +6093,7 @@ ko:
           no_work_package_type: 프로젝트 시작 요청을 사용하려면 활성 작업 패키지 유형이 하나 이상 필요하지만 이 프로젝트에는 하나도 없기 때문에 프로젝트 시작 요청을 활성화하지 못했습니다. 이 프로젝트에 작업 패키지 유형을 하나 이상 추가하세요.
         export:
           description_attachment_export: 생성된 아티팩트는 아티팩트 작업 패키지에 PDF 첨부 파일로 저장됩니다.
-          description_file_link_export: 아티팩트 작업 패키지에는 외부 파일 저장소에 저장된 PDF로 연결되는 파일 링크가 포함됩니다. 이 프로젝트에 대해 자동으로 관리되는 프로젝트 폴더가 있는 작동 가능한 파일 저장소가 필요합니다. 현재는 Nextcloud 파일 저장소만 지원됩니다.
+          description_file_link_export: 아티팩트 작업 패키지에는 외부 파일 저장소에 저장된 PDF에 대한 파일 링크가 있습니다. 이 프로젝트에 대한 자동으로 관리되는 프로젝트 폴더가 있는 작업 파일 저장소가 필요합니다. 현재는 Nextcloud 파일 저장소만 지원됩니다.
           description_file_storage_selection: 구성된 외부 파일 저장소 중 어떤 저장소를 사용할지 선택합니다.
           external_file_storage: 외부 파일 저장소
           label_artefact_export: 아티팩트 내보내기
@@ -6260,7 +6260,7 @@ ko:
       progress_label: "%{current}/%{total}"
       sections: 섹션
       sidebar_content_title: 콘텐츠
-      success: 프로젝트 속성을 저장하고 아티팩트 작업 패키지를 성공적으로 생성했습니다.
+      success: 프로젝트 특성이 저장되고 아티팩트 작업 패키지가 생성되었습니다.
       title: 프로젝트 시작 요청
   pwa:
     offline:
@@ -6306,17 +6306,17 @@ ko:
     filter_summary:
       between: "%{field} %{operator} %{lower} 및 %{upper}"
       current_work_package: 현재 작업 패키지
-      from: "%{field} 날짜: %{date} 당일 또는 이후"
+      from: "%{field}: %{date} 당일 또는 이후"
       relative:
-        ago: "%{field} 시점: %{duration} 전"
-        in: "%{field} 시점: %{duration} 후"
-        in_less_than: "%{field} 시점: %{duration} 미만 후"
-        in_more_than: "%{field} 시점: %{duration} 초과 후"
-        less_than_ago: "%{field} 시점: %{duration} 미만 전"
-        more_than_ago: "%{field} 시점: %{duration} 초과 전"
+        ago: "%{field}: %{duration} 전"
+        in: "%{field}: %{duration} 후"
+        in_less_than: "%{field}: %{duration} 미만 후"
+        in_more_than: "%{field}: %{duration} 초과 후"
+        less_than_ago: "%{field}: %{duration} 미만 전"
+        more_than_ago: "%{field}: %{duration} 초과 전"
       unavailable_filter: 사용할 수 없는 필터
       unavailable_value: 사용할 수 없는 값
-      until: "%{field} 날짜: %{date} 당일 또는 이전"
+      until: "%{field}: %{date} 당일 또는 이전"
       with_values: "%{field} %{operator} %{values}"
       without_values: "%{field} %{operator}"
   query:
@@ -6868,7 +6868,7 @@ ko:
         confirmation_message: 이 템플릿을 기반으로 하는 새 프로젝트에는 시작 요청 마법사를 더 이상 사용할 수 없습니다. 프로젝트 관리자와 프로젝트 소유자는 프로젝트 개요에서 관련 정보를 수동으로 구성하고 작성해야 합니다.
         heading: 이 프로젝트 시작 요청을 비활성화하시겠습니까?
         title: 프로젝트 시작 요청 비활성화
-      header_description: 'OpenProject는 프로젝트 관리자가 프로젝트 개시 요청을 작성하는 데 도움이 되도록 단계별 마법사를 생성할 수 있습니다. 포함할 프로젝트 속성을 선택하고 결과로 PDF 아티팩트를 생성할 수 있습니다.
+      header_description: 'OpenProject는 프로젝트 관리자가 프로젝트 시작 요청을 작성하는 데 도움이 되는 단계별 마법사를 생성할 수 있습니다. 어떤 프로젝트 특성을 포함할지 선택하고 PDF 아티팩트를 결과로 생성할 수 있습니다.
 
         '
       name:
@@ -6893,8 +6893,8 @@ ko:
           **%{project_name}**에 대한 프로젝트 시작 요청을 제출하셨습니다. 이제 검토를 기다리고 있습니다.
           요청이 포함된 작업 패키지에 액세스하려면 아래 링크를 클릭하세요.
         confirmation_email_text: 확인 이메일 텍스트
-        description: 사용자가 프로젝트 개시 요청을 제출하면 요청 아티팩트가 PDF 파일로 첨부된 새 작업 패키지가 생성됩니다. 아래 설정은 이 새 작업 패키지의 유형, 상태 및 담당자를 정의합니다.
-        description_template: "**이 작업 패키지는 %{wizard_name} 워크플로 완료 시 자동으로 생성되었습니다.** 제출된 모든 정보가 포함된 PDF 아티팩트가 생성되어 참조 및 감사 목적으로 이 작업 패키지에 첨부되었습니다. 개시 단계를 업데이트하거나 다시 실행해야 하는 경우 언제든지 아래 링크를 사용하여 마법사를 다시 열 수 있습니다:\n"
+        description: 사용자가 프로젝트 시작 요청을 제출하면 요청 아티팩트가 PDF 파일로 첨부된 새 작업 패키지가 생성됩니다. 아래 설정은 이 새 작업 패키지의 유형, 상태 및 담당자를 정의합니다.
+        description_template: "**이 작업 패키지는 %{wizard_name} 워크플로를 완료하면 자동으로 생성됩니다.** 제출된 모든 정보가 포함된 PDF 아티팩트가 생성되어 참조 및 감사 목적으로 이 작업 패키지에 첨부되었습니다. 시작 단계를 업데이트하거나 다시 실행해야 하는 경우 아래 링크를 사용하여 언제든지 마법사를 다시 열 수 있습니다.\n"
         send_confirmation_email: 프로젝트 시작 요청을 제출한 사용자에게 확인 이메일 보내기
         status_when_submitted: 제출 시 상태
         status_when_submitted_caption: 요청이 제출되면 생성된 작업 패키지가 전환되는 상태입니다.
@@ -7268,8 +7268,8 @@ ko:
       time: "%I:%M %p"
     pm: 오후
     relative_ago: "%{time} 전"
-    relative_at: "%{relative} %{time}"
-    with_utc_offset: "%{time} (UTC%{offset})"
+    relative_at: "%{relative}, %{time}"
+    with_utc_offset: "%{time}(UTC%{offset})"
   timeframe:
     end: 끝
     show: 시간 범위 표시
@@ -7502,14 +7502,14 @@ ko:
         query_group_label: 관련 작업 패키지 테이블
         query_summary:
           baseline:
-            between: "%{from} ~ %{to} 변경 사항"
+            between: "%{from} ~ %{to} 사이의 변경 사항"
             since: "%{time} 이후 변경 사항"
           unavailable: 구성을 사용할 수 없음
         remove_attribute: 섹션에서 제거
         rename_group: 섹션 이름 바꾸기
         required:
           already_required_globally: 이 사용자 지정 필드는 모든 유형에서 필수입니다.
-          excluded: 이 유형에 필수로 지정하기 전에 이 사용자 정의 필드를 활성화하세요.
+          excluded: 이 유형에 대해 필수로 지정하기 전에 이 사용자 지정 필드를 활성화하세요.
           for_variant: 이 유형에 필수
           globally: 필수
           globally_hint: 사용자 지정 필드에서 이 항목을 변경하세요
@@ -7522,7 +7522,7 @@ ko:
         reset_title: 양식 재설정
         reset_to_defaults: 양식 재설정
         row_actions: 행 작업
-        save_failed: 변경 사항을 저장할 수 없습니다. 페이지를 새로 고친 후 다시 시도하세요.
+        save_failed: 변경 사항을 저장할 수 없습니다. 페이지를 다시 로드한 후 다시 시도하세요.
         tab: 양식
         untitled_group: 제목이 없는 그룹
       overview:
@@ -7595,7 +7595,7 @@ ko:
           success: 구성이 복사되었습니다.
         exclusions:
           not_inherited: 이 구성은 상속되지 않으므로, 제외할 항목이 없습니다. 대신 구성을 직접 편집하세요.
-          required: 필수 사용자 정의 필드는 비활성화할 수 없습니다.
+          required: 필수 사용자 지정 필드는 비활성화할 수 없습니다.
           unknown_aspect: 알 수 없는 구성 섹션 "%{aspect}"입니다.
         inherited:
           configure_manually: 수동으로 구성
@@ -7659,8 +7659,8 @@ ko:
           description: 이 변형을 사용하는 프로젝트는 해당 변형이 삭제되기 전에 아래에서 사용자가 선택하는 변형으로 전환됩니다.
           title: "%{name} 삭제"
           unused:
-            description: 변형이 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.
-            heading: 변형 '%{name}' 삭제하시겠습니까?
+            description: 해당 변형이 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.
+            heading: "'%{name}' 변형을 삭제하시겠습니까?"
             title: 변형 삭제
         filter: 텍스트로 필터링
         filter_no_results: 이 필터에 해당하는 변형이 없습니다.
