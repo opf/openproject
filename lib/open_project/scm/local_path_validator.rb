@@ -41,13 +41,21 @@ module OpenProject
       end
 
       def outside_allowed_roots?(value, allowed_roots)
+        return false if value.blank? || remote_url?(value)
+
         path = local_path(value)
-        return false if path.blank?
+        return true if path.blank?
 
         resolved = resolve_symlinks(path)
         allowed_roots.compact_blank.none? do |root|
           path_within_root?(resolved, resolve_symlinks(File.expand_path(root)))
         end
+      end
+
+      def remote_url?(value)
+        URI.parse(value).scheme.to_s.downcase.match?(/\A(https?|git|svn(\+.+)?)\z/)
+      rescue URI::Error
+        false
       end
 
       def local_path(value)
