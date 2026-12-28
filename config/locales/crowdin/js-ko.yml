@@ -1136,8 +1136,8 @@ ko:
       table:
         configure_button: 작업 패키지 테이블 구성
         expansion:
-          hierarchy_collapsed: 계층 구조가 축소되었습니다.
-          hierarchy_expanded: 계층 구조가 확장되었습니다.
+          hierarchy_collapsed: 계층이 축소되었습니다.
+          hierarchy_expanded: 계층이 확장되었습니다.
           relation_collapsed: "%{column} 관계가 축소되었습니다."
           relation_expanded: "%{column} 관계가 확장되었습니다."
         grid_actions_header: 작업

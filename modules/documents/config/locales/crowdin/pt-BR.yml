@@ -83,9 +83,9 @@ pt-BR:
     button_add_type: Tipo
     collaboration_token:
       errors:
-        collaboration_disabled: A colaboração em tempo real não está ativada.
+        collaboration_disabled: A colaboração em tempo real não está habilitada.
         invalid_previous_token: O token de colaboração anterior é inválido, já foi revogado ou não pertence a este documento e usuário.
-        not_collaborative: O documento não suporta colaboração em tempo real.
+        not_collaborative: O documento não oferece suporte à colaboração em tempo real.
     delete_dialog:
       confirmation_message_html: Isso excluirá permanentemente este documento e todos os anexos. Tem certeza de que deseja fazer isso?
       heading: Excluir este documento?

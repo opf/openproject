@@ -6887,12 +6887,12 @@ pt-BR:
         confirmation_message: O assistente de solicitação de início não estará mais disponível para novos projetos com base neste modelo. Os gerentes e responsáveis pelo projeto precisarão configurar manualmente e preencher as informações relevantes na visão geral do projeto.
         heading: Desativar esta solicitação de início de projeto?
         title: Desativar solicitação de início de projeto
-      header_description: 'O OpenProject pode gerar um assistente passo a passo para ajudar gerentes de projeto a preencher uma solicitação de iniciação de projeto. Você pode escolher quais atributos do projeto devem ser incluídos e criar um artefato PDF como resultado.
+      header_description: 'O OpenProject pode gerar um assistente passo a passo para ajudar os gerentes de projeto a preencher uma solicitação de iniciação de projeto. Você pode escolher quais atributos do projeto devem ser incluídos e criar um artefato em PDF como resultado.
 
         '
       name:
         artefact_name: Nome do artefato
-        artefact_name_caption: Escolha o nome para este artefato que seu framework de gerenciamento de projetos recomenda.
+        artefact_name_caption: Escolha o nome deste artefato conforme recomendado pelo seu framework de gerenciamento de projetos.
         options:
           project_creation_wizard: Assistente de criação de projeto
           project_initiation_request: Solicitação de início de projeto
@@ -6912,8 +6912,8 @@ pt-BR:
           Você enviou uma solicitação de início de projeto para **%{project_name}**. Ela agora aguarda revisão.
           Clique no link abaixo para acessar o pacote de trabalho com a sua solicitação.
         confirmation_email_text: Texto do e-mail de confirmação
-        description: Quando um usuário envia uma solicitação de iniciação de projeto, um novo pacote de trabalho será criado com o artefato da solicitação anexado como um arquivo PDF. As configurações abaixo definem o tipo, o estado e o cessionário deste novo pacote de trabalho.
-        description_template: "**Este pacote de trabalho foi criado automaticamente após a conclusão do fluxo de trabalho %{wizard_name}.** Um artefato PDF contendo todas as informações enviadas foi gerado e anexado a este pacote de trabalho para fins de referência e auditoria. Se você precisar atualizar ou executar novamente as etapas de iniciação, pode reabrir o assistente a qualquer momento usando o link abaixo:\n"
+        description: Quando um usuário envia uma solicitação de início de projeto, um novo pacote de trabalho será criado com o artefato da solicitação anexado como arquivo PDF. As configurações abaixo definem o tipo, o status e o responsável por este novo pacote de trabalho.
+        description_template: "**Este pacote de trabalho foi criado automaticamente após a conclusão do fluxo de trabalho %{wizard_name}.** Um artefato em PDF contendo todas as informações enviadas foi gerado e anexado a este pacote de trabalho para fins de consulta e auditoria. Se precisar atualizar ou executar novamente as etapas de iniciação, você poderá reabrir o assistente a qualquer momento usando o link abaixo:\n"
         send_confirmation_email: Enviar e-mail de confirmação para o usuário que enviou a solicitação de início de projeto
         status_when_submitted: Status ao enviar
         status_when_submitted_caption: O status para o qual o pacote de trabalho gerado será alterado assim que a solicitação for enviada.
@@ -7097,8 +7097,8 @@ pt-BR:
         <br>
         <strong>Nota</strong>: Valores herdados (por exemplo, de itens filhos ou relações) ainda serão aplicados.
       used_by_workflows:
-        one: Este estado é usado por %{count} fluxo de trabalho.
-        other: Este estado é usado por %{count} fluxos de trabalho.
+        one: Este status é usado por %{count} fluxo de trabalho.
+        other: Este status é usado por %{count} fluxos de trabalho.
       view_workflows_button: Ver fluxos de trabalho
     index:
       could_not_be_moved: O estado não pôde ser alterado.
@@ -7282,8 +7282,8 @@ pt-BR:
           type: Estes são os campos exibidos aos membros do projeto ao criar ou editar um pacote de trabalho deste tipo. Você pode desativar os campos que deseja ocultar.
           variant: Estes são os campos exibidos aos membros do projeto ao criar ou editar um pacote de trabalho desta variante. Você pode desativar os campos que deseja ocultar.
         new:
-          type: Estes são os campos que um membro do projeto vê ao criar ou editar um pacote de trabalho deste tipo. Você pode optar por desativar os campos que deseja ocultar.
-          variant: Estes são os campos que um membro do projeto vê ao criar ou editar um pacote de trabalho desta variante. Você pode optar por desativar os campos que deseja ocultar.
+          type: Estes são os campos que um membro do projeto vê ao criar ou editar um pacote de trabalho deste tipo. Você pode desativar os campos que deseja ocultar.
+          variant: Estes são os campos que um membro do projeto vê ao criar ou editar um pacote de trabalho desta variante. Você pode desativar os campos que deseja ocultar.
       pdf: Escolha quais modelos de PDF estarão disponíveis ao gerar PDFs de pacotes de trabalho que utilizam estas configurações. Cada modelo define o layout e os atributos exibidos no PDF. O primeiro modelo da lista é o padrão.
       project_attributes: Escolha quais atributos do projeto serão exibidos nos pacotes de trabalho. Os membros do projeto com permissão podem visualizá-los e editá-los na aba "Atributos do projeto" do pacote de trabalho.
       projects:
@@ -7417,7 +7417,7 @@ pt-BR:
           file_link:
             caption: O PDF gerado foi carregado no armazenamento Nextcloud gerenciado automaticamente pelo projeto e vinculado ao pacote de trabalho. Os pacotes de trabalho de projetos sem esse tipo de armazenamento serão ignorados.
             label: Carregar arquivo no armazenamento externo e adicionar link do arquivo ao pacote de trabalho
-          intro: Gerar automaticamente um artefato PDF sempre que o estado de um pacote de trabalho deste tipo mudar.
+          intro: Gerar automaticamente um artefato PDF de um pacote de trabalho deste tipo sempre que seu status for alterado.
           invalid_mode: Modo de exportação de artefato inválido.
           label: Exportação automática de artefato
           off_mode:
@@ -7632,7 +7632,7 @@ pt-BR:
           title: Excluir %{name}
           unused:
             description: A variante será excluída permanentemente. Esta ação não pode ser desfeita.
-            heading: Excluir a variante '%{name}'?
+            heading: Excluir a variante "%{name}"?
             title: Excluir variante
         filter: Filtrar por texto
         filter_no_results: Nenhuma variante corresponde a este filtro

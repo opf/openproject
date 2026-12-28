@@ -130,7 +130,7 @@ es:
         base_url_caption: La URL base del servidor, por ejemplo https://example.com/v1.
         base_url_caption_locked: Para usar otro servidor, crea un nuevo proveedor.
         save_anyway: Save anyway
-        server_description: Conecta OpenProject a un servidor que utilice la API %{api_format} para que las funciones de IA puedan usarlo. La URL del host que aparece a continuación determina de qué servidor se trata.
+        server_description: Conecta OpenProject a un servidor que utilice la API %{api_format} para que las funciones de IA puedan usarla. La URL del host que aparece a continuación determina de qué servidor se trata.
         title_caption: Déjalo en blanco para usar un valor predeterminado del servidor.
         unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
         validate_and_save: Validate and save
