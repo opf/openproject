@@ -73,6 +73,10 @@ module Backlogs
       sprint.status_for(project) == "in_planning"
     end
 
+    def active_in_project?
+      sprint.status_for(project) == "active"
+    end
+
     # Leftover sprints, that the project no longer receives, cannot be started per team.
     def startable_in_project?
       !sprint.team_managed? || resolved_native_sprint_ids.include?(sprint.id)
@@ -267,7 +271,7 @@ module Backlogs
     end
 
     def show_burndown_link?
-      sprint.active? && !OpenProject::FeatureDecisions.sprint_reports_active? && !project.estimation_unit_none?
+      active_in_project? && !OpenProject::FeatureDecisions.sprint_reports_active? && !project.estimation_unit_none?
     end
 
     def show_report_link?

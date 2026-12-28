@@ -721,6 +721,12 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           it "renders the start-sprint link enabled" do
             expect(rendered_component).to have_link("Start sprint")
           end
+
+          it "does not render the burndown chart menu item" do
+            rendered_component
+
+            expect(menu_items).not_to include("Burndown chart")
+          end
         end
 
         context "when the sprint is active centrally" do
@@ -739,6 +745,12 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
             expect(rendered_component).to have_text("Sprint 1")
             expect(rendered_component).to have_no_selector(:link_or_button, "Start sprint")
             expect(rendered_component).to have_no_selector(:link_or_button, "Complete sprint")
+          end
+
+          it "renders the burndown chart menu item" do
+            rendered_component
+
+            expect(menu_items).to include("Burndown chart")
           end
         end
 
