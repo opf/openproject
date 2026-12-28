@@ -173,7 +173,7 @@ RSpec.describe Import::JiraImportStateMachine do
         queued_job = GoodJob::Job.create!(
           active_job_id: SecureRandom.uuid,
           job_class: "Import::JiraInstanceMetaDataJob",
-          concurrency_key: "Import::JiraInstanceMetaDataJob-#{jira_import.id}"
+          labels: ["Import::JiraInstanceMetaDataJob-#{jira_import.id}"]
         )
 
         state_machine.transition_to!("instance_meta_fetching")

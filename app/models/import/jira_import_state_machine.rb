@@ -80,7 +80,7 @@ module Import
 
       # GoodJob's enqueue_limit makes perform_later return false when an equivalent job is still queued
       GoodJob::Job
-        .where(concurrency_key: job_class.new(jira_import_id).good_job_concurrency_key)
+        .where("labels && ARRAY[?]::text[]", job_class.new(jira_import_id).good_job_labels)
         .unfinished
         .order(:created_at)
         .pick(:id)
