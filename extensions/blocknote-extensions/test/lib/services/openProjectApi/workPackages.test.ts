@@ -249,16 +249,6 @@ describe('fetchWorkPackages', () => {
       .toEqual(['1', '2', '3']);
   });
 
-  it('splits a long list of ids over several requests', async () => {
-    const ids = Array.from({ length: 250 }, (_, index) => index + 1);
-    const fetchSpy = stubApi({ visible: ids });
-
-    const { workPackages } = await fetchWorkPackages(ids);
-
-    expect(workPackages).toHaveLength(250);
-    expect(fetchSpy.mock.calls.map(([input]) => idsOf(input as string).length)).toEqual([100, 100, 50]);
-  });
-
   it('sends no request for no ids', async () => {
     const fetchSpy = stubApi({ visible: [] });
 

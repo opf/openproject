@@ -1,6 +1,7 @@
 import type { HalCollection, HalElement, WorkPackage, WorkPackageSchema } from '../../openProjectTypes';
 import { get, instancePathOf, instancePathOfLink, instanceUrl } from './client';
 import { OpenProjectApiError } from './errors';
+import { fetchByIds } from './fetchByIds';
 import { typeaheadFilter } from './filters';
 
 export function linkToWorkPackage(displayId:string):string {
@@ -49,9 +50,6 @@ export function fetchWorkPackage(id:string | number):Promise<WorkPackage> {
   return get<WorkPackage>(`/api/v3/work_packages/${encodeURIComponent(identifier)}`);
 }
 
-/*  Keeps the filter short enough for any proxy's URL limit.  */
-const WORK_PACKAGES_PER_REQUEST = 100;
-
 export interface WorkPackageBatch {
   workPackages:WorkPackage[];
   schemas:WorkPackageSchema[];
@@ -61,52 +59,15 @@ type WorkPackagePage = HalCollection<WorkPackage> & {
   _embedded?:{ schemas?:HalCollection<WorkPackageSchema> };
 };
 
-async function fetchWorkPackagesPaged(ids:number[]):Promise<WorkPackageBatch> {
-  const batch:WorkPackageBatch = { workPackages: [], schemas: [] };
-  let offset = 1;
-
-  for (;;) {
-    const params = new URLSearchParams({
-      filters: JSON.stringify([{ id: { operator: '=', values: ids.map(String) } }]),
-      // Without it, a single deleted or invisible work package fails the whole request.
-      valid_subset: 'true',
-      sortBy: JSON.stringify([['id', 'asc']]),
-      pageSize: String(ids.length),
-      offset: String(offset),
-    });
-    const page = await get<WorkPackagePage>(`/api/v3/work_packages?${params.toString()}`);
-    const elements = page._embedded?.elements ?? [];
-    const total = page.total ?? elements.length;
-
-    // With none of the ids valid, the API drops the filter and answers with unrelated work packages.
-    if (total > ids.length) return { workPackages: [], schemas: [] };
-
-    batch.workPackages.push(...elements);
-    batch.schemas.push(...page._embedded?.schemas?._embedded?.elements ?? []);
-    // The instance may cap the page size below the one asked for.
-    if (elements.length === 0 || batch.workPackages.length >= total) return batch;
-    offset += 1;
-  }
-}
-
-/**
- * Loads the given work packages and their schemas in as few requests as
- * possible. Work packages that do not exist or are not visible are missing
- * from the result.
- */
 export async function fetchWorkPackages(ids:readonly number[]):Promise<WorkPackageBatch> {
-  const wanted = [...new Set(ids)].filter((id) => Number.isSafeInteger(id) && id > 0);
+  const { elements, pages } = await fetchByIds<WorkPackage, WorkPackagePage>('/api/v3/work_packages', ids, {
+    // Without it, a single deleted or invisible work package fails the whole request.
+    valid_subset: 'true',
+  });
 
-  const chunks:number[][] = [];
-  for (let start = 0; start < wanted.length; start += WORK_PACKAGES_PER_REQUEST) {
-    chunks.push(wanted.slice(start, start + WORK_PACKAGES_PER_REQUEST));
-  }
-
-  const batches = await Promise.all(chunks.map(fetchWorkPackagesPaged));
-  const requested = new Set(wanted);
   return {
-    workPackages: batches.flatMap((batch) => batch.workPackages).filter((workPackage) => requested.has(workPackage.id)),
-    schemas: batches.flatMap((batch) => batch.schemas),
+    workPackages: elements,
+    schemas: pages.flatMap((page) => page._embedded?.schemas?._embedded?.elements ?? []),
   };
 }
 
