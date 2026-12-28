@@ -189,7 +189,7 @@ describe('Insert project attribute', () => {
     await userEvent.keyboard('after{Shift>}{Home}{/Shift}');
     const [inserted] = attributeProps();
 
-    const copied = await copyUntilHolding('apollo: status after');
+    const copied = await copyUntilHolding('projectValue:apollo:"status" after');
     await userEvent.keyboard('{End}');
     paste(copied);
 
@@ -254,7 +254,7 @@ describe('Insert project attribute', () => {
       await userEvent.click(page.getByText('To the moon'));
       await userEvent.keyboard('{Escape}');
 
-      const copied = await copyUntilHolding('apollo: description');
+      const copied = await copyUntilHolding('projectValue:apollo:"description"');
       await userEvent.keyboard('{ArrowDown}');
       paste(copied);
 
