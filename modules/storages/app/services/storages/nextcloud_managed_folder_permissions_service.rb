@@ -176,7 +176,7 @@ module Storages
 
     ### Model Scopes
 
-    # @return [Array<string, Array<string>] A list of tuples of orgin_user_id and a list of permissions
+    # @return [Array<string, Array<string>] A list of tuples of origin_user_id and a list of permissions
     def remote_identifier_permissions_query(user_filter_fragment)
       query = <<~SQL.squish
         select ri.origin_user_id,

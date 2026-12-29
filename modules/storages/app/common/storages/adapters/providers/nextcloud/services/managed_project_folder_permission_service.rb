@@ -50,10 +50,7 @@ module Storages
                 return @result
               end
 
-              admin_permissions = instance_admin_identities.map { |user_id| { user_id:, permissions: FILE_PERMISSIONS } }
-              member_permissions = project_member_identities.map { |(user_id, permissions)| { user_id:, permissions: } }
-              complete_permissions = base_permissions + admin_permissions + member_permissions
-
+              complete_permissions = base_permissions + instance_admin_permissions + project_member_permissions
               input_data = Input::SetPermissions
                              .build(file_id: @project_storage.project_folder_id, user_permissions: complete_permissions)
                              .value_or { return add_validation_error(it) }
@@ -73,18 +70,21 @@ module Storages
                { group_id: storage.group, permissions: [] }]
             end
 
-            def instance_admin_identities
+            def instance_admin_permissions
               RemoteIdentity.where(user_id: User.admin.active).pluck(:origin_user_id)
+                            .map { |user_id| { user_id:, permissions: FILE_PERMISSIONS } }
             end
 
-            def project_member_identities
+            def project_member_permissions
               base_filter = " AND ri.user_id NOT IN (#{User.admin.active.select(:id).to_sql})"
 
-              if @project_storage.project.public?
-                identity_permissions_query(base_filter)
-              else
-                identity_permissions_query(base_filter + " AND m.project_id = #{@project_storage.project_id}")
-              end
+              filter = if @project_storage.project.public?
+                         base_filter
+                       else
+                         base_filter + " AND m.project_id = #{@project_storage.project_id}"
+                       end
+
+              identity_permissions_query(filter).map { |(user_id, permissions)| { user_id:, permissions: } }
             end
 
             def identity_permissions_query(user_filter_fragment)
@@ -98,7 +98,7 @@ module Storages
                 WHERE ri.integration_id = #{@project_storage.storage_id}
                   AND rp.permission IN ('read_files', 'write_files', 'create_files', 'delete_files', 'share_files')
                   #{user_filter_fragment}
-                group by ri.origin_user_id
+                GROUP BY ri.origin_user_id
               SQL
 
               ActiveRecord::Base.connection.select_all(query).cast_values

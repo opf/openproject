@@ -63,7 +63,7 @@ module Storages
                 create(:remote_identity, user: project_admin, integration: storage, auth_source:, origin_user_id: "user0002"),
                 create(:remote_identity, user: reader, integration: storage, auth_source:, origin_user_id: "user0003"),
                 create(:remote_identity, user: member, integration: storage, auth_source:, origin_user_id: "user0004"),
-                create(:remote_identity, user: non_member, integration: storage, auth_source:, origin_user_id: "user0001")
+                create(:remote_identity, user: non_member, integration: storage, auth_source:, origin_user_id: "user0005")
               ]
             end
 
@@ -103,13 +103,38 @@ module Storages
 
                   expect(result).to be_success
 
-                  # TODO: Actually check permissions on NC. 2026-12-28 @mereghost
+                  set_permissions = remote_acls(folder)
+
+                  expect(set_permissions.keys).not_to include("user0005")
+                  expect(set_permissions["user0001"]).to match_array(described_class::FILE_PERMISSIONS)
+                  expect(set_permissions["user0002"]).to match_array(described_class::FILE_PERMISSIONS)
+                  expect(set_permissions["user0003"]).to contain_exactly(:read_files)
+                  expect(set_permissions["user0004"]).to contain_exactly(:read_files, :write_files)
                 ensure
                   delete_folder(folder)
                 end
 
-                context "when the project is public" do
-                  it "gives access to all users that ever connected to the storage Nextcloud instance"
+                context "when the project is public", vcr: "nextcloud/project_storage_set_permissions_public" do
+                  shared_let(:project_storage) do
+                    create(:project_storage, :as_automatically_managed, storage:, project: public_project)
+                  end
+
+                  it "gives access to all users that have file permissions in any project" do
+                    folder = create_remote_folder(project_storage)
+
+                    project_storage.update!(project_folder_id: folder.id)
+                    result = service.call(project_storage.reload)
+
+                    expect(result).to be_success
+
+                    set_permissions = remote_acls(folder)
+
+                    expect(set_permissions.keys).not_to include("user0005")
+                    expect(set_permissions["user0001"]).to match_array(described_class::FILE_PERMISSIONS)
+                    expect(set_permissions["user0002"]).to match_array(described_class::FILE_PERMISSIONS)
+                    expect(set_permissions["user0003"]).to contain_exactly(:read_files)
+                    expect(set_permissions["user0004"]).to contain_exactly(:read_files, :write_files)
+                  end
                 end
               end
             end
@@ -131,6 +156,46 @@ module Storages
 
               input_data = Input::DeleteFolder.build(location: folder.location).value_or { fail it }
               Registry["nextcloud.commands.delete_folder"].call(storage:, auth_strategy:, input_data:).value_or { fail it }
+            end
+
+            def remote_acls(folder)
+              response = Authentication[auth_strategy].call(storage:, http_options: {
+                                                              headers: {
+                                                                "Accept" => "application/xml", "OCS-APIRequest" => "true"
+                                                              }
+                                                            }) do |http|
+                http.request(:propfind, folder_uri(folder), xml: request_xml).raise_for_status
+              end
+
+              acls = response.xml.xpath("//nc:acl-list").children.filter_map do |acl|
+                next if acl.xpath("nc:acl-mapping-type").inner_text == "group"
+
+                [acl.xpath("nc:acl-mapping-id").inner_text, acl.xpath("nc:acl-permissions").inner_text.to_i]
+              end.to_h
+
+              acls.transform_values { reverse_bitmask(it) }
+            end
+
+            def reverse_bitmask(acl)
+              Commands::SetPermissionsCommand::PERMISSIONS_MAP.filter_map do |(permission, bit)|
+                next if acl & bit != bit
+
+                permission
+              end
+            end
+
+            def folder_uri(folder)
+              UrlBuilder.url(storage.uri, "remote.php/dav/files", storage.username, folder.location)
+            end
+
+            def request_xml
+              Nokogiri::XML::Builder.new do |xml|
+                xml["d"].propfind(
+                  "xmlns:d" => "DAV:", "xmlns:oc" => "http://owncloud.org/ns", "xmlns:nc" => "http://nextcloud.org/ns"
+                ) do
+                  xml["d"].prop { xml["nc"].send(:"acl-list") }
+                end
+              end.to_xml
             end
           end
         end
