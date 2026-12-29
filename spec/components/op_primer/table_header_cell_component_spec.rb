@@ -150,6 +150,10 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     end
   end
 
+  it "scopes the header to its column" do
+    expect(rendered).to have_css("th[scope='col']")
+  end
+
   context "with a caption" do
     it "uses it as the th tag's accessible name" do
       expect(rendered).to have_css("th[aria-label='Name']")
