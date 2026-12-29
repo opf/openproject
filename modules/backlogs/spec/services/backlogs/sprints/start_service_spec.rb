@@ -290,6 +290,11 @@ RSpec.describe Backlogs::Sprints::StartService do
       expect(sprint.status_for(other_team)).to eq("in_planning")
     end
 
+    it "shows the start on the given sprint without reloading it" do
+      expect(result).to be_success
+      expect(sprint.status_for(team)).to eq("active")
+    end
+
     it "creates a task board for the given project only", :aggregate_failures do
       expect { result }.to change(Boards::Grid, :count).by(1)
       expect(sprint.task_board_for(team)).to be_present
