@@ -40,14 +40,14 @@ before_precompile: "packaging/setup"
 after_precompile: "packaging/teardown"
 services:
   - postgres:18
-installer: https://github.com/pkgr/installer.git
+installer: https://github.com/pkgr/installer.git#v2.0.0
 wizards:
   - https://github.com/pkgr/addon-legacy-installer.git
   - ./packaging/addons/openproject-edition
-  - https://github.com/opf/addon-postgres.git#postgresql-18
-  - https://github.com/pkgr/addon-apache2.git#set-host-header
+  - https://github.com/opf/addon-postgres.git#v2.0.0
+  - https://github.com/pkgr/addon-apache2.git#v2.0.0
   - ./packaging/addons/repositories
-  - https://github.com/pkgr/addon-memcached.git
+  - https://github.com/pkgr/addon-memcached.git#v2.0.0
   - ./packaging/addons/openproject
 buildpack: https://github.com/opf/heroku-buildpack-multi.git#master
 env:

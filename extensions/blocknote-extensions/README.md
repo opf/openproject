@@ -131,7 +131,9 @@ There's a working example in the [src/App.tsx](src/App.tsx) in this repository. 
 npm run dev
 ```
 
-Which will start a vite server with a BlockNote editor instance including the available extensions.
+Which will start a vite server with a BlockNote editor instance including the available extensions, both in the page root and in a shadow dom.
+
+Below them, the page shows a vanilla BlockNote editor with equations and diagrams support but without these extensions ([src/VanillaApp.tsx](src/VanillaApp.tsx)), again in the page root and in a shadow dom. If a bug also occurs there, it is caused by BlockNote rather than by these extensions or OpenProject.
 
 #### Usage within a shadow dom root
 

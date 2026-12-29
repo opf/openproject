@@ -45,26 +45,28 @@ RSpec.describe "users/index" do
     end
   end
 
-  subject { rendered.squish }
+  describe "content header" do
+    subject { view.content_for(:content_header).squish }
 
-  context "with an Enterprise token" do
-    before do
-      create_enterprise_token("token_5_users", restrictions: { active_user_count: 5 })
+    context "with an Enterprise token" do
+      before do
+        create_enterprise_token("token_5_users", restrictions: { active_user_count: 5 })
+      end
+
+      it "shows the current number of active and allowed users" do
+        render
+
+        # expected active users: admin and user from above
+        expect(subject).to have_text("2/5 booked active users")
+      end
     end
 
-    it "shows the current number of active and allowed users" do
-      render
+    context "without an Enterprise token" do
+      it "does not show the current number of active and allowed users" do
+        render
 
-      # expected active users: admin and user from above
-      expect(subject).to have_text("2/5 booked active users")
-    end
-  end
-
-  context "without an Enterprise token" do
-    it "does not show the current number of active and allowed users" do
-      render
-
-      expect(subject).to have_no_text("booked active users")
+        expect(subject).to have_no_text("booked active users")
+      end
     end
   end
 end

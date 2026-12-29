@@ -140,6 +140,39 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
       end
     end
 
+    context "with a comment posted to an audience outside of OpenProject" do
+      let(:notification) { nil }
+      let(:audience) do
+        instance_double(WorkPackages::CommentAudience, key: "letter", label: "Letter", icon: :mail, highlight: :external)
+      end
+
+      before do
+        allow(WorkPackages::CommentAudiences).to receive(:of).with(journal).and_return(audience)
+      end
+
+      it "renders the external-comment state" do
+        rendered_component
+
+        expect(page).to have_test_selector("op-journal-letter-icon")
+        expect(page).to have_css("[aria-label='Letter']")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--container__external-comment")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--header__external-comment")
+        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--journal-notes-body__external-comment")
+        expect(page).to have_no_css("[class*='__internal-comment']")
+      end
+    end
+
+    context "with a regular comment" do
+      let(:notification) { nil }
+
+      it "renders no audience icon or highlight" do
+        rendered_component
+
+        expect(page).to have_no_test_selector("op-journal-regular-icon")
+        expect(page).to have_no_css("[class*='__internal-comment'], [class*='__external-comment']")
+      end
+    end
+
     context "with a retracted journal" do
       let!(:previous_journal) do
         create(:work_package_journal, journable: work_package, user:, notes: "A comment", version: 2)

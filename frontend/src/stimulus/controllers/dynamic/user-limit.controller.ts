@@ -52,14 +52,20 @@ export default class UserLimitController extends Controller {
   private selectedValues:IUserAutocompleteItem[] = [];
 
   connect() {
-    this.autocompleterElement.addEventListener('change', this.autocompleterListener);
+    // The autocompleter's change event does not bubble, and turbo streams may replace the
+    // autocompleter, so listen in the capture phase on this element instead of on the autocompleter.
+    this.element.addEventListener('change', this.autocompleterListener, { capture: true });
   }
 
   disconnect() {
-    this.autocompleterElement.removeEventListener('change', this.autocompleterListener);
+    this.element.removeEventListener('change', this.autocompleterListener, { capture: true });
   }
 
-  triggerLimitWarningIfReached(evt:CustomEvent) {
+  triggerLimitWarningIfReached(evt:Event) {
+    if (!(evt instanceof CustomEvent) || !(evt.target instanceof Element) || !evt.target.matches(this.autocompleterSelector)) {
+      return;
+    }
+
     this.selectedValues = evt.detail as IUserAutocompleteItem[];
 
     if (this.hasLimitWarningTarget && this.hasOpenSeatsValue) {
@@ -72,12 +78,8 @@ export default class UserLimitController extends Controller {
   }
 
   // Accessors
-  private get autocompleterElement():HTMLElement {
-    if (this.memberAutocompleterValue) {
-      return this.element.querySelector('opce-members-autocompleter')!;
-    }
-
-    return this.element.querySelector('opce-user-autocompleter')!;
+  private get autocompleterSelector():string {
+    return this.memberAutocompleterValue ? 'opce-members-autocompleter' : 'opce-user-autocompleter';
   }
 
   private get numberOfNewUsers() {

@@ -131,7 +131,7 @@ module Import
     end
 
     def log_self_referential(work_package)
-      Rails.logger.warn "Skipping self-referential relation for work package #{work_package.id}"
+      Rails.logger.warn "Skipping self-referential relation for work package #{work_package.formatted_id}"
     end
 
     def resolve_link_direction(link, current_wp)
@@ -183,7 +183,7 @@ module Import
 
     def create_relation(from_wp, to_wp, relation_type:, description:)
       if relation_exists?(from_wp, to_wp)
-        Rails.logger.warn { "Relation already exists between #{from_wp.id} and #{to_wp.id}" }
+        Rails.logger.warn { "Relation already exists between #{from_wp.formatted_id} and #{to_wp.formatted_id}" }
         return
       end
 

@@ -30,7 +30,9 @@ See COPYRIGHT and LICENSE files for more details.
 
 <% content_controller "reporting--page" %>
 
-<%= render CostReports::IndexPageHeaderComponent.new(query: @report, project: @project) %>
+<% content_for :content_header do %>
+  <%= render CostReports::IndexPageHeaderComponent.new(query: @report, project: @project) %>
+<% end %>
 
 <%= render_widget Widget::Settings, @report, cost_types: @cost_types, selected_type_id: @unit_id %>
 

@@ -35,17 +35,20 @@ module Admin::Settings
       :versions_and_categories
     end
 
+    guard_feature_flag :work_package_multiple_categories,
+                       only: %i[enable_multiple_categories confirm_categories_dialog enable_multiple_values confirm_values_dialog]
+
     def show
-      @target_versions_state = target_versions_state
+      @page_component = page_component
     end
 
     def enable_multiple_versions
       unless Setting.work_package_multiple_versions?
         result = Settings::UpdateService.new(user: current_user).call(work_package_multiple_versions: "1")
-        Rails.logger.error(result.message) unless result.success?
+        report_failure(result)
       end
 
-      replace_target_versions_section_via_turbo_stream(target_versions_state)
+      replace_page_via_turbo_stream
       respond_with_turbo_streams
     end
 
@@ -53,12 +56,68 @@ module Admin::Settings
       respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleVersionsDialogComponent.new
     end
 
+    def enable_multiple_categories
+      unless Setting.work_package_multiple_categories?
+        result = Settings::UpdateService.new(user: current_user).call(work_package_multiple_categories: "1")
+        report_failure(result)
+      end
+
+      replace_page_via_turbo_stream
+      respond_with_turbo_streams
+    end
+
+    def confirm_categories_dialog
+      respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleCategoriesDialogComponent.new
+    end
+
+    def enable_multiple_values
+      if combined_action_available?
+        result = Settings::UpdateService.new(user: current_user).call(
+          work_package_multiple_versions: "1",
+          work_package_multiple_categories: "1"
+        )
+        report_failure(result)
+      end
+
+      replace_page_via_turbo_stream
+      respond_with_turbo_streams
+    end
+
+    def confirm_values_dialog
+      respond_with_dialog WorkPackages::Admin::Settings::EnableMultipleValuesDialogComponent.new
+    end
+
     private
 
-    def replace_target_versions_section_via_turbo_stream(state)
-      replace_via_turbo_stream(
-        component: WorkPackages::Admin::Settings::TargetVersionsSectionComponent.new(state:)
+    def combined_action_available?
+      WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.combined_action_available?(
+        target_versions_state:,
+        categories_state:
       )
+    end
+
+    def categories_state
+      return :planned unless OpenProject::FeatureDecisions.work_package_multiple_categories_active?
+
+      Setting::WorkPackageMultipleCategories.active? ? :completed : :action_required
+    end
+
+    def report_failure(result)
+      return if result.success?
+
+      Rails.logger.error(result.message)
+      render_error_flash_message_via_turbo_stream(message: result.message)
+    end
+
+    def page_component
+      WorkPackages::Admin::Settings::VersionsAndCategoriesComponent.new(
+        target_versions_state:,
+        categories_state:
+      )
+    end
+
+    def replace_page_via_turbo_stream
+      replace_via_turbo_stream(component: page_component)
     end
 
     def target_versions_state

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vite + React + TS</title>
     <script type="module" src="/src/op-blocknote.ts"></script>
+    <script type="module" src="/src/vanilla-blocknote.ts"></script>
   </head>
   <body>
     <div>-- page root --</div>
@@ -18,5 +19,19 @@
 
     <div>-- shadow dom --</div>
     <op-block-note></op-block-note>
+
+    <br>
+    <br>
+    <br>
+
+    <div>-- vanilla BlockNote with equations and diagrams, page root --</div>
+    <div id="vanilla-root"></div>
+
+    <br>
+    <br>
+    <br>
+
+    <div>-- vanilla BlockNote with equations and diagrams, shadow dom --</div>
+    <vanilla-block-note></vanilla-block-note>
   </body>
 </html>

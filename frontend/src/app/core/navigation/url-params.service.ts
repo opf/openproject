@@ -48,7 +48,7 @@ export class UrlParamsService {
    * view, if any. Null if the current URL isn't showing one.
    */
   public currentDetailsRouteParams(url = window.location.pathname):{ routingId:string, tab:string|null }|null {
-    const match = new RegExp(`/details/(${WP_ID_URL_PATTERN})(?:/([^/]+))?$`).exec(url);
+    const match = new RegExp(`/details/(${WP_ID_URL_PATTERN})(?:/([^/]+))?/*$`).exec(url);
     if (!match) {
       return null;
     }
@@ -67,6 +67,7 @@ export class UrlParamsService {
    */
   public basePathWithoutDetails(url = window.location.pathname):string {
     return url
+      .replace(/(.)\/+$/, '$1')
       .replace(/\/details\/.*$/, '')
       .replace(/\/create_new$/, '')
       .replace(/\/(work_packages|gantt)\/[^/]+(\/[^/]+)?$/, '/$1');
@@ -84,7 +85,7 @@ export class UrlParamsService {
 
   /** Whether the split-create form (see splitCreatePath) is the page currently open. */
   public isCreatePaneOpen(pathname = window.location.pathname):boolean {
-    return pathname.endsWith('/create_new') || pathname.endsWith('/details/new');
+    return /\/(create_new|details\/new)\/*$/.test(pathname);
   }
 
   /** Raw URL-changed signal, for callers that need to react to more than one pattern at once. */

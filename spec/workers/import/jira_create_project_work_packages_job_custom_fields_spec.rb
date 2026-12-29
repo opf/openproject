@@ -154,6 +154,14 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
     it "converts Jira wiki markup to OP markdown (bold *x* -> **x**)" do
       expect(cf_value("CF Text")).to include("**bold**")
     end
+
+    context "with a mention of an imported user" do
+      let(:issue_payload) { super().deep_merge("fields" => { "customfield_10275" => "Ask [~p.balashou]" }) }
+
+      it "mentions the OP user" do
+        expect(cf_value("CF Text")).to include(%(data-id="#{op_user.id}"))
+      end
+    end
   end
 
   describe "number field (com.atlassian.jira.plugin.system.customfieldtypes:float)" do

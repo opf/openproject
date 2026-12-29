@@ -64,7 +64,8 @@ module Automations
       link_to(
         helpers.op_icon("icon icon-edit"),
         helpers.edit_automation_path(automation),
-        title: t(:button_edit)
+        title: t(:button_edit),
+        aria: { label: t(:button_edit_item, item: automation.name) }
       )
     end
 
@@ -76,7 +77,8 @@ module Automations
           turbo_method: :delete,
           turbo_confirm: I18n.t(:text_are_you_sure)
         },
-        title: t(:button_delete)
+        title: t(:button_delete),
+        aria: { label: t(:button_delete_item, item: automation.name) }
       )
     end
   end

@@ -282,8 +282,11 @@ export class WorkPackageBaseResource extends HalResource {
     this.wpActivity.clear(newValue.id);
 
     // If there is a parent, its view has to be updated as well
-    if (newValue.parent) {
-      void this.apiV3Service.work_packages.id(newValue.parent as WorkPackageResource).refresh();
+    const parent = newValue.parent as WorkPackageResource|null|undefined;
+    if (parent?.$loaded) {
+      void this.apiV3Service.work_packages.cache.updateWorkPackage(parent);
+    } else if (parent) {
+      void this.apiV3Service.work_packages.id(parent).refresh();
     }
 
     return this.apiV3Service.work_packages.cache.updateWorkPackage(newValue as unknown as WorkPackageResource);

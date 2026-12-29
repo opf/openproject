@@ -62,7 +62,7 @@ export default class EditorController extends BaseController {
   declare readonly formTarget:HTMLFormElement;
 
   private rescuedEditorDataKey:string;
-  private abortController = new AbortController();
+  private abortController!:AbortController;
   private ckEditorAbortController = new AbortController();
   private editorDataObserver?:MutationObserver;
   private editorDataTimer?:number;
@@ -150,6 +150,7 @@ export default class EditorController extends BaseController {
   }
 
   private setupEventListeners() {
+    this.abortController = new AbortController();
     const { signal } = this.abortController;
 
     const handlers = {

@@ -161,7 +161,7 @@ module Pages::Meetings
     end
 
     def set_quick_filter(upcoming: true)
-      page.within("#content-body") do
+      page.within("#content-header") do
         if upcoming
           click_link_or_button "Upcoming"
         else
@@ -173,7 +173,7 @@ module Pages::Meetings
     end
 
     def expect_quick_filter_selected(label)
-      within "#content-body" do
+      within "#content-header" do
         expect(page).to have_css("segmented-control .SegmentedControl-item--selected", text: label)
       end
     end

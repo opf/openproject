@@ -68,10 +68,14 @@ RSpec.describe "SAML provider callback",
   end
 
   shared_examples "request fails" do |message|
-    it "redirects to the failure page" do
+    it "redirects to the login page with a generic error and records the details", :aggregate_failures do
       expect(subject.status).to eq(302)
       follow_redirect!
-      expect(last_response.body).to have_text message
+      expect(last_response.body).to have_text I18n.t(:error_external_authentication_failed)
+
+      failure = provider.login_logs.sole
+      expect(failure).not_to be_success
+      expect(failure.message).to include(message) if message
     end
   end
 

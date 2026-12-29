@@ -36,7 +36,9 @@ module ::TeamPlanner
       @submenu_menu_items = ::TeamPlanner::Menu.new(project: @project, params:).menu_items
       if User.current.allowed_in_project?(:manage_team_planner, @project) &&
         EnterpriseToken.allows_to?(:team_planner_view)
-        @create_btn_options = { href: new_project_team_planners_path(@project), module_key: "team_planner" }
+        @create_btn_options = { href: new_project_team_planners_path(@project),
+                                module_key: "team_planner",
+                                btn_text: I18n.t("team_planner.label_team_planner") }
       end
 
       render layout: nil

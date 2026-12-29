@@ -71,11 +71,11 @@ module WorkPackages
     end
 
     def confirmation_checkbox_text
-      t_dialog(deleted_descendants.any? ? "confirm_descendants_deletion" : "confirm_deletion")
+      t_dialog(deletion_plan.deleted_descendants.any? ? "confirm_descendants_deletion" : "confirm_deletion")
     end
 
     def total_count
-      @total_count ||= work_package_ids.size + deleted_descendants.size
+      @total_count ||= work_package_ids.size + deletion_plan.deleted_descendants.size
     end
 
     def multiple_projects?
@@ -87,7 +87,7 @@ module WorkPackages
     end
 
     def descendants_for(work_package)
-      deleted_descendants_under(work_package)
+      deletion_plan.deleted_descendants_under(work_package)
     end
 
     def form_action
@@ -95,7 +95,7 @@ module WorkPackages
     end
 
     def projects
-      @projects ||= (work_packages.to_a + deleted_descendants).filter_map(&:project).uniq
+      @projects ||= (work_packages.to_a + deletion_plan.deleted_descendants).filter_map(&:project).uniq
     end
 
     def work_package_ids

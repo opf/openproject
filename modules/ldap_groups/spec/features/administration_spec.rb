@@ -99,7 +99,7 @@ RSpec.describe "LDAP group sync administration spec", :js do
 
       visit ldap_groups_synchronized_groups_path
       expect_angular_frontend_initialized
-      find(".buttons a", text: "Delete").click
+      click_on accessible_name: "Delete foo", exact: true
 
       within_dialog "Remove synchronized group cn=bar,ou=groups,dc=example,dc=com" do
         check "I understand that this deletion cannot be reversed."

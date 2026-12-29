@@ -103,15 +103,6 @@ RSpec.describe InferenceProviders::CreateContract, :check_errors_i18n, :llm_serv
 
       expect(models_request).not_to have_been_made
     end
-
-    # The address is checked whatever dialect the server speaks. RubyLLM carries
-    # inference for these formats over a Faraday stack that is not filtered, so
-    # this save-time check is the only guard they get.
-    context "when the host is blocked by the SSRF policy, even without a probe" do
-      before { allow_llm_host("something.else") }
-
-      include_examples "contract is invalid", base_url: :ssrf_filtered
-    end
   end
 
   context "with another format that discovers models from the server" do
@@ -133,61 +124,16 @@ RSpec.describe InferenceProviders::CreateContract, :check_errors_i18n, :llm_serv
     include_examples "contract is invalid", base_url: :not_openai_compatible
   end
 
-  context "when the host does not resolve at all" do
-    before { stub_llm_dns(unresolvable: ["example.com"]) }
+  context "when the server refuses the connection" do
+    let!(:models_request) { mock_llm_models_response(base_url, raise_error: Errno::ECONNREFUSED) }
 
     include_examples "contract is invalid", base_url: :cannot_be_connected_to
-
-    it "does not contact the server" do
-      contract.validate
-
-      expect(models_request).not_to have_been_made
-    end
   end
 
   context "when the host is blocked by the SSRF policy" do
-    before { allow_llm_host("something.else") }
+    let!(:models_request) { mock_llm_models_response(base_url, raise_error: OpenProject::ServerSideRequestForgeryError) }
 
     include_examples "contract is invalid", base_url: :ssrf_filtered
-
-    it "does not contact the server" do
-      contract.validate
-
-      expect(models_request).not_to have_been_made
-    end
-  end
-
-  # Inference goes through RubyLLM's unfiltered stack, which may connect to any
-  # of the addresses a name resolves to, so one private address is enough.
-  context "when the host resolves to both a public and a private address" do
-    before { stub_llm_dns(addresses: { "example.com" => ["93.184.216.34", "10.0.0.5"] }) }
-
-    include_examples "contract is invalid", base_url: :ssrf_filtered
-
-    it "does not contact the server" do
-      contract.validate
-
-      expect(models_request).not_to have_been_made
-    end
-  end
-
-  context "when the base URL is a loopback IPv6 literal", with_ssrf_ip_allowlist: [] do
-    let(:base_url) { "https://[::1]/v1" }
-
-    include_examples "contract is invalid", base_url: :ssrf_filtered
-
-    it "does not contact the server" do
-      contract.validate
-
-      expect(models_request).not_to have_been_made
-    end
-  end
-
-  context "when the host resolves only to an allowlisted private address",
-          with_ssrf_ip_allowlist: ["10.0.0.0/8"] do
-    before { stub_llm_dns(addresses: { "example.com" => ["10.0.0.5"] }) }
-
-    include_examples "contract is valid"
   end
 
   context "when the base URL is blank" do

@@ -71,7 +71,7 @@ export async function fetchResource(
     method: 'GET',
     headers: headers,
     ...override
-  }
+  };
 
   const target = `${init.method} ${url}`;
   const startedAt = performance.now();

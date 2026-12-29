@@ -32,15 +32,30 @@ module OpPrimer
     renders_one :header, Header
     renders_many :attributes, AttributeKeyValue
 
+    DEFAULT_PADDING = :default
+    PADDING_OPTIONS = [DEFAULT_PADDING, :condensed].freeze
+
+    DEFAULT_SCHEME = :default
+    SCHEME_OPTIONS = [DEFAULT_SCHEME, :muted].freeze
+
     attr_reader :system_arguments
 
-    def initialize(**system_arguments)
+    # @param padding [Symbol] <%= one_of(OpPrimer::AttributesGroupComponent::PADDING_OPTIONS) %> Sets the space
+    # between rows and between keys and values.
+    # @param scheme [Symbol] <%= one_of(OpPrimer::AttributesGroupComponent::SCHEME_OPTIONS) %> Sets the color
+    # of the keys.
+    # @param system_arguments [Hash] <%= link_to_system_arguments_docs %>
+    def initialize(padding: DEFAULT_PADDING, scheme: DEFAULT_SCHEME, **system_arguments)
       super()
       @system_arguments = system_arguments
+      @padding = fetch_or_fallback(PADDING_OPTIONS, padding, DEFAULT_PADDING)
+      @scheme = fetch_or_fallback(SCHEME_OPTIONS, scheme, DEFAULT_SCHEME)
 
       @system_arguments[:classes] = class_names(
         @system_arguments[:classes],
-        "AttributesGroup"
+        "AttributesGroup",
+        "AttributesGroup--condensed" => @padding == :condensed,
+        "AttributesGroup--muted" => @scheme == :muted
       )
     end
   end

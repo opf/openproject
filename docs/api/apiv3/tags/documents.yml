@@ -26,8 +26,12 @@ description: |-
 
   Limitations:
 
-  - Requests authenticated with a collaboration token cannot create further collaboration tokens.
-    Do that with your own credentials (session, API key or OAuth token).
+  - The OAuth access token inside a collaboration token only carries internal scopes: `op:resource:documents:read`,
+    plus `op:resource:documents:write` if the user may edit the document. `op:resource:documents:read` grants read access
+    to a document the user may read via `GET /api/v3/documents/{id}`, `op:resource:documents:write` grants write access
+    to a document the user may write via `PATCH /api/v3/documents/{id}`. Every other request is rejected with
+    `InsufficientScope`. In particular, the token cannot create collaboration tokens. Do that with your own credentials
+    (session, API key or OAuth token).
   - The collaboration server rejects browser connections whose `Origin` does not match the OpenProject
     host. Server-side clients that send no `Origin` header are not affected.
 

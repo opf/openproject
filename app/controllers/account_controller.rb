@@ -174,7 +174,7 @@ class AccountController < ApplicationController
 
     @user = invited_user
 
-    if request.get?
+    if request.get? || request.head?
       registration_through_invitation!
     else
       enforce_invited_mail!

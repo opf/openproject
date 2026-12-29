@@ -304,12 +304,40 @@ RSpec.describe CustomStylesHelper do
     context "with a theme logo and Russian locale", with_ee: %i[define_custom_style] do
       let(:current_theme) { create(:custom_style, theme_logo: "logo_openproject.png") }
 
-      it "substitutes the Russian variant for the theme logo" do
+      it "substitutes the Russian variant for the theme logo but keeps the default dark fallback" do
         I18n.with_locale(:ru) do
           expect(logo_urls.dig(:desktop, :light)).to eq(helper.asset_path("logo-black-bg-ua.png"))
-          expect(logo_urls.dig(:desktop, :dark)).to eq(helper.asset_path("logo-black-bg-ua.png"))
+          expect(logo_urls.dig(:desktop, :dark)).to eq(helper.asset_path("logo-white-bg-ua.png"))
           expect(logo_urls.dig(:desktop, :light_high_contrast)).to eq(helper.asset_path("logo-black-bg-ua.png"))
         end
+      end
+    end
+
+    context "with a theme logo only", with_ee: %i[define_custom_style] do
+      let(:current_theme) { create(:custom_style, theme_logo: "logo_openproject.png") }
+
+      it "uses the theme logo for light mode but keeps the default white logo for dark mode" do
+        expect(logo_urls.dig(:desktop, :light)).to eq(helper.asset_path("logo_openproject.png"))
+        expect(logo_urls.dig(:desktop, :dark)).to eq(helper.asset_path("logo_openproject_white_big.png"))
+      end
+    end
+
+    context "with distinct theme logos for light, dark and high-contrast mode", with_ee: %i[define_custom_style] do
+      let(:current_theme) do
+        create(
+          :custom_style,
+          theme_logo: "logo_openproject.png",
+          theme_logo_dark: "icon_logo.svg",
+          theme_logo_light_high_contrast: "bim/logo_openproject_bim_big_coloured.png"
+        )
+      end
+
+      it "uses each theme logo for its own mode" do
+        expect(logo_urls[:desktop]).to eq(
+          light: helper.asset_path("logo_openproject.png"),
+          light_high_contrast: helper.asset_path("bim/logo_openproject_bim_big_coloured.png"),
+          dark: helper.asset_path("icon_logo.svg")
+        )
       end
     end
 

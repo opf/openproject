@@ -47,13 +47,19 @@ module ITSM
         @wizard = wizard
       end
 
-      def update
+      def update # rubocop:disable Metrics/AbcSize
         p = allowed_params
-        server = MailServer.find_or_initialize_by(protocol: p[:protocol])
-        # TODO: Add contracts and services
-        success = server.update(p.except(:protocol))
+        server = MailServer.find_by(protocol: p[:protocol])
 
-        if success
+        result = if server.nil?
+                   MailServers::CreateService.new(user: User.current).call(p)
+                 else
+                   MailServers::UpdateService.new(user: User.current, model: server).call(p.except(:protocol))
+                 end
+
+        server = result.result
+        if result.success?
+          render_success_flash_message_via_turbo_stream(message: I18n.t(:notice_successful_update))
           close_server_configuration_form(protocol: server.protocol)
         else
           update_server_configuration_form(server:)
@@ -74,13 +80,26 @@ module ITSM
 
       def edit_server_configuration
         protocol = params[:server_protocol].to_s
-        server = MailServer.find_or_initialize_by(protocol:) do |server|
-          server.name = derive_server_name(protocol)
-          server.encryption = "tls"
-          server.port = derive_default_port(protocol)
-        end
+        server = MailServer.find_by(protocol:)
 
-        update_server_configuration_form(server:)
+        if server.present?
+          update_server_configuration_form(server:)
+        else
+          prefill_with_default_values(protocol:)
+        end
+      end
+
+      def prefill_with_default_values(protocol:)
+        set_attributes = MailServers::SetAttributesService.new(user: User.current,
+                                                               model: MailServer.new,
+                                                               contract_class: EmptyContract)
+                                                          .call(protocol:)
+        if set_attributes.success?
+          update_server_configuration_form(server: set_attributes.result)
+        else
+          render_error_flash_message_via_turbo_stream(message: set_attributes.errors.full_messages.join(", "))
+          respond_with_turbo_streams
+        end
       end
 
       def close_server_configuration
@@ -100,19 +119,6 @@ module ITSM
 
       def allowed_params
         params.expect(itsm_mail_server: %i[name host port protocol encryption])
-      end
-
-      def derive_server_name(protocol)
-        "#{protocol.upcase} Mail Server"
-      end
-
-      def derive_default_port(protocol)
-        case protocol
-        when "imap"
-          993
-        when "smtp"
-          465 # TLS is default, hence the TLS port is default
-        end
       end
 
       def update_server_configuration_form(server:)

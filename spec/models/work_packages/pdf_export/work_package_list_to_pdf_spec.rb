@@ -234,6 +234,10 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       expect(pdf_strings).to include(visible_work_package.subject)
       expect(pdf_strings).not_to include(moved_work_package.subject)
     end
+
+    it "does not render the currently invisible work package" do
+      expect(pdf_strings).not_to include("Private subject")
+    end
   end
 
   context "with a request for a PDF Table" do

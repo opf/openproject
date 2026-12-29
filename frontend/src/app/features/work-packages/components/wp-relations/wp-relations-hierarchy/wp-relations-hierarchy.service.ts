@@ -33,7 +33,6 @@ import { PathHelperService } from 'core-app/core/path-helper/path-helper.service
 import { WorkPackageNotificationService } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
-import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 
 export interface ChangeParentOptions {
   reportError?:boolean;

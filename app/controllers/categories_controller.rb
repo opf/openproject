@@ -60,17 +60,14 @@ class CategoriesController < ApplicationController
     end
   end
 
-  def destroy # rubocop:disable Metrics/AbcSize
-    @issue_count = @category.work_packages.size
+  def destroy
+    @issue_count = @category.categorized_work_packages.count
     if @issue_count == 0
-      # No issue assigned to this category
-      @category.destroy
-      redirect_to project_settings_categories_path(@project), status: :see_other
+      delete_category
       return
     elsif params[:todo]
       reassign_to = @project.categories.find_by(id: params[:reassign_to_id]) if params[:todo] == "reassign"
-      @category.destroy(reassign_to)
-      redirect_to project_settings_categories_path(@project), status: :see_other
+      delete_category(reassign_to:)
       return
     end
     @categories = @project.categories - [@category]
@@ -78,6 +75,16 @@ class CategoriesController < ApplicationController
   end
 
   private
+
+  def delete_category(reassign_to: nil)
+    call = Categories::DeleteService
+      .new(user: current_user, model: @category)
+      .call(reassign_to:)
+
+    flash[:error] = call.errors.full_messages if call.failure?
+
+    redirect_to project_settings_categories_path(@project), status: :see_other
+  end
 
   def find_category_and_project
     @category = Category.find(params[:id])

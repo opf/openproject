@@ -98,7 +98,7 @@ jobs:
           echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1.345.0
+        uses: ruby/setup-ruby@v1.349.0
         with:
           bundler-cache: true
 
@@ -119,7 +119,7 @@ jobs:
   notify-failure:
     needs: [prepare, seed]
     if: ${{ always() && contains(needs.*.result, 'failure') }}
-    uses: ./.github/workflows/email-notification.yml
+    uses: $/.github/workflows/email-notification.yml
     secrets:
       OPS_MAIL_SMTP_TOKEN: ${{ secrets.OPS_MAIL_SMTP_TOKEN }}
     with:

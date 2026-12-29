@@ -38,26 +38,14 @@ module Admin
     before_action :require_admin
     before_action :set_connection
 
-    def show
-      @inference_provider = InferenceProvider.new if InferenceProvider.none?
-      @features_enabled = Setting.llm_features_enabled?
-    end
+    def show; end
 
     def update
       save_switch(params.expect(llm_connection: %i[llm_features_enabled])[:llm_features_enabled])
     end
 
-    # While no provider exists, switching the features on and naming the first
-    # server are one save, and a server that does not answer saves neither.
-    def setup
-      return save_switch("0") unless features_requested?
-
-      result = ::InferenceProviders::CreateService
-                 .new(user: current_user)
-                 .call(inference_provider_params)
-
-      result.on_success { save_switch("1") }
-      result.on_failure { render_form_with_errors(result.result) }
+    def disable_dialog
+      respond_with_dialog LlmConnections::DisableDialogComponent.new
     end
 
     private
@@ -70,12 +58,6 @@ module Admin
     # must not accept writes just because somebody knows the URL.
     def require_feature
       render_404 unless OpenProject::FeatureDecisions.llm_connection_active?
-    end
-
-    def features_requested?
-      return Setting.llm_features_enabled? unless Setting.llm_features_enabled_writable?
-
-      ActiveModel::Type::Boolean.new.cast(params[:llm_features_enabled])
     end
 
     def save_switch(enabled)
@@ -95,25 +77,6 @@ module Admin
       return ServiceResult.success unless Setting.llm_features_enabled_writable?
 
       ::Settings::UpdateService.new(user: current_user).call(llm_features_enabled: enabled)
-    end
-
-    def render_form_with_errors(inference_provider)
-      @inference_provider = inference_provider
-      @features_enabled = true
-
-      update_via_turbo_stream(
-        component: ::LlmConnections::FormComponent.new(@connection, inference_provider:, features_enabled: true)
-      )
-      respond_with_turbo_streams do |format|
-        format.html { render :show }
-      end
-    end
-
-    # A blank API key means "no key": the form never renders a saved value.
-    def inference_provider_params
-      permitted = params.expect(inference_provider: %i[title api_format base_url api_key])
-      permitted.delete(:api_key) if permitted[:api_key].blank?
-      permitted.to_h.symbolize_keys
     end
   end
 end

@@ -70,14 +70,20 @@ module Pages
       def edit_model_allowed(model_name, allowed)
         row = find_model_table_row model_name
         within row do
-          expect(page).to (allowed ? have_css(".icon-edit") : have_no_css(".icon-edit"))
+          expect(page).to have_conditional_selector(allowed, :link, accessible_name: "Edit #{model_name}", exact: true)
+        end
+      end
+
+      def expect_download_link(model_name)
+        within find_model_table_row(model_name) do
+          expect(page).to have_link(accessible_name: "Download #{model_name}", exact: true)
         end
       end
 
       def delete_model_allowed(model_name, allowed)
         row = find_model_table_row model_name
         within row do
-          expect(page).to (allowed ? have_css(".icon-edit") : have_no_css(".icon-edit"))
+          expect(page).to have_conditional_selector(allowed, :link, accessible_name: "Delete #{model_name}", exact: true)
         end
       end
 

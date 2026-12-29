@@ -27,27 +27,11 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class Journal::CausedByLabelDeletion < CauseOfChange::Base
+class Journal::CausedByLabelDeletion < Journal::CausedByRecordDeletion
+  TYPE = "label_deleted"
+  KEY_PREFIX = "label"
+
   def initialize(label_ids:, label_names:)
-    super("label_deleted", "label_ids" => label_ids, "label_names" => label_names)
-  end
-
-  # Labels deleted in quick succession by the same user are merged into the same cause
-  def merge_into(predecessor_cause)
-    return unless label_deletion?(predecessor_cause)
-
-    merged = names_by_id(predecessor_cause).merge(names_by_id(to_hash))
-
-    self.class.new(label_ids: merged.keys, label_names: merged.values)
-  end
-
-  private
-
-  def label_deletion?(cause)
-    cause["type"] == type
-  end
-
-  def names_by_id(cause)
-    cause["label_ids"].zip(cause["label_names"]).to_h
+    super(label_ids, label_names)
   end
 end

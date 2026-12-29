@@ -147,7 +147,7 @@ export class ApiV3Paths {
    * @returns {boolean}
    */
   private isInternalMentionable():boolean {
-    const isInternalAttributeValue = 'data-work-packages--activities-tab--internal-comment-is-internal-value';
+    const isInternalAttributeValue = 'data-work-packages--activities-tab--comment-audience-is-internal-value';
     const addingCommentIsInternal = document.getElementById('work-packages-activities-tab-add-comment-component')?.getAttribute(isInternalAttributeValue) === 'true';
     const editingCommentIsInternal = document.querySelector('.work-packages-activities-tab-journals-item-component-edit')?.getAttribute(isInternalAttributeValue) === 'true';
 

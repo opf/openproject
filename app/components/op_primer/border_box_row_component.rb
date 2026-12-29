@@ -33,6 +33,8 @@ module OpPrimer
 
     def row_tabindex = nil
 
+    def row_aria = {}
+
     def mobile_label(column)
       return unless table.mobile_labels.include?(column)
 
@@ -59,9 +61,11 @@ module OpPrimer
       table.main_column?(column) && colindex.zero? ? :rowheader : :cell
     end
 
-    def checkmark(condition)
+    def checkmark(condition, checked_alt_text: nil, unchecked_alt_text: nil)
       if condition
-        render(Primer::Beta::Octicon.new(icon: :check))
+        render(Primer::Beta::Octicon.new(icon: :check, **{ "aria-label": checked_alt_text }.compact))
+      elsif unchecked_alt_text
+        render(Primer::Beta::Text.new(classes: "sr-only")) { unchecked_alt_text }
       end
     end
   end

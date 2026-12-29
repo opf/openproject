@@ -30,12 +30,16 @@
 class ApplicationComponent < ViewComponent::Base
   prepend TranslationsOverride
 
-  attr_reader :model, :options
+  attr_reader :model
 
   def initialize(model = nil, **options)
     super()
     @model = model if model
     @options = options
+  end
+
+  def options
+    @options ||= {}
   end
 
   def url_helpers

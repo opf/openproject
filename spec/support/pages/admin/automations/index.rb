@@ -43,7 +43,7 @@ module Pages
 
         def edit(name)
           within_buttons_of name do
-            find(".icon-edit").click
+            click_link accessible_name: "Edit #{name}", exact: true
           end
 
           automation = Automation.find_by!(name:)
@@ -56,7 +56,7 @@ module Pages
           wait_for_turbo do
             accept_alert do
               within_buttons_of name do
-                find(".icon-delete").click
+                click_link accessible_name: "Delete #{name}", exact: true
               end
             end
           end

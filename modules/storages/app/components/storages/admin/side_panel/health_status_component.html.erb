@@ -31,7 +31,13 @@ See COPYRIGHT and LICENSE files for more details.
     render(Primer::OpenProject::SidePanel::Section.new) do |section|
       section.with_title { I18n.t("storages.health.title") }
 
-      render(Storages::Admin::SidePanel::ValidationResultComponent.new(storage: model, result: report))
+      render(
+        HealthReports::SummaryComponent.new(
+          report,
+          report_href: admin_settings_storage_health_status_report_path(model),
+          run_checks_href: create_health_status_report_admin_settings_storage_health_status_report_path(model)
+        )
+      )
     end
   end
 %>

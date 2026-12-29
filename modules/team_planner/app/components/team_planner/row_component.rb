@@ -63,7 +63,8 @@ module TeamPlanner
             turbo_confirm: I18n.t(:text_are_you_sure),
             "test-selector": "team-planner-remove-#{query.id}"
           },
-          title: t(:button_delete)
+          title: t(:button_delete),
+          aria: { label: t(:button_delete_item, item: query.name) }
         )
       end
     end

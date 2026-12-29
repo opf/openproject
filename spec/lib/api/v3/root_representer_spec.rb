@@ -36,11 +36,14 @@ RSpec.describe API::V3::RootRepresenter do
   let(:representer) { described_class.new({}, current_user: user) }
   let(:app_title) { "Foo Project" }
   let(:version) { "The version is over 9000!" }
+  let(:core_sha) { "b86f391bf02c345e934ca8a945d83fc82d2063ef" }
   let(:permissions) { [:view_members] }
+  let(:global_permissions) { [] }
 
   before do
     mock_permissions_for(user) do |mock|
       mock.allow_in_project(*permissions, project: build_stubbed(:project)) # any project
+      mock.allow_globally(*global_permissions)
     end
   end
 
@@ -49,7 +52,7 @@ RSpec.describe API::V3::RootRepresenter do
 
     before do
       allow(Setting).to receive(:app_title).and_return app_title
-      allow(OpenProject::VERSION).to receive(:to_semver).and_return version
+      allow(OpenProject::VERSION).to receive_messages(to_semver: version, core_sha:)
     end
 
     describe "_links" do
@@ -145,21 +148,29 @@ RSpec.describe API::V3::RootRepresenter do
         end
       end
 
-      describe "coreVersion" do
+      describe "coreVersion and coreSha" do
         context "for a non admin user" do
-          it "has no coreVersion property" do
-            expect(subject)
-              .not_to have_json_path("coreVersion")
+          it "has neither a coreVersion nor a coreSha property" do
+            expect(subject).not_to have_json_path("coreVersion")
+            expect(subject).not_to have_json_path("coreSha")
           end
         end
 
         context "for an admin user" do
           let(:user) { build_stubbed(:admin) }
 
-          it "indicates the OpenProject version number" do
-            expect(subject)
-              .to be_json_eql(version.to_json)
-              .at_path("coreVersion")
+          it "indicates the OpenProject version number and build SHA" do
+            expect(subject).to be_json_eql(version.to_json).at_path("coreVersion")
+            expect(subject).to be_json_eql(core_sha.to_json).at_path("coreSha")
+          end
+        end
+
+        context "for a user with the introspection permission" do
+          let(:global_permissions) { [:introspection] }
+
+          it "indicates the OpenProject version number and build SHA" do
+            expect(subject).to be_json_eql(version.to_json).at_path("coreVersion")
+            expect(subject).to be_json_eql(core_sha.to_json).at_path("coreSha")
           end
         end
       end

@@ -15,6 +15,22 @@ OpenProject uses the [Primer Design System](https://primer.style/product/). New 
 - Forms are built with Primer forms: form classes inherit from [`ApplicationForm`](https://github.com/opf/openproject/blob/dev/app/forms/application_form.rb), a subclass of `Primer::Forms::Base`, and live in [`app/forms/`](https://github.com/opf/openproject/tree/dev/app/forms).
 - Lookbook previews and pattern documentation are maintained in [`lookbook/`](https://github.com/opf/openproject/tree/dev/lookbook).
 
+## Generating a component
+
+Use the [ViewComponent generator](https://viewcomponent.org/guide/generators.html) to add a component. It is set up to follow our conventions:
+
+```shell
+bin/rails generate view_component:component Users::Badge title
+```
+
+This creates the component, an ERB template beside it, a component spec, and a Lookbook preview in `lookbook/previews/`. The `Component` suffix is added for you.
+
+- `--stimulus` adds a [dynamically loaded Stimulus controller](../concepts/stimulus/#dynamically-loaded-controllers) in TypeScript and connects it to the template.
+- `--call` generates a `call` method instead of a template. Only use it for components that render a single simple element.
+- `--parent=RowComponent` inherits from another component. Use the full name of the parent, including its namespace. List only the attributes your component adds; all other arguments are passed on to the parent. Add the arguments the parent requires to the generated spec and preview.
+
+The generator does not support components inside `modules/` yet.
+
 ## Source repositories
 
 OpenProject maintains forks of the Primer libraries:

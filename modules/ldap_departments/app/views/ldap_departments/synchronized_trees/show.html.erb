@@ -39,13 +39,11 @@
 
 <%= render(Primer::Alpha::Layout.new(stacking_breakpoint: :md)) do |layout| %>
   <% layout.with_main do %>
-    <section class="admin--edit-section">
-      <%= render(Primer::Beta::Heading.new(tag: :h3, pb: 3)) do
-            t("ldap_departments.synchronized_departments.plural")
-          end %>
+    <%= render(Primer::Beta::Heading.new(tag: :h3, pb: 3)) do
+          t("ldap_departments.synchronized_departments.plural")
+        end %>
 
-      <%= render(LdapDepartments::SynchronizedDepartments::TableComponent.new(rows: @departments)) %>
-    </section>
+    <%= render(LdapDepartments::SynchronizedDepartments::TableComponent.new(rows: @departments)) %>
   <% end %>
 
   <% layout.with_sidebar(row_placement: :start, col_placement: :end) do %>

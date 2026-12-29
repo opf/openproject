@@ -95,7 +95,7 @@ module ::TwoFactorAuthentication
       ##
       # Send a confirmation and request a OTP entry from the user to activate the device
       def confirm
-        if request.get?
+        if request.get? || request.head?
           request_device_confirmation_token
         else
           return unless ensure_token_parameter

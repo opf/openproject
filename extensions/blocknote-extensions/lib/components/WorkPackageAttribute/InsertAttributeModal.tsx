@@ -50,7 +50,6 @@ const PREVIEW_EDITOR_VARIABLES = [
   '--bn-colors-editor-text',
   '--bn-colors-editor-background',
   '--bn-colors-highlights-gray-text',
-  '--bn-border-radius',
 ];
 
 const isOffered = (attribute:WorkPackageAttribute, offersLongText:boolean) => offersLongText || !attribute.block;

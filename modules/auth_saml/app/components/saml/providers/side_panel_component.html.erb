@@ -4,7 +4,8 @@
       [
         Saml::Providers::SidePanel::MetadataComponent.new(@provider),
         Saml::Providers::SidePanel::InformationComponent.new(@provider),
-        Saml::Providers::SidePanel::RefreshMetadataComponent.new(@provider)
+        Saml::Providers::SidePanel::RefreshMetadataComponent.new(@provider),
+        AuthProviders::LoginLogComponent.new(@provider)
       ].each do |component|
         panel.with_section(component)
       end

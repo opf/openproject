@@ -48,7 +48,7 @@ module WorkPackages
 
         COUNTED = %i[type status priority category].freeze
 
-        CONTRACT_ATTRIBUTES = { target_versions: :version }.freeze
+        CONTRACT_ATTRIBUTES = { target_versions: :version, categories: :category }.freeze
 
         # What a run accumulates while it walks the rows, before it is turned into a Report.
         Progress = Struct.new(

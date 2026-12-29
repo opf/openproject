@@ -2,11 +2,15 @@
   <%= flex_layout(justify_content: :space_between, align_items: :flex_start) do |row| %>
     <% row.with_column(flex_layout: true, align_items: :flex_start, flex: 1) do |left| %>
       <% left.with_column(mr: 2, classes: "type-form-configuration-page--row-alignment-spacer") %>
-      <% left.with_column(flex: 1) do %>
-        <%= render(Primer::Beta::Text.new(color: :subtle)) do %>
-          <%= t("types.edit.form_configuration.query_group_label") %>
+      <% left.with_column(flex: 1, flex_layout: true) do |summary| %>
+        <% summary.with_row(mb: 2) do %>
+          <%= render(Primer::Beta::Text.new(color: :subtle)) do %>
+            <%= t("types.edit.form_configuration.query_group_label") %>
+          <% end %>
         <% end %>
-        <%= render(WorkPackageTypes::FormConfiguration::QuerySummaryComponent.new(rows: @group[:query_summary])) %>
+        <% summary.with_row do %>
+          <%= render(WorkPackageTypes::FormConfiguration::QuerySummaryComponent.new(rows: @group[:query_summary])) %>
+        <% end %>
       <% end %>
     <% end %>
     <% if exclusion_toggle.render? %>

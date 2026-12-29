@@ -44,7 +44,6 @@ module Import
       @system_user = User.system
       @project = @jira_import.find_op_leg!(jira_project)
       @project_role = Role.find_by!(name: "JiraMember")
-      @project_users = {}
 
       cursor ||= @jira_import.get_job_cursor(self)
       enumerator_builder.active_record_on_records(
@@ -113,11 +112,9 @@ module Import
     end
 
     def project_user(jira_user_key)
-      @project_users[jira_user_key] ||= begin
-        user = find_user(jira_user_key) || deleted_user(jira_user_key)
-        create_members(@project, user)
-        user
-      end
+      user = find_user(jira_user_key) || deleted_user(jira_user_key)
+      create_members(@project, user)
+      user
     end
   end
 end

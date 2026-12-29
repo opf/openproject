@@ -30,9 +30,7 @@ See COPYRIGHT and LICENSE files for more details.
   component_wrapper do
     flex_layout do |report_container|
       report_container.with_row do
-        render(Primer::OpenProject::InlineMessage.new(scheme: summary_scheme(report.tally))) do
-          humanize_summary(report.tally)
-        end
+        render(HealthReports::TallyMessageComponent.new(report.tally))
       end
 
       report_container.with_row(mt: 2) do
@@ -57,9 +55,7 @@ See COPYRIGHT and LICENSE files for more details.
                 end
 
                 header.with_column do
-                  render(Primer::OpenProject::InlineMessage.new(scheme: summary_scheme(result_group.tally))) do
-                    humanize_summary(result_group.tally)
-                  end
+                  render(HealthReports::TallyMessageComponent.new(result_group.tally))
                 end
               end
             end

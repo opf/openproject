@@ -36,8 +36,11 @@ export default class BaseController extends Controller implements ViewPortServic
 
   indexOutlet:IndexController;
 
-  connect() {
+  initialize() {
     useMeta(this, { suffix: false });
+  }
+
+  connect() {
     this.indexOutlet = this.indexController;
   }
 

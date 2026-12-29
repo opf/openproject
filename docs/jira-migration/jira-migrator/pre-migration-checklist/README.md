@@ -45,7 +45,6 @@ Review this against how your teams actually use Jira. If anything here would be 
 
 **Not migrated, specific to custom fields:**
 
-- [ ] Epic Link / Epic Name
 - [ ] User picker / multi-user picker values, unless the referenced user is also referenced elsewhere on an imported issue (as creator, reporter, assignee, watcher, comment, attachment, worklog or history author, or an @mention). Otherwise the value comes across empty, with no reliable way to prevent this in advance.
 - [ ] Version-picker
 - [ ] Project-picker

@@ -42,6 +42,42 @@ RSpec.describe Import::JiraFetchProjectVersionsJob do
 
   subject(:job) { described_class.new(jira_import.id, jira_project.id) }
 
+  describe "#perform" do
+    subject(:perform) { job.perform_now }
+
+    let(:jira_client) { instance_double(Import::JiraClient) }
+
+    def version(id) = { "id" => id, "name" => "Version #{id}" }
+
+    context "with versions spanning several pages" do
+      let(:first_page) { Array.new(100) { version((10_000 + it).to_s) } }
+      let(:last_page) { [version("10100"), version("10101")] }
+
+      before do
+        allow(Import::JiraClient).to receive(:new).and_return(jira_client)
+        allow(jira_client).to receive(:project_versions).with(hash_including(start_at: 0))
+          .and_return({ "values" => first_page, "total" => 102 })
+        allow(jira_client).to receive(:project_versions).with(hash_including(start_at: 100))
+          .and_return({ "values" => last_page, "total" => 102 })
+        allow(jira_client).to receive(:project_versions).with(hash_including(start_at: 102))
+          .and_return({ "values" => [], "total" => 102 })
+      end
+
+      it "reports all versions as fetched once finished" do
+        expect(job.progress).to eq({ current: 0, total: 0, percentage: 0 })
+        perform
+        expect(job.progress).to eq({ current: 102, total: 102, percentage: 100 })
+      end
+
+      it "resumes after the last fetched page" do
+        jira_import.set_job_cursor(job, { "start_at" => 100, "total" => 102 })
+
+        expect { perform }.to change(Import::JiraVersion, :count).by(2)
+        expect(jira_client).not_to have_received(:project_versions).with(hash_including(start_at: 0))
+      end
+    end
+  end
+
   describe "#progress" do
     context "when no cursor is set" do
       it "returns zeros" do

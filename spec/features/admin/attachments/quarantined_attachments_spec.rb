@@ -53,10 +53,10 @@ RSpec.describe "Quarantined attachments", :js do
     expect(page).to have_text "other-2.txt"
 
     page.within("#quarantined_attachment_#{quarantined_attachment.id}") do
-      expect(page).to have_link I18n.t("antivirus_scan.quarantined_attachments.delete")
+      expect(page).to have_link(accessible_name: "Delete other-1.txt", exact: true)
 
       accept_confirm do
-        click_link I18n.t("antivirus_scan.quarantined_attachments.delete")
+        click_link accessible_name: "Delete other-1.txt", exact: true
       end
     end
 

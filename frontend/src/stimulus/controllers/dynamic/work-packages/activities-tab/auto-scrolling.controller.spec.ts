@@ -231,6 +231,22 @@ describe('Activities tab auto-scrolling controller', () => {
     expect(el139.classList.contains(HIGHLIGHTED_CLASS)).toBe(false);
   });
 
+  it('keeps the scroll position when the element is moved and reconnects', async () => {
+    const { index, scroller } = await renderActivities();
+    index.sortingValue = 'asc';
+    const setScrollTop = vi.fn();
+    Object.defineProperty(scroller, 'scrollTop', { get: () => 500, set: setScrollTop, configurable: true });
+    const root = ctx.container.querySelector('[data-controller~="work-packages--activities-tab--auto-scrolling"]')!;
+    const newParent = document.createElement('div');
+    scroller.appendChild(newParent);
+
+    newParent.appendChild(root);
+    await ctx.nextFrame();
+
+    expect(setScrollTop).not.toHaveBeenCalled();
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
   it('clears the highlight and strips the anchor on the next document click', async () => {
     const { el139 } = await renderActivities();
 

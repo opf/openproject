@@ -33,15 +33,16 @@ module WorkPackages
       class NoticeBoxComponent < ApplicationComponent
         renders_many :rows, "RowComponent"
 
-        def initialize(heading:, **system_arguments)
+        def initialize(heading:, heading_tag: :h4, **system_arguments)
           super()
           @heading = heading
+          @heading_tag = heading_tag
           @system_arguments = system_arguments
         end
 
         private
 
-        attr_reader :heading, :system_arguments
+        attr_reader :heading, :heading_tag, :system_arguments
 
         class RowComponent < Primer::Component
           def initialize(icon:, color: :muted)

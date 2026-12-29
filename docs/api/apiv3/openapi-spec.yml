@@ -59,11 +59,10 @@ info:
         * using built-in authorization server
         * using an external authorization server (RFC 9068)
 
-    Depending on the settings of the OpenProject instance many resources can be accessed without being authenticated.
-    In case the instance requires authentication on all requests the client will receive an **HTTP 401** status code
-    in response to any request.
+    When the instance requires login, unauthenticated requests receive **HTTP 401** unless the operation
+    explicitly allows anonymous access, as `GET /api/v3/configuration` does.
 
-    Otherwise unauthenticated clients have all the permissions of the anonymous user.
+    When login is optional, unauthenticated clients have the permissions of the anonymous user.
 
     ### Session-based authentication
 

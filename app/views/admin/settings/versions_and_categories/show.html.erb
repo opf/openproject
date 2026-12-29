@@ -39,30 +39,4 @@ See COPYRIGHT and LICENSE files for more details.
   end
 %>
 
-<%=
-  render(Primer::Alpha::Banner.new(scheme: :warning, mb: 3)) do |banner|
-    banner.with_action_button(
-      tag: :a,
-      scheme: :invisible,
-      href: OpenProject::Static::Links.url_for(:multiple_versions_documentation),
-      target: "_blank",
-      rel: "noopener"
-    ) { t("admin.settings.versions_and_categories.banner.button_more_information") }
-
-    t("admin.settings.versions_and_categories.banner.message")
-  end
-%>
-
-<%=
-  render(Primer::Beta::Subhead.new) do |component|
-    component.with_heading(tag: :h3, size: :medium) { t("admin.settings.versions_and_categories.target_versions.heading") }
-  end
-%>
-<%= render(WorkPackages::Admin::Settings::TargetVersionsSectionComponent.new(state: @target_versions_state)) %>
-
-<%=
-  render(Primer::Beta::Subhead.new(mt: 3)) do |component|
-    component.with_heading(tag: :h3, size: :medium) { t("admin.settings.versions_and_categories.categories.heading") }
-  end
-%>
-<%= render(WorkPackages::Admin::Settings::CategoriesSectionComponent.new) %>
+<%= render(@page_component) %>

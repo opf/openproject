@@ -27,7 +27,9 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 <% html_title t(:label_recurring_meeting_plural) %>
 
-<%= render(Meetings::IndexPageHeaderComponent.new(project: @project)) %>
+<% content_for :content_header do %>
+  <%= render(Meetings::IndexPageHeaderComponent.new(project: @project)) %>
+<% end %>
 
 <% if @recurring_meetings.empty? -%>
   <%= no_results_box %>

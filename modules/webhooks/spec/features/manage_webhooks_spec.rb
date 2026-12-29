@@ -30,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "Manage webhooks through UI", :js do
+  include Components::Autocompleter::NgSelectAutocompleteHelpers
+
   before do
     login_as user
   end
@@ -49,18 +51,16 @@ RSpec.describe "Manage webhooks through UI", :js do
 
     it "allows the management flow" do
       visit admin_outgoing_webhooks_path
-      expect(page).to have_css(".generic-table--empty-row")
+      expect(page).to have_text I18n.t("webhooks.outgoing.no_results_table")
 
-      # Visit inline create
-      find(".wp-inline-create--add-link").click
-      SeleniumHubWaiter.wait
+      click_link href: new_admin_outgoing_webhook_path
 
       # Fill in elements
       fill_in "webhook_name", with: "My webhook"
       fill_in "webhook_url", with: "http://example.org"
 
       # Check one event
-      find('.form--check-box[value="work_package:created"]').set true
+      find('input[type="checkbox"][value="work_package:created"]').check
 
       # Create
       click_on "Create"
@@ -70,46 +70,82 @@ RSpec.describe "Manage webhooks through UI", :js do
       #
 
       expect_flash(message: I18n.t(:notice_successful_create))
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .name", text: "My webhook")
       webhook = Webhooks::Webhook.last
       expect(webhook.event_names).to eq %w(work_package:created)
       expect(webhook.all_projects).to be_truthy
 
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .enabled .icon-yes")
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .selected_projects", text: "All projects")
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .events", text: "Work packages")
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .description", text: webhook.description)
+      within_test_selector("webhook-row-#{webhook.id}") do
+        expect(page).to have_css(".name", text: "My webhook")
+        expect(page).to have_css(".enabled svg.octicon-check")
+        expect(page).to have_css(".selected_projects", text: "All projects")
+        expect(page).to have_css(".events", text: "Work packages")
+      end
 
-      SeleniumHubWaiter.wait
       # Edit this webhook
-      find(".webhooks--outgoing-webhook-row-#{webhook.id} .icon-edit").click
+      within_test_selector("webhook-row-#{webhook.id}") do
+        click_on accessible_name: I18n.t(:label_more)
+      end
+      click_on I18n.t(:button_edit)
 
-      SeleniumHubWaiter.wait
       # Check the other event
-      find('.form--check-box[value="work_package:created"]').set false
-      find('.form--check-box[value="work_package:updated"]').set true
+      find('input[type="checkbox"][value="work_package:created"]').uncheck
+      find('input[type="checkbox"][value="work_package:updated"]').check
 
-      # Check a subset of projects
-      choose "webhook_project_ids_selection"
-      find(".webhooks--selected-project-ids[value='#{project.id}']").set true
+      # Select a subset of projects
+      expect(page).to have_no_test_selector("webhook-selected-projects")
+      choose I18n.t("webhooks.outgoing.form.project_ids.selected")
+      select_autocomplete find_test_selector("webhook-selected-projects"),
+                          query: project.name,
+                          results_selector: "body"
 
       click_on "Save"
       expect_flash(message: I18n.t(:notice_successful_update))
-      expect(page).to have_css(".webhooks--outgoing-webhook-row .name", text: "My webhook")
       webhook = Webhooks::Webhook.last
+      expect(page).to have_test_selector("webhook-row-#{webhook.id}", text: "My webhook")
       expect(webhook.event_names).to eq %w(work_package:updated)
       expect(webhook.projects.all).to eq [project]
       expect(webhook.all_projects).to be_falsey
 
-      SeleniumHubWaiter.wait
       # Delete webhook
-
+      within_test_selector("webhook-row-#{webhook.id}") do
+        click_on accessible_name: I18n.t(:label_more)
+      end
       accept_confirm do
-        find(".webhooks--outgoing-webhook-row-#{webhook.id} .icon-delete").click
+        click_on I18n.t(:button_delete)
       end
 
       expect_flash(message: I18n.t(:notice_successful_delete))
-      expect(page).to have_css(".generic-table--empty-row")
+      expect(page).to have_text I18n.t("webhooks.outgoing.no_results_table")
+    end
+
+    context "when validation fails" do
+      it "keeps the selected events on create" do
+        visit new_admin_outgoing_webhook_path
+
+        fill_in "webhook_url", with: "http://example.org"
+        find('input[type="checkbox"][value="work_package:created"]').check
+        click_on "Create"
+
+        expect(page).to have_text "Name can't be blank"
+        expect(page).to have_checked_field(type: "checkbox", with: "work_package:created")
+        expect(page).to have_unchecked_field(type: "checkbox", with: "work_package:updated")
+      end
+
+      it "keeps the newly selected events on edit" do
+        webhook = create(:webhook, name: "testing", event_names: %w(work_package:created))
+
+        visit edit_admin_outgoing_webhook_path(webhook)
+
+        fill_in "webhook_name", with: ""
+        find('input[type="checkbox"][value="work_package:created"]').uncheck
+        find('input[type="checkbox"][value="work_package:updated"]').check
+        click_on "Save"
+
+        expect(page).to have_text "Name can't be blank"
+        expect(page).to have_unchecked_field(type: "checkbox", with: "work_package:created")
+        expect(page).to have_checked_field(type: "checkbox", with: "work_package:updated")
+        expect(webhook.reload.event_names).to eq %w(work_package:created)
+      end
     end
 
     context "with existing webhook" do
@@ -118,20 +154,18 @@ RSpec.describe "Manage webhooks through UI", :js do
 
       it "shows the delivery" do
         visit admin_outgoing_webhooks_path
-        SeleniumHubWaiter.wait
-        find(".webhooks--outgoing-webhook-row .name a", text: "testing").click
+        click_on "testing"
 
         expect(page).to have_css(".on-off-status.-enabled")
-        expect(page).to have_css("td.event_name", text: "foo")
-        expect(page).to have_css("td.response_code", text: "200")
+        expect(page).to have_css(".event_name", text: "foo")
+        expect(page).to have_css(".response_code", text: "200")
 
-        # Open modal
-        SeleniumHubWaiter.wait
-        find("td.response_body").click_on "Show"
+        # Open dialog
+        find(".response_body").click_on "Show"
 
-        page.within(".spot-modal") do
-          expect(page).to have_css(".webhooks--response-headers strong", text: "test")
-          expect(page).to have_css(".webhooks--response-body", text: log.response_body)
+        within_dialog "Response" do
+          expect(page).to have_css("#{test_selector('webhook-delivery-response-headers')} strong", text: "test")
+          expect(page).to have_test_selector("webhook-delivery-response-body", text: log.response_body)
         end
       end
 
@@ -142,21 +176,17 @@ RSpec.describe "Manage webhooks through UI", :js do
         it "shows the response of the log being clicked" do
           visit admin_outgoing_webhook_path(webhook)
 
-          # Open modal
-          SeleniumHubWaiter.wait
-
-          all("tbody tr").each do |row_element|
-            matching_log = nil
-            within(row_element) do
-              id = find("td.id").text.to_i
-              matching_log = [log, log2, log3].find { |l| l.id == id }
-              find("td.response_body").click_on "Show"
+          [log, log2, log3].each do |matching_log|
+            within_test_selector("webhook-delivery-row-#{matching_log.id}") do
+              find(".response_body").click_on "Show"
             end
 
-            page.within(".spot-modal") do
-              expect(page).to have_css(".webhooks--response-body", text: matching_log.response_body)
-              click_button("Close")
+            within_dialog "Response" do
+              expect(page).to have_test_selector("webhook-delivery-response-body", text: matching_log.response_body)
+              click_button "Close"
             end
+
+            expect(page).to have_no_dialog "Response"
           end
         end
       end

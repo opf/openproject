@@ -140,7 +140,7 @@ jobs:
       # on contributor pull requests.
       - name: Sync the comment
         if: env.ENFORCE == 'true' || steps.ai-involvement-check.outputs.status == 'ok'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: ai-involvement-comment
           path: ${{ steps.comment.outputs.file }}

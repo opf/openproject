@@ -12,21 +12,17 @@
       }
     ) %>
 
-<div class="account--section">
-  <%= render(OpPrimer::AttributesGroupComponent.new) do |component|
-        component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("events")) { @webhook.event_names.join(", ") }
-        component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("events")) do
-          if @webhook.all_projects?
-            t(:label_all)
-          else
-            @webhook.projects.join(", ")
-          end
+<%= render(OpPrimer::AttributesGroupComponent.new(mt: 2)) do |component|
+      component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("events")) { @webhook.event_names.join(", ") }
+      component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("projects")) do
+        if @webhook.all_projects?
+          t(:label_all)
+        else
+          @webhook.projects.join(", ")
         end
-        component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("description")) { @webhook.description }
-      end %>
-</div>
+      end
+      component.with_attribute(key: ::Webhooks::Webhook.human_attribute_name("description")) { @webhook.description }
+    end %>
 
-<div class="account--section">
-  <h2><%= t "webhooks.outgoing.deliveries.title" %></h2>
-  <%= render ::Webhooks::Outgoing::Deliveries::TableComponent.new(rows: @webhook.deliveries.newest) %>
-</div>
+<%= render(Primer::OpenProject::Heading.new(tag: :h3, mt: 3, mb: 2)) { t "webhooks.outgoing.deliveries.title" } %>
+<%= render ::Webhooks::Outgoing::Deliveries::TableComponent.new(rows: @webhook.deliveries.newest) %>

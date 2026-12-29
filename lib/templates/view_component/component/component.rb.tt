@@ -1,0 +1,62 @@
+# frozen_string_literal: true
+
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
+<%- parent = parent_class.to_s.delete_prefix("::") -%>
+<%- custom_parent = parent != "ApplicationComponent" -%>
+<%- parent = "::#{parent}" if custom_parent && class_path.any? -%>
+<%- body = capture do -%>
+class <%= component_constants.last %> < <%= parent %>
+<%- if inline_template? -%>
+  erb_template <<~ERB
+    <div<%= " data-controller=\"#{stimulus_controller}\"" if stimulus? %>>Add <%= file_name.humanize %> content here</div>
+  ERB
+<%- end -%>
+<%- if inline_template? && initialize_signature? -%>
+
+<%- end -%>
+<%- if initialize_signature? -%>
+  def initialize(<%= custom_parent ? "*, #{initialize_signature}, **" : initialize_signature %>)
+<%- if custom_parent -%>
+    super(*, **)
+
+<%- end -%>
+    <%= initialize_body %>
+  end
+<%- end -%>
+<%- if initialize_signature? && initialize_call_method_for_inline? -%>
+
+<%- end -%>
+<%- if initialize_call_method_for_inline? -%>
+  def call
+    tag.div("Add <%= file_name.humanize %> content here"<%= ", data: { controller: \"#{stimulus_controller}\" }" if stimulus? %>)
+  end
+<%- end -%>
+end
+<%- end -%>
+<%= wrap_in_namespaces(body) -%>

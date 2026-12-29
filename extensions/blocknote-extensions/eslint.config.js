@@ -154,16 +154,8 @@ export default defineConfig([
       '@stylistic/implicit-arrow-linebreak': 'off',
       '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
       '@stylistic/indent': 'off',
-      '@stylistic/type-annotation-spacing': [
-        'error',
-        {
-          before: false,
-          after: false,
-          overrides: {
-            arrow: { before: true, after: true },
-          },
-        },
-      ],
+      '@stylistic/type-annotation-spacing': ['error', { before: false, after: false }],
+      '@stylistic/arrow-spacing': ['error', { before: true, after: true }],
       '@stylistic/spaced-comment': 'off',
     },
   },

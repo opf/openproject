@@ -45,27 +45,5 @@ module HealthReports
     private
 
     attr_reader :i18n_scope, :docs_href
-
-    def summary_scheme(check_tally)
-      case check_tally
-      in { failure: 1.. }
-        :critical
-      in { warning: 1.. }
-        :warning
-      else
-        :success
-      end
-    end
-
-    def humanize_summary(check_tally)
-      case check_tally
-      in { failure: 1.. }
-        I18n.t("health_reports.common.checks.failures", count: check_tally[:failure])
-      in { warning: 1.. }
-        I18n.t("health_reports.common.checks.warnings", count: check_tally[:warning])
-      else
-        I18n.t("health_reports.common.checks.success")
-      end
-    end
   end
 end

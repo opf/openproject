@@ -28,34 +28,41 @@
 import { Controller } from '@hotwired/stimulus';
 
 // Saving the connection contacts the LLM server, which can take seconds. This
-// gives the administrator feedback while that happens, and keeps the typed API
-// key out of Turbo's page cache.
+// gives the administrator feedback while that happens.
 export default class extends Controller {
-  static targets = ['submitButton', 'progressBanner', 'secretInput'];
+  static targets = ['submitButton', 'progressBanner', 'saveUnverified', 'unverifiedWarning'];
+  static values = { validateLabel: String };
 
   declare readonly submitButtonTargets:HTMLButtonElement[];
   declare readonly progressBannerTarget:HTMLElement;
-  declare readonly secretInputTargets:HTMLInputElement[];
+  declare readonly saveUnverifiedTargets:HTMLInputElement[];
+  declare readonly unverifiedWarningTargets:HTMLElement[];
+  declare readonly validateLabelValue:string;
+
+  private editedSinceSubmit = false;
 
   connect():void {
     this.element.addEventListener('submit', this.showProgress);
-    document.addEventListener('turbo:before-cache', this.clearSecrets);
+    this.element.addEventListener('turbo:submit-end', this.hideProgress);
+    this.element.addEventListener('input', this.noteEdit);
   }
 
   disconnect():void {
     this.element.removeEventListener('submit', this.showProgress);
-    document.removeEventListener('turbo:before-cache', this.clearSecrets);
+    this.element.removeEventListener('turbo:submit-end', this.hideProgress);
+    this.element.removeEventListener('input', this.noteEdit);
   }
 
-  // Turbo caches the rendered page for the back button. Without this the typed
-  // API key would be restored into the DOM on navigating back.
-  private clearSecrets = ():void => {
-    this.secretInputTargets.forEach((input:HTMLInputElement) => {
-      input.value = '';
-    });
-  };
+  // The footer offering "Save anyway" arrives by Turbo Stream once the server
+  // has answered. Values typed in the meantime are values it has not seen.
+  saveUnverifiedTargetConnected(flag:HTMLInputElement):void {
+    if (this.editedSinceSubmit && flag.value === '1') {
+      this.requireValidation();
+    }
+  }
 
   private showProgress = ():void => {
+    this.editedSinceSubmit = false;
     this.progressBannerTarget.hidden = false;
 
     // aria-disabled rather than disabled: disabling a button while it holds
@@ -63,6 +70,36 @@ export default class extends Controller {
     // of the page. It also keeps the button in the submitted form data.
     this.submitButtonTargets.forEach((button:HTMLButtonElement) => {
       button.setAttribute('aria-disabled', 'true');
+    });
+  };
+
+  private hideProgress = ():void => {
+    this.progressBannerTarget.hidden = true;
+
+    this.submitButtonTargets.forEach((button:HTMLButtonElement) => {
+      button.removeAttribute('aria-disabled');
+    });
+  };
+
+  private noteEdit = ():void => {
+    this.editedSinceSubmit = true;
+    this.requireValidation();
+  };
+
+  // "Save anyway" holds for the values the server has seen, not for new ones.
+  private requireValidation = ():void => {
+    const flags = this.saveUnverifiedTargets.filter((input:HTMLInputElement) => input.value === '1');
+    if (flags.length === 0) {
+      return;
+    }
+
+    flags.forEach((input:HTMLInputElement) => {
+      input.value = '0';
+    });
+    this.unverifiedWarningTargets.forEach((banner:HTMLElement) => banner.remove());
+    this.submitButtonTargets.forEach((button:HTMLButtonElement) => {
+      const label = button.querySelector('.Button-label') ?? button;
+      label.textContent = this.validateLabelValue;
     });
   };
 }

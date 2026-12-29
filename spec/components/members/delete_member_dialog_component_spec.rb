@@ -30,27 +30,28 @@
 require "rails_helper"
 
 RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
-  let(:member) { build_stubbed(:member, principal:) }
+  let(:member) { build_stubbed(:member, principal:, project:) }
   let(:project) { build_stubbed(:project) }
   let(:principal) { build_stubbed(:principal) }
+  let(:may_delete_shares) { false }
+  let(:may_manage_user) { true }
+  let(:member_stubs) { {} }
 
-  let(:row) do
-    instance_double(Members::RowComponent,
-                    project:,
-                    principal:,
-                    shared_work_packages_count:,
-                    shared_work_packages_link:,
-                    administration_settings_link:,
-                    may_manage_user?: may_manage_user?,
-                    **stubs)
+  let(:component) { described_class.new(member, project:, may_delete_shares:, may_manage_user:) }
+
+  before do
+    allow(member).to receive_messages(member_stubs)
+
+    without_partial_double_verification do
+      allow(member).to receive_messages(shared_work_package_ids: [1, 2, 3],
+                                        other_shared_work_packages_count: 0,
+                                        all_shared_work_packages_count: 3)
+    end
   end
-  let(:shared_work_packages_count) { 3 }
-  let(:shared_work_packages_link) { "[shared work packages link]" }
-  let(:administration_settings_link) { "[administration settings link]" }
-  let(:may_manage_user?) { true }
 
   context "when project membership and work package shares can be deleted" do
-    let(:stubs) { { can_delete?: true, can_delete_roles?: true, may_delete_shares?: true, shared_work_packages?: true } }
+    let(:member_stubs) { { deletable?: true, some_roles_deletable?: true } }
+    let(:may_delete_shares) { true }
 
     context "when principal is a User" do
       let(:principal) { build_stubbed(:user) }
@@ -62,14 +63,14 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
       end
 
       it "renders dialog" do
-        render_inline(described_class.new(member, row:))
+        render_inline(component)
 
         expect(page).to have_css "dialog"
         expect(page).to have_css "h1", text: "Remove member"
 
         expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
           This will remove the user’s role from this project.
-          However, [shared work packages link] have also been shared with this user.
+          However, 3 work packages have also been shared with this user.
           A user that has been removed as member can still access shared work packages. Would you like to remove the shares too?
           (This will not affect work packages shared with their group).
         TEXT
@@ -85,14 +86,14 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
       let(:principal) { build_stubbed(:group) }
 
       it "renders dialog" do
-        render_inline(described_class.new(member, row:))
+        render_inline(component)
 
         expect(page).to have_css "dialog"
         expect(page).to have_css "h1", text: "Remove member"
 
         expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
           This will remove the group role from this project.
-          However, [shared work packages link] have also been shared with this group.
+          However, 3 work packages have also been shared with this group.
           A group that has been removed as member can still access shared work packages. Would you like to remove the shares too?
         TEXT
 
@@ -105,7 +106,8 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
   end
 
   context "when project roles and work package shares can be deleted, but not project membership" do
-    let(:stubs) { { can_delete?: false, can_delete_roles?: true, may_delete_shares?: true, shared_work_packages?: true } }
+    let(:member_stubs) { { deletable?: false, some_roles_deletable?: true } }
+    let(:may_delete_shares) { true }
 
     before do
       without_partial_double_verification do
@@ -114,14 +116,14 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
     end
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Remove member"
 
       expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
         You can remove this user as a direct project member but a group they are in is also a member of this project, so they will continue being a member via the group.
-        Also, [shared work packages link] have been shared with this user.
+        Also, 3 work packages have been shared with this user.
         Do you want to remove just the user as a direct member (and keep the shares) or remove the work package shares too?
         (This will not affect work packages shared with their group).
       TEXT
@@ -134,10 +136,10 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
   end
 
   context "when project membership can be deleted, but not work package shares" do
-    let(:stubs) { { can_delete?: true, can_delete_roles?: true, may_delete_shares?: false } }
+    let(:member_stubs) { { deletable?: true, some_roles_deletable?: true } }
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Remove member"
@@ -153,10 +155,10 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
   end
 
   context "when project roles can be deleted, but not project membership or work package shares" do
-    let(:stubs) { { can_delete?: false, can_delete_roles?: true, may_delete_shares?: false } }
+    let(:member_stubs) { { deletable?: false, some_roles_deletable?: true } }
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Remove member"
@@ -172,17 +174,17 @@ RSpec.describe Members::DeleteMemberDialogComponent, type: :component do
   end
 
   context "when project roles can not be deleted" do
-    let(:stubs) { { can_delete_roles?: false } }
+    let(:member_stubs) { { some_roles_deletable?: false } }
 
     it "renders dialog" do
-      render_inline(described_class.new(member, row:))
+      render_inline(component)
 
       expect(page).to have_css "dialog"
       expect(page).to have_css "h1", text: "Remove member"
 
       expect(page).to have_css "scrollable-region", normalize_ws: true, exact_text: <<~TEXT.squish
         You cannot delete this member because they belong to a group that is itself a member of this project.
-        You can either remove the group as a member of the project or this specific member from the group in the [administration settings link].
+        You can either remove the group as a member of the project or this specific member from the group in the administration settings.
       TEXT
 
       expect(page).to have_button "Cancel"

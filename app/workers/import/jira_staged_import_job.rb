@@ -75,6 +75,10 @@ module Import
             Import::JiraFetchUsersJob.set(good_job_labels: ["stage_3"]).perform_later(jira_import.id)
             Import::JiraFetchCustomFieldJob.set(good_job_labels: ["stage_3"]).perform_later(jira_import.id)
             Import::JiraFetchSprintsJob.set(good_job_labels: ["stage_3"]).perform_later(jira_import.id)
+            # Epic children are fetched separately because the Epic Link field on issues only links child -> epic,
+            # but the Agile API endpoint returns ALL children of an epic, including those from other projects.
+            # This enables linking work packages from previous imports to epics in the current import.
+            Import::JiraFetchEpicChildrenJob.set(good_job_labels: ["stage_3"]).perform_later(jira_import.id)
           end
         elsif batch.properties[:stage] == 3
           start_stage(batch, 4) do
@@ -120,7 +124,7 @@ module Import
         elsif batch.properties[:stage] == 8
           start_stage(batch, 9) do
             find_each_imported_project(jira_import) do |jira_project|
-              Import::JiraCreateParentChildRelationsFromSubtasksJob.set(good_job_labels: ["stage_9"])
+              Import::JiraCreateParentChildRelationsJob.set(good_job_labels: ["stage_9"])
                 .perform_later(jira_import.id, jira_project.id)
             end
           end

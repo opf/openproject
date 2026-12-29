@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { getDiagramBlockTypeSelectItems } from '@blocknote/diagram-block';
 import { getMathBlockTypeSelectItems } from '@blocknote/math-block';
 import {
   blockTypeSelectItems,
@@ -44,7 +45,11 @@ export function OpFormattingToolbar() {
       <FormattingToolbarController
         formattingToolbar={() => (
           <FormattingToolbar>
-            {getFormattingToolbarItems([...blockTypeSelectItems(editor), ...getMathBlockTypeSelectItems(editor)])}
+            {getFormattingToolbarItems([
+              ...blockTypeSelectItems(editor),
+              ...getMathBlockTypeSelectItems(editor),
+              ...getDiagramBlockTypeSelectItems(editor),
+            ])}
             {createWorkPackageButton}
           </FormattingToolbar>
         )}

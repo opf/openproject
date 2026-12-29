@@ -44,6 +44,7 @@ module McpTools
           description: "JSON Representation of the time entry to be created. The format is the same as accepted by APIv3.",
           properties: {
             _links: {
+              type: :object,
               description: "Contains related resources, such as the entity that this entry is associated to.",
               properties: {
                 entity: { type: :object },
@@ -74,7 +75,7 @@ module McpTools
 
     def call(data:)
       parsed = parse_time_entry(data).on_failure { |result| return Failure(result.message) }.result
-      parsed = parsed.reverse_merge(user_id: current_user.id, spent_on: Date.current)
+      parsed = parsed.reverse_merge(spent_on: Date.current)
       result = TimeEntries::CreateService.new(user: current_user).call(**parsed)
 
       format_result(result)

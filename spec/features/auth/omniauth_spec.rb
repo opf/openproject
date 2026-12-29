@@ -270,7 +270,7 @@ RSpec.describe "Omniauth authentication" do
           OmniAuth::FailureEndpoint.new(env).redirect_to_failure
         end
         visit login_path
-        error_message = I18n.t(:error_external_authentication_failed_message, message: "Unknown error")
+        error_message = I18n.t(:error_external_authentication_failed)
         start_omniauth_developer unless page.has_content?(error_message)
         expect(page).to have_text(error_message)
 

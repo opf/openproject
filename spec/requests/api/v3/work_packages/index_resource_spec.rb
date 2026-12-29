@@ -1181,6 +1181,20 @@ RSpec.describe "API v3 Work package resource",
             .not_to have_json_path("_embedded/elements/0/_links/project")
         end
 
+        context "when selecting properties" do
+          let(:path) do
+            "#{api_v3_paths.work_packages}?timestamps=#{timestamps_param}&select=total,elements/id,elements/subject"
+          end
+
+          it "fails as timestamps in the past cannot be combined with select" do
+            expect(subject.status).to eq 400
+            expect(subject.body)
+              .to be_json_eql("urn:openproject-org:api:v3:errors:InvalidQuery".to_json)
+              .at_path("errorIdentifier")
+            expect(subject.body).not_to include(work_package.subject)
+          end
+        end
+
         describe "_meta" do
           it "marks the work package as not matching the filters" do
             expect(subject.body)
