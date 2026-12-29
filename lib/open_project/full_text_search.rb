@@ -34,7 +34,7 @@ module OpenProject
       if OpenProject::Database.allows_tsv?
         column = "\"#{table_name}\".\"#{column_name}_tsv\""
         query = tokenize(value, concatenation, normalization)
-        return if query.blank?
+        return "FALSE" if query.blank?
 
         language = OpenProject::Configuration.main_content_language
 
@@ -67,12 +67,11 @@ module OpenProject
     end
 
     def self.normalize_text(text)
-      I18n.with_locale(:en) { I18n.transliterate(text.to_s.downcase, replacement: "") }
+      I18n.transliterate(text.to_s.downcase, locale: :en, replacement: :none)
     end
 
     def self.normalize_filename(filename)
-      name_in_words = to_words filename.to_s.downcase
-      I18n.with_locale(:en) { I18n.transliterate(name_in_words, replacement: "") }
+      normalize_text(to_words(filename.to_s))
     end
 
     def self.to_words(text)
