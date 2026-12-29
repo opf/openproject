@@ -30,19 +30,55 @@
 module OpPrimer
   class VirtualListComponent < ApplicationComponent
     PAGE_SIZE = 32
+    VERSION_HEADER = "X-Turbo-Virtual-Version"
 
     renders_many :items, OpPrimer::BorderBoxListComponent::Item
 
-    def initialize(label:, count:, offset: 0, src: nil, fragment: false, heading_tag: :h2, viewport_id: nil, viewport_data: {})
+    # Changes when rows are added, removed or reordered. A page has to report the version of the list it belongs to.
+    def self.version_of(keys)
+      Digest::SHA256.hexdigest(keys.join(" ")).first(16)
+    end
+
+    # @param id [String] DOM id of the list element. Required unless `fragment` is set.
+    # @param keys [Array<String>] DOM ids of all rows in list order, including rows that are not rendered.
+    # @param src [String] URL that answers further pages of rows. Defaults to the current URL.
+    # @param fragment [Boolean] renders the rows only, as the answer to a request for a page.
+    # @param list_arguments [Hash] arguments for the list element.
+    def initialize(id: nil, label: nil, keys: [], src: nil, fragment: false, heading_tag: :h2, **list_arguments)
+      raise ArgumentError, "id is required" if id.nil? && !fragment
+
       super()
+      @id = id
       @label = label
-      @count = count
-      @offset = offset
+      @keys = keys
       @src = src
       @fragment = fragment
       @heading_tag = heading_tag
-      @viewport_id = viewport_id
-      @viewport_data = viewport_data
+      @list_arguments = list_arguments
+    end
+
+    private
+
+    def list_arguments
+      @list_arguments.deep_merge(
+        tag: :"turbo-virtual-list",
+        id: @id,
+        classes: "Box Box--condensed d-block",
+        role: :region,
+        aria: { label: @label },
+        tabindex: 0,
+        src: @src || helpers.request.fullpath,
+        keys: @keys.join(" "),
+        version: self.class.version_of(@keys),
+        "page-size": PAGE_SIZE,
+        "announce-position": true,
+        data: { virtual_list_target: "list" }
+      )
+    end
+
+    def row_arguments(item)
+      arguments = item.row_args
+      arguments.merge(tag: :li, classes: class_names("Box-row", arguments[:classes]))
     end
   end
 end

@@ -19,11 +19,10 @@ are not sortable items and do not participate in selection.
 
 ## Virtual lists
 
-A virtual viewport can participate as a single-type list by setting
-`data-sortable-lists-selection-type` and `data-virtual-keys`. The keys are a
-JSON array of string IDs in filtered list order. Every member must be
-selectable. Each page supplies the corresponding `data-virtual-key` on each
-row. A mismatch triggers a frame refresh.
+A `<turbo-virtual-list>` can participate as a single-type list by setting
+`data-sortable-lists-selection-type`. Its `keys` are the DOM IDs of all rows
+in filtered list order, each made of that type and the item ID, such as
+`work_package_12`. Every member must be selectable.
 
 The root owns selection across lists. Each newly mounted row gets its
 selection marker and accessible description from that model. Evicting a row

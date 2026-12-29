@@ -52,10 +52,10 @@ module Backlogs
 
     def inbox
       offset = Integer(params[:offset], exception: false)
-      return head :bad_request unless offset&.between?(0, 2_147_483_647)
-      return head :bad_request unless offset.multiple_of?(OpPrimer::VirtualListComponent::PAGE_SIZE)
+      return head :bad_request unless valid_inbox_offset?(offset)
       return head :not_found unless backlog_filters.show_inbox?
 
+      set_inbox_version
       page = inbox_page(offset).load
       return head :no_content if page.empty?
 
@@ -73,6 +73,15 @@ module Backlogs
     end
 
     private
+
+    def valid_inbox_offset?(offset)
+      offset&.between?(0, 2_147_483_647) && offset.multiple_of?(OpPrimer::VirtualListComponent::PAGE_SIZE)
+    end
+
+    def set_inbox_version
+      keys = Backlogs::VirtualInboxComponent.keys_for(inbox_ids)
+      response.headers[OpPrimer::VirtualListComponent::VERSION_HEADER] = OpPrimer::VirtualListComponent.version_of(keys)
+    end
 
     def redirect_legacy_filter_params
       converted_legacy_params = request.query_parameters

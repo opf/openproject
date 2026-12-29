@@ -30,6 +30,8 @@
 module OpPrimer
   # @logical_path OpenProject/Primer
   class WorkPackageCardComponentPreview < ViewComponent::Preview
+    layout "virtual_list_preview"
+
     # See the [component documentation](/lookbook/pages/components/work_packages/card) for more details.
     #
     # @param show_assignee toggle
@@ -140,15 +142,13 @@ module OpPrimer
     ].freeze
 
     CARD_COUNT = 10_000
-    PAGE_SIZE = OpPrimer::VirtualListComponent::PAGE_SIZE
 
     # Scroll or jump through 10,000 read-only sample cards. Rails renders 32 cards at a time.
-    # TanStack Virtual measures the cards and keeps only the visible rows and a small buffer mounted.
+    # Only the visible rows and a small buffer stay in the DOM.
     # Resize the preview to see long subjects wrap and the list adjust.
-    def virtualized_list(offset: 0)
-      start = offset.to_i.clamp(0, CARD_COUNT - 1)
+    def virtualized_list(offset: nil)
       render_with_template(template: "op_primer/work_package_card_component_preview/virtualized_list",
-                           locals: { cards: sample_cards(start), count: CARD_COUNT, offset: start })
+                           locals: { cards: sample_cards(offset.to_i), count: CARD_COUNT, fragment: offset.present? })
     end
 
     private
@@ -161,7 +161,7 @@ module OpPrimer
       types = sample_options(Type, 4, "Task")
       statuses = sample_options(Status, 5, "New")
 
-      (start...[start + PAGE_SIZE, CARD_COUNT].min).map do |index|
+      (start...[start + OpPrimer::VirtualListComponent::PAGE_SIZE, CARD_COUNT].min).map do |index|
         WorkPackage.new(id: index + 1, subject: SUBJECTS[index % SUBJECTS.size],
                         type: types[index % types.size], status: statuses[index % statuses.size])
       end

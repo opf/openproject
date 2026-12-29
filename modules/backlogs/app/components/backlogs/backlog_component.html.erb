@@ -94,7 +94,7 @@ See COPYRIGHT and LICENSE files for more details.
             data: { turbo_frame: "backlogs_container", turbo_action: :advance }
           )
         ) { backlog_filters.virtual_inbox? ? t(".interactive_inbox") : t(".virtual_inbox") } %>
-    <% if @inbox_ids %>
+    <% if @inbox_ids && batch_selection_allowed?(project) %>
       <span data-sortable-lists-target="selectionCount" class="text-small"></span>
     <% end %>
   </div>

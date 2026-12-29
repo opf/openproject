@@ -3104,7 +3104,7 @@ describe('Sortable lists controller', () => {
     it('blocks a mixed drag and keeps offscreen members in the destination menu scope', async () => {
       const { root, sourceList, items } = renderSelectableRoot();
       sourceList.dataset.sortableListsSelectionType = 'work_package';
-      sourceList.dataset.virtualKeys = JSON.stringify(['1', '2', '3']);
+      sourceList.setAttribute('keys', 'work_package_1 work_package_2 work_package_3');
       await ctx.nextFrame();
       const controller = ctx.application.getControllerForElementAndIdentifier(root, 'sortable-lists') as SortableListsControllerType;
       click(items[3]);
@@ -3121,7 +3121,7 @@ describe('Sortable lists controller', () => {
       const { root, sourceList, items } = renderSelectableRoot();
       root.setAttribute('data-sortable-lists-max-batch-size-value', '2');
       sourceList.dataset.sortableListsSelectionType = 'work_package';
-      sourceList.dataset.virtualKeys = JSON.stringify(Array.from({ length: 10000 }, (_, i) => String(i < 3 ? i + 1 : i + 3)));
+      sourceList.setAttribute('keys', Array.from({ length: 10000 }, (_, i) => `work_package_${i < 3 ? i + 1 : i + 3}`).join(' '));
       await ctx.nextFrame();
       const controller = ctx.application.getControllerForElementAndIdentifier(root, 'sortable-lists') as SortableListsControllerType;
       keydown(items[0], 'a', { ctrlKey: true });

@@ -73,7 +73,7 @@ RSpec.describe "Virtual backlog inbox", :js do
     create_list(:work_package, OpPrimer::VirtualListComponent::PAGE_SIZE, project:, sprint: nil)
     backlogs_page.visit!
     click_link "Try virtual inbox"
-    expect(page).to have_css('op-virtual-list [aria-busy="false"]')
+    expect(page).to have_css('li[aria-posinset="1"] article')
     click_button "Middle"
     backlogs_page.focus_work_package_card(matching)
 
@@ -82,19 +82,89 @@ RSpec.describe "Virtual backlog inbox", :js do
       page.execute_script("document.querySelector('#backlogs_container').reload()")
     end
 
-    selector = %[op-virtual-list [data-virtual-key="#{matching.id}"][aria-posinset="#{first_page.size}"] article:focus]
+    selector = %[turbo-virtual-list #work_package_#{matching.id}[aria-posinset="#{first_page.size}"] article:focus]
     expect(page).to have_css(selector)
     expect(find(selector).evaluate_script(<<~JS)).to be(true)
-      this.getBoundingClientRect().top >= this.closest('[data-virtual-viewport]').getBoundingClientRect().top &&
-        this.getBoundingClientRect().bottom <= this.closest('[data-virtual-viewport]').getBoundingClientRect().bottom
+      this.getBoundingClientRect().top >= this.closest('turbo-virtual-list').getBoundingClientRect().top &&
+        this.getBoundingClientRect().bottom <= this.closest('turbo-virtual-list').getBoundingClientRect().bottom
     JS
+  end
+
+  it "focuses the next card when a frame refresh removes the focused one" do
+    next_card = create(:work_package, project:, sprint: nil)
+    create_list(:work_package, OpPrimer::VirtualListComponent::PAGE_SIZE, project:, sprint: nil)
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+    expect(page).to have_css('li[aria-posinset="1"] article')
+    click_button "Middle"
+    backlogs_page.focus_work_package_card(matching)
+
+    matching.destroy!
+    wait_for_turbo_frame(frame: "backlogs_container") do
+      page.execute_script("document.querySelector('#backlogs_container').reload()")
+    end
+
+    expect(page).to have_no_css("#work_package_#{matching.id}")
+    expect(page).to have_css("turbo-virtual-list #work_package_#{next_card.id} article:focus")
+  end
+
+  it "keeps its place when a card far down the list moves to a sprint" do
+    destination = create(:sprint, project:, name: "Destination sprint")
+    others = create_list(:work_package, OpPrimer::VirtualListComponent::PAGE_SIZE * 2, project:, sprint: nil)
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+    expect(page).to have_css('li[aria-posinset="1"] article')
+    click_button "Last"
+    expect(page).to have_css("#work_package_#{others.last.id} article")
+
+    backlogs_page.open_destination_dialog(others[-2], "Move to sprint")
+    backlogs_page.submit_destination_dialog("Move to sprint", option: destination.name)
+    backlogs_page.expect_sprint_items_in_order(destination, items: [others[-2]])
+
+    expect(page).to have_css(%[#work_package_#{others.last.id}[aria-setsize="#{first_page.size + others.size}"] article])
+  end
+
+  it "blocks batch moves on an outdated list until a retry has brought the new order" do
+    create(:sprint, project:)
+    backlogs_page.visit!
+    click_link "Try virtual inbox"
+    expect(page).to have_css('li[aria-posinset="1"] article')
+    first, second = first_page
+    backlogs_page.toggle_card(first)
+    backlogs_page.toggle_card(second)
+
+    create(:work_package, project:, sprint: nil)
+    ferrum_page = page.driver.browser.page
+    failing = true
+    ferrum_page.network.intercept
+    ferrum_page.on(:request) do |request|
+      if failing && request.url.include?("/backlogs/backlog?")
+        request.respond(responseCode: 500, responseHeaders: { "Content-Type" => "text/html" }, body: "Broken")
+      else
+        request.continue
+      end
+    end
+
+    click_button "Last"
+    expect(page).to have_css('[role="alert"]', text: "Could not load cards.")
+    click_button "First"
+    backlogs_page.work_package_card(first).find(:button, accessible_name: "Work package actions").click
+    expect(page).to have_no_css("action-menu :popover-open")
+
+    failing = false
+    click_button "Retry"
+    expect(page).to have_css(%[li[aria-setsize="#{first_page.size + 2}"]])
+    expect(page).to have_no_css('[role="alert"]', text: "Could not load cards.")
+    expect(page).to have_text("2 work packages selected.")
+    backlogs_page.open_destination_dialog(first, "Move to sprint")
+    backlogs_page.expect_destination_dialog("Move to sprint", work_packages: [first, second])
   end
 
   it "extends a keyboard range past the mounted window and clears it with Escape" do
     backlogs_page.visit!
     click_link "Try virtual inbox"
     first = first_page.first
-    expect(page).to have_css('op-virtual-list [aria-busy="false"]')
+    expect(page).to have_css('li[aria-posinset="1"] article')
     backlogs_page.focus_work_package_card(first)
     backlogs_page.work_package_card(first).send_keys(:space)
     backlogs_page.work_package_card(first).send_keys(%i[shift end])

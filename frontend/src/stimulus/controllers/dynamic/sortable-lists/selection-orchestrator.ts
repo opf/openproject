@@ -44,6 +44,7 @@ import {
   orderedSelectedItemElements,
   resolveCandidate,
   resolveRangeItems,
+  selectionOutdated,
   type SelectionCandidate,
 } from './selection';
 import { closestInteractiveElement } from 'core-common/interactive-element-helper';
@@ -139,6 +140,8 @@ export class SelectionOrchestrator {
     }
 
     const keys = this.selection.keys;
+    if (keys.size > 1 && selectionOutdated(this.host.rootElement, keys)) return { kind: 'blocked', items: [] };
+
     const ids = indexedActionIds(this.host.rootElement, keys);
     if (ids) {
       return ids.length === keys.size ? { kind: 'indexed', ids, items: [] } : { kind: 'blocked', items: [] };

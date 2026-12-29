@@ -57,10 +57,12 @@ RSpec.describe Backlogs::BacklogController do
       get :inbox, params: { project_id: project.id, offset: 1, filters: 'subject ~ "Needle"' }
 
       expect(response).to be_successful
-      expect(response.body).to include(second.subject, 'data-index="1"', 'aria-setsize="2"')
+      expect(response.body).to have_css("li#work_package_#{second.id} article", text: second.subject)
+      expect(response.headers["X-Turbo-Virtual-Version"])
+        .to eq(OpPrimer::VirtualListComponent.version_of(["work_package_#{first.id}", "work_package_#{second.id}"]))
       expect(response.body).not_to include(first.subject)
       expect(response.body).to include(%(data-sortable-lists--item-id-value="#{second.id}"))
-      expect(response.body).not_to include("data-virtual-keys")
+      expect(response.body).not_to include("turbo-virtual-list")
     end
 
     it "rejects an invalid offset" do
@@ -151,11 +153,11 @@ RSpec.describe Backlogs::BacklogController do
         context "without permission to manage sprint items" do
           current_user { create(:user, member_with_permissions: { project => %i[view_sprints view_work_packages] }) }
 
-          it "omits the selection index and renders fixed cards" do
+          it "lists the keys without offering selection and renders fixed cards" do
             subject
 
-            expect(response.body).to have_css('op-virtual-list [data-sortable-lists--item-mobility-value="fixed"]')
-            expect(response.body).not_to include("data-virtual-keys")
+            expect(response.body).to have_css('turbo-virtual-list[keys] [data-sortable-lists--item-mobility-value="fixed"]')
+            expect(response.body).to have_no_css("[data-sortable-lists-selection-type]")
           end
         end
 
@@ -165,12 +167,14 @@ RSpec.describe Backlogs::BacklogController do
           expect(response).to be_successful
           expect(assigns(:work_packages_by_backlog_id)[backlog_bucket.id]).to eq([bucket_work_package])
           expect(assigns(:work_packages_by_backlog_id)[nil].to_a.size).to eq(1)
-          expect(response.body).to have_css('op-virtual-list[count="2"][page-size="1"][src]')
-          viewport = Nokogiri::HTML.fragment(response.body).at_css("[data-virtual-viewport]")
-          ids = JSON.parse(viewport["data-virtual-keys"])
-          expect(ids).to eq(WorkPackage.where(project:, sprint: nil, backlog_bucket: nil).order(:position, :id).ids.map(&:to_s))
-          expect(viewport.at_css("[data-index]")["data-virtual-key"]).to eq(ids.first)
-          expect(response.body).to include('aria-setsize="2"')
+          expect(response.body)
+            .to have_css('turbo-virtual-list[page-size="1"][src][data-sortable-lists-selection-type="work_package"]')
+          list = Nokogiri::HTML.fragment(response.body).at_css("turbo-virtual-list")
+          keys = list["keys"].split
+          expect(keys).to eq(WorkPackage.where(project:, sprint: nil, backlog_bucket: nil).order(:position, :id)
+                                        .ids.map { |id| "work_package_#{id}" })
+          expect(list["version"]).to eq(OpPrimer::VirtualListComponent.version_of(keys))
+          expect(list.css("li[id]").pluck("id")).to eq([keys.first])
         end
       end
 

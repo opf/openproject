@@ -25,27 +25,26 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
-<div style="max-width: 44rem; margin-inline: auto">
-  <%= render(
-        OpPrimer::VirtualListComponent.new(
-          label: "#{number_with_delimiter(count)} work packages",
-          count:,
-          offset:
-        )
-      ) do |list| %>
-    <% remove_sample_links = Loofah::Scrubber.new { |node| node.remove_attribute("href") if node.name == "a" } %>
-    <% cards.each do |work_package| %>
-      <% list.with_item do %>
-        <% card_html = render(OpPrimer::WorkPackageCardComponent.new(work_package:, link_subject: false)) do |card| %>
-          <% card.with_metric { [1, 2, 3, 5, 8][work_package.id % 5].to_s } %>
-          <% if work_package.id.even? %>
-            <% card.with_additional_details do %>
-              <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { "Release planning · Sprint #{1 + ((work_package.id - 1) / 50)}" } %>
-            <% end %>
+<% remove_sample_links = Loofah::Scrubber.new { |node| node.remove_attribute("href") if node.name == "a" } %>
+<%= render(
+      OpPrimer::VirtualListComponent.new(
+        id: "virtualized-work-packages",
+        label: "#{number_with_delimiter(count)} work packages",
+        keys: fragment ? [] : Array.new(count) { |index| "work_package_#{index + 1}" },
+        fragment:
+      )
+    ) do |list| %>
+  <% cards.each do |work_package| %>
+    <% list.with_item(id: "work_package_#{work_package.id}") do %>
+      <% card_html = render(OpPrimer::WorkPackageCardComponent.new(work_package:, link_subject: false)) do |card| %>
+        <% card.with_metric { [1, 2, 3, 5, 8][work_package.id % 5].to_s } %>
+        <% if work_package.id.even? %>
+          <% card.with_additional_details do %>
+            <%= render(Primer::Beta::Text.new(color: :muted, font_size: :small)) { "Release planning · Sprint #{1 + ((work_package.id - 1) / 50)}" } %>
           <% end %>
         <% end %>
-        <%= sanitize(card_html, scrubber: remove_sample_links) %>
       <% end %>
+      <%= sanitize(card_html, scrubber: remove_sample_links) %>
     <% end %>
   <% end %>
-</div>
+<% end %>
