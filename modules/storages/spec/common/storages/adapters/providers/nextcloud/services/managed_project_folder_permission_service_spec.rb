@@ -45,6 +45,7 @@ module Storages
             shared_let(:read_files_role) { create(:project_role, permissions: %i[read_files]) }
             shared_let(:file_writer_role) { create(:project_role, permissions: %i[read_files write_files]) }
             shared_let(:project_admin_role) { create(:project_role, permissions: described_class::FILE_PERMISSIONS) }
+            shared_let(:non_member_role) { create(:non_member, permissions: %i[read_files]) }
 
             shared_let(:storage) { create(:nextcloud_storage_with_local_connection, :as_automatically_managed) }
             shared_let(:auth_source) { storage.oauth_client }
@@ -55,7 +56,9 @@ module Storages
                                  project_admin => project_admin_role, reader => read_files_role, member => file_writer_role
                                })
             end
-            shared_let(:public_project) { create(:project, name: "Public Project", public: true) }
+            shared_let(:public_project) do
+              create(:project, name: "Public Project", public: true, members: { member => file_writer_role })
+            end
 
             shared_let(:remote_identities) do
               [
@@ -129,11 +132,15 @@ module Storages
 
                     set_permissions = remote_acls(folder)
 
-                    expect(set_permissions.keys).not_to include("user0005")
-                    expect(set_permissions["user0001"]).to match_array(described_class::FILE_PERMISSIONS)
-                    expect(set_permissions["user0002"]).to match_array(described_class::FILE_PERMISSIONS)
-                    expect(set_permissions["user0003"]).to contain_exactly(:read_files)
-                    expect(set_permissions["user0004"]).to contain_exactly(:read_files, :write_files)
+                    aggregate_failures do
+                      expect(set_permissions["user0001"]).to match_array(described_class::FILE_PERMISSIONS)
+                      expect(set_permissions["user0002"]).to contain_exactly(:read_files)
+                      expect(set_permissions["user0003"]).to contain_exactly(:read_files)
+                      expect(set_permissions["user0004"]).to contain_exactly(:read_files, :write_files)
+                      expect(set_permissions["user0005"]).to contain_exactly(:read_files)
+                    end
+                  ensure
+                    delete_folder(folder)
                   end
                 end
               end

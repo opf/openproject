@@ -73,8 +73,7 @@ module Storages
     def add_remove_users_to_group
       info "Updating user access on automatically managed project folders"
       remote_users = remote_group_users.value_or { return Failure() }
-
-      local_users = remote_identifier_permissions_query("").map(&:first)
+      local_users = remote_identifier_permissions_query(nil, public: true).map(&:first)
 
       remove_users_from_remote_group(remote_users - local_users - [username])
       add_users_to_remote_group(local_users - remote_users - [username])
@@ -137,12 +136,10 @@ module Storages
     end
 
     def project_remote_identities(project_storage)
-      base_filter = " AND ri.user_id NOT IN (#{User.admin.active.select(:id).to_sql})"
-
       if project_storage.project.public? && ProjectRole.non_member.permissions.intersect?(FILE_PERMISSIONS)
-        remote_identifier_permissions_query(base_filter)
+        remote_identifier_permissions_query(project_storage.project_id, public: true)
       else
-        remote_identifier_permissions_query(base_filter + " AND m.project_id = #{project_storage.project_id}")
+        remote_identifier_permissions_query(project_storage.project_id)
       end
     end
 
@@ -177,25 +174,31 @@ module Storages
     ### Model Scopes
 
     # @return [Array<string, Array<string>] A list of tuples of origin_user_id and a list of permissions
-    def remote_identifier_permissions_query(user_filter_fragment)
+    def remote_identifier_permissions_query(project_id, public: false, instance_admin: false)
+      public_part = "OR m.user_id IS NULL AND r.builtin = 1"
+      project_part = "AND m.project_id = #{project_id}"
+
       query = <<~SQL.squish
-        select ri.origin_user_id,
-               array_agg(DISTINCT(rp.permission)) as permissions
-        from remote_identities ri
-                 inner join members m on ri.user_id = m.user_id
-                 inner join member_roles mr on m.id = mr.member_id
-                 inner join role_permissions rp on mr.role_id = rp.role_id
-        where ri.integration_id = #{@storage.id}
-          and rp.permission in ('read_files', 'write_files', 'create_files', 'delete_files', 'share_files')
-          #{user_filter_fragment}
-        group by ri.origin_user_id
+        SELECT ri.origin_user_id, ARRAY_AGG(DISTINCT (rp.permission))
+        FROM users u
+                 LEFT JOIN remote_identities ri ON u.id = ri.user_id
+                 LEFT JOIN members m
+                           ON (u.id = m.user_id #{project_part if project_id} AND m.entity_type IS NULL AND m.entity_id IS NULL)
+                 LEFT JOIN member_roles mr ON m.id = mr.member_id
+                 LEFT JOIN roles r ON (r.id = mr.role_id #{public_part if public})
+                 LEFT JOIN role_permissions rp ON r.id = rp.role_id
+        WHERE rp.permission IN ('read_files', 'write_files', 'create_files', 'delete_files', 'share_files')
+          AND ri.integration_id = #{@storage.id}
+          AND ri.integration_type = 'Storages::Storage'
+          AND u.type = 'User' AND u.status = 1 AND u.admin = #{instance_admin}
+        GROUP BY ri.origin_user_id
       SQL
 
       ActiveRecord::Base.connection.select_all(query).cast_values
     end
 
     def admin_remote_identities
-      remote_identifier_permissions_query(" AND ri.user_id IN (#{User.admin.active.select(:id).to_sql})")
+      remote_identifier_permissions_query(nil, instance_admin: true)
     end
 
     def auth_strategy

@@ -76,28 +76,32 @@ module Storages
             end
 
             def project_member_permissions
-              base_filter = " AND ri.user_id NOT IN (#{User.admin.active.select(:id).to_sql})"
+              filtered_users = if @project_storage.project.public? &&
+                                  ProjectRole.non_member.permissions.intersect?(FILE_PERMISSIONS)
+                                 identity_permissions_query(public: true)
+                               else
+                                 identity_permissions_query
+                               end
 
-              filter = if @project_storage.project.public?
-                         base_filter
-                       else
-                         base_filter + " AND m.project_id = #{@project_storage.project_id}"
-                       end
-
-              identity_permissions_query(filter).map { |(user_id, permissions)| { user_id:, permissions: } }
+              filtered_users.map { |(user_id, permissions)| { user_id:, permissions: } }
             end
 
-            def identity_permissions_query(user_filter_fragment)
+            def identity_permissions_query(public: false, instance_admin: false)
+              public_part = "OR m.user_id IS NULL AND r.builtin = 1"
               query = <<~SQL.squish
-                        SELECT ri.origin_user_id,
-                               array_agg(DISTINCT(rp.permission)) as permissions
-                        FROM remote_identities ri
-                         INNER JOIN members m ON ri.user_id = m.user_id
-                         INNER JOIN member_roles mr ON m.id = mr.member_id
-                         INNER JOIN role_permissions rp ON mr.role_id = rp.role_id
-                WHERE ri.integration_id = #{@project_storage.storage_id}
-                  AND rp.permission IN ('read_files', 'write_files', 'create_files', 'delete_files', 'share_files')
-                  #{user_filter_fragment}
+                SELECT ri.origin_user_id, ARRAY_AGG(DISTINCT (rp.permission))
+                FROM users u
+                         LEFT JOIN remote_identities ri ON u.id = ri.user_id
+                         LEFT JOIN members m
+                                   ON (u.id = m.user_id AND m.project_id = #{@project_storage.project_id}
+                                       AND m.entity_type IS NULL AND m.entity_id IS NULL)
+                         LEFT JOIN member_roles mr ON m.id = mr.member_id
+                         LEFT JOIN roles r ON (r.id = mr.role_id #{public_part if public})
+                         LEFT JOIN role_permissions rp ON r.id = rp.role_id
+                WHERE rp.permission IN ('read_files', 'write_files', 'create_files', 'delete_files', 'share_files')
+                  AND ri.integration_id = #{@project_storage.storage_id}
+                  AND ri.integration_type = 'Storages::Storage'
+                  AND u.type = 'User' AND u.status = 1 AND u.admin = #{instance_admin}
                 GROUP BY ri.origin_user_id
               SQL
 
