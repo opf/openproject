@@ -55,13 +55,11 @@ export function paintRowRole(
   setOrRemove(row, 'aria-level', String(level));
   let header:HTMLTableCellElement|undefined;
   Array.from(row.cells).forEach((cell) => {
+    setOrRemove(cell, 'role', cell.tagName === 'TH' ? null : 'gridcell');
     if (cell.matches('th[scope="row"]')) {
       header = cell;
-      setOrRemove(cell, 'role', null);
       setOrRemove(cell, 'aria-labelledby', null);
       setOrRemove(cell, 'aria-label', cell.dataset.rowHeaderName ?? null);
-    } else {
-      setOrRemove(cell, 'role', cell.tagName === 'TH' ? null : 'gridcell');
     }
   });
   const named = header && nameIdPrefix !== null ? header : null;
