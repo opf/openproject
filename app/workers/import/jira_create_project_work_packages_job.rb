@@ -484,7 +484,10 @@ module Import
       journal_service.set_creation_time(date_time: jira_created_at)
 
       history = jira_issue.payload.dig("changelog", "histories")
-      journal_service.add_history(history:) if history.present?
+      if history.present?
+        user_finder = ->(key) { find_user(key).tap { |user| create_members(project, user) } }
+        journal_service.add_history(history:, user_finder:)
+      end
 
       comments = jira_issue.payload.dig("fields", "comment", "comments") || []
       comments.each do |comment|

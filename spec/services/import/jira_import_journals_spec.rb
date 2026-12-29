@@ -36,10 +36,10 @@ RSpec.describe Import::JiraImportJournals, "integration" do
   let(:commenter) { create(:user) }
   let(:attachment_paths_by_name) { {} }
 
-  def history_entry(created:, author: "Alice", items: [])
+  def history_entry(created:, author: "Alice", author_key: "alice", items: [])
     {
       "created" => created,
-      "author" => { "displayName" => author },
+      "author" => { "displayName" => author, "key" => author_key },
       "items" => items
     }
   end
@@ -138,6 +138,52 @@ RSpec.describe Import::JiraImportJournals, "integration" do
 
       it "persists a valid journal (passes DB uniqueness constraint on version)" do
         expect(work_package.journals.reload.map(&:version).sort).to eq([1, 2])
+      end
+
+      it "defaults journal user to system user when no user_finder is provided" do
+        journal = work_package.journals.reload.last
+        expect(journal.user).to eq(User.system)
+      end
+    end
+
+    context "with a history entry and user_finder" do
+      let(:history_author) { create(:user) }
+      let(:history_items) do
+        [{ "field" => "status", "fromString" => "Open", "toString" => "In Progress" }]
+      end
+
+      before do
+        user_finder = ->(key) { key == "alice" ? history_author : nil }
+        service.add_history(
+          history: [history_entry(created: "2022-03-15T11:00:00.000+0000", author_key: "alice", items: history_items)],
+          user_finder:
+        )
+        service.call
+      end
+
+      it "assigns the found user to the journal" do
+        journal = work_package.journals.reload.last
+        expect(journal.user).to eq(history_author)
+      end
+    end
+
+    context "with a history entry and user_finder returning nil" do
+      let(:history_items) do
+        [{ "field" => "status", "fromString" => "Open", "toString" => "In Progress" }]
+      end
+
+      before do
+        user_finder = ->(_key) {}
+        service.add_history(
+          history: [history_entry(created: "2022-03-15T11:00:00.000+0000", items: history_items)],
+          user_finder:
+        )
+        service.call
+      end
+
+      it "falls back to system user when user_finder returns nil" do
+        journal = work_package.journals.reload.last
+        expect(journal.user).to eq(User.system)
       end
     end
 
