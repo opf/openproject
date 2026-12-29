@@ -1,11 +1,11 @@
 ---
 zh-TW:
   js:
-    button_allocate_resource: Allocate resource
+    button_allocate_resource: 分配資源
     resource_management:
-      create_placeholder_user: Create placeholder user with filter criteria
-      hidden_user: Hidden user
+      create_placeholder_user: 使用篩選條件建立佔位符使用者
+      hidden_user: 隱藏的使用者
       my_time_management:
-        finish_by: Finish by %{date}
-        finish_today: Finish today
-      show_allocations: Show resource allocations
+        finish_by: 於 %{date} 前完成
+        finish_today: 今天完成
+      show_allocations: 顯示資源分配

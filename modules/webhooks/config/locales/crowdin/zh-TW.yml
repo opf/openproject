@@ -32,7 +32,7 @@ zh-TW:
         created: 已建立
         internal_comment: 內部留言
         updated: 已更新
-      explanation_html: '發生事件時（例如建立任務或更新專案），OpenProject 會向設定的網路端點傳送 POST 請求。事件通常會在[設定的合併期間](aggregation_path)過後才傳送。
+      explanation_html: '發生事件時（例如建立工作包或更新專案），OpenProject 會向設定的網路端點傳送 POST 請求。事件通常會在[設定的合併期間](aggregation_path)過後才傳送。
 
         '
       form:

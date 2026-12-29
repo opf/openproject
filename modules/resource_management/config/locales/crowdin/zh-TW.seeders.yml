@@ -10,9 +10,9 @@ zh-TW:
           resource_planner:
             name: 隊伍分配
             work_package_list:
-              name: 工作項目
+              name: 工作包
             work_package_timeline:
-              name: 工作項目時程表
+              name: 工作包時程表
             user_card:
               name: 團隊成員
             user_timeline:

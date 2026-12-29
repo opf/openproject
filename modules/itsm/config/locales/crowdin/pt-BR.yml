@@ -42,25 +42,25 @@ pt-BR:
         itsm/email_message:
           delivery_failed: Não foi possível enviar o e-mail.
           delivery_rejected: O servidor SMTP rejeitou o e-mail.
-          not_delivered: O e-mail não foi enviado porque todos os destinatários estão bloqueados ou o limite de e-mails foi atingido.
+          not_delivered: O e-mail não foi enviado porque todos os destinatários estão bloqueados ou o limite de envio de e-mails foi atingido.
           unexpected_error: Não foi possível enviar o e-mail devido a um erro inesperado.
         itsm/email_thread:
           address_not_allowed: O endereço do servidor SMTP não é permitido.
-          no_outgoing_mailbox: O projeto não tem caixa de correio de saída.
+          no_outgoing_mailbox: O projeto não tem uma caixa de correio de saída.
           too_many_confirmations: Muitas confirmações foram enviadas ao solicitante recentemente.
           unreachable: Não foi possível acessar o servidor SMTP.
         itsm/incoming_mailbox:
           attributes:
             base:
-              address_not_allowed: O servidor de e-mail é resolvido para um endereço bloqueado. Se for executado em uma rede interna, permita o IP dele pela variável de ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.
-              authentication_failed: 'O servidor de e-mail rejeitou a tentativa de entrar: %{server_message}'
+              address_not_allowed: O servidor de e-mail resolve para um endereço bloqueado. Se estiver em execução em uma rede interna, permita o IP dele por meio da variável de ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.
+              authentication_failed: 'O servidor de e-mail rejeitou as credenciais de acesso: %{server_message}'
               fetch_in_progress: A caixa de correio já está sendo verificada.
               inactive: A caixa de correio está pausada.
               processing_failed: Não foi possível processar os e-mails. Eles permanecem na caixa de entrada e serão processados novamente. Consulte os logs do worker do OpenProject para obter mais detalhes.
-              reply_not_added: Não foi possível adicionar uma resposta ao pacote de trabalho correspondente, por exemplo, porque o usuário da central de atendimento não tem permissão para comentar nele. O e-mail permanece na caixa de entrada e será processado novamente. Consulte os logs do worker do OpenProject para obter mais detalhes.
+              reply_not_added: Não foi possível adicionar uma resposta ao pacote de trabalho correspondente, por exemplo, porque o usuário do suporte técnico pode não ter permissão para comentar nele. O e-mail permanece na caixa de entrada e será processado novamente. Consulte os logs do worker do OpenProject para obter mais detalhes.
               server_error: 'O servidor de e-mail retornou um erro: %{server_message}'
               timeout: O servidor de e-mail parou de responder.
-              tls_failed: Não foi possível estabelecer uma conexão segura com o servidor de e-mail. Verifique o certificado dele.
+              tls_failed: Não foi possível estabelecer uma conexão segura com o servidor de e-mail. Verifique o certificado.
               unreachable: Não foi possível acessar o servidor de e-mail.
               work_package_not_created: Não foi possível criar um pacote de trabalho a partir de um e-mail, por exemplo, devido à existência de um campo personalizado obrigatório sem valor padrão. O e-mail permanece na caixa de entrada e será processado novamente. Consulte os logs do worker do OpenProject para obter mais detalhes.
     models:
@@ -71,8 +71,8 @@ pt-BR:
         one: Conversa de e-mail
         other: Conversas de e-mail
       itsm/helpdesk_role:
-        one: Função de central de atendimento
-        other: Funções de central de atendimento
+        one: Função de suporte técnico
+        other: Funções de suporte técnico
       itsm/incoming_mailbox:
         one: Caixa de entrada de e-mails recebidos
         other: Caixas de entrada de e-mails recebidos
@@ -84,36 +84,36 @@ pt-BR:
         other: Caixas de entrada de e-mails enviados
   itsm:
     admin:
-      description: Ativa a funcionalidade para criar pacotes de trabalho enviando e-mails usando um servidor IMAP e responder a eles usando um servidor SMTP.
-      enable_helpdesk: Ativar a central de atendimento nesta instância
-      helpdesk_not_enabled: 'Não foi possível ativar a central de atendimento porque não foi possível criar sua função ou seu usuário: %{reason}'
-      helpdesk_set_by_environment: A funcionalidade da central de atendimento é definida por uma variável de ambiente e não pode ser alterada aqui.
+      description: Habilita a funcionalidade de criar pacotes de trabalho por meio do envio de e-mails usando um servidor IMAP e responder a eles usando um servidor SMTP.
+      enable_helpdesk: Habilitar o suporte técnico nesta instância
+      helpdesk_not_enabled: 'Não foi possível ativar o suporte técnico porque não foi possível criar o papel ou o usuário correspondente: %{reason}'
+      helpdesk_set_by_environment: O recurso de suporte técnico é definido por uma variável de ambiente e não pode ser alterado aqui.
       imap_server_configuration_component:
-        description: Configure o servidor IMAP para transformar os e-mails recebidos em pacotes de trabalho.
-        edit: Editar configuração do servidor IMAP
+        description: Configure o servidor IMAP para transformar e-mails recebidos em pacotes de trabalho.
+        edit: Editar a configuração do servidor IMAP
         title: Configuração do servidor IMAP
       mail_servers: Servidores de e-mail
       port: Porta
       server_configuration_form:
         encryption: Criptografia
         imap:
-          instruction: 'Configure o servidor IMAP para transformar os e-mails recebidos em pacotes de trabalho. Observe que o OpenProject não tem mecanismo para impedir a falsificação de e-mail. Certifique-se de que o servidor de e-mail configurado execute as verificações SPF, DKIM e DMARC e coloque em quarentena os e-mails que não passarem nelas.
+          instruction: 'Configure o servidor IMAP para transformar e-mails recebidos em pacotes de trabalho. Observe que o OpenProject não dispõe de nenhum mecanismo para impedir a falsificação de e-mails. Portanto, certifique-se de que o servidor de e-mail configurado realize verificações de SPF, DKIM e DMARC e coloque em quarentena os e-mails que não forem aprovados nessas verificações.
 
             '
           title: Configuração do servidor IMAP
         name: Nome do servidor
         port: Porta do servidor
         smtp:
-          instruction: Configure o servidor SMTP para responder a e-mails diretamente da atividade dos pacotes de trabalho.
+          instruction: Configure o servidor SMTP para responder a e-mails diretamente pela atividade dos pacotes de trabalho.
           title: Configuração do servidor SMTP
       smtp_server_configuration_component:
-        description: Configure o servidor SMTP para responder a e-mails diretamente da atividade dos pacotes de trabalho.
-        edit: Editar configuração do servidor SMTP
+        description: Configure o servidor SMTP para responder a e-mails diretamente pela atividade dos pacotes de trabalho.
+        edit: Editar a configuração do servidor SMTP
         title: Configuração do servidor SMTP
     helpdesk_mailer:
       confirmation:
-        greeting: Olá, %{name},
-        received: recebemos sua solicitação "%{subject}" e a registramos como %{id}.
+        greeting: Olá, %{name}.
+        received: Recebemos sua solicitação "%{subject}" e a registramos como %{id}.
         reply: Para adicionar informações à sua solicitação, responda a este e-mail.
     inbound_emails:
       not_attached: 'Não anexados: %{files}'
@@ -125,39 +125,39 @@ pt-BR:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'O endereço de e-mail desta caixa de correio será usado para definir o cabeçalho `reply_to` dos e-mails enviados.
+          email_caption: 'O endereço de e-mail desta caixa de correio será usado para definir o cabeçalho "reply_to" dos e-mails enviados.
 
             '
-          incoming_email: E-mail de entrada
-          incoming_email_description: 'Configure uma caixa de correio IMAP como e-mail de entrada. Observe que o OpenProject mantém na caixa de entrada os e-mails que não podem ser processados e que é responsabilidade dos administradores do projeto processar os e-mails restantes.
+          incoming_email: E-mail recebido
+          incoming_email_description: 'Configure uma caixa de correio IMAP para receber e-mails. Observe que o OpenProject mantém na caixa de entrada os e-mails que não podem ser processados, cabendo aos administradores do projeto processar essas mensagens posteriormente.
 
             '
         outgoing_mail_configuration_form_component:
-          outgoing_email: E-mail de saída
-          outgoing_email_description: Configure os detalhes de um servidor SMTP para e-mails enviados.
-          sender_email_caption: 'O endereço de e-mail desta caixa de correio será exibido como endereço de envio dos e-mails enviados.
+          outgoing_email: E-mail enviado
+          outgoing_email_description: Configure os dados de um servidor SMTP para o envio de e-mails.
+          sender_email_caption: 'O endereço de e-mail desta caixa de correio será exibido como remetente dos e-mails enviados.
 
             '
       helpdesk_component:
-        helpdesk_disabled: 'A funcionalidade de central de atendimento está desativada para toda a instância. Entre em contato com a administração do sistema.
+        helpdesk_disabled: 'A funcionalidade de suporte técnico está desativada para toda a instância. Entre em contato com o administrador do sistema.
 
           '
-        mail_server_configuration_missing: 'A configuração dos servidores de e-mail IMAP e SMTP está incompleta ou ausente. Entre em contato com a administração do sistema.
+        mail_server_configuration_missing: 'A configuração dos servidores de e-mail IMAP e SMTP está incompleta ou ausente. Entre em contato com o administrador do sistema.
 
           '
         mailbox_configuration: Configuração da caixa de correio
       incoming_mail_configuration_component:
-        description: Configure uma caixa de correio IMAP para e-mails recebidos.
-        edit: Editar configuração de e-mail de entrada
-        title: E-mail de entrada
+        description: Configure uma caixa de correio IMAP para o recebimento de e-mails.
+        edit: Editar a configuração de recebimento de e-mails
+        title: E-mail recebido
       outgoing_mail_configuration_component:
-        description: Configure uma caixa de correio SMTP para e-mails enviados.
-        edit: Editar configuração de e-mail de saída
-        title: E-mail de saída
+        description: Configure uma caixa de correio SMTP para o envio de e-mails.
+        edit: Editar a configuração de envio de e-mails
+        title: E-mail enviado
   label_email_without_subject: "(sem assunto)"
   label_email_without_text: "(sem texto)"
   label_helpdesk: Central de ajuda
-  label_helpdesk_role: Central de atendimento
-  label_helpdesk_user: Central de atendimento
+  label_helpdesk_role: Suporte técnico
+  label_helpdesk_user: Suporte técnico
   permission_manage_helpdesk: Gerenciar central de ajuda
   project_module_helpdesk: Central de ajuda

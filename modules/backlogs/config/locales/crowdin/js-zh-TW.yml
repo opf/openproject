@@ -25,41 +25,41 @@ zh-TW:
     backlogs:
       action_menu:
         menu_label:
-          other: 已選取 %{count} 個任務的動作
+          other: 已選取 %{count} 個工作包的動作
       announcements:
-        batch_too_large: 無法一次移動 %{count} 個任務。請選擇不超過 %{max} 個。
-        fallback_item_label: 任務
+        batch_too_large: 無法一次移動 %{count} 個工作包。請選擇不超過 %{max} 個。
+        fallback_item_label: 工作包
         fallback_list_name: 另一份清單
-        menu_scope_changed: 選單的選取範圍已變更。請重新開啟選單後再移動任務。
-        move_failed_check_position: 移動失敗。請檢查任務目前的位置。
+        menu_scope_changed: 選單的選取範圍已變更。請重新開啟選單後再移動工作包。
+        move_failed_check_position: 移動失敗。請檢查工作包目前的位置。
         move_failed_check_positions_batch:
-          other: 移動失敗。請檢查工作項目的當前位置。
+          other: 移動失敗。請檢查工作包的當前位置。
         move_failed_rolled_back: 移動失敗。%{label} 已恢復至原先的位置。
         move_failed_rolled_back_batch:
-          other: 移動失敗。 %{count} 工作項目已恢復至原先的位置。
+          other: 移動失敗。 %{count} 工作包已恢復至原先的位置。
         moved: "%{label} 已移至第 %{position} 個位置（共 %{total} 個）"
         moved_batch:
-          other: "%{count} 已移至位置 %{first} 至 %{last} 的工作項目 %{total}"
+          other: "%{count} 已移至位置 %{first} 至 %{last} 的工作包 %{total}"
         moved_batch_to_list:
-          other: "%{count} 已移至 %{list}的工作項目，以及 %{first} 至 %{last} 之間的職位 %{total}"
+          other: "%{count} 已移至 %{list}的工作包，以及 %{first} 至 %{last} 之間的職位 %{total}"
         moved_to_list: "%{label} 已移至 %{list}，第 %{position} 個位置（共 %{total} 個）"
       selection:
         card_state: 已選取
         cleared: 已清除選取項目。
-        not_selectable: 選取範圍未變更。此任務不參與此清單的排序。
-        range_blocked: 選取範圍未變更。該範圍內有任務不參與此清單的排序。
+        not_selectable: 選取範圍未變更。此工作包不參與此清單的排序。
+        range_blocked: 選取範圍未變更。該範圍內有工作包不參與此清單的排序。
         range_restarted:
-          other: 無法延伸選取範圍。已選取 %{count} 個任務。
+          other: 無法延伸選取範圍。已選取 %{count} 個工作包。
         range_unavailable: 選取範圍未變更。展開此清單以選取該範圍。
         selected:
-          other: 已選取 %{count} 個任務。
+          other: 已選取 %{count} 個工作包。
     burndown_chart:
       chart_label: 燃盡圖
     burnup_chart:
       chart_label: 燃起圖
     created_resolved_chart:
       chart_label: 已建立 vs. 已解決圖表
-      work_packages: 任務
+      work_packages: 工作包
     sprint_charts:
       column_with_unit: "%{label} (%{unit})"
       description_summary: "%{label} 資料：%{from} – %{to}。%{values}。"
@@ -74,8 +74,8 @@ zh-TW:
         story_points: 故事點數
         time: 預估時間
     sprint_work_package_graph:
-      chart_label: 依狀態區分的任務圖表
-      count_column: 任務
+      chart_label: 依狀態區分的工作包圖表
+      count_column: 工作包
       status_column: 狀態
     velocity_chart:
       chart_label: 速度圖

@@ -10,7 +10,7 @@ zh-TW:
         base_url: SquashTM URL
       squashtm_integration/work_package_link:
         squashtm_requirement: SquashTM 需求
-        work_package: 任務
+        work_package: 工作包
     errors:
       models:
         squashtm_integration/project_link:
@@ -21,7 +21,7 @@ zh-TW:
               squashtm_project_unavailable: 由於無法連線至 SquashTM 伺服器，無法驗證 SquashTM 專案 %{squashtm_project_id}。請稍後再試。
               squashtm_server_not_configured: 尚未設定 SquashTM 伺服器。請聯絡您的實例管理員。
               work_packages_linked:
-                other: 仍有 %{count} 個任務連結到 SquashTM 需求。請先移除它們的連結，才能取消連結此專案。
+                other: 仍有 %{count} 個工作包連結到 SquashTM 需求。請先移除它們的連結，才能取消連結此專案。
         squashtm_integration/server:
           attributes:
             base:
@@ -43,7 +43,7 @@ zh-TW:
               squashtm_requirement_not_in_linked_project: SquashTM 需求 %{squashtm_requirement_id} 不屬於連結到此專案的 SquashTM 專案。
               squashtm_requirement_unavailable: 由於無法連線至 SquashTM 伺服器，無法驗證 SquashTM 需求 %{squashtm_requirement_id}。請稍後再試。
               squashtm_server_not_configured: 尚未設定 SquashTM 伺服器。請聯絡您的實例管理員。
-              work_package_already_linked: 此任務已連結到 SquashTM 需求。
+              work_package_already_linked: 此工作包已連結到 SquashTM 需求。
   journals:
     cause_descriptions:
       squashtm_requirement: "%{name}"
@@ -59,7 +59,7 @@ zh-TW:
   squashtm_integration:
     admin:
       delete_server_dialog_component:
-        description: 在重新設定伺服器之前，任務將不再顯示 SquashTM 測試結果。
+        description: 在重新設定伺服器之前，工作包將不再顯示 SquashTM 測試結果。
         heading: 要刪除 SquashTM 伺服器設定嗎？
         title: 刪除 SquashTM 伺服器
       server_form:
@@ -68,7 +68,7 @@ zh-TW:
         base_url_caption: SquashTM 伺服器的位址，包含其內容路徑。
       servers:
         show:
-          description: 將 OpenProject 連接到 SquashTM 伺服器，即可在任務上顯示測試案例、執行與結果。
+          description: 將 OpenProject 連接到 SquashTM 伺服器，即可在工作包上顯示測試案例、執行與結果。
           linked_html: OpenProject 已連結到位於 %{url} 的 SquashTM 伺服器。
           test_connection: 測試連線
           testing_connection: 正在測試連線...
@@ -97,9 +97,9 @@ zh-TW:
     project_settings:
       delete_project_link_dialog_component:
         confirm: 取消連結
-        description: 此專案的任務將不再顯示 SquashTM 測試結果。
+        description: 此專案的工作包將不再顯示 SquashTM 測試結果。
         heading: 要取消連結 SquashTM 專案 %{name} 嗎？
-        no_work_packages_linked: 目前沒有任務連結到 SquashTM 需求。
+        no_work_packages_linked: 目前沒有工作包連結到 SquashTM 需求。
         title: 取消連結 SquashTM 專案
         unlink_work_packages:
           other: 移除全部 %{count} 個 SquashTM 需求連結並取消連結專案
@@ -108,9 +108,9 @@ zh-TW:
         unlink: 取消連結
       linked_work_packages_component:
         linked:
-          other: 仍有 %{count} 個任務連結到 SquashTM 需求：
+          other: 仍有 %{count} 個工作包連結到 SquashTM 需求：
         more:
-          other: 及其他 %{count} 個任務
+          other: 及其他 %{count} 個工作包
       project_link_form:
         squashtm_project_caption: 只會列出 OpenProject 使用的 SquashTM 帳號可看到的專案。
         squashtm_project_prompt: 選擇 SquashTM 專案
@@ -118,7 +118,7 @@ zh-TW:
         destroy:
           success: 已取消連結 SquashTM 專案。
         show:
-          description: 將此專案連結到 SquashTM 專案，即可在任務上顯示其測試案例、執行與結果。
+          description: 將此專案連結到 SquashTM 專案，即可在工作包上顯示其測試案例、執行與結果。
           not_linked: 此專案未連結到 SquashTM 專案。
       status_banner_component:
         linked_project_missing: 已連結的 SquashTM 專案 %{name} 在 SquashTM 中已不可見。它可能已被刪除，或 OpenProject 使用的 SquashTM 帳號已失去存取權。
@@ -132,7 +132,7 @@ zh-TW:
     work_package_tab:
       delete_requirement_link_dialog_component:
         confirm: 取消連結
-        description: 此需求的測試案例將不再顯示於此任務上。
+        description: 此需求的測試案例將不再顯示於此工作包上。
         heading: 要取消連結 SquashTM 需求 %{name} 嗎？
         title: 取消連結 SquashTM 需求
       lazy_frame_component:
@@ -159,7 +159,7 @@ zh-TW:
         configure: 連結 SquashTM 專案
         description: 此專案尚未連結到 SquashTM 專案。請聯絡專案管理員設定連結。
         heading: 未連結 SquashTM 專案
-        manager_description: 將此專案連結到 SquashTM 專案，即可將其需求連結到任務。
+        manager_description: 將此專案連結到 SquashTM 專案，即可將其需求連結到工作包。
       requirement_component:
         unlink: 取消連結
       requirement_link_form:

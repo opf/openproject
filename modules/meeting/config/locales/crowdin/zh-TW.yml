@@ -139,9 +139,9 @@ zh-TW:
   caption_meeting_template_select: 選擇一個範本，即可自動複製其中的議程項目
   caption_template_project_select: 請選擇要在哪個專案中建立此會議範本
   description_attended: 出席人員
-  error_agenda_item_moved: This agenda item has been moved in the meantime.
-  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
-  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
+  error_agenda_item_moved: 此議程項目在此期間已被移動。
+  error_agenda_item_not_found: 此議程項目已不存在。它可能在此期間已被刪除。
+  error_meeting_section_not_found: 此區段已不存在。它可能在此期間已被刪除。
   error_notification: 傳送通知失敗。
   error_notification_with_errors: '傳送通知失敗。以下的收件者將不會被通知到: %{recipients}'
   events:
@@ -167,8 +167,8 @@ zh-TW:
   label_agenda_item_add_below: 在下方新增項目
   label_agenda_item_add_notes: 新增註記
   label_agenda_item_add_outcome: 新增結果
-  label_agenda_item_convert_to_work_package: 轉換為任務
-  label_agenda_item_deleted_wp: 已將引用的任務刪除
+  label_agenda_item_convert_to_work_package: 轉換為工作包
+  label_agenda_item_deleted_wp: 已將引用的工作包刪除
   label_agenda_item_duplicate: 複製
   label_agenda_item_duplicate_in_next: 在下次會議中重複
   label_agenda_item_duplicate_in_next_title: 在下次會議中重複？
@@ -185,9 +185,9 @@ zh-TW:
   label_agenda_item_move_up: 向上移
   label_agenda_item_remove_from_agenda: 從議程中刪除
   label_agenda_item_remove_from_backlog: 從代辦事項中移除
-  label_agenda_item_undisclosed_wp: '任務 #%{id} 不可見'
-  label_agenda_item_work_package: 議程項目任務
-  label_agenda_item_work_package_add: 新增任務
+  label_agenda_item_undisclosed_wp: '工作包 #%{id} 不可見'
+  label_agenda_item_work_package: 議程項目工作包
+  label_agenda_item_work_package_add: 新增工作包
   label_agenda_items: 議程
   label_agenda_items_reordered: 重新排列
   label_agenda_new_outcome: 新結果
@@ -201,7 +201,7 @@ zh-TW:
   label_backlog_clear: 清除待辦事項
   label_backlog_clear_button: 清空
   label_created_by_me: 由我建立
-  label_existing_work_package: 現有任務
+  label_existing_work_package: 現有工作包
   label_icalendar: 發送 iCalendar
   label_icalendar_download: 下載 iCalendar
   label_initial_meeting_details: 會議
@@ -246,7 +246,7 @@ zh-TW:
   label_meeting_plural: 會議
   label_meeting_reload: 重新載入
   label_meeting_reopen_action: 重新開啟會議
-  label_meeting_selection_caption: 此任務只能新增至即將舉行或正在進行的會議。
+  label_meeting_selection_caption: 此工作包只能新增至即將舉行或正在進行的會議。
   label_meeting_send_updates: 傳送電子郵件行事曆邀請和更新
   label_meeting_send_updates_caption: 向本次會議的所有與會者發送電子郵件邀請函
   label_meeting_series: 會議
@@ -517,7 +517,7 @@ zh-TW:
       one_time: 一次性
       recurring: 重覆
       recurring_text: 為每次發生的事件建立具有動態範本的會議系列。
-      structured_text: 將您的會議組成一個動態的議程項目清單，並可選擇將其連結到任務。
+      structured_text: 將您的會議組成一個動態的議程項目清單，並可選擇將其連結到工作包。
       structured_text_copy: 目前複製會議不會複製相關會議的議程項目，只會複製會議的詳細信息。
     widgets:
       blankslate:
@@ -703,15 +703,15 @@ zh-TW:
 
         '
       title: 時區差異
-  text_add_work_package_to_meeting_description: 任務可以新增到一或多個會議供討論。相關的說明也可在這裡看到。
-  text_add_work_package_to_meeting_form: 此任務將作為議程項目新增至所選會議或待辦清單。
+  text_add_work_package_to_meeting_description: 工作包可以新增到一或多個會議供討論。相關的說明也可在這裡看到。
+  text_add_work_package_to_meeting_form: 此工作包將作為議程項目新增至所選會議或待辦清單。
   text_agenda_backlog: '此待辦清單僅適用於這場一次性的會議。您可以拖曳項目以新增或移除會議議程中的內容。
 
     '
   text_agenda_backlog_clear_description: '您確定要移除目前議程待辦事項清單中的所有項目嗎？此動作不可逆轉。
 
     '
-  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
+  text_agenda_item_already_in_backlog: 此議程項目已在待辦事項清單中。
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} 已取消的會議"
   text_agenda_item_dialog_skipping_cancelled_one: 已取消於 %{date} 的會議
   text_agenda_item_dialog_skipping_closed_many: "%{count} 已關閉的會議"
@@ -725,9 +725,9 @@ zh-TW:
   text_agenda_item_no_available_occurrence: 目前沒有即將舉行的活動。
   text_agenda_item_no_notes: 沒註記
   text_agenda_item_not_editable_anymore: 本次會議已不可編輯。
-  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
+  text_agenda_item_not_in_backlog: 此議程項目已不在待辦事項清單中。
   text_agenda_item_title: 議程項目 "%{title}"
-  text_agenda_work_package_deleted: 已刪除任務的議程項目
+  text_agenda_work_package_deleted: 已刪除工作包的議程項目
   text_backlog_clear_error: 在清理待辦事項時出現一或多個錯誤。
   text_deleted_agenda_item: 已刪除的議程項目
   text_duration_in_hours: 持續時間 (小時)
@@ -746,7 +746,7 @@ zh-TW:
   text_meeting_draft_banner: 您目前處於草稿模式。即使您變更會議詳細資訊或新增/移除參與者，此會議也不會傳送任何行事曆更新或邀請。
   text_meeting_draft_description: 以草稿模式準備您的議程。即使您變更會議詳細資訊或新增/移除參與者，此會議也不會傳送任何行事曆更新或邀請。
   text_meeting_empty_description1: 可以點選下方的「增加」來新增項目。每個項目可以像標題一樣簡單，但您也可以加上其他詳細資訊，例如開會時間與備註。
-  text_meeting_empty_description2: 你也可以引用到現有任務。當您這樣做時，相關的紀錄將自動呈現於於任務的「會議」標籤。
+  text_meeting_empty_description2: 你也可以引用到現有工作包。當您這樣做時，相關的紀錄將自動呈現於於工作包的「會議」標籤。
   text_meeting_empty_heading: 您的會議是空的
   text_meeting_ics_description: 會議連結： %{url}
   text_meeting_ics_meeting_series_description: 連至系列會議： %{url}
@@ -763,7 +763,7 @@ zh-TW:
   text_meeting_template_blank_slate: 您可以為一次性會議建立一個新範本
   text_meeting_template_blank_slate_heading: 沒有可顯示的範本
   text_meeting_template_sharing_description: 此範本可與本實例中的子專案或其他專案共享。僅會複製議程項目及附件。
-  text_meeting_without_backlog: This meeting has no backlog.
+  text_meeting_without_backlog: 此會議沒有待辦事項清單。
   text_notificiation_invited: '此郵件包含以下會議的 ics 條目:'
   text_onetime_meeting_template_banner: 您目前正在編輯一個會議範本。您可以使用此範本來建立具有預先設定議程的一次性會議。所做的變更不會影響已建立的會議。
   text_onetime_meeting_template_empty_description: 在此新增議程項目、區段和附件。它們將包含在每個使用此範本建立的會議中。
@@ -776,6 +776,6 @@ zh-TW:
   text_series_backlog_clear_description: '這將移除系列待辦清單中的所有項目，該清單與此系列中的所有會議共用。您確定要繼續嗎？此操作無法復原。
 
     '
-  text_work_package_add_to_meeting_hint: 使用"增加到會議"按鈕將此任務新增到即將舉行的會議。
-  text_work_package_has_no_past_meeting_agenda_items: 此任務未被新增為過去會議中的議程項目。
-  text_work_package_has_no_upcoming_meeting_agenda_items: 該任務尚未被安排到即將舉行的會議議程中。
+  text_work_package_add_to_meeting_hint: 使用"增加到會議"按鈕將此工作包新增到即將舉行的會議。
+  text_work_package_has_no_past_meeting_agenda_items: 此工作包未被新增為過去會議中的議程項目。
+  text_work_package_has_no_upcoming_meeting_agenda_items: 該工作包尚未被安排到即將舉行的會議議程中。

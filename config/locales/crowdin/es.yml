@@ -87,7 +87,7 @@ es:
         active: Activo
         injects_type_template: Insertar plantilla de tipo de paquete de trabajo
         label: Etiqueta
-        prompt: Prompt
+        prompt: Instrucción
         result_mode: Resultado
         temperature: Temperatura
         types: Tipos de paquete de trabajo
@@ -893,7 +893,7 @@ es:
               switch_target_blank: Elija un tipo o variante que el proyecto pueda utilizar.
               switch_target_identical: El proyecto ya utiliza este tipo o variante.
               switch_target_not_in_family: Solo se puede cambiar a otro tipo de la misma familia
-          cannot_be_assigned_to_artefact_work_package: La persona usuaria seleccionada no tiene permiso para ser asignada a paquetes de trabajo.
+          cannot_be_assigned_to_artefact_work_package: El usuario elegido no se puede asignar a paquetes de trabajo.
           foreign_wps_reference_version: Los paquetes de trabajo en los proyectos no descendientes hacen referencia a versiones del proyecto o a sus descendientes.
         project/phase:
           attributes:
@@ -2398,16 +2398,16 @@ es:
         heading: "¿Seguro que desea eliminar la acción «%{label}»?"
         title: Eliminar acción
       form:
-        injects_type_template_caption: Si se marca, la plantilla de descripción del tipo de paquete de trabajo se añade automáticamente al prompt. El prompt debe contener instrucciones sobre qué hacer con la plantilla.
-        label_caption: Este es el nombre que será visible para las personas usuarias en el editor.
-        result_mode_caption: Elige qué pueden hacer las personas usuarias con el texto generado.
+        injects_type_template_caption: Si marca esta opción, la plantilla de descripción del tipo de paquete de trabajo se añade automáticamente a la instrucción. La instrucción debe contener indicaciones sobre cómo utilizar la plantilla.
+        label_caption: Este es el nombre que verán los usuarios en el editor.
+        result_mode_caption: Elija qué pueden hacer los usuarios con el texto generado.
         select_types: Seleccionar tipos
         temperature_caption: Sobrescribe la temperatura predeterminada para esta acción.
         temperature_caption_free_text: Sobrescribe la temperatura predeterminada para esta acción. Al guardar, se prueba con una solicitud breve.
         temperature_muted_by_thinking: No se envía mientras el razonamiento está activado, ya que el proveedor del modelo no admite una temperatura junto con un nivel de razonamiento.
         temperature_unsupported: El modelo seleccionado no permite una temperatura personalizada.
-        types_caption: Añada los tipos de paquete de trabajo para los que debería estar disponible esta acción. Se incluirán automáticamente todas las variantes disponibles.
-        usage_scope_caption: 'Puede limitar dónde está visible esta acción: en todas partes (incluidos comentarios, wikis y campos personalizados), para todos los tipos de paquete de trabajo o para tipos de paquete de trabajo específicos.'
+        types_caption: Añada los tipos de paquetes de trabajo para los que debería estar disponible esta acción. Se incluirán automáticamente todas las variantes disponibles.
+        usage_scope_caption: 'Puede limitar dónde debe estar visible esta acción: en todas partes (incluidos los comentarios, las páginas wiki y los campos personalizados), para todos los tipos de paquetes de trabajo o para determinados tipos de paquetes de trabajo.'
       index:
         assistant_details_title: Detalles del asistente
         description: El asistente de texto ofrece a las personas usuarias acciones basadas en LLM para ayudarlas a redactar, organizar y revisar el texto de descripción de sus paquetes de trabajo. Aquí puede crear nuevas acciones con sus propios prompts e instrucciones.
@@ -2428,10 +2428,10 @@ es:
         title: Nueva acción de texto
       result_modes:
         copy:
-          caption: Las personas usuarias pueden copiar el texto generado, pero este no reemplaza su texto.
+          caption: Los usuarios pueden copiar el texto generado, pero este no sustituye al texto que ellos han escrito.
           label: Solo copiar
         replace:
-          caption: El texto generado reemplaza el texto seleccionado o todo el texto si no hay nada seleccionado. Las personas usuarias también pueden copiarlo.
+          caption: El texto generado sustituye al texto seleccionado o, si no hay nada seleccionado, a todo el texto. Los usuarios también pueden copiarlo.
           label: Reemplazar texto
       row_component:
         label_actions: Menú de acciones
@@ -2732,7 +2732,7 @@ es:
     work_package_id: Paquete de trabajo
   authentication:
     instructions:
-      additional_form_action_urls: 'Utilice esto únicamente si el inicio de sesión falla porque el proveedor de identidad redirige el navegador a otros servidores. Introduzca una URL por línea, por ejemplo la dirección que la consola del navegador muestra como bloqueada. Durante el inicio de sesión, OpenProject permite redirecciones a los hosts de estas URL.
+      additional_form_action_urls: 'Utilice esta opción únicamente si el inicio de sesión falla porque el proveedor de identidad redirige el navegador a otros servidores. Introduzca una URL por línea; por ejemplo, la dirección que la consola del navegador muestra como bloqueada. Durante el inicio de sesión, OpenProject permite las redirecciones a los servidores de estas URL.
 
         '
     login_and_registration: Inicio de sesión y registro
@@ -6256,8 +6256,8 @@ es:
           no_status_when_submitted: No se ha podido habilitar la solicitud de inicio del proyecto porque el tipo de paquete de trabajo %{type} requiere al menos un estado asociado. Habilite al menos un flujo de trabajo de estado para este tipo de paquete de trabajo.
           no_work_package_type: No se ha podido habilitar la solicitud de inicio del proyecto porque requiere al menos un tipo de paquete de trabajo activo y este proyecto no tiene ninguno. Añada al menos un tipo de paquete de trabajo a este proyecto.
         export:
-          description_attachment_export: El artefacto generado se guardará como un archivo adjunto PDF en el paquete de trabajo del artefacto.
-          description_file_link_export: El paquete de trabajo del artefacto tendrá un enlace de archivo a un PDF guardado en un almacenamiento de archivos externo. Requiere un almacenamiento de archivos operativo con carpetas de proyecto gestionadas automáticamente para este proyecto. En este momento, solo se admiten almacenamientos de archivos de Nextcloud.
+          description_attachment_export: El artefacto generado se guardará como un archivo PDF adjunto al paquete de trabajo del artefacto.
+          description_file_link_export: El paquete de trabajo del artefacto tendrá un enlace a un archivo PDF guardado en un servicio de almacenamiento externo. Para este proyecto, necesitas un servicio de almacenamiento que funcione y que gestione automáticamente las carpetas del proyecto. Por ahora, solo se admiten los servicios de almacenamiento de Nextcloud.
           description_file_storage_selection: Selecciona cuál de los almacenamientos de archivos externos configurados se debe utilizar.
           external_file_storage: Almacenamiento de archivos externo
           label_artefact_export: Exportación de artefacto
@@ -7077,7 +7077,7 @@ es:
           Haz clic en el enlace siguiente para acceder al paquete de trabajo con tu solicitud.
         confirmation_email_text: Texto del correo electrónico de confirmación
         description: Cuando una persona usuaria envía una solicitud de inicio de proyecto, se creará un nuevo paquete de trabajo con el artefacto de la solicitud adjunto como archivo PDF. Los siguientes ajustes definen el tipo, el estado y el asignado de este nuevo paquete de trabajo.
-        description_template: "**Este paquete de trabajo se creó automáticamente al completar el flujo de trabajo %{wizard_name}.** Se ha generado un artefacto en PDF que contiene toda la información enviada y se ha adjuntado a este paquete de trabajo con fines de referencia y auditoría. Si necesita actualizar o volver a ejecutar los pasos de inicio, puede volver a abrir el asistente en cualquier momento utilizando el siguiente enlace:\n"
+        description_template: "**Este paquete de trabajo se ha creado automáticamente al completar el flujo de trabajo %{wizard_name}.** Se ha generado un archivo PDF con toda la información enviada y se ha adjuntado a este paquete de trabajo para fines de referencia y auditoría. Si necesitas actualizar o volver a ejecutar los pasos de inicio, puedes volver a abrir el asistente en cualquier momento utilizando el siguiente enlace:\n"
         send_confirmation_email: Enviar un correo electrónico de confirmación al usuario que envió la solicitud de inicio del proyecto
         status_when_submitted: Estado al enviar
         status_when_submitted_caption: El estado al que pasará el paquete de trabajo generado una vez enviada la solicitud.
@@ -7630,7 +7630,7 @@ es:
           file_link:
             caption: El PDF generado se sube al almacenamiento de Nextcloud gestionado automáticamente del proyecto y se enlaza desde el paquete de trabajo. Los paquetes de trabajo de los proyectos que no dispongan de dicho almacenamiento se omiten.
             label: Sube el archivo a un almacenamiento externo y añade el enlace al paquete de trabajo
-          intro: Genera automáticamente un artefacto PDF de un paquete de trabajo de este tipo cada vez que cambia su estado.
+          intro: Genera automáticamente un artefacto en PDF de un paquete de trabajo de este tipo cada vez que cambie su estado.
           invalid_mode: Modo de exportación de artefactos no válido.
           label: Exportación automática de artefactos
           off_mode:
@@ -8547,9 +8547,9 @@ es:
         self_only_label: Mover solo este paquete de trabajo
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Los paquetes de trabajo hijos permanecerán en su proyecto actual, pero mantendrán este como elemento padre.
+        self_only_caption: Los paquetes de trabajo secundarios permanecerán en su proyecto actual, pero mantendrán este como elemento principal.
         title: "¿Mover también todos los elementos descendientes?"
-        with_descendants_caption: Los paquetes de trabajo hijos también se moverán al nuevo proyecto.
+        with_descendants_caption: Los paquetes de trabajo secundarios también se moverán al nuevo proyecto.
         with_descendants_label: Incluir todos los elementos descendientes
       permission_banner: Solo se moverán los paquetes de trabajo que tengas permiso para editar. Los demás permanecerán en el proyecto actual.
       same_project_required_notice: Las relaciones entre paquetes de trabajo de distintos proyectos están desactivadas, por lo que todos los elementos descendientes se moverán también. El traslado fallará si no tienes permiso para moverlos todos.

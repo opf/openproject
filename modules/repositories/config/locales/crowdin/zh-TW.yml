@@ -24,16 +24,16 @@ zh-TW:
         save_and_continue: 儲存並繼續
       destroy_confirmation_dialog_component:
         delete_result:
-          branches_and_commits: 從此提供者接收的所有分支與提交，及其與任務的連結。
-          issues: 從此提供者接收的所有議題，及其與任務的連結。
-          merge_requests: 從此提供者接收的所有合併請求與管線，及其與任務的連結。
+          branches_and_commits: 從此提供者接收的所有分支與提交，及其與工作包的連結。
+          issues: 從此提供者接收的所有議題，及其與工作包的連結。
+          merge_requests: 從此提供者接收的所有合併請求與管線，及其與工作包的連結。
         description_html: 儲存庫提供者 %{provider} 及 OpenProject 從其接收的所有資料都將被刪除，包括：
         heading: 要永久刪除此儲存庫提供者嗎？
         title: 刪除儲存庫提供者
       gitlab_integration:
         go_to_repositories: 前往儲存庫
         moved_notice: GitLab 現在改於管理介面新的「儲存庫」區段中設定為儲存庫提供者。
-      index_description: 連接儲存庫提供者，即可在所參照的任務中顯示議題、合併請求、分支與提交。
+      index_description: 連接儲存庫提供者，即可在所參照的工作包中顯示議題、合併請求、分支與提交。
       label_add_new: 新增儲存庫提供者
       label_new_provider: 新增 %{provider_type} 提供者
       label_provider: 儲存庫提供者
@@ -70,10 +70,10 @@ zh-TW:
           description_pending: 尚未選擇 webhook 使用者。
           description_user: Webhook 必須使用 %{name} 的 API 金鑰傳送。
           edit: 編輯 webhook 使用者
-          form_description: 用 API 金鑰驗證 webhook 請求的 OpenProject 使用者。此使用者也會在任務上發布自動留言，因此需要檢視與留言的權限。
+          form_description: 用 API 金鑰驗證 webhook 請求的 OpenProject 使用者。此使用者也會在工作包上發布自動留言，因此需要檢視與留言的權限。
           title: Webhook 使用者
       table:
-        blank_description: 新增儲存庫提供者，即可在任務中查看其活動。
+        blank_description: 新增儲存庫提供者，即可在工作包中查看其活動。
         blank_title: 尚未設定任何儲存庫提供者
         provider_type: 提供者
     branch_component:
@@ -102,12 +102,12 @@ zh-TW:
       merge_request_merged_comment: "**MR 已合併：**[%{repository}](%{repository_url}) 的合併請求 %{mr_number} [%{mr_title}](%{mr_url}) 已由 [%{gitlab_user}](%{gitlab_user_url}) 合併。\n"
       merge_request_opened_comment: "**MR 已開啟：**[%{repository}](%{repository_url}) 的合併請求 %{mr_number} [%{mr_title}](%{mr_url}) 已由 [%{gitlab_user}](%{gitlab_user_url}) 開啟。\n"
       merge_request_reopened_comment: "**MR 已重新開啟：**[%{repository}](%{repository_url}) 的合併請求 %{mr_number} [%{mr_title}](%{mr_url}) 已由 [%{gitlab_user}](%{gitlab_user_url}) 重新開啟。\n"
-      note_commit_referenced_comment: "**在提交中參照：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的提交備註 [%{commit_id}](%{commit_url}) 中參照了此任務： %{commit_note}\n"
-      note_issue_commented_comment: "**在議題中留言：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的議題 %{issue_number} [%{issue_title}](%{issue_url}) 中對此任務留言： %{issue_note}\n"
-      note_issue_referenced_comment: "**在議題中參照：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的議題 %{issue_number} [%{issue_title}](%{issue_url}) 中參照了此任務： %{issue_note}\n"
-      note_mr_commented_comment: "**在 MR 中留言：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的合併請求 %{mr_number} [%{mr_title}](%{mr_url}) 中對此任務留言： %{mr_note}\n"
-      note_mr_referenced_comment: "**在 MR 中參照：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的合併請求 %{mr_number} [%{mr_title}](%{mr_url}) 中參照了此任務： %{mr_note}\n"
-      note_snippet_referenced_comment: "**Referenced in Snippet:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) on [%{repository}](%{repository_url}): %{snippet_note}\n"
+      note_commit_referenced_comment: "**在提交中參照：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的提交備註 [%{commit_id}](%{commit_url}) 中參照了此工作包： %{commit_note}\n"
+      note_issue_commented_comment: "**在議題中留言：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的議題 %{issue_number} [%{issue_title}](%{issue_url}) 中對此工作包留言： %{issue_note}\n"
+      note_issue_referenced_comment: "**在議題中參照：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的議題 %{issue_number} [%{issue_title}](%{issue_url}) 中參照了此工作包： %{issue_note}\n"
+      note_mr_commented_comment: "**在 MR 中留言：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的合併請求 %{mr_number} [%{mr_title}](%{mr_url}) 中對此工作包留言： %{mr_note}\n"
+      note_mr_referenced_comment: "**在 MR 中參照：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的合併請求 %{mr_number} [%{mr_title}](%{mr_url}) 中參照了此工作包： %{mr_note}\n"
+      note_snippet_referenced_comment: "**在程式碼片段中參照：**[%{gitlab_user}](%{gitlab_user_url}) 在 [%{repository}](%{repository_url}) 的程式碼片段 %{snippet_number} [%{snippet_title}](%{snippet_url}) 中參照了此工作包： %{snippet_note}\n"
       push_single_commit_comment_with_ref: "**推送至 %{reference}：**[%{gitlab_user}](%{gitlab_user_url}) 於 %{commit_timestamp} 將 [%{commit_number}](%{commit_url}) 推送至 [%{repository}](%{repository_url})： %{commit_note}\n"
     issue_component:
       states:
@@ -116,7 +116,7 @@ zh-TW:
       updated_at: 更新於 %{date_time}。
       updated_by: 最後由 %{name} 更新。
     merge_request_component:
-      job_list_title: Jobs of the pipeline
+      job_list_title: 管線中的作業
       pipeline_statuses:
         canceled: 已取消
         canceling: 正在取消
@@ -131,7 +131,7 @@ zh-TW:
         success: 成功
         waiting_for_callback: 等待回呼
         waiting_for_resource: 等待資源
-      show_pipeline_details: Show pipeline details
+      show_pipeline_details: 顯示管線詳細資訊
       states:
         closed: 已關閉
         locked: 已鎖定

@@ -123,7 +123,7 @@ pt-BR:
         caption: Legenda
         help_text: Texto de ajuda
       auth_provider:
-        additional_form_action_urls: URLs adicionais permitidas de redirecionamento de login
+        additional_form_action_urls: URLs de redirecionamento de login adicionais
         scim_clients: Clientes SCIM
       automation:
         actions: Ações
@@ -694,7 +694,7 @@ pt-BR:
         unknown_property: não é uma propriedade conhecida.
         unknown_property_nested: possui o caminho desconhecido '%{path}'.
         unremovable: não pode ser removido.
-        url_list_invalid: As linhas %{invalid_lines} não são URLs HTTP ou HTTPS válidas.
+        url_list_invalid: As linhas %{invalid_lines} não contêm URLs HTTP ou HTTPS válidos.
         url_not_secure_context: 'não está fornecendo um "Secure Context". Você pode tanto usar HTTPS  ou um endereço loopback.
 
           '
@@ -879,7 +879,7 @@ pt-BR:
           attributes:
             base:
               archive_permission_missing_on_subprojects: Você não possui as permissões necessárias para arquivar todos os subprojetos. Entre em contato com um administrador
-              project_initiation_request_disabled: A solicitação de iniciação de projeto está desativada. Ela deve estar ativada para criar o pacote de trabalho do artefato.
+              project_initiation_request_disabled: A solicitação de iniciação de projeto está desativada. Ela deve ser ativada para criar o pacote de trabalho do tipo artefato.
             enabled_modules:
               dependency_missing: O módulo '%{dependency}' precisa ser habilitado, pois o módulo '%{module}' depende dele.
               format: "%{message}"
@@ -893,7 +893,7 @@ pt-BR:
               switch_target_blank: Escolha um tipo ou uma variante que o projeto possa usar.
               switch_target_identical: O projeto já usa este tipo ou esta variante.
               switch_target_not_in_family: Só é possível mudar para outro tipo da mesma família
-          cannot_be_assigned_to_artefact_work_package: O usuário escolhido não tem permissão para ser atribuído a pacotes de trabalho.
+          cannot_be_assigned_to_artefact_work_package: O usuário selecionado não tem permissão para ser designado a pacotes de trabalho.
           foreign_wps_reference_version: Pacotes de trabalho em projetos não descendentes referenciam versões do projeto ou de seus descendentes.
         project/phase:
           attributes:
@@ -1776,7 +1776,7 @@ pt-BR:
         button_test_connection: Testar conexão
         credential_requirements:
           administrator: O usuário deve ser administrador do Jira.
-          project_member: O usuário deve ser membro de todos os projetos do Jira que você deseja migrar.
+          project_member: O usuário deve ser membro de todos os projetos do Jira que deseja migrar.
           title: Requisitos para o usuário do Jira associado às credenciais
         exclude_resolution_fields_caption: Você pode excluir os campos de resolução e de data de resolução da importação nesta configuração.
         fields:
@@ -1868,7 +1868,7 @@ pt-BR:
         project_keys_taken:
           one: 'The key of this Jira project is already used as a project identifier in OpenProject: %{projects}. Change the key in Jira, delete the OpenProject project with that identifier or remove the project from the selection, then click on Retry.'
           other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
-        project_variants_not_allowed: O tipo "%{type}" não permite variantes específicas de projeto. Permita-as nas configurações do tipo e tente importar novamente.
+        project_variants_not_allowed: O tipo "%{type}" não permite variantes específicas do projeto. Habilite essa opção nas configurações do tipo e tente importar novamente.
         remove_error: Uma importação do Jira não pode ser removida enquanto estiver em execução
         side_panel:
           open_history: Abrir o histórico de execuções
@@ -1895,7 +1895,7 @@ pt-BR:
           reverting: Revertendo
         step_not_available: Esta ação não está disponível no estado atual da execução da importação.
         title: Execução de importação
-        type_variant_description: Importado do projeto Jira %{project_name}
+        type_variant_description: Importado do projeto do Jira %{project_name}
         wizard:
           application_trace: Rastreamento do aplicativo
           button_abort: Interromper
@@ -1963,8 +1963,8 @@ pt-BR:
               label_available_data: Dados a serem importados
               label_import_data: Importando no momento
               label_progress: Importação em andamento...
-              label_resolution_statuses_explanation: Estados adicionais que combinam estado e resolução (por exemplo, "Concluído - Corrigido")
-              label_sprint_explanation: Sprints que contêm pelo menos uma issue
+              label_resolution_statuses_explanation: Status adicionais que combinam status e resolução (por exemplo, "Concluído - Corrigido")
+              label_sprint_explanation: Sprints que contêm pelo menos uma tarefa
               label_users_import_explanation: Usuários envolvidos nos projetos selecionados (incluindo membros de grupos)
               title: Importar dados
             fetch_data:
@@ -2398,7 +2398,7 @@ pt-BR:
         heading: Tem certeza de que deseja excluir a ação "%{label}"?
         title: Excluir ação
       form:
-        injects_type_template_caption: Se estiver marcado, o modelo de descrição do tipo de pacote de trabalho é adicionado automaticamente ao prompt. O prompt deve conter instruções sobre o que fazer com o modelo.
+        injects_type_template_caption: Se marcada, o modelo de descrição do tipo de pacote de trabalho será adicionado automaticamente ao prompt. O prompt deve conter instruções sobre o que fazer com o modelo.
         label_caption: Este é o nome que ficará visível para os usuários no editor.
         result_mode_caption: Escolha o que os usuários podem fazer com o texto gerado.
         select_types: Selecionar tipos
@@ -2406,11 +2406,11 @@ pt-BR:
         temperature_caption_free_text: Substitui a temperatura padrão desta ação. Ao salvar, testa essa configuração com uma solicitação curta.
         temperature_muted_by_thinking: Não enviado porque o modo de raciocínio está ativado e o provedor do modelo não aceita o envio simultâneo de uma temperatura e de um nível de esforço de raciocínio.
         temperature_unsupported: O modelo selecionado não permite configurar uma temperatura personalizada.
-        types_caption: Adicione tipos de pacote de trabalho para os quais esta ação deve estar disponível. Todas as variantes disponíveis serão incluídas automaticamente.
-        usage_scope_caption: 'Você pode limitar onde esta ação fica visível: em todos os lugares (incluindo comentários, wikis e campos personalizados), para todos os tipos de pacote de trabalho ou para determinados tipos de pacote de trabalho.'
+        types_caption: Adicione os tipos de pacote de trabalho para os quais esta ação deve estar disponível. Todas as variantes disponíveis serão incluídas automaticamente.
+        usage_scope_caption: 'Você pode limitar os locais em que esta ação ficará visível: em todos os lugares (incluindo comentários, wikis e campos personalizados), em todos os tipos de pacote de trabalho ou em determinados tipos de pacote de trabalho.'
       index:
         assistant_details_title: Detalhes do assistente
-        description: O assistente de texto oferece aos usuários ações baseadas em LLM para ajudar a escrever, organizar e revisar o texto da descrição do pacote de trabalho. Aqui, você pode criar novas ações usando seus próprios prompts e instruções.
+        description: O assistente de texto oferece aos usuários ações baseadas em LLM para ajudá-los a redigir, organizar e revisar o texto das descrições dos pacotes de trabalho. Aqui, você pode criar novas ações usando seus próprios prompts e instruções.
         label_add_action: Ação
         label_aria_add_action: Adicionar ação
         llm_disabled_button: Acessar as configurações de LLM
@@ -2420,7 +2420,7 @@ pt-BR:
         blank_slate:
           description: Adicione uma ação para vê-la aqui
           title: Nenhuma ação configurada ainda
-        disabled_warning: Todas as ações de texto estão desativadas. O editor de texto não mostrará nenhuma opção de ação de texto.
+        disabled_warning: Todas as ações de texto estão desativadas. As opções de ações de texto não serão exibidas no editor de texto.
         label_disable_all: Desativar tudo
         label_enable_all: Ativar tudo
         title: Ação
@@ -2559,8 +2559,8 @@ pt-BR:
         emoji_reactions_activity_type_not_supported: Este tipo de atividade não dá suporte a reações por emoji.
         invalid_link: O link sob a chave "%{key}" não é válido.
         links_not_an_object: _links deve ser um objeto JSON.
-        pdf_export_no_template_enabled: Nenhum modelo de exportação em PDF está ativado para o tipo deste pacote de trabalho.
-        pdf_export_template_not_enabled: O modelo de exportação em PDF '%{template}' não está ativado para o tipo deste pacote de trabalho.
+        pdf_export_no_template_enabled: Nenhum modelo de exportação para PDF está habilitado para o tipo deste pacote de trabalho.
+        pdf_export_template_not_enabled: O modelo de exportação para PDF "%{template}" não está habilitado para o tipo deste pacote de trabalho.
       code_400: 'Requisição inválida: %{message}'
       code_401: Você precisa estar autenticado para acessar este recurso.
       code_401_wrong_credentials: Você não forneceu as credenciais corretas.
@@ -2732,7 +2732,7 @@ pt-BR:
     work_package_id: Pacote de trabalho
   authentication:
     instructions:
-      additional_form_action_urls: 'Use isto somente se não for possível entrar porque o provedor de identidade redireciona o navegador para outros servidores. Insira um URL por linha, por exemplo, o endereço que o console do navegador mostra como bloqueado. Ao entrar, o OpenProject permite redirecionamentos para os hosts desses URLs.
+      additional_form_action_urls: 'Use esta opção somente se o login falhar porque o provedor de identidade redireciona o navegador para outros servidores. Insira uma URL por linha, por exemplo, o endereço que o console do navegador exibe como bloqueado. Durante o login, o OpenProject permite redirecionamentos para os hosts dessas URLs.
 
         '
     login_and_registration: Entrar e cadastrar
@@ -2915,9 +2915,9 @@ pt-BR:
   colors:
     contrast:
       background: Plano de fundo
-      caption: Com base na relação de contraste mínima do WCAG AA de 4.5:1 para texto normal.
+      caption: Com base na taxa de contraste mínima de 4,5:1 estabelecida pela WCAG AA para textos normais.
       dark: Modo escuro
-      description: Estas cores destacam informações como tipos de pacote de trabalho e estados em tabelas e backlogs. As pré-visualizações mostram como a sua cor aparece quando usada como texto ou como plano de fundo nos temas padrão claro e escuro.
+      description: Essas cores destacam informações como tipos e status de pacotes de trabalho em tabelas e backlogs. As pré-visualizações mostram como sua cor aparece quando usada como texto ou plano de fundo nos temas padrão claro e escuro.
       fail: Reprovado
       foreground: Primeiro plano
       light: Modo claro
@@ -3521,7 +3521,7 @@ pt-BR:
       capture_external_links:
         description: Evite ataques de engenharia social detectando e alertando sobre links externos antes que os usuários os acessem.
       custom_actions:
-        description: As automações são atalhos de um clique para um conjunto de ações predefinidas que você pode disponibilizar em determinados pacotes de trabalho com base no estado, na função, no tipo ou no projeto.
+        description: As automações são atalhos de um clique para um conjunto de ações predefinidas que você pode disponibilizar em determinados pacotes de trabalho com base no status, no papel, no tipo ou no projeto.
         title: Automações
       custom_field_hierarchies:
         description: Campos personalizados de hierarquia permitem organizar estruturas hierárquicas nos pacotes de trabalho e projetos por meio de listas de seleção de vários níveis.
@@ -3579,7 +3579,7 @@ pt-BR:
         description: Permitir que os usuários façam login por meio de provedores SSO externos usando SAML ou OpenID Connect, garantindo acesso contínuo e integração com os sistemas de identidade existentes.
         title: Login único (SSO)
       text_actions:
-        description: Revise, reescreva e estruture o texto com IA, bem onde você escreve. Use as ações integradas ou adicione as suas.
+        description: Revise, reescreva e estruture textos com IA, diretamente no local de edição. Use as ações integradas ou adicione as suas próprias.
         title: Assistente de texto
       title: Complemento Enterprise
       trial_text: Este recurso está incluído no seu período de avaliação do Enterprise ativo.
@@ -3931,7 +3931,7 @@ pt-BR:
           caption: Use um formulário existente para este tipo com um conjunto predefinido de grupos de atributos.
           label: Usar um formulário existente
         new:
-          caption: Defina manualmente um novo conjunto de seções e campos a exibir para esta variante.
+          caption: Defina manualmente um novo conjunto de seções e campos a serem exibidos para esta variante.
           label: Configurar um novo formulário
   forums:
     index:
@@ -5939,7 +5939,7 @@ pt-BR:
         visibility_warning: Adicionar uma página wiki torna o conteúdo visível para todas as pessoas que podem exportar este artefato, mesmo sem acesso à própria página wiki.
     page_nr_footer: Página %{page} de %{total}
     template_artefact:
-      caption: Detalhes do pacote de trabalho apresentados como um artefato PMflex.
+      caption: Detalhes do pacote de trabalho renderizados como um artefato PMflex.
       label: Artefato PMflex
     template_attributes:
       caption: Todos os atributos do formulário atual, com base no modelo padrão.
@@ -5966,7 +5966,7 @@ pt-BR:
   permission_comment_news: Comentar notícias
   permission_commit_access: Acesso de leitura/gravação para o repositório (commit)
   permission_copy_projects: Duplicar projetos
-  permission_copy_projects_explanation: Permite copiar todos os dados do projeto, incluindo conteúdo e anexos que o usuário não pode visualizar no projeto de origem. A função pode efetivamente conceder acesso a todos os dados copiados, dependendo da função no novo projeto. Também permite criar projetos a partir de modelos.
+  permission_copy_projects_explanation: Permite copiar todos os dados do projeto, incluindo conteúdo e anexos que o usuário não pode visualizar no projeto de origem. Dependendo do papel atribuído no novo projeto, isso pode conceder acesso a todos os dados copiados. Também permite criar projetos a partir de modelos.
   permission_copy_work_packages: Duplicar pacotes de trabalho
   permission_create_backup: Criar backups
   permission_create_user: Criar usuários
@@ -6267,7 +6267,7 @@ pt-BR:
           no_work_package_type: Falha ao ativar a solicitação de início de projeto, pois é necessário ter pelo menos um tipo de pacote de trabalho ativo, e este projeto não possui nenhum. Adicione pelo menos um tipo de pacote de trabalho a este projeto.
         export:
           description_attachment_export: O artefato gerado será salvo como um anexo PDF no pacote de trabalho do artefato.
-          description_file_link_export: O pacote de trabalho do artefato terá um link de arquivo para um PDF armazenado em um armazenamento de arquivos externo. Requer um armazenamento de arquivos funcional com pastas de projeto gerenciadas automaticamente para este projeto. No momento, apenas armazenamentos de arquivos Nextcloud são suportados.
+          description_file_link_export: O pacote de trabalho do artefato incluirá um link para um PDF armazenado em um armazenamento de arquivos externo. É necessário que o armazenamento ofereça gerenciamento automático de pastas por projeto. Atualmente, apenas armazenamentos Nextcloud são compatíveis.
           description_file_storage_selection: Selecione qual dos armazenamentos de arquivos externos configurados deve ser utilizado.
           external_file_storage: Armazenamento de arquivos externo
           label_artefact_export: Exportação de artefato
@@ -6490,14 +6490,14 @@ pt-BR:
     filter_summary:
       between: "%{field} %{operator} %{lower} e %{upper}"
       current_work_package: pacote de trabalho atual
-      from: "%{field} é em ou após %{date}"
+      from: "%{field} é igual ou posterior a %{date}"
       relative:
         ago: "%{field} é %{duration} atrás"
-        in: "%{field} é em %{duration}"
-        in_less_than: "%{field} é em menos de %{duration}"
-        in_more_than: "%{field} é em mais de %{duration}"
-        less_than_ago: "%{field} é menos de %{duration} atrás"
-        more_than_ago: "%{field} é mais de %{duration} atrás"
+        in: "%{field} ocorrerá em %{duration}"
+        in_less_than: "%{field} está a menos de %{duration}"
+        in_more_than: "%{field} está a mais de %{duration}"
+        less_than_ago: "%{field} ocorreu há menos de %{duration}"
+        more_than_ago: "%{field} ocorreu há mais de %{duration}"
       unavailable_filter: Filtro indisponível
       unavailable_value: Valor indisponível
       until: "%{field} é em ou antes de %{date}"
@@ -8281,7 +8281,7 @@ pt-BR:
     button_add_watcher: Adicionar observador
     currently_watching: Observando no momento
     empty_state:
-      description: Ninguém está observando este pacote de trabalho no momento.
+      description: Ninguém está acompanhando este pacote de trabalho no momento.
       not_allowed: Você não tem permissão para ver a lista de observadores.
       title: Nenhum observador
   work_packages:
@@ -8331,7 +8331,7 @@ pt-BR:
         other: Você não pode excluir %{count} descendentes porque não tem as permissões necessárias em %{projects}. Eles serão preservados, mas quaisquer relações hierárquicas serão removidas.
     bulk_move_dialog:
       descendants_choice:
-        heading: Os pacotes de trabalho selecionados possuem itens descendentes. Deseja movê-los também?
+        heading: Os pacotes de trabalho selecionados têm descendentes. Deseja movê-los também?
         self_only_label: Mover apenas os pacotes de trabalho selecionados
     datepicker_modal:
       banner:
@@ -8548,16 +8548,16 @@ pt-BR:
       unsupported_for_multiple_projects: Movimentação/cópia em massa não é suportada para pacotes de trabalho de vários projetos
     move_dialog:
       descendants_choice:
-        heading: Este pacote de trabalho possui itens descendentes. Deseja movê-los também?
+        heading: Este pacote de trabalho tem descendentes. Deseja movê-los também?
         self_only_label: Mover apenas este pacote de trabalho
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Os pacotes de trabalho filhos permanecerão no projeto atual, mas continuarão tendo este como pai.
-        title: Mover todos os descendentes também?
+        self_only_caption: Os pacotes de trabalho filhos permanecerão no projeto atual, mas continuarão tendo este pacote como pai.
+        title: Move all descendants too?
         with_descendants_caption: Os pacotes de trabalho filhos também serão movidos para o novo projeto.
         with_descendants_label: Incluir todos os descendentes
       permission_banner: Somente os pacotes de trabalho que você tem permissão para editar serão movidos. Os demais permanecerão no projeto atual.
-      same_project_required_notice: As relações entre pacotes de trabalho de projetos diferentes estão desativadas, portanto todos os descendentes serão movidos junto. A movimentação falhará se você não tiver permissão para mover todos eles.
+      same_project_required_notice: As relações entre pacotes de trabalho de diferentes projetos estão desativadas, portanto, todos os descendentes serão movidos junto com este pacote. A operação falhará se você não tiver permissão para mover todos eles.
     sharing:
       missing_workflow_warning:
         link_message: Configure os fluxos de trabalho na administração.

@@ -11,7 +11,7 @@ zh-TW:
       label_bcf: BCF
       management: BCF 管理
       refresh: 重新整理
-      refresh_work_package: 刷新工作套件
+      refresh_work_package: 刷新工作包
       show_viewpoint: 顯示視點
       viewpoint: 視點
     ifc_models:

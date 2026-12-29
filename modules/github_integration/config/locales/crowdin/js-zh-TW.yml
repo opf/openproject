@@ -27,7 +27,7 @@ zh-TW:
       pull_requests:
         merged_message: "%{repository_link} 的拉取請求 #%{pr_number} %{pr_link} 已被%{github_user_link} %{pr_state}。"
         message: '由 %{github_user_link} 創作的 %{repository_link} 的拉取請求 #%{pr_number} %{pr_link} 已被%{pr_state}。'
-        referenced_message: '由 %{github_user_link} 所建立的 %{repository_link} 的合併請求 #%{pr_number} %{pr_link} 參考了此工作套件。'
+        referenced_message: '由 %{github_user_link} 所建立的 %{repository_link} 的合併請求 #%{pr_number} %{pr_link} 參考了此工作包。'
         states:
           closed: 已關閉
           draft: 草稿

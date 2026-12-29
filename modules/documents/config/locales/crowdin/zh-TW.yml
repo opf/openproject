@@ -46,7 +46,7 @@ zh-TW:
   documents:
     active_editors: 活躍的編輯者
     active_editors_count:
-      other: "%{count} active editors"
+      other: "%{count} 位活躍的編輯者"
     admin:
       collaboration_settings:
         banner:
@@ -142,8 +142,8 @@ zh-TW:
           由於即時文字協作伺服器無法連線，因此無法開啟文件。
           如果問題仍然存在，請聯絡管理員。
       session_ended_notice:
-        action: Log in
-        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
+        action: 登入
+        description: 您的工作階段已結束。請重新登入以繼續編輯。尚未儲存的變更會保留在此瀏覽器中。
       tabs: 文件標籤
     subheader:
       filter:

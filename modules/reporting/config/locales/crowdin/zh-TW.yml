@@ -100,7 +100,7 @@ zh-TW:
   label_sum: 總和
   label_units: 單位
   label_week_reporting: 週
-  label_work_package_attributes: 工作套件屬性
+  label_work_package_attributes: 工作包屬性
   label_year_reporting: 年
   label_yes: 是
   load_query_question: 報告含有 %{size} 個儲存格，將要花一些時間呈現。你仍然想要嘗試顯示它嗎？

@@ -21,17 +21,17 @@ zh-TW:
               error_phone_number_format: 格式必須是 + XX XXXXXXXXX
     models:
       two_factor_authentication/backup_code:
-        other: Backup codes
+        other: 備份代碼
       two_factor_authentication/device:
-        other: 2FA devices
+        other: 2FA 設備
       two_factor_authentication/device/sms:
-        other: Mobile phones
+        other: 手機
       two_factor_authentication/device/totp:
-        other: Authenticator applications
+        other: 驗證程式應用程式
       two_factor_authentication/device/webauthn:
         other: WebAuthn
   button_continue: 繼續
-  button_make_active: Activate
+  button_make_active: 啟用
   button_make_default: 標記為預設值
   button_otp_by_sms: 簡訊
   button_otp_by_voice: 語音電話
@@ -59,7 +59,7 @@ zh-TW:
       no_devices_for_user: 沒有為該使用者註冊的 2FA 設備。
       only_sms_allowed: 只能為其他使用者設定簡訊傳送。
       self_edit_forbidden: 無法於此路徑編輯您擁有的2FA設備．請至 我的帳號 > 雙重認證．
-      self_edit_path_html: To add or modify your own 2FA devices, please go to the [Two-factor authentication on your account page](self_edit_link)
+      self_edit_path_html: 若要新增或修改您自己的 2FA 設備，請前往[帳戶頁面的雙因素驗證](self_edit_link)
       text_2fa_disabled: 使用者沒有透過「我的帳戶頁面」設定 2FA 裝置
       text_2fa_enabled: 每次登入時，該使用者都會被要求從預設的 2FA 裝置輸入 OTP 密碼。
     backup_codes:
@@ -75,8 +75,8 @@ zh-TW:
       singular: 備份代碼
     channel_unavailable: 傳遞通道 %{channel} 不可用。
     devices:
-      2fa_from_input_html: Please enter the code from your <strong>%{device_name}</strong> to verify your identity.
-      2fa_from_webauthn_html: Please provide the WebAuthn device <strong>%{device_name}</strong>. If it is USB based make sure to plug it in and touch it. Then click the sign in button.
+      2fa_from_input_html: 請輸入來自 <strong>%{device_name}</strong> 的代碼以驗證您的身分。
+      2fa_from_webauthn_html: 請提供 WebAuthn 設備 <strong>%{device_name}</strong>。若是 USB 裝置，請確認已插入並輕觸裝置，然後按一下登入按鈕。
       add_new: 新增2FA設備
       button_complete_registration: 完成兩階段驗證(2FA)註冊
       cannot_delete_default: 無法刪除預設設備
@@ -130,9 +130,9 @@ zh-TW:
     error_invalid_backup_code: 不正確2FA 備份代碼
     error_is_enforced_not_active: '配置錯誤: 已強制執行兩階段驗證, 但無規則可套用。'
     error_no_device: 未為該使用者找到已註冊的2FA 設備, 儘管此實例是必需的。
-    error_no_matching_strategy: No matching 2FA strategy available for this user. Please contact your administrator.
+    error_no_matching_strategy: 此使用者沒有相符的 2FA 策略可用。請聯絡您的管理員。
     forced_registration:
-      required_to_add_device: The administrator has enforced two-factor authentication for this instance. To sign in, please add a two factor authentication method.
+      required_to_add_device: 管理員已對此實例強制啟用雙因素驗證。若要登入，請先新增一種雙因素驗證方式。
     label_2fa_disabled: 兩階段驗證已關閉
     label_2fa_enabled: 雙重驗證已啟用
     label_default_device: 預設2FA 設備
@@ -154,7 +154,7 @@ zh-TW:
       active_session_notice: '您的帳戶有一個有效的記憶 cookie，有效期至 %{expires_on}。此 cookie 允許您在沒有兩階段驗證情況下登錄到您的帳戶。
 
         '
-      clear_cookie: Remove all remembered 2FA sessions.
+      clear_cookie: 移除所有已記住的 2FA 工作階段。
       cookie_removed: 所有記住的 2FA 連線都已移除。
       dont_ask_again: 產生 cookie， %{days} 天內將記住此用戶端2FA 身份驗證。
       label: 記住

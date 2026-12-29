@@ -52,7 +52,7 @@ es:
             api_format:
               not_supported: necesita credenciales que OpenProject no puede almacenar, como una clave secreta independiente o una región.
             api_key:
-              invalid_api_key: ha sido rechazada por el servidor LLM.
+              invalid_api_key: fue rechazada por el servidor LLM.
             base:
               in_use: 'No se puede eliminar este proveedor mientras sus modelos estén en uso. Elimina o mueve estos índices y elige otros modelos para el resto: %{uses}'
             base_url:

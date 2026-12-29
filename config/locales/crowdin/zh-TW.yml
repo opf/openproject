@@ -38,7 +38,7 @@ zh-TW:
         user: 透過巨集放置的使用者動態連結。
         version: 透過巨集放置的版本動態連結。
         view: 透過巨集放置的檢視動態連結。
-        work_package: 透過巨集放置的任務動態連結。
+        work_package: 透過巨集放置的工作包動態連結。
   account:
     already_have_an_account: 已經有帳號了嗎？
     auth_source_login_html: 請以 <em>%{login}</em> 登入以啟用您的帳號。
@@ -47,8 +47,8 @@ zh-TW:
     delete_confirmation: 您確定要刪除這個帳號嗎？
     deletion_info:
       data_consequences:
-        other: 所有使用者專屬資料將會被刪除。使用者在像是任務和會議等共享檢視中的活動將不會被刪除，而是會關聯到一個通用的「已刪除使用者」身分，且該身分無法連結回原始帳戶。
-        self: 所有使用者專屬資料將會被刪除。您在像是任務和會議等共享檢視中的活動將不會被刪除，而是會關聯到一個通用的「已刪除使用者」身分，且該身分無法連結回您的原始帳戶。
+        other: 所有使用者專屬資料將會被刪除。使用者在像是工作包和會議等共享檢視中的活動將不會被刪除，而是會關聯到一個通用的「已刪除使用者」身分，且該身分無法連結回原始帳戶。
+        self: 所有使用者專屬資料將會被刪除。您在像是工作包和會議等共享檢視中的活動將不會被刪除，而是會關聯到一個通用的「已刪除使用者」身分，且該身分無法連結回您的原始帳戶。
       heading: 刪除 %{name} 的帳號？
       login_consequences:
         other: 此帳戶會立即從系統中移除，使用者將無法再使用其憑證登入。
@@ -85,12 +85,12 @@ zh-TW:
     attributes:
       ai/text_action:
         active: 啟用
-        injects_type_template: 插入任務類型範本
+        injects_type_template: 插入工作包類型範本
         label: 標籤
         prompt: 提示詞
-        result_mode: Result
-        temperature: Temperature
-        types: 任務類型
+        result_mode: 結果
+        temperature: 溫度
+        types: 工作包類型
         usage_scope: 範圍
       ai/text_transform_run:
         action: 動作
@@ -305,8 +305,8 @@ zh-TW:
         project_creation_wizard_notification_text: 通知文字
         project_creation_wizard_send_confirmation_email: 確認電子郵件
         project_creation_wizard_status_when_submitted: 提交時的狀態
-        project_creation_wizard_work_package_comment: 任務留言
-        project_creation_wizard_work_package_type: 任務類型
+        project_creation_wizard_work_package_comment: 工作包留言
+        project_creation_wizard_work_package_type: 工作包類型
         project_specific_values: 專案特定值
         project_types: 類型
         public_value:
@@ -328,10 +328,10 @@ zh-TW:
         templated_value:
           false: 解除範本
           true: 設為範本
-        type_variant: 任務類型變體
+        type_variant: 工作包類型變體
         types: 類型
         versions: 版本
-        work_packages: 任務
+        work_packages: 工作包
         workspace_type: 工作區類型
       project/phase:
         date_range: 日期範圍
@@ -355,7 +355,7 @@ zh-TW:
         endpoint: 端點
         session_id: 工作階段
       query:
-        child_work_packages: 子任務
+        child_work_packages: 子工作包
         column_names: 欄
         columns: 欄位
         display_representation: 顯示模式
@@ -366,7 +366,7 @@ zh-TW:
         highlighting_mode: 高亮模式
         include_subprojects: 包含子專案
         manual_sorting: 手動排序順序
-        ordered_work_packages: 任務排序
+        ordered_work_packages: 工作包排序
         relations_of_type_column: "%{type} 關係"
         relations_to_type_column: 與 %{type} 的關連
         results: 結果
@@ -380,10 +380,10 @@ zh-TW:
         timeline_zoom_level: 甘特圖縮放程度
         timestamps: 基準時間
       relation:
-        from: 相關的任務
+        from: 相關的工作包
         lag: 延遲
         relation_type: 關聯類別
-        to: 相關的任務
+        to: 相關的工作包
       reminder:
         remind_at: 提醒於
         remind_at_date: 日期
@@ -406,7 +406,7 @@ zh-TW:
         category: 分類
         default_done_ratio: "% 完成"
         excluded_from_totals: 從層次結構的總計中排除
-        is_readonly: 設定「任務」唯讀
+        is_readonly: 設定「工作包」唯讀
       status/category:
         closed: 已關閉
         in_progress: 進行中
@@ -478,9 +478,9 @@ zh-TW:
         avatar_type: 頭像類型
         button_update_alerts: 更新提醒設定
         button_update_look_and_feel: 更新介面與外觀
-        button_update_search: Update search
+        button_update_search: 更新搜尋
         button_update_user_information: 更新個人資料
-        comments_sorting: 顯示任務活動，排序方式為
+        comments_sorting: 顯示工作包活動，排序方式為
         daily_reminders: 每日提醒
         date_format: 日期格式
         disable_keyboard_shortcuts: 停用鍵盤快速鍵
@@ -491,23 +491,23 @@ zh-TW:
         force_light_theme_contrast_caption: 選取自動色彩模式時，使用高對比度版本的「明亮」模式。
         header_alerts: 提醒
         header_look_and_feel: 介面與外觀
-        header_search: Search
+        header_search: 搜尋
         impaired: 協助工具模式
         increase_contrast: 增加對比度
         increase_contrast_caption: 為所選的色彩模式啟用高對比模式。
         increase_theme_contrast: 增加主題對比
         mode_guideline: 某些模式會覆蓋自訂主題的顏色，以提高可訪問性和可存取性。請選擇「Light」模式，以獲得完整的自訂主題支援。
         require_double_click_for_inline_edit: 需按兩下才能編輯欄位
-        require_double_click_for_inline_edit_caption: 啟用後，按一下將不再開啟欄位進行編輯。這可讓您更輕鬆地選取和複製文字，例如任務描述中的文字。
-        search_mode: Default search mode
-        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        require_double_click_for_inline_edit_caption: 啟用後，按一下將不再開啟欄位進行編輯。這可讓您更輕鬆地選取和複製文字，例如工作包描述中的文字。
+        search_mode: 預設搜尋模式
+        search_mode_caption: 混合搜尋會在關鍵字比對結果之外，加入語意相近的工作包。您仍可在進階篩選器中針對單次搜尋切換模式。
         search_modes:
-          hybrid: Hybrid
-          keyword: Keyword
+          hybrid: 混合
+          keyword: 關鍵字
         theme: 色彩模式
         time_format: 時間格式
         time_zone: 時區
-        warn_on_leaving_unsaved: 離開尚未儲存的任務時提示我
+        warn_on_leaving_unsaved: 離開尚未儲存的工作包時提示我
         workdays: 工作日
       user_resource:
         description: 描述
@@ -560,7 +560,7 @@ zh-TW:
         duration: 時長
         end_deletion: 結束刪除
         end_insertion: 結束插入
-        external_links: External links
+        external_links: 外部連結
         identifier: 識別碼
         ignore_non_working_days: 忽略非工作日
         include_non_working_days:
@@ -599,7 +599,7 @@ zh-TW:
         watcher: 監看者
       work_package_semantic_alias:
         identifier: 識別碼
-        work_package: 任務
+        work_package: 工作包
       work_package_version:
         kind: 種類
       workflow:
@@ -618,7 +618,7 @@ zh-TW:
         blank_nested: '需要設置屬性  ''%{property}'' '
         blocked_domain: 不允許。請使用其他網域的電子郵件地址。
         cannot_delete_mapping: 必需項，不能刪除
-        cant_link_a_work_package_with_a_descendant: 任務不能聯結到自己的子套件。
+        cant_link_a_work_package_with_a_descendant: 工作包不能連結到自己的子任務。
         changed_together_with_type: 無法與類型一起變更。請先變更類型，再變更狀態。
         circular_dependency: 這個關係會建立一個循環依賴
         configured_via_env: 此物件的設定由環境變數管理，無法在執行時變更。
@@ -705,11 +705,11 @@ zh-TW:
         ai/text_action:
           attributes:
             temperature:
-              model_not_offered: could not be tested because the LLM server does not offer the selected model.
-              not_allowed: cannot be set because the model does not allow a custom temperature.
-              out_of_range: must be between %{min} and %{max}.
-              rejected: is not accepted by the model.
-              unchecked: could not be tested because %{reason}.
+              model_not_offered: 無法測試，因為 LLM 伺服器未提供所選模型。
+              not_allowed: 無法設定，因為此模型不允許自訂溫度。
+              out_of_range: 必須介於 %{min} 與 %{max} 之間。
+              rejected: 不受此模型接受。
+              unchecked: 無法測試，因為%{reason}。
         ai/text_transform_run:
           attributes:
             base:
@@ -750,7 +750,7 @@ zh-TW:
             project_level_value_management:
               not_available_for_all_values: 僅在依專案限制值時可用。
             project_specific_value_restriction:
-              not_supported: 僅適用於格式為清單、階層和加權清單的任務自訂欄位。
+              not_supported: 僅適用於格式為清單、階層和加權清單的工作包自訂欄位。
             required:
               cannot_be_true: 不能設定為 true。
             value:
@@ -804,8 +804,8 @@ zh-TW:
         form_configuration:
           attributes:
             attribute_groups:
-              attribute_unknown: 使用了無效的任務屬性。
-              attribute_unknown_name: 使用了無效的任務屬性：%{attribute}
+              attribute_unknown: 使用了無效的工作包屬性。
+              attribute_unknown_name: 使用了無效的工作包屬性：%{attribute}
               duplicate_group: 群組名稱「%{group}」重複使用。群組名稱必須是唯一的。
               group_without_name: 群組名稱不可空白。
               query_invalid: 內嵌查詢「%{group}」無效：%{details}
@@ -878,7 +878,7 @@ zh-TW:
           attributes:
             base:
               archive_permission_missing_on_subprojects: 您沒有權限將所有子專案封存。請洽系統管理員。
-              project_initiation_request_disabled: 專案啟動申請已停用。必須啟用才能建立成果物任務。
+              project_initiation_request_disabled: 專案啟動申請已停用。必須啟用才能建立成果物工作包。
             enabled_modules:
               dependency_missing: 還需要啓用模塊“%{dependency}”，因為模塊“%{module}”依賴於該模塊。
               format: "%{message}"
@@ -888,12 +888,12 @@ zh-TW:
             types:
               cannot_assign_multiple_variants_of_parent: 專案中只能啟用一個類型的單一變體
               cannot_assign_variant_and_parent: 無法同時指派變體及其上層類型
-              in_use_by_work_packages: "%{types} 仍在被任務使用中"
+              in_use_by_work_packages: "%{types} 仍在被工作包使用中"
               switch_target_blank: 請選擇專案可使用的類型或變體。
               switch_target_identical: 此專案已使用此類型或變體。
               switch_target_not_in_family: 只能切換至同一系列的其他類型
-          cannot_be_assigned_to_artefact_work_package: 所選使用者不允許被指派到任務。
-          foreign_wps_reference_version: 非子孫專案中的任務參考該專案或其子孫專案的版本。
+          cannot_be_assigned_to_artefact_work_package: 所選使用者不允許被指派到工作包。
+          foreign_wps_reference_version: 非子孫專案中的工作包參考該專案或其子孫專案的版本。
         project/phase:
           attributes:
             finish_date:
@@ -923,7 +923,7 @@ zh-TW:
         queries/principals/filters/internal_mentionable_on_work_package_filter:
           attributes:
             values:
-              single_value_requirement: 必須是單一任務
+              single_value_requirement: 必須是單一工作包
         query:
           attributes:
             column_names:
@@ -954,18 +954,18 @@ zh-TW:
         relation:
           attributes:
             base:
-              error_not_deletable: 由於您沒有所選任務的編輯權限，因此無法刪除此關係。
-              error_not_editable: 由於您沒有所選任務的編輯權限，因此無法編輯此關係。
+              error_not_deletable: 由於您沒有所選工作包的編輯權限，因此無法刪除此關係。
+              error_not_editable: 由於您沒有所選工作包的編輯權限，因此無法編輯此關係。
             from_id:
               error_not_found: 無法找到。
-              error_not_manageable: 無法新增，因為您沒有所選任務的編輯權限。
+              error_not_manageable: 無法新增，因為您沒有所選工作包的編輯權限。
               error_readonly: 無法變更現有的關係。
-              format: 選取的任務 %{message}
+              format: 選取的工作包 %{message}
             to_id:
               error_not_found: 無法找到。
-              error_not_manageable: 無法新增，因為您沒有所選任務的編輯權限。
+              error_not_manageable: 無法新增，因為您沒有所選工作包的編輯權限。
               error_readonly: 無法變更現有的關係。
-              format: 選取的任務 %{message}
+              format: 選取的工作包 %{message}
           typed_dag:
             circular_dependency: 無限迴圈的關聯。
         repository:
@@ -983,16 +983,16 @@ zh-TW:
         setting:
           attributes:
             base:
-              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
-              ai_text_assistant_temperature_negative: The default temperature must not be negative.
-              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
-              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
-              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
-              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
-              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
-              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
-              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
-              ai_text_assistant_unavailable: The text assistant is not available.
+              ai_text_assistant_model_not_offered: LLM 伺服器未提供此模型。請在 LLM 設定下重新整理模型清單。
+              ai_text_assistant_temperature_negative: 預設溫度不得為負數。
+              ai_text_assistant_temperature_not_a_number: 預設溫度必須是數字。
+              ai_text_assistant_temperature_not_allowed: 此模型不允許自訂溫度。
+              ai_text_assistant_temperature_out_of_range: 預設溫度必須介於 %{min} 與 %{max} 之間。
+              ai_text_assistant_temperature_rejected: 此模型不接受這個預設溫度。
+              ai_text_assistant_temperature_unchecked: 無法測試預設溫度，因為%{reason}。
+              ai_text_assistant_thinking_rejected: 此模型不接受這個思考值。
+              ai_text_assistant_thinking_unchecked: 無法測試思考值，因為%{reason}。
+              ai_text_assistant_unavailable: 文字助理無法使用。
               durations_are_not_positive_numbers: 持續時間必須是正數
               hours_per_day_are_missing: 必須定義每天的時數。
               hours_per_day_is_out_of_bounds: 每天小時數不能超過24
@@ -1018,7 +1018,7 @@ zh-TW:
         type:
           attributes:
             base:
-              in_use_by_work_packages: 仍有任務使用此類型時無法刪除。
+              in_use_by_work_packages: 仍有工作包使用此類型時無法刪除。
         type_variant:
           attributes:
             base:
@@ -1070,8 +1070,8 @@ zh-TW:
             days:
               no_working_day: 至少需要將一天設定為工作日。
         version:
-          undeletable_archived_projects: 該版本無法刪除，因為包含任務。
-          undeletable_work_packages_attached: 該版本無法刪除，因為它附帶了任務。
+          undeletable_archived_projects: 該版本無法刪除，因為包含工作包。
+          undeletable_work_packages_attached: 該版本無法刪除，因為它附帶了工作包。
         watcher:
           attributes:
             user_id:
@@ -1085,11 +1085,11 @@ zh-TW:
         work_package:
           attributes:
             assigned_to:
-              does_not_exist: The specified assignee does not exist.
+              does_not_exist: 指定的執行者不存在。
               format: "%{message}"
             category:
               does_not_exist: 指定的類別不存在
-              only_same_project_categories_allowed: 任務的類別必須與任務在同一個專案中。
+              only_same_project_categories_allowed: 工作包的類別必須與工作包在同一個專案中。
             done_ratio:
               cannot_be_set_when_work_is_zero: 工時為0無法設置
               does_not_match_work_and_remaining_work: 工作與剩餘工作不符
@@ -1103,7 +1103,7 @@ zh-TW:
               cannot_be_null: 無法設置為 null，因為開始日期和結束日期已知。
               larger_than_dates: 大於開始日期和結束日期之間的間隔。
               not_an_integer: 不是有效的持續時間。
-              not_available_for_milestones: 不適用於里程碑類型的任務。
+              not_available_for_milestones: 不適用於里程碑類型的工作包。
               smaller_than_dates: 小於開始日期和結束日期之間的間隔。
             estimated_hours:
               cant_be_inferior_to_remaining_work: 不能低於剩餘工時。
@@ -1111,10 +1111,10 @@ zh-TW:
               not_a_number: 不是有效的持續時間。
             id:
               blank: ID 不能空白。
-              cannot_add_child_because_of_lack_of_permission: 無法新增子項，因為您沒有所選任務的編輯權限。
+              cannot_add_child_because_of_lack_of_permission: 無法新增子項，因為您沒有所選工作包的編輯權限。
               format: "%{message}"
             identifier:
-              must_not_be_changed: '不得手動變更。任務識別碼會自動配置並透過別名表解析，手動變更會破壞連結與識別碼歷程。若確定要變更，請使用 `save(context: :%{context})` 儲存，並保持 work_package_semantic_aliases 表的一致性。'
+              must_not_be_changed: '不得手動變更。工作包識別碼會自動配置並透過別名表解析，手動變更會破壞連結與識別碼歷程。若確定要變更，請使用 `save(context: :%{context})` 儲存，並保持 work_package_semantic_aliases 表的一致性。'
               semantic_identifier_incomplete: 和 sequence_number 必須同時設定。
             labels:
               too_many: 不可包含超過 %{count} 個新標籤。
@@ -1128,7 +1128,7 @@ zh-TW:
             priority_id:
               only_active_priorities_allowed: 需要被啟用
             project_id:
-              descendants_would_cross_projects: 無法變更：一個或多個子任務會留在與其上層不同的專案中，而在停用跨專案任務關聯時不允許這種情況。
+              descendants_would_cross_projects: 無法變更：一個或多個子工作包會留在與其上層不同的專案中，而在停用跨專案工作包關聯時不允許這種情況。
             remaining_hours:
               cant_exceed_work: 不能高於工時。
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: 工時未設定設定，但完成度100%時，剩餘工時必須是空白。
@@ -1142,7 +1142,7 @@ zh-TW:
               must_not_be_changed: '不得手動變更。它會與識別碼一起自動配置。若確定要變更，請使用 `save(context: :%{context})` 儲存。'
             start_date:
               cannot_be_null: 無法設置為 null，因為結束日期和持續時間已知。
-              violates_relationships: 只能設置為 %{soonest_start} 或更晚，才不會違反任務的關聯。
+              violates_relationships: 只能設置為 %{soonest_start} 或更晚，才不會違反工作包的關聯。
             status:
               status_invalid_in_type: 無效，因為目前的狀態不存在於此類型中。
               status_transition_invalid: 無效，因為目前使用者的角色沒有從舊狀態到新狀態的有效轉換。
@@ -1152,11 +1152,11 @@ zh-TW:
             target_versions:
               error_readonly: 無法設定，因為您沒有在此專案中指派版本的權限。
             type:
-              cannot_be_milestone_due_to_children: 不可以是里程碑，因為這個任務有子套件。
+              cannot_be_milestone_due_to_children: 不可以是里程碑，因為這個工作包有子套件。
           categories_only_allow_single_value: 分類只能有一個值。
           category_and_categories_mutually_exclusive: 分類（單一）與分類（多選）不能同時設為不同的值。
-          is_not_a_valid_target_for_time_entries: '任務 #%{id} 不是重新分配時間項目有效的目標。'
-          readonly_status: 任務處於唯讀狀態，因此無法變更其屬性。
+          is_not_a_valid_target_for_time_entries: '工作包 #%{id} 不是重新分配時間項目有效的目標。'
+          readonly_status: 工作包處於唯讀狀態，因此無法變更其屬性。
           target_versions_only_allow_single_value: 目標版本只能有一個值。
       template:
         body: 請檢查下列欄位：
@@ -1184,7 +1184,7 @@ zh-TW:
       attribute_help_text/user:
         other: 使用者屬性說明文字
       attribute_help_text/work_package:
-        other: 任務屬性說明文字
+        other: 工作包屬性說明文字
       auth_provider:
         other: 驗證提供者
       automation:
@@ -1324,7 +1324,7 @@ zh-TW:
       setting:
         other: 設定
       status:
-        other: 任務狀態
+        other: 工作包狀態
       system_user:
         other: 系統使用者
       token/api:
@@ -1366,11 +1366,11 @@ zh-TW:
       wiki_page:
         other: Wiki 頁面
       work_package:
-        other: 任務
+        other: 工作包
       work_package_custom_field:
-        other: 任務自訂欄位
+        other: 工作包自訂欄位
       work_package_role:
-        other: 任務角色
+        other: 工作包角色
       workflow:
         other: 工作流程
   activities:
@@ -1386,7 +1386,7 @@ zh-TW:
         internal_comment: 內部備註
         internal_comment_confirmation:
           confirm_button_text: 設為公開
-          description: 您的評論將對任何可以存取此工作單元的人皆可見。您確定要這樣做嗎？
+          description: 您的評論將對任何可以存取此工作包的人皆可見。您確定要這樣做嗎？
           heading: 公開此評論？
           title: 公開此評論？
         label_activity_hide_meetings: 隱藏會議更新
@@ -1411,7 +1411,7 @@ zh-TW:
       subproject: 包含子專案
       time_entry: 工時
       wiki_edit: 維基
-      work_package: 任務
+      work_package: 工作包
     item:
       added_by_on: 由 %{user} 新增於 %{datetime}
       added_on: 新增於 %{datetime}
@@ -1580,7 +1580,7 @@ zh-TW:
         connection_timeout: 連線至 Jira 伺服器逾時：%{message}
         parse_error: 無法解析 Jira API 回應：%{message}
         ssl_error: 連線至 Jira 伺服器時發生 SSL 錯誤：%{message}
-        ssrf_filtered: 'Connection blocked: the Jira host resolves to a private IP address. If your Jira instance runs on an internal network, allow its IP via the %{env_name} environment variable.'
+        ssrf_filtered: 連線已封鎖：Jira 主機解析為私人 IP 位址。若您的 Jira 實例在內部網路上執行，請透過 %{env_name} 環境變數允許其 IP。
         unsupported_endpoint: Jira API 在 %{path} 沒有端點（狀態 %{status}）
       columns:
         added: 新增時間
@@ -1615,20 +1615,20 @@ zh-TW:
           basic_auth_password_missing: 未輸入基本驗證的密碼。
           basic_auth_required: Jira %{version} 需要使用基本驗證才能使用 Jira Migrator。請選擇基本驗證，並輸入 Jira 管理員的使用者名稱與密碼。
           basic_auth_username_missing: 未輸入基本驗證的使用者名稱。
-          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
-          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
+          captcha_challenge: 登入失敗後，Jira 要求此使用者完成驗證碼（CAPTCHA）。請在瀏覽器中以此使用者身分登入 Jira，然後再試一次。
+          forbidden: Jira 不允許此使用者或驗證方式。若 Jira 已停用基本驗證，請改用個人存取權杖。
           invalid_response: 此 URL 上的伺服器未以 JSON 回應。請檢查 URL。
           invalid_url: 請輸入以 http:// 或 https:// 開頭的有效 URL。
-          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
-          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
+          jira_cloud: 尚未支援 Jira Cloud。匯入可能無法如預期運作。請自行承擔風險繼續。
+          no_application_access: 這些憑證所屬的 Jira 使用者沒有應用程式存取權限。請使用具有應用程式存取權限的 Jira 管理員憑證。
           not_administrator: 這些憑證所屬的 Jira 使用者不是 Jira 管理員。請使用 Jira 管理員的憑證。
           not_found: 此 URL 上的伺服器沒有 Jira API。請檢查 URL。
           not_jira: 此 URL 上的伺服器回應方式不像 Jira。請檢查 URL。
           personal_access_token_missing: 未輸入個人存取權杖。
           ssl_error: 與 Jira 的安全連線失敗。請確認 Jira 憑證有效且受 OpenProject 信任。
-          ssrf_filtered: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the %{env_name} environment variable and restart OpenProject.
+          ssrf_filtered: Jira 主機解析為私人 IP 位址，已被 OpenProject 封鎖。若 Jira 在內部網路上執行，請將其 IP 位址加入 %{env_name} 環境變數，並重新啟動 OpenProject。
           timeout: Jira 未在時限內回應。請檢查 URL，以及 OpenProject 能否連線至 Jira 伺服器。
-          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
+          unauthorized: Jira 拒絕了這些憑證。請確認憑證是否正確且尚未過期。
           unexpected_error: Jira 的回應方式不符合 OpenProject 的預期。請確認 URL 指向 Jira。
           unknown_version: OpenProject 無法判斷 Jira 的版本。匯入可能無法如預期運作。請自行承擔風險繼續。
           unreachable: 無法連線至 Jira。請檢查 URL，以及 OpenProject 能否連線至 Jira 伺服器。
@@ -1638,7 +1638,7 @@ zh-TW:
         not_checked: 尚未檢查。
         server:
           auth_method_supported: 驗證方式
-          credentials_accepted: Credentials accepted
+          credentials_accepted: 已接受憑證
           header: Jira 伺服器
           reachable: 伺服器可連線
           responds_as_jira: 以 Jira 身分回應
@@ -1699,9 +1699,9 @@ zh-TW:
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: 為「%{jira_project_name}」建立父子關聯
           JiraCreatePrioritiesJob:
-            title: Create priorities
+            title: 建立優先等級
           JiraCreateProjectCategoriesJob:
-            title: Create categories for '%{jira_project_name}'
+            title: 為「%{jira_project_name}」建立分類
           JiraCreateProjectJob:
             title: 建立專案「%{jira_project_name}」
           JiraCreateProjectRoleJob:
@@ -1709,23 +1709,23 @@ zh-TW:
           JiraCreateProjectTimeEntriesJob:
             title: 為「%{jira_project_name}」建立工時紀錄
           JiraCreateProjectTypeVariantsJob:
-            title: Create type variants for '%{jira_project_name}'
+            title: 為「%{jira_project_name}」建立類型變體
           JiraCreateProjectVersionsJob:
             title: 為「%{jira_project_name}」建立版本
           JiraCreateProjectWorkPackagesJob:
-            title: 為「%{jira_project_name}」建立任務
+            title: 為「%{jira_project_name}」建立工作包
           JiraCreateRelationsJob:
             title: 為「%{jira_project_name}」建立關聯
           JiraCreateSprintsJob:
             title: 建立衝刺
           JiraCreateStatusesJob:
-            title: Create statuses
+            title: 建立狀態
           JiraCreateTypesJob:
-            title: Create types
+            title: 建立類型
           JiraCreateUsersJob:
             title: 建立使用者
           JiraDownloadProjectWorkPackageAttachmentsJob:
-            title: 下載「%{jira_project_name}」的任務附件
+            title: 下載「%{jira_project_name}」的工作包附件
           JiraFetchCustomFieldJob:
             title: 擷取自訂欄位
           JiraFetchIssueTypesJob:
@@ -1735,7 +1735,7 @@ zh-TW:
           JiraFetchProjectBoardsJob:
             title: 擷取專案「%{jira_project_name}」的看板
           JiraFetchProjectComponentsJob:
-            title: Fetch components for project '%{jira_project_name}'
+            title: 擷取專案「%{jira_project_name}」的元件
           JiraFetchProjectIssuesJob:
             title: 擷取專案「%{jira_project_name}」的議題
           JiraFetchProjectVersionsJob:
@@ -1754,9 +1754,9 @@ zh-TW:
             title: 正在擷取所選專案的中繼資料
           JiraRevertImportJob:
             title: 正在還原此 Jira 匯入執行
-        project_identifier_taken_by_project: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please delete the project "%{project_name}" and then click on Retry.'
+        project_identifier_taken_by_project: 您正嘗試匯入使用已存在識別碼的專案：%{taken_identifier}。請先刪除專案「%{project_name}」，然後按一下「重試」。
         project_keys_taken:
-          other: 'The keys of these Jira projects are already used as project identifiers in OpenProject: %{projects}. Change the keys in Jira, delete the OpenProject projects with those identifiers or remove the projects from the selection, then click on Retry.'
+          other: 下列 Jira 專案的機碼已被用作 OpenProject 的專案識別碼：%{projects}。請變更 Jira 中的機碼、刪除具有這些識別碼的 OpenProject 專案，或從選取範圍中移除這些專案，然後按一下「重試」。
         project_variants_not_allowed: 類型「%{type}」不允許專案特定變體。請在類型設定中允許後，再重試匯入。
         remove_error: Jira 匯入執行正在執行時無法移除
         side_panel:
@@ -1809,7 +1809,7 @@ zh-TW:
 
               '
             title: 請確認您已有備份！
-          job_stopped: "(Stopped at %{current}/%{total})"
+          job_stopped: "（已停止於 %{current}/%{total}）"
           parts:
             issues:
               other: "%{count} 個議題"
@@ -1826,7 +1826,7 @@ zh-TW:
             users:
               other: "%{count} 位使用者"
             work_packages:
-              other: "%{count} 個任務"
+              other: "%{count} 個工作包"
           revert_dialog:
             confirm: 我了解此還原將永久刪除資料
             description: 這將刪除所有匯入的物件（包括整個專案）。
@@ -1880,7 +1880,7 @@ zh-TW:
                   subtitle: 已選為範圍
                 sprints:
                   label: 衝刺
-                  subtitle: 包含目標與任務指派
+                  subtitle: 包含目標與工作包指派
                 title: 已匯入的資料
                 users_and_groups:
                   label: 使用者與群組
@@ -1889,7 +1889,7 @@ zh-TW:
                   label: 版本
                   subtitle: 已匯入專案的版本
                 work_packages:
-                  label: 任務
+                  label: 工作包
                   subtitle: 包含附件與已登錄工時
               title: 匯入執行結果
             import_scope:
@@ -1936,7 +1936,7 @@ zh-TW:
             title: 選擇要匯入的專案
           stage_discarded_label: 錯誤
           stage_failed_count:
-            other: "%{count} failed"
+            other: "%{count} 項失敗"
           stage_in_progress_label: 進度
           stage_job_error: 錯誤
           stage_succeeded_label: 已完成
@@ -1945,41 +1945,41 @@ zh-TW:
               title: 擷取 Jira 設定
             '10':
               rest_line_text:
-                other: Creating relations for %{count} more projects
+                other: 正在為其餘 %{count} 個專案建立關聯
               title: 建立關聯
             '11':
               rest_line_text:
-                other: Creating time entries for %{count} more projects
+                other: 正在為其餘 %{count} 個專案建立工時紀錄
               title: 建立工時紀錄
             '12':
               rest_line_text:
-                other: Downloading attachments for %{count} more projects
+                other: 正在為其餘 %{count} 個專案下載附件
               title: 下載附件
             '2':
               rest_line_text:
-                other: Fetching components, issues, boards and versions for %{count} more projects
-              title: Fetch project components, issues, boards and versions
+                other: 正在為其餘 %{count} 個專案擷取元件、議題、看板與版本
+              title: 擷取專案元件、議題、看板與版本
             '3':
               title: 擷取使用者、衝刺與自訂欄位
             '4':
               title: 建立使用者、群組與成員資格
             '5':
-              title: Create roles, custom fields, types, statuses and priorities
+              title: 建立角色、自訂欄位、類型、狀態與優先等級
             '6':
               rest_line_text:
-                other: Creating %{count} more projects
+                other: 正在建立其餘 %{count} 個專案
               title: 建立專案
             '7':
               rest_line_text:
-                other: Creating categories, versions, sprints and type variants for %{count} more projects
-              title: Create categories, project versions, sprints and type variants
+                other: 正在為其餘 %{count} 個專案建立分類、版本、衝刺與類型變體
+              title: 建立分類、專案版本、衝刺與類型變體
             '8':
               rest_line_text:
-                other: Creating work packages for %{count} more projects
-              title: 建立任務
+                other: 正在為其餘 %{count} 個專案建立工作包
+              title: 建立工作包
             '9':
               rest_line_text:
-                other: Creating parent-child relations from subtasks for %{count} more projects
+                other: 正在為其餘 %{count} 個專案從子任務建立父子關聯
               title: 從子任務建立父子關聯
       test:
         basic_auth_password_invalid: 基本驗證密碼無效。請檢查設定中的憑證。
@@ -1989,7 +1989,7 @@ zh-TW:
       user:
         unknown_name: 未知
     journal_aggregation:
-      caption_with_maximum: '在此期間內對任務執行的使用者動作（變更描述、狀態、值或撰寫留言）會被合併。這也會控制通知與 [webhook](webhook_link) 的延遲。最長為 %{max} 分鐘。
+      caption_with_maximum: '在此期間內對工作包執行的使用者動作（變更描述、狀態、值或撰寫留言）會被合併。這也會控制通知與 [webhook](webhook_link) 的延遲。最長為 %{max} 分鐘。
 
         '
     labels:
@@ -1998,22 +1998,22 @@ zh-TW:
         heading: 要刪除此標籤嗎？
         title: 要刪除此標籤嗎？
         usage_description_html:
-          other: 這將從目前使用標籤 <strong>%{name}</strong> 的 %{count} 個任務中移除該標籤。確定要刪除嗎？
+          other: 這將從目前使用標籤 <strong>%{name}</strong> 的 %{count} 個工作包中移除該標籤。確定要刪除嗎？
       dialog_component:
         create_title: 建立標籤
         rename_label_title: 重新命名標籤
       index:
-        description: 所有能編輯任務的使用者，都可以自由地用現有標籤標記任務，或立即建立新標籤。這包括使用者在所有專案中建立的所有標籤。
+        description: 所有能編輯工作包的使用者，都可以自由地用現有標籤標記工作包，或立即建立新標籤。這包括使用者在所有專案中建立的所有標籤。
       row_component:
         used_in_work_packages:
-          other: "%{count} 個任務"
+          other: "%{count} 個工作包"
       sub_header_component:
         button_add: 標籤
         label_add: 新增標籤
         search_placeholder: 在此輸入以搜尋
       table_component:
         blank_slate:
-          description: 使用者在任務上建立的標籤將顯示於此。
+          description: 使用者在工作包上建立的標籤將顯示於此。
           title: 尚無標籤
         headers:
           name: 標籤
@@ -2076,7 +2076,7 @@ zh-TW:
         confirm_button: 取消保留識別碼
         description: 取消保留此專案識別碼後無法復原。使用此識別碼的外部連結與整合將無法再解析，且此名稱可供任何新專案使用。
         description_with_work_packages:
-          other: 取消保留此專案識別碼（及其 %{count} 個任務識別碼）後無法復原。使用此識別碼的外部連結與整合將無法再解析，且此名稱可供任何新專案使用。
+          other: 取消保留此專案識別碼（及其 %{count} 個工作包識別碼）後無法復原。使用此識別碼的外部連結與整合將無法再解析，且此名稱可供任何新專案使用。
         heading: 要取消保留「%{identifier}」嗎？
         title: 取消保留識別碼
       empty_body: 專案識別碼變更時，先前的識別碼會顯示於此，以便在安全時取消保留。
@@ -2236,50 +2236,50 @@ zh-TW:
           existing_identifiers_notice: "%{project_count} 個專案的現有識別碼不符合以專案為基礎的語意識別碼要求。OpenProject 可以自動更新這些識別碼，使其如下列範例般有效。按一下「轉換識別碼」，即可依此方式更新所有專案的識別碼，並啟用以專案為基礎的語意識別碼。\n"
         box_header:
           label_autofixed_suggestion: 未來的識別碼
-          label_example_work_package_id: 範例任務 ID
+          label_example_work_package_id: 範例工作包 ID
           label_previous_identifier: 先前的識別碼
           label_project: 專案
           table_title: 需要更新識別碼的專案
         button_autofix: 轉換識別碼
         button_save: 轉換識別碼
         dialog:
-          checkbox_label: 我了解這將永久變更所有任務 ID
+          checkbox_label: 我了解這將永久變更所有工作包 ID
           confirm_button: 變更識別碼
-          description: '這將變更此實例中所有專案的所有任務 ID。先前的識別碼與 URL 仍可繼續使用。此變更需要一些時間才能完成。
+          description: '這將變更此實例中所有專案的所有工作包 ID。先前的識別碼與 URL 仍可繼續使用。此變更需要一些時間才能完成。
 
             '
-          heading: 要啟用以專案為基礎的任務 ID 嗎？
-          title: 變更任務識別碼
+          heading: 要啟用以專案為基礎的工作包 ID 嗎？
+          title: 變更工作包識別碼
         in_progress:
           footer_message: 正在背景中轉換。您可以放心離開此頁面。
           header_classic: 正在轉換為數字識別碼
           header_semantic: 正在轉換為以專案為基礎的識別碼
         page_header:
-          description: 在傳統的數字任務 ID，或在任務 ID 前加上專案識別碼的專案特定語意 ID 之間選擇。
-        success_banner: 已成功更新任務識別碼格式。
+          description: 在傳統的數字工作包 ID，或在工作包 ID 前加上專案識別碼的專案特定語意 ID 之間選擇。
+        success_banner: 已成功更新工作包識別碼格式。
     text_actions:
       delete_dialog_component:
         description: 使用者將無法再於格式化文字編輯器中執行此動作。
         heading: 確定要刪除動作「%{label}」嗎？
         title: 刪除動作
       form:
-        injects_type_template_caption: 勾選後，任務類型的描述範本會自動加入提示詞中。提示詞應包含如何處理該範本的指示。
+        injects_type_template_caption: 勾選後，工作包類型的描述範本會自動加入提示詞中。提示詞應包含如何處理該範本的指示。
         label_caption: 這是使用者在編輯器中看到的名稱。
-        result_mode_caption: Choose what users can do with the generated text.
+        result_mode_caption: 選擇使用者可對產生的文字執行的操作。
         select_types: 選擇類型
-        temperature_caption: Overrides the default temperature for this action.
-        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
-        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
-        temperature_unsupported: The selected model does not allow a custom temperature.
-        types_caption: 新增可使用此動作的任務類型。所有可用的變體都會自動包含在內。
-        usage_scope_caption: 您可以限制此動作的顯示位置：所有地方（包括留言、Wiki 和自訂欄位）、所有任務類型，或特定任務類型。
+        temperature_caption: 覆寫此動作的預設溫度。
+        temperature_caption_free_text: 覆寫此動作的預設溫度。儲存時會以簡短請求進行測試。
+        temperature_muted_by_thinking: 開啟思考模式時不會傳送此參數，因為此模型的提供者不允許同時設定溫度與思考強度。
+        temperature_unsupported: 所選模型不允許自訂溫度。
+        types_caption: 新增可使用此動作的工作包類型。所有可用的變體都會自動包含在內。
+        usage_scope_caption: 您可以限制此動作的顯示位置：所有地方（包括留言、Wiki 和自訂欄位）、所有工作包類型，或特定工作包類型。
       index:
-        assistant_details_title: Assistant details
-        description: 文字助理為使用者提供由大型語言模型驅動的動作，協助撰寫、整理和審閱任務描述文字。您可以在此使用自己的提示詞與指示建立新動作。
+        assistant_details_title: 助理詳細資訊
+        description: 文字助理為使用者提供由大型語言模型驅動的動作，協助撰寫、整理和審閱工作包描述文字。您可以在此使用自己的提示詞與指示建立新動作。
         label_add_action: 動作
         label_aria_add_action: 新增動作
-        llm_disabled_button: Go to LLM settings
-        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
+        llm_disabled_button: 前往 LLM 設定
+        llm_disabled_warning: "[LLM 設定](llm_settings_url)已停用。請為此實例啟用 LLM，以確保文字助理能正常運作。"
         section_title: 動作
       index_component:
         blank_slate:
@@ -2293,29 +2293,29 @@ zh-TW:
         title: 新增文字動作
       result_modes:
         copy:
-          caption: Users can copy the generated text, but it does not replace their text.
-          label: Copy only
+          caption: 使用者可以複製產生的文字，但不會取代其原有文字。
+          label: 僅供複製
         replace:
-          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
-          label: Replace text
+          caption: 產生的文字會取代所選文字；若未選取任何文字，則會取代整段文字。使用者也可以複製該文字。
+          label: 取代文字
       row_component:
         label_actions: 動作選單
         label_toggle: 切換 %{label}
         scope_specific_work_package_types:
-          other: "%{count} 個任務類型"
+          other: "%{count} 個工作包類型"
       unchecked_reasons:
-        connection_error: the LLM server could not be reached
-        default: the LLM server did not give a clear answer
-        http_404: the LLM server does not offer the selected model
-        http_408: the LLM server did not answer in time
-        http_429: the LLM server is limiting requests, try again later
-        not_configured: no model is available for the text assistant
-        timeout_error: the LLM server did not answer in time
-        unauthorized: the LLM server rejected the API key
+        connection_error: 無法連線至 LLM 伺服器
+        default: LLM 伺服器未傳回明確的回應
+        http_404: LLM 伺服器未提供所選模型
+        http_408: LLM 伺服器未在時限內回應
+        http_429: LLM 伺服器正在限制請求，請稍後再試
+        not_configured: 文字助理沒有可用的模型
+        timeout_error: LLM 伺服器未在時限內回應
+        unauthorized: LLM 伺服器拒絕了 API 金鑰
       usage_scopes:
-        all_work_package_types: 所有任務類型
+        all_work_package_types: 所有工作包類型
         everywhere: 所有地方
-        specific_work_package_types: 特定任務類型
+        specific_work_package_types: 特定工作包類型
     workflows:
       blankslate:
         description: 新增狀態以開始為此角色設定工作流程
@@ -2360,8 +2360,8 @@ zh-TW:
         author: 使用者為作者
         descriptions:
           always: 所選角色在所有情況下皆可使用的轉換。
-          assignee: 任務執行者可額外使用的轉換。
-          author: 任務作者可額外使用的轉換。
+          assignee: 工作包執行者可額外使用的轉換。
+          author: 工作包作者可額外使用的轉換。
         menu_label: 顯示的轉換
       workflow_button: 工作流程
   ai:
@@ -2377,14 +2377,14 @@ zh-TW:
       pane:
         cancel: 取消
         close: 關閉
-        copied: Copied
+        copied: 已複製
         copy: 複製
         discard: 捨棄
         editor_gone: 編輯器已關閉，因此無法取代文字。您仍可複製文字。
         failed_title: 產生失敗
         generating: 正在產生…
         mentions_converted: AI 建議中的新提及已轉為純文字，以免意外通知他人。取代後，您可以在編輯器中重新提及他們。
-        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
+        mentions_converted_copy_only: AI 建議中的新提及已轉為純文字，以免意外通知他人。
         replace: 取代
         request_failed: 請求失敗。請關閉結果後再試一次。
         selection_gone: 所選文字已不存在，因此無法取代。您仍可複製文字。
@@ -2393,7 +2393,7 @@ zh-TW:
         title: AI 結果
         try_again: 再試一次
   announcements:
-    caption: This will also be visible to all users, including those who are not logged in.
+    caption: 此公告將對所有使用者可見，包括尚未登入的使用者。
     content: 內容
     is_active: 當前已顯示
     is_inactive: 尚未顯示
@@ -2421,8 +2421,8 @@ zh-TW:
         emoji_reactions_activity_type_not_supported: 此活動類型不支持表情符號反應。
         invalid_link: 金鑰「%{key}」下的連結無效。
         links_not_an_object: _links 必須是 JSON object。
-        pdf_export_no_template_enabled: 此任務的類型未啟用任何 PDF 匯出範本。
-        pdf_export_template_not_enabled: 此任務的類型未啟用 PDF 匯出範本「%{template}」。
+        pdf_export_no_template_enabled: 此工作包的類型未啟用任何 PDF 匯出範本。
+        pdf_export_template_not_enabled: 此工作包的類型未啟用 PDF 匯出範本「%{template}」。
       code_400: 錯誤請求：%{message}
       code_401: |-
         You need to be authenticated to access this resource.
@@ -2438,7 +2438,7 @@ zh-TW:
       code_500_missing_enterprise_token: 由於企業令牌(Token)是無效的或缺失的，故無法處理該請求。
       code_500_outbound_request_failure: 對另一個資源的出站請求存在失敗狀態代碼 %{status_code} 。
       conflict:
-        multiple_reminders_not_allowed: 每次只能為一個任務設定一個提醒。請先刪除或更新現有的提醒。
+        multiple_reminders_not_allowed: 每次只能為一個工作包設定一個提醒。請先刪除或更新現有的提醒。
       eprops:
         invalid_gzip: gzip檔案錯誤：%{message}
         invalid_json: json檔案錯誤：%{message}
@@ -2463,15 +2463,15 @@ zh-TW:
       multiple_errors: 已違反多個欄位約束。
       not_found:
         reminder: 您查找的提醒不存在或已被刪除。
-        work_package: 找不到您要查找的任務或者它已被刪除。
+        work_package: 找不到您要查找的工作包或者它已被刪除。
       unable_to_create_attachment: 無法創建附件
       unable_to_create_attachment_permissions: 缺乏檔案系統權限，無法儲存此附件
       user:
         name_readonly: 名稱屬性是唯讀的。更改可以透過 firstname (名字) 和 lastname (姓氏) 屬性來寫入。
       validation:
-        due_date: 無法在主任務上設置結束日期。
-        invalid_user_assigned_to_work_package: 所指定的使用者不允許成為任務的 '%{property}' 。
-        start_date: 無法在父任務設置開始日期。
+        due_date: 無法在主工作包上設置結束日期。
+        invalid_user_assigned_to_work_package: 所指定的使用者不允許成為工作包的 '%{property}' 。
+        start_date: 無法在父工作包設置開始日期。
     resources:
       schema: 架構
     undisclosed:
@@ -2481,7 +2481,7 @@ zh-TW:
       definingWorkspace: 未公開 - 因權限不足，無法查看工作區。
       parent: Undisclosed - 專案因缺乏權限而不見。
       project: Undisclosed - 專案因缺乏權限而不見。
-      workPackage: 未公開 - 因權限不足，無法查看任務。
+      workPackage: 未公開 - 因權限不足，無法查看工作包。
   attribute_help_texts:
     add_new: 新增說明文字
     caption: 此簡短版本將顯示為屬性的標題。
@@ -2538,7 +2538,7 @@ zh-TW:
     inexistent: 不存在
     is_default: 預設值
     is_for_all: 對所有的專案
-    issue: 任務
+    issue: 工作包
     jira: Jira
     journal: 日誌
     journal_notes: 留言
@@ -2594,8 +2594,8 @@ zh-TW:
     values: 值
     version: 版本
     visible: 可見
-    work_package: 任務
-    work_package_id: 任務
+    work_package: 工作包
+    work_package_id: 工作包
   authentication:
     instructions:
       additional_form_action_urls: '僅在身分提供者將瀏覽器重新導向至其他伺服器而導致登入失敗時使用。每行輸入一個 URL，例如瀏覽器主控台顯示為已封鎖的位址。登入期間，OpenProject 會允許重新導向至這些 URL 的主機。
@@ -2743,7 +2743,7 @@ zh-TW:
   button_revoke_access: 撤銷存取權限
   button_revoke_all: 全部撤銷
   button_revoke_only: 僅撤銷 %{shared_role_name}
-  button_revoke_work_package_shares: 撤銷已參與的任務
+  button_revoke_work_package_shares: 撤銷已參與的工作包
   button_rollback: 回復到此版本
   button_save: 儲存
   button_save_as: 另存為
@@ -2765,7 +2765,7 @@ zh-TW:
   button_upgrade: 升級
   button_upload: 上傳
   button_view: 檢視
-  button_view_shared_work_packages: 檢視參與的任務
+  button_view_shared_work_packages: 檢視參與的工作包
   button_watch: 監看
   calculated_values:
     error_dialog:
@@ -2781,7 +2781,7 @@ zh-TW:
       background: 背景
       caption: 依據 WCAG AA 一般文字最低對比度 4.5:1。
       dark: 深色主題
-      description: 這些顏色用於在表格與待辦清單中標示任務類型、狀態等資訊。預覽會顯示您的顏色在標準淺色與深色主題中作為文字或背景時的樣子。
+      description: 這些顏色用於在表格與待辦清單中標示工作包類型、狀態等資訊。預覽會顯示您的顏色在標準淺色與深色主題中作為文字或背景時的樣子。
       fail: 不通過
       foreground: 前景
       light: 淺色主題
@@ -2893,7 +2893,7 @@ zh-TW:
             description: 首先為階層類型的自訂欄位新增值。每個值都可在其下建立階層。若要在階層中瀏覽並建立子值，請按一下已建立的值。
             title: 您的值清單是空的
         delete_dialog:
-          description: 此動作將永久移除此值及其所有子值。所有已指派的值都將被永久刪除。若此欄位為必填，移除值可能導致現有任務變得無效。
+          description: 此動作將永久移除此值及其所有子值。所有已指派的值都將被永久刪除。若此欄位為必填，移除值可能導致現有工作包變得無效。
           heading: 要刪除自訂欄位值嗎？
           title: 刪除自訂欄位值
         placeholder:
@@ -2973,7 +2973,7 @@ zh-TW:
         title: 角色分派
         warning: 根據下面選取的角色，指派給此專案屬性的使用者可能會獲得比之前多得多的權限，包括新增成員和提升角色的能力。
     calculated_field_not_editable: 不可編輯屬性。此值會自動計算。
-    confirm_destroy_option: 刪除此選項將會刪除其所有出現位置（例如：任務中的該選項）。您確定要刪除嗎？
+    confirm_destroy_option: 刪除此選項將會刪除其所有出現位置（例如：工作包中的該選項）。您確定要刪除嗎？
     contained_in: 包含於
     enabled_in_project: 已在專案中啟用
     instructions:
@@ -2985,7 +2985,7 @@ zh-TW:
       has_comment:
         project: 允許使用者在專案概觀中選擇值時，新增與專案屬性相關的註解。
       is_filter:
-        all: '允許在任務檢視的篩選器中使用自訂欄位。請注意，只有選取「針對所有專案」時，自訂欄位才會顯示在全區域檢視中。
+        all: '允許在工作包檢視的篩選器中使用自訂欄位。請注意，只有選取「針對所有專案」時，自訂欄位才會顯示在全區域檢視中。
 
           '
       is_for_all:
@@ -3015,13 +3015,13 @@ zh-TW:
         all: 勾選後，在應用程式中將滑鼠移到使用者上時，此欄位的值會顯示在使用者資訊卡中。
     is_enabled_globally: 已全域啟用
     multi_value_more:
-      other: and %{count} more
+      other: 與其餘 %{count} 項
     no_results_title_text: 目前沒有自訂欄位。
     no_role_assigment: 無角色指派
     overview:
-      description: 在 OpenProject 中，您可以為任務、使用者個人資料，甚至工時紀錄新增自訂欄位。這些設定已移至各自的區段：
+      description: 在 OpenProject 中，您可以為工作包、使用者個人資料，甚至工時紀錄新增自訂欄位。這些設定已移至各自的區段：
       heading: 設定已移動
-    placeholder_version_select: 需要先選擇任務或專案
+    placeholder_version_select: 需要先選擇工作包或專案
     project_specific_values:
       all:
         caption: 所有專案將顯示此自訂欄位的相同值清單
@@ -3204,7 +3204,7 @@ zh-TW:
       department_created: 已成功建立部門。
       user_added: 已成功將使用者加入部門。
       user_removed: 已成功將使用者從部門移除。
-    hierarchy: Organizational hierarchy
+    hierarchy: 組織階層
     move_user_dialog:
       confirm: 移動使用者
       description: "%{user} 目前是 %{from_department} 的成員。移動後將從該部門移除。"
@@ -3215,7 +3215,7 @@ zh-TW:
       title: 使用者已在某個部門中
   description_active: 啟用？
   description_attachment_toggle: 顯示/隱藏附件
-  description_autocomplete: '這個欄位使用自動完成的功能。當你在輸入任務的標題的時候，你將會收到可能的候選清單。請使用上下鍵移動游標並且按下 Tab 鍵或 Enter 鍵選擇。或者您可直接輸入任務編號。
+  description_autocomplete: '這個欄位使用自動完成的功能。當你在輸入工作包的標題的時候，你將會收到可能的候選清單。請使用上下鍵移動游標並且按下 Tab 鍵或 Enter 鍵選擇。或者您可直接輸入工作包編號。
 
     '
   description_available_columns: 可用欄
@@ -3237,14 +3237,14 @@ zh-TW:
   description_message_content: 訊息內容
   description_my_project: 您是專案成員
   description_notes: 備註
-  description_parent_work_package: 上層任務
+  description_parent_work_package: 上層工作包
   description_project_scope: 搜尋範圍
   description_query_sort_criteria_attribute: 排序的屬性
   description_query_sort_criteria_direction: 排序方向
   description_search: 搜尋說明
-  description_select_work_package: 選取任務
+  description_select_work_package: 選取工作包
   description_selected_columns: 所選的欄
-  description_sub_work_package: 顯示目前的子任務
+  description_sub_work_package: 顯示目前的子工作包
   description_toc_toggle: 顯示/隱藏目錄
   description_wiki_subpages_reassign: 選擇一個新的上層頁面
   direction: 由左至右
@@ -3304,16 +3304,16 @@ zh-TW:
       project_creation_wizard: 專案啟動請求
       project_list_sharing: 專案清單分享
       project_specific_list_values: 自訂欄位的專案特定值
-      readonly_work_packages: 唯讀任務
+      readonly_work_packages: 唯讀工作包
       scim_api: SCIM 伺服器 API
       sso_auth_providers: 單一帳號登入(SSO)
       team_planner_view: 團隊規劃檢視
       text_assistant: 文字助理
       virus_scanning: 掃描病毒
       weighted_item_lists: 加權清單
-      work_package_query_relation_columns: 任務查詢關聯列
-      work_package_sharing: 與外部使用者共用任務
-      work_package_subject_generation: 任務標題產生
+      work_package_query_relation_columns: 工作包查詢關聯列
+      work_package_sharing: 與外部使用者共用工作包
+      work_package_subject_generation: 工作包標題產生
       xwiki_integration: XWiki 整合
     teaser:
       description_html: 您可以使用所有 %{trial_plan} 功能。
@@ -3353,7 +3353,7 @@ zh-TW:
         installation: 安裝支援
         installation_text: 經驗豐富的軟體工程師將引導您在自己的基礎架構中完成整個安裝與設定流程。
         premium_features: Enterprise 附加元件
-        premium_features_text: 敏捷看板、自訂主題與標誌、圖表、具備自訂動作的智慧工作流程、任務附件的全文搜尋，以及多選自訂欄位。
+        premium_features_text: 敏捷看板、自訂主題與標誌、圖表、具備自訂動作的智慧工作流程、工作包附件的全文搜尋，以及多選自訂欄位。
         professional_support: 專業支援
         professional_support_text: 由資深支援工程師提供可靠且貼近需求的高品質支援，具備在商業關鍵環境中執行 OpenProject 的專業知識。
       buy_now_button: 立刻購買
@@ -3362,10 +3362,10 @@ zh-TW:
       capture_external_links:
         description: 透過在使用者造訪外部連結前擷取外部連結並發出警告，防止社交工程攻擊。
       custom_actions:
-        description: 自動化是一組預先定義動作的一鍵捷徑，可依狀態、角色、類型或專案，提供給特定任務使用。
+        description: 自動化是一組預先定義動作的一鍵捷徑，可依狀態、角色、類型或專案，提供給特定工作包使用。
         title: 自動化
       custom_field_hierarchies:
-        description: 階層自訂欄位可利用多層選擇清單，在任務和專案中組織階層結構。
+        description: 階層自訂欄位可利用多層選擇清單，在工作包和專案中組織階層結構。
       customize_life_cycle:
         description: 建立並組織不同於 PM2 專案週期規劃所提供的專案階段。
       define_custom_style:
@@ -3376,7 +3376,7 @@ zh-TW:
         description: 使用這些額外的附加功能自訂表單：
         features:
           groups: 新增屬性區段
-          related: 新增相關任務表
+          related: 新增相關工作包表
           rename: 重新命名屬性區段
       hide_banner: 隱藏此廣告
       homescreen_description: '企業方案在 OpenProject 社群版的基礎上，提供額外的 [企業附加元件](enterprise_url)與專業支援，特別適合在關鍵任務環境中使用 OpenProject 的組織。
@@ -3395,7 +3395,7 @@ zh-TW:
         description: 使用單一登入為您的 Nextcloud 儲存空間啟用無縫且安全的驗證。簡化存取管理並提升使用者便利性。
         title: Nextcloud 儲存空間的單一登入(SSO)
       placeholder_users:
-        description: "「佔位符使用者」是一種將任務分配給不屬於您專案成員的方法。它們在一系列場景中十分有用；例如，如果您需要追蹤尚未命名或可用的資源的任務，或者如果您不想讓該人員存取專案，但仍希望追蹤分配給他們的任務。\n"
+        description: "「佔位符使用者」是一種將工作包分配給不屬於您專案成員的方法。它們在一系列場景中十分有用；例如，如果您需要追蹤尚未命名或可用的資源的任務，或者如果您不想讓該人員存取專案，但仍希望追蹤分配給他們的任務。\n"
         title: 佔位符使用者
       plan_name: "%{plan} 企業版計畫"
       plan_text_html: 需 %{plan_name} 方案以上才可使用。
@@ -3410,7 +3410,7 @@ zh-TW:
       project_specific_list_values:
         description: 選擇清單中哪些值要在個別專案中顯示。
       readonly_work_packages:
-        description: 將特定狀態的任務標記為唯讀。
+        description: 將特定狀態的工作包標記為唯讀。
       scim_api:
         description: 透過我們的 SCIM Server API，將 OpenProject 與 Microsoft Entra 或 Keycloak 等外部身分識別服務無縫整合，自動化使用者管理功能。此功能自企業版訂閱方案起提供。
         title: SCIM 用戶端
@@ -3428,7 +3428,7 @@ zh-TW:
       weighted_item_lists:
         description: 加權清單可讓您建立附帶對應數值的清單。
       work_package_sharing:
-        description: 與不是專案成員的使用者共同參與任務。
+        description: 與不是專案成員的使用者共同參與工作包。
       work_package_subject_generation:
         description: 使用參考的屬性和文字建立自動產生的主題。
   email_calendar_updates:
@@ -3448,22 +3448,22 @@ zh-TW:
   enumeration_could_not_be_moved: 無法移動枚舉。
   enumeration_default_value_caption: 將此 %{model} 設為預設會覆寫先前的預設 %{model}。
   enumeration_reported_project_statuses: 報告狀態
-  enumeration_work_package_priorities: 任務優先等級
+  enumeration_work_package_priorities: 工作包優先等級
   error_attribute_not_highlightable: '無法凸顯的屬性: %{attributes}'
   error_auth_source_sso_failed: 單一登入 (SSO) 使用者 '%{value}' 失敗
   error_can_not_archive_project: 這個專案無法封存：%{errors}
-  error_can_not_deactivate_type_invisible_projects: 在您看不到的專案中也有任務。
+  error_can_not_deactivate_type_invisible_projects: 在您看不到的專案中也有工作包。
   error_can_not_delete_custom_field: 無法刪除客製欄位
   error_can_not_delete_entry: 無法刪除項目
-  error_can_not_delete_in_use_archived_undisclosed: 歸檔專案中也有任務。您需要請管理員執行刪除，才能看到哪些專案會受到影響。
-  error_can_not_delete_in_use_archived_work_packages: 已歸檔的專案中也有任務。您需要先重新啟動下列專案，才能變更各任務的屬性： %{archived_projects_urls}
+  error_can_not_delete_in_use_archived_undisclosed: 歸檔專案中也有工作包。您需要請管理員執行刪除，才能看到哪些專案會受到影響。
+  error_can_not_delete_in_use_archived_work_packages: 已歸檔的專案中也有工作包。您需要先重新啟動下列專案，才能變更各工作包的屬性： %{archived_projects_urls}
   error_can_not_delete_type:
-    explanation: 此類型包含任務，且無法刪除。您可以在<a target="_blank" href="%{url}">此檢視</a>中看到所有受影響的任務。
+    explanation: 此類型包含工作包，且無法刪除。您可以在<a target="_blank" href="%{url}">此檢視</a>中看到所有受影響的工作包。
   error_can_not_find_all_resources: 無法找到此請求的所有相關資源。
   error_can_not_invite_user: 無法向用戶發送邀請。
   error_can_not_remove_role: 這個角色正在使用中，無法刪除。
   error_can_not_remove_type_from_project: 無法從專案「%{project}」移除「%{name}」，因為 %{work_packages_link} 仍在使用中
-  error_can_not_reopen_work_package_on_closed_version: 被指定到已關閉版本的任務將無法重新開啟
+  error_can_not_reopen_work_package_on_closed_version: 被指定到已關閉版本的工作包將無法重新開啟
   error_can_not_unarchive_project: 這個專案無法解除封存：%{errors}
   error_check_user_and_role: 請選擇一個使用者與一個角色。
   error_code: 錯誤碼 %{code}
@@ -3485,13 +3485,13 @@ zh-TW:
   error_migrations_are_pending: 您的 OpenProject 安裝有待定的資料庫轉移。您可能在上次升級時遺漏了執行遷移。請檢查升級指南以正確升級您的安裝。
   error_migrations_visit_upgrade_guides: 請參閱我們的升級指南文件
   error_must_be_project_member: 必須是專案的成員
-  error_no_default_work_package_status: 沒有定義預設的任務狀態。請檢查您的設定 (前往 "管理 -> 任務狀態")。
+  error_no_default_work_package_status: 沒有定義預設的工作包狀態。請檢查您的設定 (前往 "管理 -> 工作包狀態")。
   error_no_type_in_project: 這個專案沒有關聯的類型，請檢查專案設定。
   error_omniauth_invalid_auth: 從身分提供者傳回的驗證資訊無效。請聯絡您的管理員尋求進一步協助。
   error_omniauth_provider_incomplete: 目前無法使用 %{provider} 登入，因為此登入方式尚未完整設定。請聯絡您的管理員。
   error_omniauth_registration_timed_out: 外部身份驗證註冊逾時，請再試一次。
   error_password_change_failed: 試圖更改密碼時發生錯誤。
-  error_pdf_date_range_too_long: 選取的任務日期範圍超出允許的 PDF 匯出限制。請將範圍濃縮至最多 %{years} 年。
+  error_pdf_date_range_too_long: 選取的工作包日期範圍超出允許的 PDF 匯出限制。請將範圍濃縮至最多 %{years} 年。
   error_pdf_export_too_many_columns: 為 PDF 匯出選擇的列太多。請減少列數。
   error_pdf_failed_to_export: '無法另存 pdf 匯出: %{error}'
   error_reminder_not_found: 未找到提醒內容或已收到相關通知。
@@ -3499,16 +3499,16 @@ zh-TW:
   error_scm_not_found: 在版本庫中找不到項目或修訂
   error_token_authenticity: 無法驗證跨網域請求令牌(Token)。你是不是試圖在多個瀏覽器或者分頁上傳送資料？請關閉所有的分頁後再試一次。
   error_type_could_not_be_saved: 類型無法保存
-  error_unable_delete_default_status: 無法刪除預設任務狀態。請在刪除這個狀態前選擇另外一個預設任務狀態。
-  error_unable_delete_status: 任務狀態無法刪除，因為它被至少一個任務使用了。
+  error_unable_delete_default_status: 無法刪除預設工作包狀態。請在刪除這個狀態前選擇另外一個預設工作包狀態。
+  error_unable_delete_status: 工作包狀態無法刪除，因為它被至少一個工作包使用了。
   error_unable_delete_wiki: 無法刪除 wiki 頁面
   error_unable_to_connect: 無法連接 (%{value})
   error_unable_update_wiki: 無法更新 wiki 頁面
   error_wiki_root_menu_item_conflict: '無法將 "%{old_name}" 重命名為 "%{new_name}", 因為結果功能表項目中的衝突與現有功能表項目 "%{existing_caption}" (%{existing_identifier}) 衝突。
 
     '
-  error_work_package_id_not_found: 無此任務。
-  error_work_package_not_found_in_project: 任務找不到或是不屬於這個專案
+  error_work_package_id_not_found: 無此工作包。
+  error_work_package_not_found_in_project: 工作包找不到或是不屬於這個專案
   error_workflow_copy_source: 請選擇一個類型或角色來源
   error_workflow_copy_target: 請選擇目標的類型或角色
   errors:
@@ -3538,9 +3538,9 @@ zh-TW:
       project_html: 專案：%{name}
       subproject_html: 子專案：%{name}
     wiki_page: 維基頁面已編輯
-    work_package_closed: 關閉任務
-    work_package_edit: 任務已編輯
-    work_package_note: 任務註記已新增
+    work_package_closed: 關閉工作包
+    work_package_edit: 工作包已編輯
+    work_package_note: 工作包註記已新增
   export:
     demo:
       button_text: 產生示範 PDF
@@ -3548,11 +3548,11 @@ zh-TW:
       heading: 範例 PDF
     dialog:
       columns:
-        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
-        input_caption_report: 預設情況下，所有在任務清單中新增為欄位的屬性都會被選取。長文字欄位在屬性表中不可用，但可以顯示在屬性表下方。
+        input_caption_gantt: 最多可選取 %{count} 個欄位顯示在圖表中。無法使用長文字欄位。
+        input_caption_report: 預設情況下，所有在工作包清單中新增為欄位的屬性都會被選取。長文字欄位在屬性表中不可用，但可以顯示在屬性表下方。
         input_caption_required: 無法匯出沒有任何欄位的檢視。請至少新增一欄。
-        input_caption_table: 預設情況下，所有在任務清單中新增為欄位的屬性都會被選取。長文字欄位在以表格匯出中不可用。
-        input_label_gantt: Add columns next to the chart
+        input_caption_table: 預設情況下，所有在工作包清單中新增為欄位的屬性都會被選取。長文字欄位在以表格匯出中不可用。
+        input_label_gantt: 在圖表旁新增欄位
         input_label_report: 將欄位新增至屬性表
       format:
         label: 檔案格式
@@ -3565,8 +3565,8 @@ zh-TW:
             label: XLS
       pdf:
         column_width:
-          caption: Width of each day, week, month or quarter in the chart.
-          label: Date column width
+          caption: 圖表中每日、每週、每月或每季的寬度。
+          label: 日期欄寬
           options:
             medium: 中
             narrow: 窄
@@ -3576,20 +3576,20 @@ zh-TW:
           label: PDF 匯出類型
           options:
             gantt:
-              caption: 匯出甘特圖檢視中的任務清單。
+              caption: 匯出甘特圖檢視中的工作包清單。
               label: 甘特圖
             report:
-              caption: 在清單中所有任務的詳細報告上匯出任務。
+              caption: 在清單中所有工作包的詳細報告上匯出工作包。
               label: 報表
             table:
-              caption: 匯出所需欄位表格含有任務清單。
+              caption: 匯出所需欄位表格含有工作包清單。
               label: 表格
         gantt_include_without_dates:
-          caption: Work packages without start and finish date are listed with empty chart cells.
-          label: Include work packages without dates
+          caption: 沒有開始日期與完成日期的工作包將以空白圖表儲存格列出。
+          label: 包含沒有日期的工作包
         gantt_repeat_id:
-          caption: Charts spanning several pages show the work package ID on every page.
-          label: Repeat work package ID on every page
+          caption: 跨多頁的圖表會在每一頁顯示工作包 ID。
+          label: 在每一頁重複顯示工作包 ID
         gantt_zoom_levels:
           caption: 選擇圖表中顯示日期的縮放程度。
           label: 縮放等級
@@ -3618,11 +3618,11 @@ zh-TW:
           caption: 此選項會在原始格式新增說明欄位。
           label: 包含說明
         include_relations:
-          caption: 此選項會針對每個任務與其他任務的關係，建立一個複本。
+          caption: 此選項會針對每個工作包與其他工作包的關係，建立一個複本。
           label: 包含相關連的
     errors:
-      embedded_table_with_too_many_columns: 此內嵌任務表格無法符合頁面大小，請減少欄位數量。
-    failed: 嘗試匯出任務時發生錯誤： %{message}
+      embedded_table_with_too_many_columns: 此內嵌工作包表格無法符合頁面大小，請減少欄位數量。
+    failed: 嘗試匯出工作包時發生錯誤： %{message}
     format:
       atom: Atom
       csv: CSV
@@ -3644,7 +3644,7 @@ zh-TW:
       days: 日
       hours: 小時
     your_projects_export: 正在匯出專案
-    your_work_packages_export: 正在匯出任務
+    your_work_packages_export: 正在匯出工作包
   external_link_warning:
     continue_button: 繼續到外部網站
     continue_message: 您確定要前往下列外部連結嗎？
@@ -3669,7 +3669,7 @@ zh-TW:
     button: 表單
     change:
       select:
-        caption: 此類型會以您在此選擇之表單的屬性群組顯示其任務。
+        caption: 此類型會以您在此選擇之表單的屬性群組顯示其工作包。
         label: 表單
         placeholder: 選擇表單…
       title: 變更表單
@@ -3699,7 +3699,7 @@ zh-TW:
         menu: "%{name} 的動作"
         rename: 編輯名稱與描述
       blank_slate:
-        description: 建立表單以定義類型或變體在其任務上顯示的屬性群組。
+        description: 建立表單以定義類型或變體在其工作包上顯示的屬性群組。
         filtered_description: 沒有符合目前篩選條件的表單。
         filtered_title: 沒有相符的表單
         title: 沒有表單
@@ -3707,7 +3707,7 @@ zh-TW:
         name: 表單名稱
         projects: 專案
         types_and_variants: 類型與變體
-      description: 此實例中所有具名的任務表單，以及使用它們的類型與變體。
+      description: 此實例中所有具名的工作包表單，以及使用它們的類型與變體。
       filters:
         name: 表單
         name_placeholder: 依表單名稱或描述篩選…
@@ -3787,7 +3787,7 @@ zh-TW:
       accepted_solution: 已採納的解答
       accepted_solutions_banner:
         other: 已採納的解答：
-      add_work_package: 新增任務
+      add_work_package: 新增工作包
       edit_message: 編輯訊息
       gap:
         load_previous:
@@ -3881,8 +3881,8 @@ zh-TW:
   help_texts:
     views:
       favoured: 將此檢視標記為最愛，並加入左側的已儲存檢視側邊欄。
-      project: "%{plural} 總是附加在某個專案中。您只能在此選擇已啟用 %{plural} 模組的專案。建立 %{singular} 之後，您可以將其他專案的任務新增至其中。\n"
-      public: 發布此版面，允許其他使用者存取您的版面。 具有「管理公開版面」權限的使用者可以修改或刪除公開查詢。 這不會影響該版面中任務的可見性，並且根據使用者的權限，使用者可能會看到不同的結果。
+      project: "%{plural} 總是附加在某個專案中。您只能在此選擇已啟用 %{plural} 模組的專案。建立 %{singular} 之後，您可以將其他專案的工作包新增至其中。\n"
+      public: 發布此版面，允許其他使用者存取您的版面。 具有「管理公開版面」權限的使用者可以修改或刪除公開查詢。 這不會影響該版面中工作包的可見性，並且根據使用者的權限，使用者可能會看到不同的結果。
   homescreen:
     additional:
       favorite_projects:
@@ -3897,30 +3897,30 @@ zh-TW:
         '18_1':
           new_features_list:
             line_0:
-              description: Use project-specific values while maintaining central administrative control (Premium plan).
-              title: Custom fields
+              description: 在維持集中式系統管理控制的同時，使用專案特定值（進階版方案）。
+              title: 自訂欄位
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_1:
-              description: Find work packages by meaning, not just keywords (Professional plan).
-              title: Semantic search
+              description: 依據語意而非僅限關鍵字搜尋工作包（專業版方案）。
+              title: 語意搜尋
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_2:
-              description: Visualize schedule changes with Baseline (Basic plan).
-              title: Gantt charts
+              description: 使用差異線（Baseline）視覺化排程變更（基本版方案）。
+              title: 甘特圖
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_3:
-              description: Edit documents even when offline; add mathematical formulas and syntax-highlighted code blocks.
-              title: Documents
+              description: 即使在離線狀態下也能編輯文件；新增數學公式與支援語法突顯的程式碼區塊。
+              title: 文件
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_4:
-              description: Fine-tune AI-generated responses by configuring the model, thinking effort, and temperature (Professional plan).
-              title: Text assistant
+              description: 透過設定模型、思考強度與溫度來微調 AI 產生的回應（專業版方案）。
+              title: 文字助理
               url: https://www.openproject.org/docs/release-notes/18-1-0/
             line_5:
-              description: Migrate additional data, including story points, reporters and votes.
+              description: 遷移更多資料，包括故事點數、回報人與投票。
               title: Jira Migrator
               url: https://www.openproject.org/docs/release-notes/18-1-0/
-          new_features_title: 'The release contains various new features and improvements, such as:
+          new_features_title: '此版本包含多項新功能與改善項目，例如：
 
             '
         header: 閱讀關於新功能和產品更新的資訊。
@@ -3991,16 +3991,16 @@ zh-TW:
         sprint_migration: 版本「%{version_name}」已複製為衝刺。
         stale_target_versions_removed: 已自動移除過時的目標版本。它在啟用多個目標版本時被錯誤地重新加入。
         target_versions_repaired: 在啟用多個目標版本之前，目標版本已自動與「版本」欄位同步。
-        totals_removed_from_childless_work_packages: 對於帶有<a href="%{href}" target="_blank">版本更新</a>的非父任務，工時和進度總計已自動移除。這是一項維護任務，您可放心忽略。
-      total_percent_complete_mode_changed_to_simple_average: 子任務的工作數值將被忽略。
-      total_percent_complete_mode_changed_to_work_weighted_average: 沒有工作內容的子任務會被忽略。
+        totals_removed_from_childless_work_packages: 對於帶有<a href="%{href}" target="_blank">版本更新</a>的非父工作包，工時和進度總計已自動移除。這是一項維護任務，您可放心忽略。
+      total_percent_complete_mode_changed_to_simple_average: 子工作包的工作數值將被忽略。
+      total_percent_complete_mode_changed_to_work_weighted_average: 沒有工作內容的子工作包會被忽略。
       type_changed: 變更為類型 %{type} 的預設狀態
-      unaccessable_work_package_changed: 因相關任務而異動
+      unaccessable_work_package_changed: 因相關工作包而異動
       work_package_children_changed_times: 因子任務%{link}而異動
-      work_package_children_changed_values: 因子任務 %{link} 中的值變更
-      work_package_duplicate_closed: 重複的任務會自動更新狀態 %{link}
+      work_package_children_changed_values: 因子工作包 %{link} 中的值變更
+      work_package_duplicate_closed: 重複的工作包會自動更新狀態 %{link}
       work_package_parent_changed_times: 因上層%{link}而異動
-      work_package_parent_deleted: 因上層任務已被刪除
+      work_package_parent_deleted: 因上層工作包已被刪除
       work_package_predecessor_changed_times: 根據前置任務 %{link} 的更改
       work_package_related_changed_times: 因與%{link}相關而異動
       working_days_changed:
@@ -4035,7 +4035,7 @@ zh-TW:
       total_percent_complete_mode_changed_to_work_weighted_average: 完成百分比總計的計算現在以工作加權。
       type_changed: 狀態已更新
       work_package_children_changed_values: 已自動更新
-      work_package_duplicate_closed: 更新了重複任務：
+      work_package_duplicate_closed: 更新了重複工作包：
       work_package_parent_deleted: 已移除上層項目
     changes_retracted: 更改已被撤銷
     non_visible:
@@ -4047,7 +4047,7 @@ zh-TW:
       sprint: 不可見的衝刺
       time_entry_activity: 不可見的活動
       version: 不可見的版本
-      work_package: 不可見的任務
+      work_package: 不可見的工作包
   label_accessibility: 輔助功能
   label_account: 帳號
   label_actions: 操作
@@ -4061,7 +4061,7 @@ zh-TW:
   label_add_edit_translations: 加入翻譯
   label_add_note: 新增註記
   label_add_projects: 新增專案
-  label_add_related_work_packages: 新增相關的任務
+  label_add_related_work_packages: 新增相關的工作包
   label_add_subtask: 新增子任務
   label_added: 已新增
   label_added_by: 由 %{author} 新增
@@ -4089,7 +4089,7 @@ zh-TW:
   label_applied_status: 套用的狀態
   label_archive_project: 封存專案
   label_ascending: 昇冪
-  label_assigned_to_me_work_packages: 分配給我的任務
+  label_assigned_to_me_work_packages: 分配給我的工作包
   label_associated_revisions: 關聯的修訂
   label_attachment_plural: 附件
   label_attribute: 屬性
@@ -4103,8 +4103,8 @@ zh-TW:
   label_available_project_forums: 可用的討論區
   label_available_project_repositories: 可用的版本庫
   label_available_project_versions: 可用的版本
-  label_available_project_work_package_categories: 可用的任務類別
-  label_available_project_work_package_types: 可用的任務類型
+  label_available_project_work_package_categories: 可用的工作包類別
+  label_available_project_work_package_types: 可用的工作包類型
   label_available_projects: 可用專案
   label_backtrace: 回溯追蹤
   label_backup: 備份
@@ -4120,7 +4120,7 @@ zh-TW:
   label_branch: 分支
   label_browse: 瀏覽
   label_builtin: 內建
-  label_bulk_edit_selected_work_packages: 整批編輯選取的任務
+  label_bulk_edit_selected_work_packages: 整批編輯選取的工作包
   label_bundled: "(已附帶)"
   label_calculated_value: 計算值
   label_calendar: 行事曆
@@ -4441,7 +4441,7 @@ zh-TW:
   label_more_than_ago: 超過幾天
   label_move_column_left: 欄位左移
   label_move_column_right: 欄位右移
-  label_move_work_package: 移動任務
+  label_move_work_package: 移動工作包
   label_my_account: 帳號設定
   label_my_account_data: 我的帳號資料
   label_my_activity: 我的活動紀錄
@@ -4590,7 +4590,7 @@ zh-TW:
   label_register: 建立新帳號
   label_register_with_developer: 註冊成開發者
   label_registered_on: 註冊在
-  label_related_work_packages: 相關的任務
+  label_related_work_packages: 相關的工作包
   label_relates: 相關於
   label_relates_to: 相關於
   label_relation_actions: 關聯動作
@@ -4606,7 +4606,7 @@ zh-TW:
   label_report: 報表
   label_report_bug: 回報錯誤
   label_report_plural: 報表
-  label_reported_work_packages: 相關的任務
+  label_reported_work_packages: 相關的工作包
   label_reporting: 報表
   label_reporting_plural: 報表
   label_repository: 版本庫
@@ -4625,7 +4625,7 @@ zh-TW:
   label_roadmap: 藍圖
   label_roadmap_due_in: "%{value} 截止"
   label_roadmap_edit: 編輯藍圖 %{name}
-  label_roadmap_no_work_packages: 此版本沒有任務
+  label_roadmap_no_work_packages: 此版本沒有工作包
   label_roadmap_overdue: "%{value} 逾期"
   label_role_and_permissions: 角色與權限
   label_role_grantable: 可授予的角色
@@ -4648,7 +4648,7 @@ zh-TW:
   label_setting_plural: 設定
   label_share: 參與
   label_share_project_list: 分享專案清單
-  label_share_work_package: 參與任務
+  label_share_work_package: 參與工作包
   label_show_all_registered_users: 顯示所有註冊使用者
   label_show_completed_versions: 顯示已完成的版本
   label_show_less: 減少顯示
@@ -4754,7 +4754,7 @@ zh-TW:
   label_view_mode_switcher: 變更檢視
   label_view_revisions: 檢視修訂
   label_view_x: 檢視：%{x}
-  label_watched_work_packages: 監看的任務
+  label_watched_work_packages: 監看的工作包
   label_week: 週
   label_weighted_item_list: 加權清單
   label_what_is_this: 這是什麼？
@@ -4778,20 +4778,20 @@ zh-TW:
   label_with_criteria: 符合條件
   label_without_criteria: 不符合條件
   label_work: 工時
-  label_work_package: 任務
-  label_work_package_attachments: 任務附件
+  label_work_package: 工作包
+  label_work_package_attachments: 工作包附件
   label_work_package_category_new: 新增類別
-  label_work_package_category_plural: 任務類別
-  label_work_package_comments: 任務留言
-  label_work_package_edit: 編輯任務 %{name}
-  label_work_package_hierarchy: 任務層級
-  label_work_package_new: 新增任務
-  label_work_package_plural: 任務
+  label_work_package_category_plural: 工作包類別
+  label_work_package_comments: 工作包留言
+  label_work_package_edit: 編輯工作包 %{name}
+  label_work_package_hierarchy: 工作包層級
+  label_work_package_new: 新增工作包
+  label_work_package_plural: 工作包
   label_work_package_status_new: 新狀態
-  label_work_package_status_plural: 任務狀態
-  label_work_package_tracking: 任務追蹤
-  label_work_package_types: 任務類型
-  label_work_package_view_all: 檢視所有任務
+  label_work_package_status_plural: 工作包狀態
+  label_work_package_tracking: 工作包追蹤
+  label_work_package_types: 工作包類型
+  label_work_package_view_all: 檢視所有工作包
   label_workflow: 工作流程
   label_workflow_copy: 複製工作流程
   label_workflow_plural: 工作流程
@@ -4839,9 +4839,9 @@ zh-TW:
     other: "%{count} to-do"
     zero: 0 to-do
   label_x_work_packages:
-    one: "%{count} 個任務"
-    other: "%{count} 個任務"
-    zero: 無任務
+    one: "%{count} 個工作包"
+    other: "%{count} 個工作包"
+    zero: 無工作包
   label_x_working_days:
     other: "%{count} 個工作日"
   label_x_working_days_time_off:
@@ -4935,7 +4935,7 @@ zh-TW:
       errors:
         invalid_type: 在專案 "%{project}" 中找不到名稱為 "%{type}" 的類型。
         no_project_context: 從外部專案上下文呼叫 create_work_package_link 巨集。
-      link_name: 新增任務
+      link_name: 新增工作包
     errors:
       missing_or_invalid_parameter: 丟失或無效的宏參數。
     include_wiki_page:
@@ -4971,14 +4971,14 @@ zh-TW:
     salutation_full_name: 全名
     sharing:
       work_packages:
-        allowed_actions_html: 您對此任務擁有下列權限：%{allowed_actions}。這可能會依您的專案角色與權限而變動。
-        create_account: 要存取此任務，您需要建立一個 %{instance} 帳戶。
-        enterprise_text: 與不是專案成員的使用者共同參與任務。
-        open_work_package: 開啟任務
-        subject: 已與您分享任務 %{id}
+        allowed_actions_html: 您對此工作包擁有下列權限：%{allowed_actions}。這可能會依您的專案角色與權限而變動。
+        create_account: 要存取此工作包，您需要建立一個 %{instance} 帳戶。
+        enterprise_text: 與不是專案成員的使用者共同參與工作包。
+        open_work_package: 開啟工作包
+        subject: 已與您分享工作包 %{id}
         summary:
-          group: "%{user} 將一個任務與您之群組共同參與： %{group}"
-          user: '%{user} 將一個任務邀請您參與，權限：%{role_rights}"'
+          group: "%{user} 將一個工作包與您之群組共同參與： %{group}"
+          user: '%{user} 將一個工作包邀請您參與，權限：%{role_rights}"'
     storages:
       health:
         email_notification_settings: 存儲電子郵件通知設置
@@ -5014,7 +5014,7 @@ zh-TW:
       mentioned: 您在<b>討論中被cue到</b>
       mentioned_by: "%{user} 留言時提到您。"
       more_to_see:
-        other: 還有 %{count} 個任務有通知。
+        other: 還有 %{count} 個工作包有通知。
       open_in_browser: 在瀏覽器中開啟
       reason:
         assigned: 指派
@@ -5039,7 +5039,7 @@ zh-TW:
   mail_body_backup_token_reset_user_info: 您備份用令牌(Token)已重置。
   mail_body_backup_token_warning: 如果不是您在操作，請立即登錄 OpenProject 並重置。
   mail_body_backup_waiting_period: 新令牌(Token)將在 %{hours} 小時後啓用。
-  mail_body_group_reminder: "%{count} 個分配給群組 “%{group}”的工作(包) 將在 %{days} 天後到期："
+  mail_body_group_reminder: "%{count} 個分配給群組「%{group}」的工作包將在 %{days} 天後到期："
   mail_body_incoming_email_error: 無法處理您發送給 OpenProject 的電子郵件。
   mail_body_incoming_email_error_in_reply_to: "%{from_email} 在 %{received_at} 撰寫"
   mail_body_incoming_email_error_logs: 日誌
@@ -5054,7 +5054,7 @@ zh-TW:
     <br />
     如果您有任何其他問題，請查閱我們的文件 (%{documentation_link}) 或聯繫您的管理員。
   mail_body_register_user: 親 %{name}，
-  mail_body_reminder: "%{count} 個指派給您的任務將在 %{days} 天後到期："
+  mail_body_reminder: "%{count} 個指派給您的工作包將在 %{days} 天後到期："
   mail_body_wiki_page_added: Wiki 頁面 '%{id}' 已經被 %{author} 新增
   mail_body_wiki_page_updated: Wiki 頁面 '%{id}' 已經被 %{author} 更新
   mail_member_added_project:
@@ -5118,30 +5118,30 @@ zh-TW:
       however_work_packages_shared_with_user_html:
         other: 不過， %{shared_work_packages_link} ，也與此使用者共同參與。
       remove_project_membership_or_work_package_shares_too: 您想直接刪除用戶成員(保留共用)，或連同共用也刪除？
-      remove_work_packages_shared_with_group_too: 已移除群組，但專案成員仍可參與任務。您也想移除參與權限嗎？
-      remove_work_packages_shared_with_user_too: 某位已被移除的成員仍可存取其被共享的任務。你是否也想一併移除這些共享？
+      remove_work_packages_shared_with_group_too: 已移除群組，但專案成員仍可參與工作包。您也想移除參與權限嗎？
+      remove_work_packages_shared_with_user_too: 某位已被移除的成員仍可存取其被共享的工作包。你是否也想一併移除這些共享？
       title: 移除成員
-      will_not_affect_inherited_shares: "（這不會影響與其所屬群組共享的任務。）"
+      will_not_affect_inherited_shares: "（這不會影響與其所屬群組共享的工作包。）"
       will_remove_all_group_access_priveleges: 刪除該成員將刪除該組對項目的所有訪問權限。該組仍將作為實例的一部分存在。
       will_remove_all_user_access_priveleges: 刪除該成員將移除該專案所有存取權限。但使用者部分專案資料仍然存在。
       will_remove_the_groups_role: 這將從此專案中移除群組角色。
       will_remove_the_users_role: 這將從此專案中移除使用者的角色。
     delete_work_package_shares_dialog:
-      cannot_remove_inherited: 無法刪除通過群組參與的任務。
+      cannot_remove_inherited: 無法刪除通過群組參與的工作包。
       cannot_remove_inherited_note_admin_html: 您可以在 %{administration_settings_link} 中撤銷群組參與，或從群組中刪除該特定成員。
       cannot_remove_inherited_note_non_admin: 您可以撤銷對該群組參與，或者聯繫管理員將該特定成員從群組中刪除。
-      cannot_remove_inherited_with_role: 與角色 %{shared_role_name} 共享的任務是透過群組分享的，無法移除。
-      revoke_all_or_with_role: 您想撤銷所有參與任務的存取權限，還是只撤銷 %{shared_role_name} 的相關權限？
+      cannot_remove_inherited_with_role: 與角色 %{shared_role_name} 共享的工作包是透過群組分享的，無法移除。
+      revoke_all_or_with_role: 您想撤銷所有參與工作包的存取權限，還是只撤銷 %{shared_role_name} 的相關權限？
       shared_with_permission_html:
         other: 只有 %{shared_work_packages_link} 分享 %{shared_role_name} 權限。
       shared_with_this_group_html:
         other: "%{all_shared_work_packages_link} 已讓該群組參與。"
       shared_with_this_user_html:
         other: "%{all_shared_work_packages_link} 已讓用戶參與。"
-      title: 撤銷已參與的任務
-      will_not_affect_inherited_shares: "(這不會影響其群組參與任務)。"
+      title: 撤銷已參與的工作包
+      will_not_affect_inherited_shares: "(這不會影響其群組參與工作包)。"
       will_revoke_access_to_all: 此操作將撤銷他們對所有這些系統的存取權限。
-      will_revoke_directly_granted_access: 此操作將撤銷他們對所有任務的存取權限，但不包含與群組共享的任務。
+      will_revoke_directly_granted_access: 此操作將撤銷他們對所有工作包的存取權限，但不包含與群組共享的工作包。
     filters:
       all_shares: 所有共享的
     index:
@@ -5154,7 +5154,7 @@ zh-TW:
       invited: 已邀請
       locked: 停用
       project_roles: 專案角色
-      wp_shares: 任務共享
+      wp_shares: 工作包共享
     send_invite_to: 寄送邀請
   menu_item: 選單項目
   menu_item_setting: 可見度
@@ -5209,12 +5209,12 @@ zh-TW:
       tracking: 時間追蹤
     work:
       actions:
-        assign_to_me: 將任務指派給我
+        assign_to_me: 將工作包指派給我
         delete_time_entry: 刪除工時紀錄
         edit_time_entry: 編輯工時紀錄
         log_time_from_allocation: 從分配登錄工時
         open_project: 開啟專案
-        open_work_package: 開啟任務
+        open_work_package: 開啟工作包
       entries_filter:
         all: 所有項目
         allocated: 僅分配
@@ -5232,7 +5232,7 @@ zh-TW:
         blank_title: 沒有 iCalendar 令牌
         disabled_text: 管理員未啟用 iCalendar 訂閱。 請聯絡您的管理員以使用此功能。
         table_title: iCalendar 令牌
-        text_hint_link: iCalendar 權杖可讓使用者[訂閱 OpenProject 行事曆](docs_url)，並在外部用戶端中檢視最新的任務資訊。
+        text_hint_link: iCalendar 權杖可讓使用者[訂閱 OpenProject 行事曆](docs_url)，並在外部用戶端中檢視最新的工作包資訊。
         title: 'iCalendar '
       indefinite_expiration: 無
       no_results:
@@ -5292,7 +5292,7 @@ zh-TW:
         time_slot_label: 提醒時間（UTC）
         title: 寄送未讀通知的每日電子郵件提醒給我
       email_alerts:
-        description: 目前的通知僅限於任務。在這些事件納入通知之前，您可以選擇繼續接收它們的電子郵件提醒。
+        description: 目前的通知僅限於工作包。在這些事件納入通知之前，您可以選擇繼續接收它們的電子郵件提醒。
         document_added: 已新增文件
         forum_messages: 已發布論壇訊息
         membership_added: 已新增成員資格
@@ -5300,7 +5300,7 @@ zh-TW:
         news_added: 已新增最新消息
         news_commented: 最新消息有新留言
         submit_button: 更新提醒
-        title: 非任務項目的電子郵件提醒
+        title: 非工作包項目的電子郵件提醒
         wiki_page_added: 已新增 Wiki 頁面
         wiki_page_updated: 已更新 Wiki 頁面
       immediate_reminders:
@@ -5316,7 +5316,7 @@ zh-TW:
         title: 在這些日子接收電子郵件提醒
     notifications:
       date_alerts:
-        description: 您可以為自己擔任執行者、負責人和/或關注者的任務設定日期提醒，在期限將至或逾期前幾天自動收到通知。
+        description: 您可以為自己擔任執行者、負責人和/或關注者的工作包設定日期提醒，在期限將至或逾期前幾天自動收到通知。
         due_date: 完成日期
         overdue: 逾期
         start_date: 開始日期
@@ -5335,13 +5335,13 @@ zh-TW:
         submit_button: 更新偏好設定
         title: 未參與
         work_package_commented: 所有新留言
-        work_package_created: 新任務
+        work_package_created: 新工作包
         work_package_prioritized: 所有優先順序變更
         work_package_processed: 所有狀態變更
         work_package_scheduled: 所有日期變更
       participating:
         assignee: 執行者
-        description: 每當有人提及您，或您關注的任務有變更時，您都會收到通知，這些無法停用。不過，您可以選擇是否接收與您相關之任務（您為執行者、負責人或已與您分享）變更的通知。
+        description: 每當有人提及您，或您關注的工作包有變更時，您都會收到通知，這些無法停用。不過，您可以選擇是否接收與您相關之工作包（您為執行者、負責人或已與您分享）變更的通知。
         mentioned: 被提及
         responsible: 負責人
         shared: 與我分享
@@ -5430,7 +5430,7 @@ zh-TW:
   notice_email_error: 傳送郵件 (%{value}) 的時候發生錯誤
   notice_email_sent: 一封郵件被傳送給 %{value}
   notice_failed_to_save_members: '無法保存成員: %{errors}。'
-  notice_failed_to_save_work_packages: "%{total} 個選取的任務中的 %{count} 儲存失敗: %{ids}。"
+  notice_failed_to_save_work_packages: "%{total} 個選取的工作包中的 %{count} 儲存失敗: %{ids}。"
   notice_file_not_found: 您試圖存取的頁面不存在或已被移除。
   notice_forced_logout: 由於超過 %{ttl_time} 分鐘沒有操作，您已被自動登出。
   notice_internal_server_error: 你試圖前往的頁面發生一個錯誤。如果你一直遇到問題，請聯絡你的 %{app_title} 管理員以得到協助！
@@ -5497,7 +5497,7 @@ zh-TW:
     work_packages:
       subject:
         assigned: 您已被指派到 %{work_package}
-        created: 任務已建立
+        created: 工作包已建立
         mentioned: 您在任務「%{work_package}」中被提到
         responsible: 您已對 %{work_package} 負責
         subscribed: 您訂閱了 %{work_package}
@@ -5638,7 +5638,7 @@ zh-TW:
       ai_text_transform_pane:
         rules:
           project_id:
-            with_work_package: 不得與任務合併使用。
+            with_work_package: 不得與工作包合併使用。
           retry_of:
             with_action: 不得與動作或輸入合併使用。
           type_id:
@@ -5682,7 +5682,7 @@ zh-TW:
       drag_handle:
         label: 拖曳以重新排序
       menu:
-        label_actions: 任務動作
+        label_actions: 工作包動作
       parent: 上層項目
       undisclosed: 未公開
   open_link_in_a_new_tab: 在新分頁中開啟連結
@@ -5708,7 +5708,7 @@ zh-TW:
       footer_center:
         caption: 此文字將會出現在每一頁頁尾的中心。
         default_hint_project_name: 留空時預設使用專案名稱。
-        default_hint_subject: 留空時預設使用任務的主旨。
+        default_hint_subject: 留空時預設使用工作包的主旨。
         label: 頁尾文字
       footer_right:
         caption: 此文字將會出現在每一頁頁尾右邊。
@@ -5733,7 +5733,7 @@ zh-TW:
       submit: 下載
       templates:
         label: 範本
-        none_enabled: 尚未啟用此任務類型範本
+        none_enabled: 尚未啟用此工作包類型範本
       title: 產生PDF檔案
       toc:
         caption: 新增目錄頁，為各區段標題建立索引。
@@ -5749,13 +5749,13 @@ zh-TW:
         visibility_warning: 新增 Wiki 頁面後，所有能匯出此成果物的人都能看到其內容，即使他們無法存取該 Wiki 頁面本身。
     page_nr_footer: 頁面 %{page} of %{total}
     template_artefact:
-      caption: 以 PMflex 成果物呈現的任務詳細資訊。
+      caption: 以 PMflex 成果物呈現的工作包詳細資訊。
       label: PMflex 成果物
     template_attributes:
       caption: 使用預設範本呈現目前表單中的所有屬性。
       label: 屬性以及說明
     template_contract:
-      caption: 任務詳細資料格式化為標準德國合約格式。
+      caption: 工作包詳細資料格式化為標準德國合約格式。
       label: 合約範本
   permission_add_internal_comments: 撰寫內部留言
   permission_add_messages: 張貼訊息
@@ -5764,20 +5764,20 @@ zh-TW:
   permission_add_project: 建立專案
   permission_add_subprojects: 建立子專案
   permission_add_work_package_attachments: 新增附件
-  permission_add_work_package_attachments_explanation: 允許在沒有編輯任務權限的情況下新增附件
+  permission_add_work_package_attachments_explanation: 允許在沒有編輯工作包權限的情況下新增附件
   permission_add_work_package_comments: 增加留言
   permission_add_work_package_watchers: 新增監看者
-  permission_add_work_packages: 新增任務
+  permission_add_work_packages: 新增工作包
   permission_archive_project: 封存專案
   permission_assign_versions: 指派版本
   permission_browse_repository: 唯讀版本庫 (瀏覽和 Checkout)
-  permission_change_work_package_status: 變更任務狀態
-  permission_change_work_package_status_explanation: 允許在無編輯任務權限的情況下更改狀態
+  permission_change_work_package_status: 變更工作包狀態
+  permission_change_work_package_status_explanation: 允許在無編輯工作包權限的情況下更改狀態
   permission_comment_news: 在「最新消息」留言
   permission_commit_access: 讀/寫 權限版本庫 (Commit)
   permission_copy_projects: 複製專案
   permission_copy_projects_explanation: 允許複製所有專案資料，包括使用者在來源專案中無法檢視的內容與附件。視使用者在新專案中的角色而定，此角色實際上可授予所有複製資料的存取權。也允許從範本建立專案。
-  permission_copy_work_packages: 複製任務
+  permission_copy_work_packages: 複製工作包
   permission_create_backup: 建立備份
   permission_create_user: 新增使用者
   permission_delete_messages: 刪除訊息
@@ -5785,7 +5785,7 @@ zh-TW:
   permission_delete_reportings: 刪除報表
   permission_delete_timelines: 刪除時間軸
   permission_delete_work_package_watchers: 刪除監看者
-  permission_delete_work_packages: 刪除任務
+  permission_delete_work_packages: 刪除工作包
   permission_edit_attribute_help_texts: 編輯屬性說明文字
   permission_edit_messages: 編輯訊息
   permission_edit_others_internal_comments: 審核內部留言
@@ -5804,18 +5804,18 @@ zh-TW:
   permission_edit_wiki_pages: 編輯維基頁面
   permission_edit_work_package_comments: 審閱留言
   permission_edit_work_package_comments_explanation: 注意：擁有此權限的使用者可以編輯任何人的註解。
-  permission_edit_work_packages: 編輯任務
+  permission_edit_work_packages: 編輯工作包
   permission_export_projects: 匯出專案
-  permission_export_work_packages: 匯出任務
-  permission_header_for_project_module_work_package_tracking: 任務與甘特圖
-  permission_import_work_packages: 匯入任務
+  permission_export_work_packages: 匯出工作包
+  permission_header_for_project_module_work_package_tracking: 工作包與甘特圖
+  permission_import_work_packages: 匯入工作包
   permission_invite_members_by_email: 透過電子郵件邀請會員
   permission_invite_members_by_email_explanation: '允許使用者透過電子郵件邀請新會員。受邀的使用者會收到一封電子郵件，內含設定密碼和啟動帳戶的連結。取決於管理會員的權限
 
     '
   permission_log_own_time: 記錄個人耗時
   permission_log_time: 紀錄他人耗時
-  permission_manage_categories: 管理任務類別
+  permission_manage_categories: 管理工作包類別
   permission_manage_dashboards: 管理儀表板
   permission_manage_forums: 管理討論區
   permission_manage_members: 管理成員
@@ -5838,24 +5838,24 @@ zh-TW:
   permission_manage_public_project_queries: 管理公開項目列表
   permission_manage_public_queries: 管理公開查詢
   permission_manage_repository: 管理版本庫
-  permission_manage_subtasks: 管理任務階層
+  permission_manage_subtasks: 管理工作包階層
   permission_manage_types: 選擇類型
-  permission_manage_types_explanation: '選擇專案中可使用的任務類型。
+  permission_manage_types_explanation: '選擇專案中可使用的工作包類型。
 
     '
   permission_manage_user: 編輯使用者
   permission_manage_versions: 管理版本
   permission_manage_wiki: 管理維基
-  permission_manage_work_package_custom_field_values: 管理任務自訂欄位值
-  permission_manage_work_package_custom_field_values_explanation: '選擇專案中可使用哪些任務自訂欄位的值；若自訂欄位允許，可新增僅供該專案使用的值。
+  permission_manage_work_package_custom_field_values: 管理工作包自訂欄位值
+  permission_manage_work_package_custom_field_values_explanation: '選擇專案中可使用哪些工作包自訂欄位的值；若自訂欄位允許，可新增僅供該專案使用的值。
 
     '
-  permission_manage_work_package_relations: 管理任務關聯
+  permission_manage_work_package_relations: 管理工作包關聯
   permission_manage_working_times: 管理所有使用者的工作時間
   permission_manage_working_times_explanation: '允許使用者管理所有使用者的工作時間，包括個人非工作日。
 
     '
-  permission_move_work_packages: 移動任務
+  permission_move_work_packages: 移動工作包
   permission_project_identifier_visibility_caution: 注意：擁有此權限的使用者可以得知某個專案識別碼是否已被使用，即使是被他們看不到的專案使用。[了解更多](project_identifier_visibility_url)
   permission_save_bcf_queries: 保存 BCF 查詢
   permission_save_queries: 儲存版面
@@ -5864,7 +5864,7 @@ zh-TW:
   permission_select_project_modules: 選擇專案的模組
   permission_select_project_phases: 選擇專案階段
   permission_select_project_phases_explanation: 啟用或停用專案中的各階段。使用者可以依專案需求選擇適合的生命週期，未啟用的階段將不會顯示在專案總覽頁或專案清單中。
-  permission_share_work_packages: 參與任務
+  permission_share_work_packages: 參與工作包
   permission_view_all_principals: 檢視所有使用者和群組
   permission_view_all_principals_explanation: '允許使用者查看系統中的所有使用者和群組，即使他們不是任何已加入專案或群組的成員。
 
@@ -5882,16 +5882,16 @@ zh-TW:
   permission_view_project_phases: 檢視專案階段
   permission_view_project_query: 查看項目查詢
   permission_view_reportings: 檢視報表
-  permission_view_shared_work_packages: 檢視參與的任務
+  permission_view_shared_work_packages: 檢視參與的工作包
   permission_view_time_entries: 檢視工時
   permission_view_timelines: 檢視時間軸
   permission_view_user_email: 檢視使用者的郵件地址
   permission_view_wiki_edits: 檢視維基歷史
   permission_view_wiki_pages: 檢視維基
   permission_view_work_package_watchers: 檢視監看者清單
-  permission_view_work_packages: 檢視任務
+  permission_view_work_packages: 檢視工作包
   permission_work_package_assigned: 成為執行者/負責人
-  permission_work_package_assigned_explanation: 任務可指派給在各自專案中擁有此角色的使用者或群組
+  permission_work_package_assigned_explanation: 工作包可指派給在各自專案中擁有此角色的使用者或群組
   placeholder_users:
     criteria:
       activate: 啟用篩選條件
@@ -5946,7 +5946,7 @@ zh-TW:
     edit:
       priority_color_text: |
         點擊以指派或變更此優先順序的顏色。
-        可用於在表格中突顯任務。
+        可用於在表格中突顯工作包。
   program:
     count:
       one: "%{count} 個方案"
@@ -5999,17 +5999,17 @@ zh-TW:
   project_module_news: 最新消息
   project_module_repository: SVN/Git 儲存庫（已棄用）
   project_module_wiki: 維基
-  project_module_work_package_tracking: 任務
+  project_module_work_package_tracking: 工作包
   projects:
     copy:
       members: 專案成員
       overviews: 專案總覽
-      queries: 任務：儲存的檢視
+      queries: 工作包：儲存的檢視
       wiki_page_attachments: Wiki 頁面附件
-      work_package_attachments: 任務：附件
-      work_package_categories: 任務：類別
-      work_package_file_links: 任務：檔案連結
-      work_package_shares: 任務：共享
+      work_package_attachments: 工作包：附件
+      work_package_categories: 工作包：類別
+      work_package_file_links: 工作包：檔案連結
+      work_package_shares: 工作包：共享
     create:
       complete_wizard_link: 完成 %{artefact_name}
       notification_email_subject: 您的專案 '%{project_name}' 已建立
@@ -6060,28 +6060,28 @@ zh-TW:
       button_update_parent_project: 更新上層專案
       button_update_status_description: 更新專案狀態及說明
       categories:
-        no_results_content_text: 建立一個新任務類別
-        no_results_title_text: 目前沒有任務類別。
+        no_results_content_text: 建立一個新工作包類別
+        no_results_title_text: 目前沒有工作包類別。
       change_identifier: 變更識別碼
       change_identifier_dialog_title: 變更專案識別碼
       change_identifier_format_hint_legacy: 只能使用小寫字母（a–z）、數字、連字號或底線。
       change_identifier_format_hint_semantic: 只能使用大寫字母（A–Z）、數字或底線。最多 10 個字元。必須以字母開頭。
-      change_identifier_warning: '這將永久變更此專案中所有任務的識別碼與 URL。不過，先前的識別碼與 URL 仍可繼續使用。
+      change_identifier_warning: '這將永久變更此專案中所有工作包的識別碼與 URL。不過，先前的識別碼與 URL 仍可繼續使用。
 
         '
       creation_wizard:
         enabled_because_required_html: 由於此專案屬性被定義為必填項目，因此無法在此專案啟動請求中停用。此設定可由系統管理員於 <a href=%{admin_settings_url} target="_blank">管理設定</a> 中進行變更。
         errors:
-          no_status_when_submitted: 啟用專案啟動請求失敗，因為任務類型 %{type} 至少需要一個狀態與之相關。請為此任務類型啟用至少一個狀態工作流程。
-          no_work_package_type: 啟用專案啟動請求失敗，因為它需要至少一個作用中的任務類型，而此專案沒有。請為此專案新增至少一個任務類型。
+          no_status_when_submitted: 啟用專案啟動請求失敗，因為工作包類型 %{type} 至少需要一個狀態與之相關。請為此工作包類型啟用至少一個狀態工作流程。
+          no_work_package_type: 啟用專案啟動請求失敗，因為它需要至少一個作用中的工作包類型，而此專案沒有。請為此專案新增至少一個工作包類型。
         export:
-          description_attachment_export: 產生的成果物將以 PDF 附件儲存於成果物任務中。
-          description_file_link_export: 成果物任務將有一個檔案連結，指向儲存在外部檔案儲存空間的 PDF。需要此專案有可正常運作、具自動管理專案資料夾的檔案儲存空間。目前僅支援 Nextcloud 檔案儲存空間。
+          description_attachment_export: 產生的成果物將以 PDF 附件儲存於成果物工作包中。
+          description_file_link_export: 成果物工作包將有一個檔案連結，指向儲存在外部檔案儲存空間的 PDF。需要此專案有可正常運作、具自動管理專案資料夾的檔案儲存空間。目前僅支援 Nextcloud 檔案儲存空間。
           description_file_storage_selection: 選擇應使用哪個已設定的外部檔案儲存空間。
           external_file_storage: 外部存儲空間
           label_artefact_export: 成果物匯出
-          label_attachment_export: 儲存為任務檔案附件
-          label_file_link_export: 將檔案上傳至外部檔案儲存空間，並將檔案連結新增至任務
+          label_attachment_export: 儲存為工作包檔案附件
+          label_file_link_export: 將檔案上傳至外部檔案儲存空間，並將檔案連結新增至工作包
           pdf_file_storage: PDF 檔案儲存
           unavailable: 無法使用
         label_request_submission: 要求提交
@@ -6090,7 +6090,7 @@ zh-TW:
           '
       custom_fields:
         changes_heading: 重要變更
-        changes_text: '自 18.0 版起，自訂欄位不再於各專案中啟用或停用，而是表單的一部分，再由類型與變體使用。下列清單顯示此專案任務上的自訂欄位，以及包含它們的變體。
+        changes_text: '自 18.0 版起，自訂欄位不再於各專案中啟用或停用，而是表單的一部分，再由類型與變體使用。下列清單顯示此專案工作包上的自訂欄位，以及包含它們的變體。
 
           '
         column_format: 格式
@@ -6183,7 +6183,7 @@ zh-TW:
         add_variant: 新增專案特定變體
         base_type_in_use: 此專案使用的基本類型
         empty_state:
-          description: 新增類型，讓成員可在此專案中建立該類型的任務。
+          description: 新增類型，讓成員可在此專案中建立該類型的工作包。
           title: 此專案未啟用任何類型
         form:
           enable_type_in_project: 啟用 "%{type}" 類型
@@ -6201,17 +6201,17 @@ zh-TW:
             hidden_description: 您選擇的變體不包含這些欄位。這些欄位先前的值將不再顯示。
             hidden_heading: 將被移除的欄位
             missing_statuses_description: 您選擇的工作流程沒有從下列狀態出發的轉換。使用者將無法轉換至新狀態。
-            missing_statuses_heading: 沒有轉換的任務
-            new_description: 您選擇的變體有這些額外欄位。它們將以空值加入所有相關的任務。
+            missing_statuses_heading: 沒有轉換的工作包
+            new_description: 您選擇的變體有這些額外欄位。它們將以空值加入所有相關的工作包。
             new_heading: 將被新增的欄位
             nothing_affected: 沒有欄位或狀態受到影響。
             status_count:
-              other: "%{count} 個任務"
+              other: "%{count} 個工作包"
             table_suffix: "（表格）"
             value_count:
-              other: "%{count} 個任務有值"
+              other: "%{count} 個工作包有值"
             work_packages:
-              other: "%{count} 個任務將使用新設定"
+              other: "%{count} 個工作包將使用新設定"
           invalid_target:
             other: 請選擇所有所選專案都能使用的類型或變體。
           listed_projects:
@@ -6229,21 +6229,21 @@ zh-TW:
       versions:
         no_results_content_text: 建立一個新版本
         no_results_title_text: 此專案中找不到符合篩選條件的版本。
-        show_work_packages: 顯示任務
-        work_packages_graph: 任務圖表
+        show_work_packages: 顯示工作包
+        work_packages_graph: 工作包圖表
       work_package_priorities:
         new_label: 新優先權
     status:
       button_edit: 編輯狀態
     wizard:
       create_artefact_storage_error: 無法將成果物儲存至檔案儲存空間
-      create_artefact_work_package_error: 無法建立成果物任務
+      create_artefact_work_package_error: 無法建立成果物工作包
       no_custom_fields_html: 此專案沒有為精靈啟用任何專案屬性。請在<a href="%{link}">專案設定</a>中至少啟用一個。
       no_help_text: 此屬性未定義任何說明文字。
       progress_label: "%{current} of %{total}"
       sections: 區段
       sidebar_content_title: 內容
-      success: 已儲存專案屬性，並成功建立成果物任務。
+      success: 已儲存專案屬性，並成功建立成果物工作包。
       title: 專案啟動請求
   pwa:
     offline:
@@ -6263,7 +6263,7 @@ zh-TW:
       group_title:
         other: "%{count} 則更新"
       more_title:
-        other: 還有 %{count} 個任務
+        other: 還有 %{count} 個工作包
       reasons:
         assigned: "%{actor} 指派給您"
         commented: "%{actor} 留言了"
@@ -6272,7 +6272,7 @@ zh-TW:
         mentioned: "%{actor} 提及了您"
         reminder: 提醒
         responsible: "%{actor} 將您設為負責人"
-        shared: "%{actor} 與您分享了一個任務"
+        shared: "%{actor} 與您分享了一個工作包"
         updated: "%{actor} 已更新"
   queries:
     apply_filter: 套用篩選條件
@@ -6288,7 +6288,7 @@ zh-TW:
           heading: 自動
     filter_summary:
       between: "%{field} %{operator} %{lower} 和 %{upper}"
-      current_work_package: 目前的任務
+      current_work_package: 目前的工作包
       from: "%{field} 在 %{date} 當天或之後"
       relative:
         ago: "%{field} 為 %{duration}前"
@@ -6495,10 +6495,10 @@ zh-TW:
   setting_after_login_default_redirect_url_example_html: '設定使用者登入後的預設重新導向路徑（若未提供返回連結）。若未設定，將重新導向至首頁。<br/> 範例：%{example_code}
 
     '
-  setting_ai_text_assistant_temperature: Default temperature
-  setting_ai_text_assistant_thinking: Thinking effort
+  setting_ai_text_assistant_temperature: 預設溫度
+  setting_ai_text_assistant_thinking: 思考強度
   setting_allowed_link_protocols: 允許連結
-  setting_allowed_link_protocols_text_html: 允許在任務描述、長文字欄位與留言中，將這些協定顯示為連結。例如：%{tel_code} 或 %{element_code}。每行輸入一個協定。<br/>協定 %{http_code}、%{https_code} 與 %{mailto_code} 一律允許使用。
+  setting_allowed_link_protocols_text_html: 允許在工作包描述、長文字欄位與留言中，將這些協定顯示為連結。例如：%{tel_code} 或 %{element_code}。每行輸入一個協定。<br/>協定 %{http_code}、%{https_code} 與 %{mailto_code} 一律允許使用。
   setting_antivirus_scan_action: 受感染文件的操作
   setting_antivirus_scan_mode: 掃描模式
   setting_api_tokens_enabled: 啟用 API 權杖
@@ -6557,7 +6557,7 @@ zh-TW:
     '
   setting_collaborative_editing_hocuspocus_secret: Hocuspocus 伺服器秘鑰
   setting_collaborative_editing_hocuspocus_url: Hocuspocus 伺服器 URL
-  setting_column_options: 預設任務欄位
+  setting_column_options: 預設工作包欄位
   setting_commit_fix_keywords: 固定的關鍵字
   setting_commit_logs_encoding: Commit 訊息的編碼
   setting_commit_logtime_activity_id: 紀錄時間的動作
@@ -6567,21 +6567,21 @@ zh-TW:
   setting_consent_info: 條文
   setting_consent_required: 是否需要使用者允許
   setting_consent_time: 同意日期
-  setting_cross_project_work_package_relations: 允許將跨專案之任務關聯起來
+  setting_cross_project_work_package_relations: 允許將跨專案之工作包關聯起來
   setting_csv_escape_formulas: 在 CSV 匯出中跳脫公式
   setting_csv_escape_formulas_text: '在 CSV 匯出中，以單引號作為以 =、+、- 或 @ 等字元開頭之儲存格的前綴，藉此跳脫試算表公式。這可在 Excel 等試算表應用程式開啟匯出檔案時，減少 CSV 公式注入的風險。缺點是會修改 CSV 中的字串值，因此若下游工具需要完全未跳脫的儲存格值，您可能需要停用此選項。
 
     '
   setting_date_format: 日期
   setting_default_language: 預設語言
-  setting_default_projects_internal_comments: Enable internal comments for new projects by default
-  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
+  setting_default_projects_internal_comments: 預設為新專案啟用內部留言
+  setting_default_projects_internal_comments_caption: 適用於未使用範本建立的新專案。內部留言需要企業版附加元件。
   setting_default_projects_modules: 新專案預設啟用的模組
   setting_default_projects_public: 新專案預設為公開
   setting_default_projects_wiki: 預設為新專案啟用 Wiki 功能
   setting_diff_max_lines_displayed: 顯示比對差異的最大行數
   setting_disable_password_login: 停用密碼驗證
-  setting_display_subprojects_work_packages: 預設在主專案中顯示子專案的任務
+  setting_display_subprojects_work_packages: 預設在主專案中顯示子專案的工作包
   setting_duration_format: 持續時間格式
   setting_duration_format_days_and_hours: 天數和小時數
   setting_duration_format_hours_only: 僅限小時
@@ -6638,9 +6638,9 @@ zh-TW:
   setting_per_page_options: 設置每頁顯示個數
   setting_percent_complete_on_status_closed: 狀態結束時之完成百分比
   setting_percent_complete_on_status_closed_no_change: 未變更
-  setting_percent_complete_on_status_closed_no_change_caption_html: 即使任務關閉，<i>完成百分比的</i>值也不會改變。
+  setting_percent_complete_on_status_closed_no_change_caption_html: 即使工作包關閉，<i>完成百分比的</i>值也不會改變。
   setting_percent_complete_on_status_closed_set_100p: 自動設定為 100%
-  setting_percent_complete_on_status_closed_set_100p_caption: 任務結束即視為完成。
+  setting_percent_complete_on_status_closed_set_100p_caption: 工作包結束即視為完成。
   setting_plain_text_mail: 純文字郵件（不含 HTML）
   setting_project_gantt_query: 專案含甘特圖檢視
   setting_project_gantt_query_text: 您可以從專案總覽頁面修改用於顯示甘特圖查詢條件。
@@ -6700,9 +6700,9 @@ zh-TW:
   setting_time_format: 時間
   setting_total_percent_complete_mode: 完成百分比層級總計
   setting_total_percent_complete_mode_simple_average: 簡易平均
-  setting_total_percent_complete_mode_simple_average_caption_html: "<i>工作</i>會被忽略，<i>總完成百分比</i>將是層級結構中任務<i>完成百分比</i>值的簡單平均值。"
+  setting_total_percent_complete_mode_simple_average_caption_html: "<i>工作</i>會被忽略，<i>總完成百分比</i>將是層級結構中工作包<i>完成百分比</i>值的簡單平均值。"
   setting_total_percent_complete_mode_work_weighted_average: 工作加權
-  setting_total_percent_complete_mode_work_weighted_average_caption_html: "<i>總完成百分比</i>將根據層級架構中每個任務的<i>工作量</i>加權計算。沒有<i>工作</i>的任務將被忽略。"
+  setting_total_percent_complete_mode_work_weighted_average_caption_html: "<i>總完成百分比</i>將根據層級架構中每個工作包的<i>工作量</i>加權計算。沒有<i>工作</i>的工作包將被忽略。"
   setting_use_wysiwyg_description: 勾選此選項可在預設情況下為所有使用者啟用 CKEditor5 所見即所得 (WYSIWYG) 編輯器。CKEditor 對 GFM Markdown的功能有限。
   setting_user_can_change_email: 允許變更電子郵件地址的使用者
   setting_user_default_timezone: 使用者預設時區
@@ -6729,14 +6729,14 @@ zh-TW:
   setting_work_package_list_default_highlighted_attributes: 預設顯眼屬性
   setting_work_package_list_default_highlighting_mode: 預設顯示模式
   setting_work_package_multiple_versions: 多個目標版本
-  setting_work_package_properties: 任務屬性
-  setting_work_package_startdate_is_adddate: 使用目前日期作為新任務的開始日期
-  setting_work_packages_identifier_classic: Instance-wide numerical sequence
-  setting_work_packages_identifier_classic_caption: '每個任務都會取得從 1 開始的序號（例如 #1234）。這些數字在實例內是唯一的，即使任務在專案間移動也維持不變。'
-  setting_work_packages_identifier_semantic: Project-based semantic identifiers (default)
-  setting_work_packages_identifier_semantic_caption: 每個專案都有唯一的專案識別碼，作為數字的前綴（例如 PROJ-11）。每個專案的編號從 1 開始。若任務移至其他專案，會產生新的識別碼，但舊識別碼仍可繼續使用。
-  setting_work_packages_projects_export_limit: 任務/專案匯出數量限制
-  setting_work_packages_projects_export_limit_text: '單次匯出可包含的任務或專案數量上限。超過此上限的匯出將被截斷。
+  setting_work_package_properties: 工作包屬性
+  setting_work_package_startdate_is_adddate: 使用目前日期作為新工作包的開始日期
+  setting_work_packages_identifier_classic: 全實例數字序號
+  setting_work_packages_identifier_classic_caption: '每個工作包都會取得從 1 開始的序號（例如 #1234）。這些數字在實例內是唯一的，即使工作包在專案間移動也維持不變。'
+  setting_work_packages_identifier_semantic: 以專案為基礎的語意識別碼（預設）
+  setting_work_packages_identifier_semantic_caption: 每個專案都有唯一的專案識別碼，作為數字的前綴（例如 PROJ-11）。每個專案的編號從 1 開始。若工作包移至其他專案，會產生新的識別碼，但舊識別碼仍可繼續使用。
+  setting_work_packages_projects_export_limit: 工作包/專案匯出數量限制
+  setting_work_packages_projects_export_limit_text: '單次匯出可包含的工作包或專案數量上限。超過此上限的匯出將被截斷。
 
     '
   setting_working_days: 工作日
@@ -6767,7 +6767,7 @@ zh-TW:
       title: 病毒掃描中：
     attachments:
       attachment_max_size_env_caption: 此值是透過環境變數設定的，無法在此變更。請直接編輯環境變數來變更。
-      show_work_package_attachments: '禁用此選項將會為新專案隱藏任務文件標籤上的附件列表。 任務描述中的文件仍將上傳到內部附件存儲。
+      show_work_package_attachments: '禁用此選項將會為新專案隱藏工作包文件標籤上的附件列表。 工作包描述中的文件仍將上傳到內部附件存儲。
 
         '
       whitelist_text_html: '為上傳的文件定義有效文件副檔名和/或 MIME 類型的列表。 <br/> 輸入文件副檔名（例如 <code>%{ext_example}</code>）或 MIME 類型（例如 <code>%{mime_example}</code>）。 <br/> 留空以允許上傳任何文件類型。允許多個值（每個值一行）。
@@ -6814,12 +6814,12 @@ zh-TW:
         type: 依任務類型區分
     icalendar:
       enable_subscriptions_text_html: |-
-        允許具有相應權限的使用者訂閱 OpenProject 行事曆，並透過外部行事曆客戶端存取任務資訊。
+        允許具有相應權限的使用者訂閱 OpenProject 行事曆，並透過外部行事曆客戶端存取工作包資訊。
         <strong>注意：</strong> 啟用前請閱讀關於<a href="%{link}" target="_blank">iCalendar 訂閱</a>的相關說明，以了解可能的安全風險。
     language_name_being_default: "%{language_name} (預設)"
     notifications:
       delay_minutes_explanation: 電子郵件發送可以延遲，以使應用通知中配置的用戶能夠在郵件發出之前確認應用程序中的通知。在應用程序中閱讀過通知的用戶不會接收到已閱讀通知的電子郵件。
-      events_explanation: 控制已發送電子郵件事件。任務不包括在此列表中，因為可以為每個用戶專門配置它們的通知。
+      events_explanation: 控制已發送電子郵件事件。工作包不包括在此列表中，因為可以為每個用戶專門配置它們的通知。
     other: 其他
     passwords: 密碼
     project_attributes:
@@ -6872,24 +6872,24 @@ zh-TW:
         not_completed_description: 填寫屬性以提供必要資訊，然後開始專案。
         submitted: "%{wizard_name} 已提交"
         submitted_button: 開放提交請求
-        submitted_description: 請點擊下方的按鈕，以前往提交流程的任務。
+        submitted_description: 請點擊下方的按鈕，以前往提交流程的工作包。
       submission:
         assignee: 提交時的執行者
-        assignee_caption_html: 被指派到此專案屬性的使用者或群組，將同時成為新任務的受指派人。此清單僅包含類型為 <i>User</i> 的啟用中專案屬性。
+        assignee_caption_html: 被指派到此專案屬性的使用者或群組，將同時成為新工作包的受指派人。此清單僅包含類型為 <i>User</i> 的啟用中專案屬性。
         confirmation_email_default: |-
           您已提交 %{project_name} 的專案啟動請求，目前正等待審核。
-          請點擊下方連結以存取包含您請求的任務。
+          請點擊下方連結以存取包含您請求的工作包。
         confirmation_email_text: 確認電子郵件文字
-        description: 使用者提交專案啟動申請時，將建立一個新的任務，並以 PDF 檔案附加申請成果物。下列設定定義此新任務的類型、狀態與負責人。
-        description_template: "**此任務是在完成 %{wizard_name} 工作流程後自動建立的。** 包含所有提交資訊的 PDF 成果物已產生並附加至此任務，供參考與稽核使用。若需要更新或重新執行啟動步驟，您可以隨時使用下方連結重新開啟精靈：\n"
+        description: 使用者提交專案啟動申請時，將建立一個新的工作包，並以 PDF 檔案附加申請成果物。下列設定定義此新工作包的類型、狀態與負責人。
+        description_template: "**此工作包是在完成 %{wizard_name} 工作流程後自動建立的。** 包含所有提交資訊的 PDF 成果物已產生並附加至此工作包，供參考與稽核使用。若需要更新或重新執行啟動步驟，您可以隨時使用下方連結重新開啟精靈：\n"
         send_confirmation_email: 向提交專案啟動請求的使用者傳送確認電子郵件
         status_when_submitted: 提交時的狀態
-        status_when_submitted_caption: 提交請求後，產生的任務將轉換到的狀態。
-        work_package_comment: 任務留言
+        status_when_submitted_caption: 提交請求後，產生的工作包將轉換到的狀態。
+        work_package_comment: 工作包留言
         work_package_comment_caption: 上面選擇的執行者會自動在留言中 @。
         work_package_comment_default: "%{project_name} 的專案啟動請求已提交，正在等待審核。"
-        work_package_type: 任務類型
-        work_package_type_caption: 用來儲存已完成成果物的任務類型。
+        work_package_type: 工作包類型
+        work_package_type_caption: 用來儲存已完成成果物的工作包類型。
       wizard_status_button:
         project_creation_wizard: 開啟專案建立精靈
         project_initiation_request: 開啟專案啟動請求
@@ -6932,10 +6932,10 @@ zh-TW:
         label_built_in_attribute_actions: 內建屬性動作
       custom_field_row_component:
         label_user_custom_field_actions: 使用者屬性動作
-      label_open_move_to_section_dialog: Move to section…
+      label_open_move_to_section_dialog: 移動到區段…
       move_to_section_dialog_component:
-        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
-        title: Move to section
+        description_html: 將 <strong>%{name}</strong> 從 <strong>%{section}</strong> 移動至其他區段。
+        title: 移動到區段
       show_component:
         label_add_attribute: 新增使用者屬性
         label_edit_section: 編輯標題
@@ -6966,7 +6966,7 @@ zh-TW:
 
           '
       not_allowed_text: 您沒有查看此頁面的必要權限。
-      work_package_identifier: 任務識別碼
+      work_package_identifier: 工作包識別碼
     working_days:
       section_holidays_and_closures: 假日和休息日
       section_work_week: 工作週
@@ -7055,12 +7055,12 @@ zh-TW:
           to_do: 尚未開始的工作。
       status_color_text: |
         點擊以指派或變更此狀態的顏色。
-        此顏色會顯示在狀態按鈕上，並可用於在表格中突顯任務。
-      status_default_text: 新任務預設會設為此狀態。此狀態不可為唯讀。
-      status_excluded_from_totals_text: 勾選此選項以排除具有此狀態的任務，讓它們不計入階層中的工作總量、剩餘工作量及完成百分比。
+        此顏色會顯示在狀態按鈕上，並可用於在表格中突顯工作包。
+      status_default_text: 新工作包預設會設為此狀態。此狀態不可為唯讀。
+      status_excluded_from_totals_text: 勾選此選項以排除具有此狀態的工作包，讓它們不計入階層中的工作總量、剩餘工作量及完成百分比。
       status_percent_complete_text_html: 在[以狀態為基礎的進度計算模式](setting_url)下，選擇此狀態時，任務的完成百分比會自動設為此值。在以工作量為基礎的模式下會被忽略。
       status_readonly_html: |
-        勾選此選項可以將該狀態的任務標記為唯讀。
+        勾選此選項可以將該狀態的工作包標記為唯讀。
         除狀態外，任何屬性都無法改變。
         <br>
         <strong>注意</strong>：繼承的值（例如來自子項或關係）仍然適用。
@@ -7074,7 +7074,7 @@ zh-TW:
         is_readonly: 唯讀
       no_filter_results_title_text: 沒有符合目前篩選條件的狀態。
       no_results_content_text: 新增一個狀態
-      no_results_title_text: 目前沒有任何任務狀態。
+      no_results_title_text: 目前沒有任何工作包狀態。
       status_actions: 狀態動作
       workflows_count:
         other: "%{count} 個工作流程"
@@ -7086,7 +7086,7 @@ zh-TW:
   text_analyze: '進一步分析: %{subject}'
   text_are_you_sure: 是否確定？
   text_are_you_sure_continue: 你要繼續嗎?
-  text_are_you_sure_with_children: 刪除任務以及所有子任務？
+  text_are_you_sure_with_children: 刪除工作包以及所有子工作包？
   text_are_you_sure_with_project_custom_fields: 刪除該屬性也會刪除其在所有項目中的值。您確定要這樣做嗎？
   text_are_you_sure_with_project_life_cycle_step: 刪除此階段也會刪除其在所有專案中的使用。您確定要這麼做？
   text_assign_to_project: 分配給專案
@@ -7121,7 +7121,7 @@ zh-TW:
   text_custom_field_hint_activate_per_project: '當使用客製欄位：請留意欄位需要依專案個別啟用。
 
     '
-  text_custom_field_hint_activate_per_project_and_type: '客製欄位需要各別被任務類別和專案啟用。
+  text_custom_field_hint_activate_per_project_and_type: '客製欄位需要各別被工作包類別和專案啟用。
 
     '
   text_custom_field_possible_values_info: 每個值一行
@@ -7133,7 +7133,7 @@ zh-TW:
   text_default_encoding: '預設值: UTF-8'
   text_destroy: 刪除
   text_destroy_what_to_do: 您想要做什麼？
-  text_destroy_with_associated: 要刪除的任務還關聯了其他物件。這些物件的類型如下：
+  text_destroy_with_associated: 要刪除的工作包還關聯了其他物件。這些物件的類型如下：
   text_diff_truncated: "... 此差異被截斷, 因為它超出了可以顯示的最大大小。"
   text_email_delivery_letter_opener: Letter opener 會將電子郵件轉為檔案存放在 Rails 的 tmp 資料夾中。若瀏覽器支援，電子郵件將自動在瀏覽器中開啟。
   text_email_delivery_not_configured: |-
@@ -7142,7 +7142,7 @@ zh-TW:
   text_enumeration_category_reassign_to: '重新指定為這個值:'
   text_enumeration_destroy_question: "%{count} 個物件被賦予此值。"
   text_file_repository_writable: 附件目錄可寫
-  text_form_configuration: '您可以自訂哪些欄位將會顯示在任務表單中。您可以自由的群組化這些欄位來符合您的需求。
+  text_form_configuration: '您可以自訂哪些欄位將會顯示在工作包表單中。您可以自由的群組化這些欄位來符合您的需求。
 
     '
   text_form_configuration_required_attribute: 以標示為必須的屬性將會永遠顯示
@@ -7178,9 +7178,9 @@ zh-TW:
   text_markdown_login_required: 請登入或傳送 X-OpenProject-API-Key 標頭以讀取此文件。
   text_no_access_tokens_configurable: 沒有存取令牌(Token)可以被設定。
   text_no_configuration_data: |-
-    角色，類型，任務狀態與工作流程都尚未設定。
+    角色，類型，工作包狀態與工作流程都尚未設定。
     強烈建議先載入預設值，然後再修改它們。
-  text_no_notes: 這個任務沒有留言。
+  text_no_notes: 這個工作包沒有留言。
   text_no_roles_defined: 沒有定義的角色
   text_notice_security_badge_displayed_html: '注：如果啓用，這會在 <a href="%{information_panel_path}">%{information_panel_label}</a> 管理面板中和首頁上顯示一個包含您的安裝狀態的徽章。徽章僅向管理員顯示。<br/>徽章將根據官方的 OpenProject 版本數據庫檢查您當前的 OpenProject 版本，提醒您是否存在任何更新或已知漏洞。如需詳細瞭解檢查可以提供哪些信息，需要哪些數據來提供可用更新，以及如何禁用此檢查，請訪問<a href="%{more_info_url}">配置文檔</a>。
 
@@ -7196,12 +7196,12 @@ zh-TW:
   text_project_custom_field_html: '企業版將為項目的自定義字段添加以下其他附加組件：<br> <ul> <li><b>在項目列表中添加項目自定義字段，以創建項目組合視圖</b></li> </ul>
 
     '
-  text_project_identifier_description: 專案識別碼會加在所有任務 ID 之前。例如識別碼為「PROJ」時，任務識別碼將是「PROJ-12」或「PROJ-246」。
+  text_project_identifier_description: 專案識別碼會加在所有工作包 ID 之前。例如識別碼為「PROJ」時，工作包識別碼將是「PROJ-12」或「PROJ-246」。
   text_project_identifier_format: 必須以小寫字母開頭。只能使用小寫字母（a-z）、數字、連字號與底線。
   text_project_identifier_handle_format: 必須以字母開頭，且只能包含大寫字母、數字與底線（最多 10 個字元）。
   text_project_identifier_info: 僅允許小寫字母(a-z)、數字、破折號(-) 及底線(_)，且必須以小寫字母開頭。
   text_project_identifier_url_description: 專案識別碼會包含在專案的 URL 中。
-  text_reassign: 重新指派到任務：
+  text_reassign: 重新指派到工作包：
   text_regexp_multiline: 這個正規表達式套用在多行模式。 e.g., ^---\s+
   text_rename_wiki_page: 重新命名 Wiki 頁面
   text_repository_usernames_mapping: |-
@@ -7211,14 +7211,14 @@ zh-TW:
   text_status_changed_by_changeset: 已套用至變更列表 %{value} 中。
   text_table_difference_description: 此表格展示了單個%{entries}。您可以先選擇複選框，再點擊表格下方的按鈕來比較兩項之間的差異。
   text_time_logged_by_changeset: 已套用至變更列表 %{value} 中。
-  text_tip_work_package_begin_day: 這一天開始的任務
-  text_tip_work_package_begin_end_day: 這一天開始並結束的任務
-  text_tip_work_package_end_day: 這一天結束的任務
+  text_tip_work_package_begin_day: 這一天開始的工作包
+  text_tip_work_package_begin_end_day: 這一天開始並結束的工作包
+  text_tip_work_package_end_day: 這一天結束的工作包
   text_type_no_workflow: 這個類型沒有定義工作流程
   text_unallowed_characters: 不允許的字元
   text_user_invited: 這個使用者已經被邀請而且正在等待註冊。
   text_user_wrote: "%{value} 寫道："
-  text_warn_on_leaving_unsaved: 若離開當前頁面，將遺失此任務未儲存的內容。
+  text_warn_on_leaving_unsaved: 若離開當前頁面，將遺失此工作包未儲存的內容。
   text_wiki_destroy_confirmation: 您是否確定要刪除此 wiki 和它所有的內容？
   text_wiki_page_comment_caption: 這只會顯示在 Wiki 歷程中。
   text_wiki_page_comment_placeholder: 有做任何變更嗎？新增註解
@@ -7226,15 +7226,15 @@ zh-TW:
   text_wiki_page_destroy_question: 此頁有 %{descendants} 子頁面和派生頁面。您想進行何種操作？
   text_wiki_page_nullify_children: 保持子頁面作為根頁面
   text_wiki_page_reassign_children: 將子頁面移到一個父頁面下
-  text_work_package_added: "%{author} 報告了任務 %{id}。"
+  text_work_package_added: "%{author} 報告了工作包 %{id}。"
   text_work_package_category_destroy_assignments: 刪除類別分配
-  text_work_package_category_destroy_question: 一些任務(%{count})被分配給此類別。你想要做什麼？
-  text_work_package_category_reassign_to: 重新分配任務到這個類別
-  text_work_package_updated: "%{author} 更新了任務 %{id}。"
-  text_work_package_watcher_added: 您已被 %{watcher_changer} 加入為任務 %{id} 的關注者。
-  text_work_package_watcher_removed: 您已被 %{watcher_changer} 從任務 %{id} 的關注者名單中移除。
-  text_work_packages_destroy_confirmation: 你確定要刪除選定的任務嗎？
-  text_work_packages_ref_in_commit_messages: 在提交訊息中參考並修正任務
+  text_work_package_category_destroy_question: 一些工作包(%{count})被分配給此類別。你想要做什麼？
+  text_work_package_category_reassign_to: 重新分配工作包到這個類別
+  text_work_package_updated: "%{author} 更新了工作包 %{id}。"
+  text_work_package_watcher_added: 您已被 %{watcher_changer} 加入為工作包 %{id} 的關注者。
+  text_work_package_watcher_removed: 您已被 %{watcher_changer} 從工作包 %{id} 的關注者名單中移除。
+  text_work_packages_destroy_confirmation: 你確定要刪除選定的工作包嗎？
+  text_work_packages_ref_in_commit_messages: 在提交訊息中參考並修正工作包
   text_workflow_edit: 選擇角色與類型以編輯對應的工作流程
   text_wrote: 寫
   text_zoom_in: 放大
@@ -7282,8 +7282,8 @@ zh-TW:
     help_and_support: 説明和支援
   total_progress: 總進度
   tree_view:
-    default_error_text: Something went wrong
-    default_retry_button_label: Retry
+    default_error_text: 出了點問題
+    default_retry_button_label: 重試
     label_empty_sub_tree: 沒有項目
   types:
     aspect_descriptions:
@@ -7295,18 +7295,18 @@ zh-TW:
         variant: 為此變體命名，讓管理員能與其他變體區分。專案成員看不到此名稱，他們看到的是上層類型的名稱。
       form_configuration:
         existing:
-          type: 這些是專案成員在建立或編輯此類型的任務時會看到的欄位。您可以停用想要隱藏的欄位。
-          variant: 這些是專案成員在建立或編輯此變體的任務時會看到的欄位。您可以停用想要隱藏的欄位。
+          type: 這些是專案成員在建立或編輯此類型的工作包時會看到的欄位。您可以停用想要隱藏的欄位。
+          variant: 這些是專案成員在建立或編輯此變體的工作包時會看到的欄位。您可以停用想要隱藏的欄位。
         new:
-          type: 這些是專案成員在建立或編輯此類型的任務時會看到的欄位。您可以停用想要隱藏的欄位。
-          variant: 這些是專案成員在建立或編輯此變體的任務時會看到的欄位。您可以停用想要隱藏的欄位。
-      pdf: 選擇為使用這些設定的任務產生 PDF 時可用的 PDF 範本。每個範本定義版面配置以及 PDF 中顯示的屬性。清單中的第一個範本為預設範本。
-      project_attributes: 選擇要在任務中顯示的專案屬性。具有權限的專案成員可在任務的「專案屬性」分頁中檢視與編輯。
+          type: 這些是專案成員在建立或編輯此類型的工作包時會看到的欄位。您可以停用想要隱藏的欄位。
+          variant: 這些是專案成員在建立或編輯此變體的工作包時會看到的欄位。您可以停用想要隱藏的欄位。
+      pdf: 選擇為使用這些設定的工作包產生 PDF 時可用的 PDF 範本。每個範本定義版面配置以及 PDF 中顯示的屬性。清單中的第一個範本為預設範本。
+      project_attributes: 選擇要在工作包中顯示的專案屬性。具有權限的專案成員可在工作包的「專案屬性」分頁中檢視與編輯。
       projects:
         type: 選擇此類型可在哪些專案中使用。
         variant: 選擇此變體可在哪些專案中使用。在這些專案中，變體的設定會取代其上層類型的設定。
       variants: 查看此類型的所有變體，包括專案管理員在其專案中建立的變體。
-      workflows: 定義每個角色在此類型的任務中可進行哪些狀態變更。工作流程可在類型與變體間共用。
+      workflows: 定義每個角色在此類型的工作包中可進行哪些狀態變更。工作流程可在類型與變體間共用。
     comparison:
       action: 比較變體
       blankslate:
@@ -7352,7 +7352,7 @@ zh-TW:
       create_type: 建立類型
       create_variant: 建立變體
       fields:
-        variant_name_caption: 為 %{type} 的此設定命名。任務仍使用 %{type} 本身。
+        variant_name_caption: 為 %{type} 的此設定命名。工作包仍使用 %{type} 本身。
       finish: 完成
       placeholder_description: 此步驟即將推出。
       progress_label: 第 %{number} 步，共 %{total} 步
@@ -7362,7 +7362,7 @@ zh-TW:
         submit: 開始
         type:
           heading: 建立新類型
-          lead_html: 您即將在實例中建立新的任務類型。類型是任務的一種，例如錯誤、任務或里程碑，各有自己的表單、工作流程與設定。
+          lead_html: 您即將在實例中建立新的工作包類型。類型是工作包的一種，例如錯誤、任務或里程碑，各有自己的表單、工作流程與設定。
           next_steps: 您將在接下來的步驟中設定類型，選擇最符合需求的設定。類型建立後，您可以為它建立變體，以調整個別設定而不必另建類型。
           objects_description: 表單與工作流程是可在多個類型與變體間共用的獨立物件。您可以選擇現有的物件、從副本建立新物件，或從頭開始。
           objects_title: 物件
@@ -7374,7 +7374,7 @@ zh-TW:
           heading: 建立新變體
           inherit_description: 變體使用上層類型的設定。上層類型的任何變更都會自動反映在變體中。
           inherit_title: 使用與類型相同的設定
-          lead_html: 您即將在實例中建立 <b>%{type_name}</b> 的新變體。變體是任務類型的替代版本。它以原始類型的設定為起點，讓您調整個別設定而不必建立全新的類型。
+          lead_html: 您即將在實例中建立 <b>%{type_name}</b> 的新變體。變體是工作包類型的替代版本。它以原始類型的設定為起點，讓您調整個別設定而不必建立全新的類型。
           manual_description: 從上層類型目前設定的副本開始並獨立自訂，或從頭開始。上層類型的變更不會影響此設定。
           manual_title: 手動設定
           next_steps: 您將在接下來的步驟中設定變體，選擇最符合需求的設定。
@@ -7396,15 +7396,15 @@ zh-TW:
       breadcrumb_variant: 變體：%{name}
       defaults:
         automatically_generated_subjects:
-          caption: 使用參照屬性與文字定義模式，以自動產生任務主旨。使用者將無法手動編輯主旨。
+          caption: 使用參照屬性與文字定義模式，以自動產生工作包主旨。使用者將無法手動編輯主旨。
           label: 自動產生的主旨
         description:
           caption:
-            type: 此文字預設會包含在此類型每個新任務的描述中。
-            variant: 此文字預設會包含在此變體每個新任務的描述中。
+            type: 此文字預設會包含在此類型每個新工作包的描述中。
+            variant: 此文字預設會包含在此變體每個新工作包的描述中。
           label: 描述範本
         manually_editable_subjects:
-          caption: 使用者可以不受限制地手動輸入與編輯任務主旨。
+          caption: 使用者可以不受限制地手動輸入與編輯工作包主旨。
           label: 可手動編輯的主旨
         pattern:
           caption: 加入文字來建立模式，或輸入「/」搜尋[支援的屬性](attributes_url)。
@@ -7415,24 +7415,24 @@ zh-TW:
           context:
             parent: 上層項目
             project: 專案
-            work_package: 任務
+            work_package: 工作包
           label_with_context: "%{attribute_context}: %{attribute_label}"
       details:
         allow_project_variants_caption: 具有管理變體權限的專案管理員，可在專案中擴充或修改此類型。
         description_caption: 新增背景說明或提示。會在類型與變體清單中向管理員顯示。
         inherited_from_type_html: 繼承自類型 <b>%{type}</b>。
         tab: 詳細資訊
-        type_color_text: 所選顏色用於在甘特圖或任務表格中區分不同類型，因此建議使用鮮明的顏色。
+        type_color_text: 所選顏色用於在甘特圖或工作包表格中區分不同類型，因此建議使用鮮明的顏色。
         variant_name_caption_html: 這是僅管理員可見的內部名稱。變體會取代原本的上層類型，因此若專案使用此變體，所有成員看到的都會是 <b>%{type}</b>。
       export_configuration:
         artefact_export:
           attachment:
-            caption: 產生的 PDF 會以檔案附件形式儲存在任務上。
-            label: 儲存為任務的檔案附件
+            caption: 產生的 PDF 會以檔案附件形式儲存在工作包上。
+            label: 儲存為工作包的檔案附件
           file_link:
-            caption: 產生的 PDF 會上傳至專案自動管理的 Nextcloud 儲存空間，並從任務建立連結。沒有此類儲存空間之專案中的任務將被略過。
-            label: 上傳檔案至外部檔案儲存空間，並在任務中新增檔案連結
-          intro: 每當此類型的任務狀態變更時，自動產生該任務的 PDF 成果物。
+            caption: 產生的 PDF 會上傳至專案自動管理的 Nextcloud 儲存空間，並從工作包建立連結。沒有此類儲存空間之專案中的工作包將被略過。
+            label: 上傳檔案至外部檔案儲存空間，並在工作包中新增檔案連結
+          intro: 每當此類型的工作包狀態變更時，自動產生該工作包的 PDF 成果物。
           invalid_mode: 無效的成果物匯出模式。
           label: 自動成果物匯出
           off_mode:
@@ -7456,7 +7456,7 @@ zh-TW:
             title: 設定：%{template}
       form_configuration:
         add_attribute_group: 區段
-        add_query_group: 相關任務表格
+        add_query_group: 相關工作包表格
         blankslate_description: 使用上方按鈕新增群組，或從左側面板拖曳屬性。
         blankslate_title: 尚無群組
         confirm_delete_group: 確定要刪除此區段嗎？此動作無法自動復原。
@@ -7483,7 +7483,7 @@ zh-TW:
         move_failed: 無法儲存移動。請重新載入頁面後再試一次。
         no_inactive_attributes: 沒有未啟用的屬性
         not_found: 找不到要求的表單項目。
-        query_group_label: 相關任務表格
+        query_group_label: 相關工作包表格
         query_summary:
           baseline:
             between: "%{from} 到 %{to} 之間的變更"
@@ -7548,7 +7548,7 @@ zh-TW:
           confirmation:
             other: 我了解此類型將無法再於所選專案中使用
           description:
-            other: 此類型將無法再於下列專案中使用。仍有此類型任務的專案會保留它。
+            other: 此類型將無法再於下列專案中使用。仍有此類型工作包的專案會保留它。
           submit: 移除
           title:
             other: 要從這些專案移除類型「%{type}」嗎？
@@ -7567,7 +7567,7 @@ zh-TW:
         copy:
           confirm_dialog:
             check_box: 我了解這將覆寫目前的設定
-            description_html: 從 %{source_name} 複製資料將覆寫目前的設定，並可能影響此類型任務上的現有資訊。
+            description_html: 從 %{source_name} 複製資料將覆寫目前的設定，並可能影響此類型工作包上的現有資訊。
             title: 要複製設定嗎？
           dialog:
             description: 從來源類型複製設定，作為一次性的基礎。設定將維持手動，不會繼承來源日後的變更。
@@ -7586,7 +7586,7 @@ zh-TW:
           confirm_dialog:
             check_box: 我了解這將覆寫目前的設定
             from_manual:
-              description: 目前選擇的所有設定都將被覆寫，並可能影響此類型任務上的現有資訊。
+              description: 目前選擇的所有設定都將被覆寫，並可能影響此類型工作包上的現有資訊。
               heading: 要切換設定模式嗎？
               title: 切換設定模式
           dialog:
@@ -7604,7 +7604,7 @@ zh-TW:
         manual:
           confirm_dialog:
             check_box: 我了解這將覆寫目前的設定
-            description: 目前選擇的所有設定都將被覆寫，並可能影響此類型任務上的現有資訊。
+            description: 目前選擇的所有設定都將被覆寫，並可能影響此類型工作包上的現有資訊。
             heading: 要切換設定模式嗎？
             title: 切換設定模式
           description: 不會繼承任何設定。您仍可一次性地從其他類型複製設定。
@@ -7678,7 +7678,7 @@ zh-TW:
         projects:
           other: 此類型將從 %{count} 個專案中移除：
         title: 刪除類型
-      description: '建立並設定不同的任務類型。每個類型都有自己的預設範本、一組自訂欄位、工作流程與其他設定。若需要專案特定的設定，也可以依各專案需求，為每個類型建立略有不同的變體。
+      description: '建立並設定不同的工作包類型。每個類型都有自己的預設範本、一組自訂欄位、工作流程與其他設定。若需要專案特定的設定，也可以依各專案需求，為每個類型建立略有不同的變體。
 
         '
       duplicate_name: "%{name} 的副本"
@@ -7797,9 +7797,9 @@ zh-TW:
         no_roles_found: 未找到任何角色
         required: 請選擇角色
       success_message:
-        group: 現在該群組成為 %{project} 的一部分。與此同時，您已經可以使用該群組進行規劃，例如指派任務。
-        placeholder_user: 佔位符現在可在 %{project} 中使用。與此同時，您已經可以使用該使用者進行規劃，例如指派任務。
-        user: 使用者現在可以登入 %{project}。與此同時，您已經可以與該使用者一起進行規劃，例如指派任務。
+        group: 現在該群組成為 %{project} 的一部分。與此同時，您已經可以使用該群組進行規劃，例如指派工作包。
+        placeholder_user: 佔位符現在可在 %{project} 中使用。與此同時，您已經可以使用該使用者進行規劃，例如指派工作包。
+        user: 使用者現在可以登入 %{project}。與此同時，您已經可以與該使用者一起進行規劃，例如指派工作包。
       summary:
         next_button: 發送邀請函
       title:
@@ -7904,8 +7904,8 @@ zh-TW:
     index:
       filter_label: 搜尋版本
     overview:
-      no_results_title_text: 目前沒有分配給此版本的任務。
-      work_packages_in_archived_projects: 此版本與已封存的專案共享，而這些專案仍有指派至該版本的任務。這些任務會被計算在內，但不會出現在關聯檢視中。
+      no_results_title_text: 目前沒有分配給此版本的工作包。
+      work_packages_in_archived_projects: 此版本與已封存的專案共享，而這些專案仍有指派至該版本的工作包。這些工作包會被計算在內，但不會出現在關聯檢視中。
   warning: 警告
   warning_attachments_not_saved: 無法儲存 %{count} 檔。
   warning_bar:
@@ -7952,17 +7952,17 @@ zh-TW:
       no_results_title_text: 目前沒有工作流程
   work_package:
     destroy:
-      info: 刪除任務是一個不可逆的動作。
-      title: 刪除任務
+      info: 刪除工作包是一個不可逆的動作。
+      title: 刪除工作包
     permissions:
       comment: 留言
-      comment_description: 可查看此任務與留言。
+      comment_description: 可查看此工作包與留言。
       comment_verb: 留言
       edit: 編輯
-      edit_description: 可以查看，留言與編輯此任務。
+      edit_description: 可以查看，留言與編輯此工作包。
       edit_verb: 編輯
       view: 檢視
-      view_description: 查看此任務。
+      view_description: 查看此工作包。
       view_verb: 檢視
     progress:
       derivation_hints:
@@ -7984,18 +7984,18 @@ zh-TW:
       label_note: 備註
       modal:
         migration_warning_text: 在「基於工時」進度計算模式下，完成百分比無法手動設置，並且與「工時」相關聯。目前手動輸入數值已保留，無法編輯。 請務必輸入「工時」才能進行。
-        status_based_help_text: 完成百分比依任務狀態設定。
+        status_based_help_text: 完成百分比依工作包狀態設定。
         work_based_help_text: 在可能的情況下，每個欄位都會根據其他兩個欄位自動計算。
     reminders:
-      create_success_message_html: 已成功設定提醒。您將於 %{reminder_time} 收到此任務的通知。
+      create_success_message_html: 已成功設定提醒。您將於 %{reminder_time} 收到此工作包的通知。
       label_remind_at: 日期
       note_placeholder: 為什麼要設定這個提醒？
       success_deletion_message: 提醒已成功刪除。
       success_update_message: 提醒成功更新
   work_package_relations_tab:
     index:
-      action_bar_title: 新增關係至其他任務，以建立它們之間的連結。
-      blankslate_description: 此任務尚未建立任何關係。
+      action_bar_title: 新增關係至其他工作包，以建立它們之間的連結。
+      blankslate_description: 此工作包尚未建立任何關係。
       blankslate_heading: 沒有關聯
       no_results_title_text: 目前沒有相關任務。
     label_add_child_button: 子項目
@@ -8003,21 +8003,21 @@ zh-TW:
     label_add_x: 新增 %{x}
     label_edit_x: 編輯：%{x}
     lag:
-      caption: 兩個任務之間的最少間隔工作天數。這個數值也可以是負數。
+      caption: 兩個工作包之間的最少間隔工作天數。這個數值也可以是負數。
       subject: 延遲
     relations:
-      blocked_by_description: 在關聯任務先結束之前，此工作無法結束
-      blocked_description: 在關聯任務先結束之前，此工作無法結束
-      blocks_description: 在本任務結束之前，關聯工作無法結束
+      blocked_by_description: 在關聯工作包先結束之前，此工作無法結束
+      blocked_description: 在關聯工作包先結束之前，此工作無法結束
+      blocks_description: 在本工作包結束之前，關聯工作無法結束
       child: 子項目
-      child_description: 使相關任務成為目前（父）任務的子套件
-      duplicated_by_description: 關聯任務於此複製
-      duplicated_description: 關聯任務於此複製
-      duplicates_description: 這是關聯任務的複本
-      follows_description: 在這個任務開始之前，相關的工作必須先完成
+      child_description: 使相關工作包成為目前（父）工作包的子套件
+      duplicated_by_description: 關聯工作包於此複製
+      duplicated_description: 關聯工作包於此複製
+      duplicates_description: 這是關聯工作包的複本
+      follows_description: 在這個工作包開始之前，相關的工作必須先完成
       ghost_relation_description: 由於權限的緣故，您無法看到。
-      ghost_relation_title: 相關的任務
-      includes_description: 將關聯工作標示包含此任務，但無額外影響
+      ghost_relation_title: 相關的工作包
+      includes_description: 將關聯工作標示包含此工作包，但無額外影響
       label_blocked__by_plural: 標示禁止
       label_blocked_by_singular: 標示禁止
       label_blocked_plural: 標示禁止
@@ -8037,7 +8037,7 @@ zh-TW:
       label_follows_singular: 前置任務(SF)
       label_includes_plural: 包括
       label_includes_singular: 包括
-      label_new_child_created: 建立新的任務，並以子套件新增
+      label_new_child_created: 建立新的工作包，並以子套件新增
       label_other_relations: 其他關聯
       label_parent_plural: 上層
       label_parent_singular: 上層
@@ -8056,67 +8056,67 @@ zh-TW:
       label_requires_plural: 需要
       label_requires_singular: 需要
       new_child: 建立子項目
-      new_child_description: 使相關工作成為目前（上層）任務的子套件
+      new_child_description: 使相關工作成為目前（上層）工作包的子套件
       parent: 上層目錄：
-      parent_description: 使相關工作成為當前（子）任務的上層套件
-      part_of_description: 將相關任務標示為此工作一部分，但無額外影響
-      partof_description: 將相關任務標示為此工作一部分，但無額外影響
-      precedes_description: 相關的任務必須在完成後才開始執行
-      relates_description: 在兩個任務之間建立可見的連結，沒有額外影響
-      relates_to_description: 在兩個任務之間建立可見的連結，沒有額外影響
-      required_description: 將此任務標示為相關工作的需求
-      requires_description: 將關聯任務標示為此任務的需求
+      parent_description: 使相關工作成為當前（子）工作包的上層套件
+      part_of_description: 將相關工作包標示為此工作一部分，但無額外影響
+      partof_description: 將相關工作包標示為此工作一部分，但無額外影響
+      precedes_description: 相關的工作包必須在完成後才開始執行
+      relates_description: 在兩個工作包之間建立可見的連結，沒有額外影響
+      relates_to_description: 在兩個工作包之間建立可見的連結，沒有額外影響
+      required_description: 將此工作包標示為相關工作的需求
+      requires_description: 將關聯工作包標示為此工作包的需求
   work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
+    button_add_watcher: 新增監看者
+    currently_watching: 目前監看者
     empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
+      description: 目前沒有人監看此工作包。
+      not_allowed: 您沒有檢視監看者清單的權限。
+      title: 沒有監看者
   work_packages:
     assign_to_me:
       success: "%{work_package} 現在已指派給您。"
     bulk:
-      copy_failed: 此任務無法被複製。
-      could_not_be_deleted: 下列任務無法刪除：
-      could_not_be_saved: 以下文檔無法被保存
+      copy_failed: 此工作包無法被複製。
+      could_not_be_deleted: 下列工作包無法刪除：
+      could_not_be_saved: 無法儲存以下工作包：
       deletion_successful:
-        other: 已成功刪除 %{count} 個任務。
+        other: 已成功刪除 %{count} 個工作包。
       descendant: 所選項的子工作
-      move_failed: 此任務無法被移動。
-      none_could_be_saved: "%{total} 個任務無法更新。"
-      selected_because_descendants: 雖然選擇了 %{selected} 任務，但共有 %{total} 個任務受到影響，包括子任務。
-      x_out_of_y_could_be_saved: 在 %{total} 個任務中，有 %{failing} 個無法更新，而 %{success} 個更新成功。
+      move_failed: 此工作包無法被移動。
+      none_could_be_saved: "%{total} 個工作包無法更新。"
+      selected_because_descendants: 雖然選擇了 %{selected} 工作包，但共有 %{total} 個工作包受到影響，包括子工作包。
+      x_out_of_y_could_be_saved: 在 %{total} 個工作包中，有 %{failing} 個無法更新，而 %{success} 個更新成功。
     bulk_delete_dialog:
       children_label: 下列子項目也將被刪除：
-      confirm_deletion: 我確認所選的任務及所有相關資料都將被刪除。
+      confirm_deletion: 我確認所選的工作包及所有相關資料都將被刪除。
       confirm_descendants_deletion: 我確認上方列出的所有子項目也將被刪除。
-      cross_project_warning_html: 這些任務橫跨多個專案：%{projects}
+      cross_project_warning_html: 這些工作包橫跨多個專案：%{projects}
       descendants_choice:
         heading: 也要刪除所有子項目嗎？
-        question: 您嘗試刪除的任務有子項目。要一併刪除它們嗎？
+        question: 您嘗試刪除的工作包有子項目。要一併刪除它們嗎？
         self_only_caption: 這不會刪除子項目，但會移除階層關聯。
-        self_only_label: 僅刪除所選的任務
-        with_descendants_caption: 這將刪除您可見的所有子任務。下一步您可以檢視完整清單。
-        with_descendants_label: 刪除所選的任務及其子項目
-      description: 確定要刪除所選的任務及所有相關資料嗎？
-      description_with_all_descendants: 確定要刪除所選的任務及其所有子項目嗎？
-      description_with_descendants: 確定要刪除所選的任務及下列所有子項目嗎？
-      description_with_visible_descendants: 確定要刪除所選的任務及所有可見的子項目嗎？
-      heading: 要永久刪除這 %{count} 個任務嗎？
+        self_only_label: 僅刪除所選的工作包
+        with_descendants_caption: 這將刪除您可見的所有子工作包。下一步您可以檢視完整清單。
+        with_descendants_label: 刪除所選的工作包及其子項目
+      description: 確定要刪除所選的工作包及所有相關資料嗎？
+      description_with_all_descendants: 確定要刪除所選的工作包及其所有子項目嗎？
+      description_with_descendants: 確定要刪除所選的工作包及下列所有子項目嗎？
+      description_with_visible_descendants: 確定要刪除所選的工作包及所有可見的子項目嗎？
+      heading: 要永久刪除這 %{count} 個工作包嗎？
       hidden_descendants_only_warning:
         other: 有 %{count} 個您看不到的子項目。它們不會被刪除，但所有階層關聯將被移除。
       hidden_descendants_warning:
         other: 所有可見的子項目都將被移除。不過，有 %{count} 個您看不到的子項目。它們不會被刪除，但所有階層關聯將被移除。
-      title: 刪除 %{count} 個任務
+      title: 刪除 %{count} 個工作包
       undeletable_descendants_warning:
         other: 由於缺少必要權限，您無法刪除 %{count} 個子項目。它們將被保留，但所有階層關聯將被移除。
       undeletable_descendants_warning_html:
         other: 由於您在 %{projects} 中缺少必要權限，無法刪除 %{count} 個子項目。它們將被保留，但所有階層關聯將被移除。
     bulk_move_dialog:
       descendants_choice:
-        heading: 所選任務有子任務。要一併移動它們嗎？
-        self_only_label: 僅移動所選任務
+        heading: 所選工作包有子工作包。要一併移動它們嗎？
+        self_only_label: 僅移動所選工作包
     datepicker_modal:
       banner:
         description:
@@ -8125,15 +8125,15 @@ zh-TW:
           manual_gap_between_predecessors: 這款產品與所有前代產品之間存在差距。
           manual_mobile: 忽略關係。
           manual_overlap_with_predecessors: 與至少一個前置工作任務重疊。
-          manual_with_children: 這有子任務，但它們的開始日期會被忽略。
+          manual_with_children: 這有子工作包，但它們的開始日期會被忽略。
         title:
           automatic_mobile: 自動排程。
-          automatic_with_children: 日期由子任務決定。
+          automatic_with_children: 日期由子工作包決定。
           automatic_with_predecessor: 開始日期由前任務設定。
           manual_mobile: 手動排程。
           manually_scheduled: 手動排程。日期不受關聯任務影響。
       blankslate:
-        description: 若要啟用自動排程，此任務必須至少有一個前置工作。這樣它就會自動排程在最接近的前置工作之後開始。
+        description: 若要啟用自動排程，此工作包必須至少有一個前置工作。這樣它就會自動排程在最接近的前置工作之後開始。
         title: 沒有前置項目
       ignore_non_working_days:
         title: 限工作日
@@ -8146,13 +8146,13 @@ zh-TW:
         aria_label: 日期選擇器標籤
         blankslate:
           children:
-            description: 此任務沒有任何子項。
+            description: 此工作包沒有任何子項。
             title: 沒有子項
           predecessors:
-            description: 此任務沒有任何前置任務。
+            description: 此工作包沒有任何前置工作包。
             title: 沒有前置項目
           successors:
-            description: 本任務沒有任何繼任工作。
+            description: 本工作包沒有任何繼任工作。
             title: 沒有繼任工作
         children: 子項目
         dates: 日期
@@ -8160,23 +8160,23 @@ zh-TW:
         successors: 繼承者
       update_inputs_aria_live_message: 日期選擇器已更新。 %{message}
     delete_dialog:
-      confirm_deletion: 我確認此任務及所有相關資料都將被刪除。
+      confirm_deletion: 我確認此工作包及所有相關資料都將被刪除。
       confirm_descendants_deletion: 我確認上方列出的所有子項目也將被刪除。
-      cross_project_warning_html: 下列專案中的任務將被刪除：%{projects}
+      cross_project_warning_html: 下列專案中的工作包將被刪除：%{projects}
       descendants_choice:
         heading: 也要刪除所有子項目嗎？
-        question: 此任務有子項目。要一併刪除它們嗎？
+        question: 此工作包有子項目。要一併刪除它們嗎？
         self_only_caption: 這不會刪除子項目，但會移除階層關聯。
-        self_only_label: 僅刪除此任務
-        with_descendants_caption: 這將刪除您可見的所有子任務。下一步您可以檢視完整清單。
-        with_descendants_label: 刪除此任務及其子項目
+        self_only_label: 僅刪除此工作包
+        with_descendants_caption: 這將刪除您可見的所有子工作包。下一步您可以檢視完整清單。
+        with_descendants_label: 刪除此工作包及其子項目
       description: 確定要刪除「%{name}」嗎？
-      heading: 要永久刪除此任務嗎？
+      heading: 要永久刪除此工作包嗎？
       hidden_descendants_only_warning:
-        other: 此任務有 %{count} 個您看不到的子項目。它們不會被刪除，但階層關聯將被移除。
+        other: 此工作包有 %{count} 個您看不到的子項目。它們不會被刪除，但階層關聯將被移除。
       hidden_descendants_warning:
-        other: 所有可見的子項目都將被刪除。不過，此任務有 %{count} 個您看不到的子項目。它們不會被刪除，但階層關聯將被移除。
-      title: 刪除任務
+        other: 所有可見的子項目都將被刪除。不過，此工作包有 %{count} 個您看不到的子項目。它們不會被刪除，但階層關聯將被移除。
+      title: 刪除工作包
       undeletable_descendants_warning:
         other: 由於缺少必要權限，您無法刪除 %{count} 個子項目。它們將被保留，但所有階層關聯將被移除。
       undeletable_descendants_warning_html:
@@ -8203,7 +8203,7 @@ zh-TW:
         header:
           ambiguous: 和 %{other} 都代表 %{attribute}。請保留其中一個。
           duplicate: 出現不只一次。請保留其中一個。
-          status_based: 在以狀態計算進度時無法匯入。管理員可在「管理 > 任務 > 進度追蹤」中變更此設定。
+          status_based: 在以狀態計算進度時無法匯入。管理員可在「管理 > 工作包 > 進度追蹤」中變更此設定。
           unknown: 無法匯入。
           unknown_with_suggestion: 無法匯入。您是指 %{suggestion} 嗎？
           unnamed: 此欄沒有名稱。請為其命名或移除此欄。
@@ -8239,14 +8239,14 @@ zh-TW:
       file_label: CSV 檔案
       guidance:
         column_reference: 在此了解更多
-        columns_html: "%{link}，其中包含匯入成功所需的正確欄位標題，並填入任務資料。"
+        columns_html: "%{link}，其中包含匯入成功所需的正確欄位標題，並填入工作包資料。"
         limits_html: 匯入的 CSV 檔案必須以 UTF-8/UTF-16 匯出，上限為 %{lines} 行、大小 %{size}。
-        names_html: 欄位標題及各任務屬性中的值必須符合現有的值。使用者屬性必須符合現有的電子郵件地址。%{link}
+        names_html: 欄位標題及各工作包屬性中的值必須符合現有的值。使用者屬性必須符合現有的電子郵件地址。%{link}
         title: 開始之前
       import_file: 匯入檔案
       importing_file: 正在匯入 %{filename}
-      intro: 從 CSV 檔案一次建立多個任務。現有的任務不會被變更。
-      menu_title: 任務匯入工具
+      intro: 從 CSV 檔案一次建立多個工作包。現有的工作包不會被變更。
+      menu_title: 工作包匯入工具
       report:
         announcement:
           checked: 檔案已檢查完畢。報告如下。
@@ -8278,14 +8278,14 @@ zh-TW:
             label: 類型
             subtitle: 此檔案中使用的
           work_packages:
-            label: 任務
+            label: 工作包
             subtitle: 每一行一個
         imported:
           again: 匯入其他檔案
           heading: 匯入摘要
           link:
-            other: 檢視已匯入的 %{count} 個任務
-          notifications: 未針對這些任務傳送通知。
+            other: 檢視已匯入的 %{count} 個工作包
+          notifications: 未針對這些工作包傳送通知。
           text_html: 於 %{date} %{time} 從 %{filename} 匯入。
           title: 已建立 %{work_packages}
         problems:
@@ -8311,36 +8311,36 @@ zh-TW:
           other: "%{count} 個問題"
       run_failed: 此次執行未完成，也未建立任何內容。請重新上傳檔案。
       running_note: 此作業在背景中執行。請勿關閉頁面。
-      title: 匯入任務
+      title: 匯入工作包
     move:
-      bulk_current_type_not_available_in_target_project: '任務或其子項目的類型未在目標專案中啟用。若希望類型維持不變，請在目標專案中啟用缺少的類型。否則，請從清單中選擇目標專案中可用的類型。
+      bulk_current_type_not_available_in_target_project: '工作包或其子項目的類型未在目標專案中啟用。若希望類型維持不變，請在目標專案中啟用缺少的類型。否則，請從清單中選擇目標專案中可用的類型。
 
         '
-      current_type_not_available_in_target_project: '此任務或其中一個子項目的類型未在目標專案中啟用。若希望類型維持不變，請在目標專案中啟用缺少的類型。否則，請從清單中選擇目標專案中可用的類型。
+      current_type_not_available_in_target_project: '此工作包或其中一個子項目的類型未在目標專案中啟用。若希望類型維持不變，請在目標專案中啟用缺少的類型。否則，請從清單中選擇目標專案中可用的類型。
 
         '
-      no_common_statuses_exists: 被選取的任務沒有可用的狀態。他們的狀態不可以變更。
-      unsupported_for_multiple_projects: 任務不支援從多個專案的大區塊的移動/複製
+      no_common_statuses_exists: 被選取的工作包沒有可用的狀態。他們的狀態不可以變更。
+      unsupported_for_multiple_projects: 工作包不支援從多個專案的大區塊的移動/複製
     move_dialog:
       descendants_choice:
-        heading: 此任務有子任務。要一併移動它們嗎？
-        self_only_label: 僅移動此任務
+        heading: 此工作包有子工作包。要一併移動它們嗎？
+        self_only_label: 僅移動此工作包
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: 子任務將留在目前的專案中，但仍以此任務作為上層。
+        self_only_caption: 子工作包將留在目前的專案中，但仍以此工作包作為上層。
         title: 也要移動所有子任務嗎？
-        with_descendants_caption: 子任務也會移至新專案。
+        with_descendants_caption: 子工作包也會移至新專案。
         with_descendants_label: 包含所有子任務
-      permission_banner: 只有您有權編輯的任務會被移動。其他任務將留在目前的專案中。
-      same_project_required_notice: 已停用跨專案任務關聯，因此所有子任務都會一併移動。若您沒有移動全部子任務的權限，移動將會失敗。
+      permission_banner: 只有您有權編輯的工作包會被移動。其他工作包將留在目前的專案中。
+      same_project_required_notice: 已停用跨專案工作包關聯，因此所有子工作包都會一併移動。若您沒有移動全部子工作包的權限，移動將會失敗。
     sharing:
       missing_workflow_warning:
         link_message: 在管理中配置工作流。
-        message: "「任務編輯者」角色尚未設定工作流程。沒有工作流程時，共享給該角色的使用者無法變更任務的狀態。您可以複製其他工作流程：選擇來源類型（例如「任務」）和來源角色（例如「成員」）。接著選擇目標類型。初期建議選擇所有類型作為目標。最後，選擇「任務編輯者」角色作為目標，並按下「複製」。建立預設後，您可以像調整其他角色的工作流程一樣，進行細部調整。"
-        title: 共用任務缺少工作流
+        message: "「工作包編輯者」角色尚未設定工作流程。沒有工作流程時，共享給該角色的使用者無法變更工作包的狀態。您可以複製其他工作流程：選擇來源類型（例如「任務」）和來源角色（例如「成員」）。接著選擇目標類型。初期建議選擇所有類型作為目標。最後，選擇「工作包編輯者」角色作為目標，並按下「複製」。建立預設後，您可以像調整其他角色的工作流程一樣，進行細部調整。"
+        title: 共用工作包缺少工作流
     split_view:
-      new_work_package: New work package
-      work_package_details: Work package details
+      new_work_package: 新增工作包
+      work_package_details: 工作包詳細資訊
     summary:
       reports:
         assigned_to:
@@ -8358,11 +8358,11 @@ zh-TW:
         version:
           no_results_title_text: 目前沒有可用的版本
     x_descendants:
-      other: "%{count} 個子任務"
+      other: "%{count} 個子工作包"
   workflows:
     change:
       confirm:
-        consequence: 具有這些狀態的現有任務不受影響。它們將維持目前的狀態，但將無法再轉換至這些狀態。
+        consequence: 具有這些狀態的現有工作包不受影響。它們將維持目前的狀態，但將無法再轉換至這些狀態。
         description: 下列狀態不存在於您選擇的工作流程（「%{name}」）中：
         description_blank: 新工作流程沒有任何轉換。%{type} 的所有狀態轉換都將被移除。
         description_empty: 您選擇的工作流程（「%{name}」）沒有任何轉換。%{type} 的所有狀態轉換都將被移除。
@@ -8450,7 +8450,7 @@ zh-TW:
       implicit: "%{name} 工作流程"
     page_headers:
       index_component:
-        description: 為每個任務類型設定狀態轉換。
+        description: 為每個工作包類型設定狀態轉換。
     selector:
       prefix: 工作流程
       same_as_type: "（與類型相同）"
@@ -8490,19 +8490,19 @@ zh-TW:
     change_button: 修改工作日
     dialog:
       confirm_button: 儲存並重新排程
-      description: '變更一週中哪些天為工作日或非工作日，可能會影響此實例所有專案中所有任務與生命週期的開始與完成日期。
+      description: '變更一週中哪些天為工作日或非工作日，可能會影響此實例所有專案中所有工作包與生命週期的開始與完成日期。
 
         '
       heading: 要變更工作日嗎？
       removed_title: 您將從非工作日清單中移除下列日期：
       title: 變更工作日
-      warning: '變更可能需要一些時間才會生效。所有相關的任務與專案生命週期更新完成後，您將收到通知。
+      warning: '變更可能需要一些時間才會生效。所有相關的工作包與專案生命週期更新完成後，您將收到通知。
 
         '
-    info: '未選取的天數在排程任務與專案生命週期時會被跳過（且不計入天數），但可於任務層級進行覆寫。
+    info: '未選取的天數在排程工作包與專案生命週期時會被跳過（且不計入天數），但可於工作包層級進行覆寫。
 
       '
-    instance_wide_info: '加到下面列表中的日期被視為非工作日，設定任務時程時跳過。
+    instance_wide_info: '加到下面列表中的日期被視為非工作日，設定工作包時程時跳過。
 
       '
     journal_note:
@@ -8513,7 +8513,7 @@ zh-TW:
       days:
         non_working: "%{day} 已非工作日"
         working: "%{day} 已是工作日"
-    warning: '變更一週中哪些天為工作日或非工作日，可能會影響此實例中所有專案的任務與生命週期的開始及結束日期。
+    warning: '變更一週中哪些天為工作日或非工作日，可能會影響此實例中所有專案的工作包與生命週期的開始及結束日期。
 
       '
   you: 您

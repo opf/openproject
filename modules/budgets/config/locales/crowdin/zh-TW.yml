@@ -120,13 +120,13 @@ zh-TW:
   label_example_placeholder: 例如，%{decimal}
   label_view_all_budgets: 檢視所有預算
   label_yes: 是
-  notice_budget_conflict: 任務必須屬於同一個專案。
+  notice_budget_conflict: 工作包必須屬於同一個專案。
   notice_no_budgets_available: 無可用預算
   permission_edit_budgets: 編輯預算
   permission_view_budgets: 檢視預算
   plugin_budgets_engine:
     name: 預算
   project_module_budgets: 預算
-  text_budget_delete: 從所有任務中刪除預算
-  text_budget_destroy_assigned_wp: 有 %{count} 個任務被指派到此預算。您想怎麼做？
+  text_budget_delete: 從所有工作包中刪除預算
+  text_budget_destroy_assigned_wp: 有 %{count} 個工作包被指派到此預算。您想怎麼做？
   text_budget_reassign_to: 將它們重新分配到此預算：

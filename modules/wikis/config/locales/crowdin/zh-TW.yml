@@ -100,7 +100,7 @@ zh-TW:
         no_results_description: 新增 Wiki 提供者後會顯示於此。
         no_results_title: 您尚未設定任何 Wiki 提供者。
       wiki_providers:
-        index_description: 新增外部 Wiki 服務，即可將任務連結到現有的 Wiki 頁面，或直接從 OpenProject 建立新頁面。
+        index_description: 新增外部 Wiki 服務，即可將工作包連結到現有的 Wiki 頁面，或直接從 OpenProject 建立新頁面。
         label_add_new: 新增 Wiki 提供者
         label_edit: 編輯 XWiki 提供者
         label_new_provider: 新增 XWiki 提供者
@@ -224,7 +224,7 @@ zh-TW:
         name: XWiki
     relation_page_links_component:
       empty_heading: 沒有相關頁面
-      empty_text: 新增與此任務相關的 Wiki 頁面。
+      empty_text: 新增與此工作包相關的 Wiki 頁面。
       link_existing: 現有的 Wiki 頁面
       link_new: 新的 Wiki 頁面
     upsell:
