@@ -35,6 +35,8 @@ import {
   openProjectWorkPackageStaticInlineSpec,
   openProjectWorkPackageAttributeStaticInlineSpec,
   openProjectWorkPackageAttributeStaticBlockSpec,
+  openProjectProjectAttributeStaticInlineSpec,
+  openProjectProjectAttributeStaticBlockSpec,
 } from "@openproject/blocknote-extensions/server";
 import * as Y from "yjs";
 import { TokenExpired, TokenExpiryMissing, unauthorized } from "../closeEvents";
@@ -49,12 +51,14 @@ export const editorSchema = BlockNoteSchema.create().extend({
   blockSpecs: {
     openProjectWorkPackageBlock: openProjectWorkPackageStaticBlockSpec(),
     openProjectWorkPackageAttributeBlock: openProjectWorkPackageAttributeStaticBlockSpec(),
+    openProjectProjectAttributeBlock: openProjectProjectAttributeStaticBlockSpec(),
     mathBlock: mathBlockStaticSpec(),
     diagram: diagramStaticSpec(),
   },
   inlineContentSpecs: {
     openProjectWorkPackageInline: openProjectWorkPackageStaticInlineSpec,
     openProjectWorkPackageAttributeInline: openProjectWorkPackageAttributeStaticInlineSpec,
+    openProjectProjectAttributeInline: openProjectProjectAttributeStaticInlineSpec,
     math: mathInlineStaticSpec,
   },
 });

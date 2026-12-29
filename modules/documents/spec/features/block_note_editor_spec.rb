@@ -484,6 +484,53 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
       end
     end
 
+    context "when inserting a project attribute" do
+      let(:project) do
+        create(:project, name: "Tiger rescue", status_code: :on_track, description: "Find a **home** for every tiger")
+      end
+      let(:document) { create(:document, :collaborative, project:) }
+
+      def pick_attribute(name)
+        fill_in "Project", with: "tiger"
+        find("[role='treeitem']", text: "Tiger rescue").click
+        find_field("Attribute").click
+        find("[role='option']", exact_text: name).click
+      end
+
+      it "inserts the chosen attribute, which the document saves as an attribute macro" do
+        visit document_path(document)
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.open_insert_project_attribute_dialog
+        within editor.insert_project_attribute_dialog do
+          pick_attribute("Status")
+          click_on "Label + value"
+          expect(page).to have_text("Status: On track")
+
+          click_on "Insert"
+        end
+
+        expect(editor.element).to have_text("Status: On track")
+        macro = %(projectLabel:#{project.identifier}:"status": projectValue:#{project.identifier}:"status")
+        editor.wait_for_autosave { document.reload.description&.include?(macro) }
+      end
+
+      it "inserts the description as a block" do
+        visit document_path(document)
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.open_insert_project_attribute_dialog
+        within editor.insert_project_attribute_dialog do
+          pick_attribute("Description")
+          click_on "Insert"
+        end
+
+        expect(editor.element).to have_text("Find a home for every tiger")
+        macro = %(projectValue:#{project.identifier}:"description")
+        editor.wait_for_autosave { document.reload.description&.include?(macro) }
+      end
+    end
+
     context "when creating a work package from the document" do
       let(:type) { create(:type_task) }
       let(:project) { create(:project, name: "Documented project", types: [create(:type_bug), type]) }

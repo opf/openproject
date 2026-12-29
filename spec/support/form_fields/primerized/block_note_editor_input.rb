@@ -60,6 +60,10 @@ module FormFields
         choose_slash_menu_item("attribute", "Work package attribute")
       end
 
+      def open_insert_project_attribute_dialog
+        choose_slash_menu_item("project attribute", "Project attribute")
+      end
+
       # The slash menu filters asynchronously, so an early Enter would still pick its first item.
       # It also leaves out entries whose permission the editor is still checking right after
       # loading, and keeps them out for a query typed in the meantime, so it is typed again.
@@ -144,6 +148,10 @@ module FormFields
       # Portalled out of the editor like the create form, so it is in the light DOM.
       def insert_attribute_dialog
         page.find("[role='dialog'][aria-label='Insert work package attribute']")
+      end
+
+      def insert_project_attribute_dialog
+        page.find("[role='dialog'][aria-label='Insert project attribute']")
       end
 
       def fill_in(content)
