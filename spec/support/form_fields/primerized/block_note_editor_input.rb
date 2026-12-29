@@ -69,7 +69,7 @@ module FormFields
           send_keys_to_editor(typed)
           shadow_root.find("[role='option']", text: title, wait: 1).click
         rescue Capybara::ElementNotFound
-          typed.length.times { send_keys_to_editor(:backspace) }
+          element.send_keys(*Array.new(typed.length, :backspace))
           raise
         end
       end
