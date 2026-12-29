@@ -260,11 +260,11 @@ describe('TreegridSemantics', () => {
   });
 
   it('drops a stale row name from column header and header-less rows', async () => {
-    mount({ workPackages: [{ id: '17', subject: 'Alpha' }], columns: ['id', 'subject'] });
+    mount({ workPackages: [{ id: '17', subject: 'Alpha' }], columns: ['id', 'subject'], productionMarkup: true });
     await harness.render();
-    const row = harness.row('17');
+    const row = harness.headerRow();
     row.setAttribute('aria-labelledby', 'stale');
-    paintRowRole(row, 1, null);
+    paintRowRole(row, 1);
     expect(row).not.toHaveAttribute('aria-labelledby');
 
     const sums = harness.tbody.insertRow();
