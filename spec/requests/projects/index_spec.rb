@@ -40,4 +40,26 @@ RSpec.describe "Project list", type: :rails_request, with_settings: { per_page_o
     expect(response).to have_http_status(:ok)
     expect(page).to have_text("(3 - 3/3)")
   end
+
+  describe "sorting by hierarchy", :aggregate_failures do
+    let(:hierarchy_header) { page.find("th[data-test-selector='project-table-hierarchy-header']") }
+
+    { "asc" => "ascending", "desc" => "descending" }.each do |direction, aria_sort|
+      it "marks the hierarchy header as sorted #{aria_sort} and disables its link" do
+        get projects_path, params: { sortBy: JSON.dump([["lft", direction]]) }
+
+        expect(response).to have_http_status(:ok)
+        expect(hierarchy_header["aria-sort"]).to eq(aria_sort)
+        expect(hierarchy_header).to have_css("a[role='link'][aria-disabled='true']:not([href])")
+      end
+    end
+
+    it "does not mark the hierarchy header as sorted for an invalid direction" do
+      get projects_path, params: { sortBy: JSON.dump([%w[lft up]]) }
+
+      expect(response).to have_http_status(:ok)
+      expect(hierarchy_header["aria-sort"]).to be_nil
+      expect(hierarchy_header).to have_css("a[href]:not([aria-disabled])")
+    end
+  end
 end

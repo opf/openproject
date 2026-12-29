@@ -1,29 +1,9 @@
 <table class="generic-table" data-controller="table-highlighting">
   <thead>
   <tr>
-    <th>
-      <div class="generic-table--sort-header-outer">
-        <div class="generic-table--sort-header">
-              <span class="sort asc">
-                Email
-              </span>
-        </div>
-      </div>
-    </th>
-    <th>
-      <div class="generic-table--sort-header-outer">
-        <div class="generic-table--sort-header">
-          Roles
-        </div>
-      </div>
-    </th>
-    <th>
-      <div class="generic-table--sort-header-outer">
-        <div class="generic-table--sort-header">
-          Status
-        </div>
-      </div>
-    </th>
+    <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Email", order: :asc) %>
+    <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Roles") %>
+    <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Status") %>
     <th>
       <div class="generic-table--empty-header"></div>
     </th>

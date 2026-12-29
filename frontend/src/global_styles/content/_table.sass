@@ -116,15 +116,6 @@ table.generic-table
         content:  '*'
         padding:  0 0.2rem
 
-      &.-max
-        .generic-table--sort-header
-          max-width: none
-
-    .generic-table--sort-indicator
-      flex: 0 0 auto
-      margin-inline-start: var(--base-size-12)
-      vertical-align: text-bottom
-
   tfoot
     td
       font-weight: var(--base-text-weight-bold)
@@ -263,41 +254,10 @@ thead.-sticky tr
   width:        100%
   height:       var(--generic-table--footer-height)
 
-.generic-table--header-outer,
-.generic-table--sort-header-outer
-  line-height:  var(--generic-table--header-height)
-  height:  var(--generic-table--header-height)
-  z-index:      1
-
-  &:hover,
-  &.hover
-    background:   var(--bgColor-muted)
-
-  &_no-highlighting
-    &:hover,
-    &.hover
-      background: initial
-
-.generic-table--sort-header-outer
-  padding:      0 12px 0 6px
-  &.generic-table--header_no-padding
-    padding: 0
-
-.generic-table--header-outer,
 .generic-table--empty-header
-  padding: 0 6px
-
-.generic-table--empty-header
+  padding:       0 6px
   height:        var(--generic-table--header-height)
   line-height:   var(--generic-table--header-height)
-  z-index:       1
-
-  // In case the table header contains invisible content for screen readers
-  .generic-table--header,
-  .generic-table--sort-header
-    visibility: hidden
-    // Matches the min-width of .generic-table--header, .generic-table--sort-header
-    max-width: 40px
 
 .generic-table--column-spacer
   white-space:  nowrap
@@ -305,47 +265,6 @@ thead.-sticky tr
   visibility:   hidden
   height:       0px
   line-height:  0px
-
-.generic-table--header,
-.generic-table--sort-header
-  @include text-shortener
-  width:   100%
-  clear:   both
-  min-width: 40px
-  max-width: 300px
-  display: flex
-
-  &_no-min-width
-    min-width: initial
-  &_centered
-    justify-content: center
-
-  &--error-indicator
-    margin-left: var(--base-size-8)
-
-  & > a
-    flex: 1 1
-    width: 100%
-    font-weight: var(--base-text-weight-bold)
-    @include text-shortener
-
-  & > op-icon
-    flex: 0 0 0
-    padding-left: 15px
-
-  #startDate
-    margin-left: $work-package--start-date-display-field-padding-left
-
-.generic-table--sort-header-outer
-  .dropdown-indicator
-    width: 1em
-    overflow: visible
-    min-width: 1em
-    visibility: hidden
-    position: relative
-
-  &:hover .dropdown-indicator
-    visibility: visible
 
 .generic-table
   &--action-menu-button.leading-visual-icon-header

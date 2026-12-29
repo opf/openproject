@@ -609,7 +609,6 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
   describe('sort headers', () => {
     const subjectHeader = () => within(headerRow()).getByRole('columnheader', { name: 'subject' });
-    const subjectName = () => subjectHeader().querySelector('.wp-table--column-menu-name');
 
     it('keeps following the sort after the table is replaced', async () => {
       const component = await mount({});
@@ -620,7 +619,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       sortBy(['subject', QUERY_SORT_BY_DESC]);
       await fixture.whenStable();
 
-      expect(subjectName()).toHaveClass('sort', 'desc');
+      expect(subjectHeader()).toHaveAttribute('aria-sort', 'descending');
     });
 
     it('keeps the sort on headers rebuilt from replacement columns', async () => {
@@ -632,7 +631,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       await fixture.whenStable();
 
       expect(within(headerRow()).getAllByRole('columnheader')[0]).toBe(subjectHeader());
-      expect(subjectName()).toHaveClass('sort', 'asc');
+      expect(subjectHeader()).toHaveAttribute('aria-sort', 'ascending');
     });
 
     it('keeps header focus when the sort changes', async () => {
@@ -646,7 +645,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
       expect(subjectHeader()).toBe(header);
       expect(header).toHaveFocus();
-      expect(subjectName()).toHaveClass('sort', 'desc');
+      expect(subjectHeader()).toHaveAttribute('aria-sort', 'descending');
     });
   });
 

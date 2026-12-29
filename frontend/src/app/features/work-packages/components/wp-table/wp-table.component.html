@@ -62,7 +62,7 @@
                   [attr.aria-label]="configuration.columnMenuEnabled ? null : column.name"
                   [class.-max]="column.id === 'subject'"
                   [class.-min-200]="column.id === 'estimatedTime' || column.id === 'remainingTime'"
-                  class="wp-table--table-header wp-table--navigable-cell"
+                  class="table-header-cell wp-table--table-header wp-table--navigable-cell"
                   [attr.aria-sort]="ariaSort(column)">
                   <sortHeader [headerColumn]="column"
                     [locale]="column.custom_field && column.custom_field.name_locale || locale"
@@ -70,12 +70,10 @@
                 </th>
               }
               @if (configuration.columnMenuEnabled || configuration.actionsColumnEnabled) {
-                <th class="wp-table--configuration-modal--trigger wp-table--context-menu-th wp-table--navigable-cell -short hide-when-print"
+                <th class="table-header-cell wp-table--configuration-modal--trigger wp-table--context-menu-th wp-table--navigable-cell -short hide-when-print"
                   [attr.aria-label]="configuration.columnMenuEnabled ? text.configurationHeader : null">
                   @if (configuration.columnMenuEnabled) {
-                    <div class="generic-table--sort-header-outer">
-                      <wp-table-config-menu />
-                    </div>
+                    <wp-table-config-menu />
                   } @else {
                     <span class="sr-only">{{text.actionsHeader}}</span>
                   }

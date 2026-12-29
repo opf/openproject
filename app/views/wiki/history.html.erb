@@ -56,63 +56,27 @@ See COPYRIGHT and LICENSE files for more details.
         </caption>
         <thead>
           <tr>
+            <%= render OpPrimer::TableHeaderCellComponent.new do %>
+              <span aria-describedby="wiki-id--description">
+                #
+              </span>
+              <label id="wiki-id--description" class="sr-only">
+                <%= t(:label_wiki_page_id) %>
+              </label>
+            <% end %>
             <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span aria-describedby="wiki-id--description">
-                    #
-                  </span>
-                  <label id="wiki-id--description" class="sr-only">
-                    <%= t(:label_wiki_page_id) %>
-                  </label>
-                </div>
+              <div class="generic-table--empty-header">
+                <span class="sr-only"><%= t(:description_compare_version_from) %></span>
               </div>
             </th>
             <th>
               <div class="generic-table--empty-header">
-                <div class="generic-table--header">
-                  <span>
-                    <%= t(:description_compare_version_from) %>
-                  </span>
-                </div>
+                <span class="sr-only"><%= t(:description_compare_version_to) %></span>
               </div>
             </th>
-            <th>
-              <div class="generic-table--empty-header">
-                <div class="generic-table--header">
-                  <span>
-                    <%= t(:description_compare_version_to) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= Journal.human_attribute_name(:updated_at) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= Journal.human_attribute_name(:author) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= Journal.human_attribute_name(:comments) %>
-                  </span>
-                </div>
-              </div>
-            </th>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: Journal.human_attribute_name(:updated_at)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: Journal.human_attribute_name(:author)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: Journal.human_attribute_name(:comments)) %>
             <th><div class="generic-table--empty-header"></div></th>
           </tr>
         </thead>

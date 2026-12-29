@@ -51,24 +51,8 @@ See COPYRIGHT and LICENSE files for more details.
           </colgroup>
           <thead>
             <tr>
-              <th>
-                <div class="generic-table--sort-header-outer">
-                  <div class="generic-table--sort-header">
-                    <span>
-                      <%= User.human_attribute_name(:login) %>
-                    </span>
-                  </div>
-                </div>
-              </th>
-              <th>
-                <div class="generic-table--sort-header-outer">
-                  <div class="generic-table--sort-header">
-                    <span>
-                      <%= User.model_name.human %>
-                    </span>
-                  </div>
-                </div>
-              </th>
+              <%= render OpPrimer::TableHeaderCellComponent.new(caption: User.human_attribute_name(:login)) %>
+              <%= render OpPrimer::TableHeaderCellComponent.new(caption: User.model_name.human) %>
             </tr>
           </thead>
           <tbody>

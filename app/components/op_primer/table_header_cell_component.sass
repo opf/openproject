@@ -1,0 +1,55 @@
+:root
+  --table-header-cell-block-size: var(--generic-table--header-height)
+  --table-header-cell-padding-inline-start: 6px
+  --table-header-cell-content-max-inline-size: 300px
+
+.table-header-cell
+  max-inline-size: var(--table-header-cell-content-max-inline-size)
+
+.table-header-cell--content,
+.table-header-cell--action
+  block-size: var(--table-header-cell-block-size)
+  min-inline-size: 0
+  padding-block: 0
+  padding-inline: var(--table-header-cell-padding-inline-start) 12px
+  line-height: var(--table-header-cell-block-size)
+
+  &_no-padding
+    padding-inline: 0
+
+.table-header-cell--action
+  display: flex
+  flex: 1 1 auto
+  align-items: center
+  inline-size: 100%
+  border-radius: 0
+
+  &:not([aria-disabled="true"]):hover
+    background: var(--bgColor-muted)
+
+  &:focus-visible
+    outline-offset: -2px
+
+.table-header-cell--content
+  display: flex
+  align-items: center
+  inline-size: 100%
+  min-inline-size: 40px
+  white-space: nowrap
+
+  > action-menu
+    min-inline-size: 0
+
+.table-header-cell--caption,
+.table-header-cell--action,
+.table-header-cell--action .Button-content,
+.table-header-cell--action .Button-label
+  @include text-shortener
+
+  max-inline-size: 100%
+  min-inline-size: 0
+
+.table-header-cell--sort-indicator
+  flex: 0 0 auto
+  align-self: center
+  margin-inline-start: var(--base-size-12)
