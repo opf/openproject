@@ -116,10 +116,7 @@ RSpec.describe "Admin lists project mappings for a storage",
 
       aggregate_failures "shows the correct table headers" do
         within "#project-table" do
-          expect(page)
-            .to have_css("th", text: "NAME")
-          expect(page)
-            .to have_css("th", text: "PROJECT FOLDER TYPE")
+          project_storages_index_page.expect_columns("Name", "Project folder type")
         end
       end
 

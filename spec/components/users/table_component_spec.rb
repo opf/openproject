@@ -64,7 +64,7 @@ RSpec.describe Users::TableComponent, type: :component do
                 I18n.t(:label_member_of_project),
                 I18n.t(:label_status)]
 
-    captions.each { expect(page).to have_css("th", text: it) }
+    captions.each { expect(page).to have_selector(:columnheader, it) }
   end
 
   it "renders the department with a briefcase icon" do
@@ -90,7 +90,7 @@ RSpec.describe Users::TableComponent, type: :component do
     let(:selects) { %i[login consented_at] }
 
     it "renders the formatted consent time of a user who consented" do
-      expect(page).to have_css("th", text: User.human_attribute_name(:consented_at))
+      expect(page).to have_selector(:columnheader, User.human_attribute_name(:consented_at))
       expect(page).to have_css("td.consented_at",
                                text: ApplicationController.helpers.format_time(user.consented_at),
                                count: 1)

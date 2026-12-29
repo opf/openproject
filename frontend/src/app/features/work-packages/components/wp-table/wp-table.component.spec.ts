@@ -399,7 +399,7 @@ describe('WorkPackagesTableComponent physical columns', () => {
         }, baseline);
         const expected = queryColumns + Number(drag) + Number(baseline) + Number(trailing);
 
-        expect(element.querySelectorAll('thead th')).toHaveLength(expected);
+        expect(within(element).getAllByRole('columnheader')).toHaveLength(expected);
         expect(element.querySelectorAll('colgroup col')).toHaveLength(expected);
         element.querySelectorAll<HTMLTableRowElement>('tr.wp-table--row[data-work-package-id]')
           .forEach((row) => expect(spannedColumns(row)).toBe(expected));

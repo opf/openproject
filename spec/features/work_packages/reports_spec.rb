@@ -62,9 +62,9 @@ RSpec.describe "work package reports", :js do
     expect(page).to have_text "ACCOUNTABLE"
 
     expect(page)
-      .to have_css "thead th:nth-of-type(2)", text: type_a_statuses.first.name.upcase
+      .to have_selector :columnheader, type_a_statuses.first.name, exact: true, colindex: 2
     expect(page)
-      .to have_css "thead th:nth-of-type(3)", text: type_a_statuses.last.name.upcase
+      .to have_selector :columnheader, type_a_statuses.last.name, exact: true, colindex: 3
 
     expect(page)
       .to have_css "tbody tr:nth-of-type(1) td:nth-of-type(1)", text: type_a.name
@@ -88,9 +88,9 @@ RSpec.describe "work package reports", :js do
     expect(page).to have_no_text "ACCOUNTABLE"
 
     expect(page)
-      .to have_css "thead th:nth-of-type(2)", text: type_a_statuses.first.name.upcase
+      .to have_selector :columnheader, type_a_statuses.first.name, exact: true, colindex: 2
     expect(page)
-      .to have_css "thead th:nth-of-type(3)", text: type_a_statuses.last.name.upcase
+      .to have_selector :columnheader, type_a_statuses.last.name, exact: true, colindex: 3
 
     expect(page)
       .to have_css "tbody tr:nth-of-type(1) td:nth-of-type(1)", text: type_a.name

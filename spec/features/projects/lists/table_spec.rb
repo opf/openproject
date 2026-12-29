@@ -216,10 +216,7 @@ RSpec.describe "Projects lists table display and actions", :js, with_settings: {
 
         # Test visibility of admin only properties
         within("#project-table") do
-          expect(page)
-            .to have_css("th", text: "REQUIRED DISK STORAGE")
-          expect(page)
-            .to have_css("th", text: "LATEST ACTIVITY AT")
+          projects_page.expect_columns("Required disk storage", "Latest activity at")
           expect(page)
             .to have_css("td", text: news.created_at.strftime("%m/%d/%Y"))
         end
@@ -594,10 +591,7 @@ RSpec.describe "Projects lists table display and actions", :js, with_settings: {
 
       # Test admin only properties are invisible
       within("#project-table") do
-        expect(page)
-          .to have_no_css("th", text: "REQUIRED DISK STORAGE")
-        expect(page)
-          .to have_no_css("th", text: "LATEST ACTIVITY AT")
+        projects_page.expect_no_columns("Required disk storage", "Latest activity at")
       end
     end
   end

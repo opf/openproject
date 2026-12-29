@@ -95,7 +95,7 @@ RSpec.describe "Roles report", :js do
       # mixed state
       expect(page).to have_checked_field "Assign Create projects permission to Global IT MGMT role"
 
-      col_header = find("th", text: "GLOBAL IT MGMT")
+      col_header = find(:columnheader, "Global IT MGMT")
       col_header.click_on accessible_name: "Toggle all Project permissions for Global IT MGMT role"
 
       # stays checked
