@@ -80,6 +80,10 @@ Lint/LiteralInInterpolation:
 Lint/Loop:
   Enabled: false
 
+Lint/MissingSuper:
+  AllowedParentClasses:
+    - ApplicationComponent
+
 Lint/ParenthesesAsGroupedExpression:
   Enabled: false
 
