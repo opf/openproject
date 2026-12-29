@@ -124,17 +124,17 @@ zh-TW:
 
                     在開始之前，請先了解這個範例專案分為兩個不同的子專案：
 
-                    1.  [營建專案]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project)：這裡有營建專案的典型角色、工作流程與工作套件。
-                    2.  [建立 BIM 模型]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project)：此專案同樣提供角色、工作流程與工作套件，但特別針對 BIM 情境。
+                    1.  [營建專案]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project)：這裡有營建專案的典型角色、工作流程與工作包。
+                    2.  [建立 BIM 模型]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project)：此專案同樣提供角色、工作流程與工作包，但特別針對 BIM 情境。
 
                     _試試以下步驟：_
 
                     1.  _邀請新成員加入專案_： → 前往 [成員]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members)（位於專案導覽列）。
-                    2.  _檢視專案中的工作_： → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
-                    3.  _建立新的工作套件_： → 前往 [工作套件 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    2.  _檢視專案中的工作_： → 前往 [工作包]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    3.  _建立新的工作包_： → 前往 [工作包 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
                     4.  _建立並更新甘特圖_： → 前往 [甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
                     5.  _啟用更多模組_： → 前往 [專案設定 → 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules).
-                    6.  _使用卡片檢視總覽您的 BCF 問題：_ → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    6.  _使用卡片檢視總覽您的 BCF 問題：_ → 前往 [工作包]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
                     7.  _敏捷工作？試試我們全新的看板：_ → 前往 [看板]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards)
 
                     您可以在這裡找到我們的[使用者指南](https://www.openproject.org/docs/user-guide/)。
@@ -144,7 +144,7 @@ zh-TW:
                   name: 成員
               item_5:
                 options:
-                  name: 工作套件
+                  name: 工作包
               item_6:
                 options:
                   name: 里程碑
@@ -181,13 +181,13 @@ zh-TW:
                   text: |
                     很高興您的加入！建議您先試試以下幾項功能，開始使用 OpenProject。
 
-                    這裡有營建專案的典型角色、工作流程與工作套件。
+                    這裡有營建專案的典型角色、工作流程與工作包。
 
                     _試試以下步驟：_
 
                     1.  _邀請新成員加入專案：_ → 前往 [成員]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members)（位於專案導覽列）。
-                    2.  _檢視專案中的工作：_ → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
-                    3.  _建立新的工作套件：_ → 前往 [工作套件 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    2.  _檢視專案中的工作：_ → 前往 [工作包]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    3.  _建立新的工作包：_ → 前往 [工作包 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
                     4.  _建立並更新甘特圖：_ → 前往 [甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
                     5.  _啟用更多模組：_ → 前往 [專案設定 → 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules).
                     6.  _敏捷工作？建立新的看板：_ → 前往 [看板]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards)
@@ -199,7 +199,7 @@ zh-TW:
                   name: 成員
               item_5:
                 options:
-                  name: 工作套件
+                  name: 工作包
               item_6:
                 options:
                   name: 里程碑
@@ -225,7 +225,7 @@ zh-TW:
                     ## 描述
 
                     * 透過與客戶舉行研討會來確定客戶需求
-                    * 每個需求代表一個任務及其對應的工作套件
+                    * 每個需求代表一個任務及其對應的工作包
                     * 得出成本估算與時間範圍
                 item_1:
                   subject: 結果彙整
@@ -432,18 +432,18 @@ zh-TW:
                   text: |
                     很高興您的加入！建議您先試試以下幾項功能，開始使用 OpenProject。
 
-                    這個範例專案提供專為 BIM 設計的角色、工作流程與工作套件。
+                    這個範例專案提供專為 BIM 設計的角色、工作流程與工作包。
 
                     _試試以下步驟：_
 
                     1.  _邀請新成員加入專案：_ → 前往 [成員]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members)（位於專案導覽列）。
                     2.  _上傳並檢視 IFC 格式的 3D 模型：_ → 前往 [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf)（位於專案導覽列）。
                     3.  _建立並管理直接連結至 IFC 模型的 BCF 問題：_ → 前往 [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → 建立。
-                    4.  _檢視專案中的工作：_ → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
-                    5.  _建立新的工作套件：_ → 前往 [工作套件 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _檢視專案中的工作：_ → 前往 [工作包]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    5.  _建立新的工作包：_ → 前往 [工作包 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
                     6.  _建立並更新甘特圖：_ → 前往 [甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
                     7.  _啟用更多模組：_ → 前往 [專案設定 → 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules).
-                    8.  _使用卡片檢視總覽您的 BCF 問題：_ → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    8.  _使用卡片檢視總覽您的 BCF 問題：_ → 前往 [工作包]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
                     9.  _敏捷工作？建立新的看板：_ → 前往 [看板]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards)
 
                     您可以在這裡找到我們的[使用者指南](https://www.openproject.org/docs/user-guide/)。
@@ -453,7 +453,7 @@ zh-TW:
                   name: 成員
               item_5:
                 options:
-                  name: 工作套件
+                  name: 工作包
               item_6:
                 options:
                   name: 里程碑
@@ -728,4 +728,4 @@ zh-TW:
                   name: 成員
               item_5:
                 options:
-                  name: 工作套件
+                  name: 工作包

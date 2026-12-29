@@ -50,11 +50,11 @@ zh-TW:
           name: 專案查詢編輯器
       work_package_roles:
         item_0:
-          name: 任務編輯者
+          name: 工作包編輯者
         item_1:
-          name: 任務留言者
+          name: 工作包留言者
         item_2:
-          name: 任務檢視者
+          name: 工作包檢視者
       project_roles:
         item_0:
           name: 非成員
@@ -197,17 +197,17 @@ zh-TW:
                     _請嘗試以下步驟：_
 
                     1. *邀請新成員加入專案*：&rightarrow; 在專案導覽中前往[成員]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members)。
-                    2. *檢視專案中的工作*：&rightarrow; 在專案導覽中前往[任務]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages)。
-                    3. *建立新任務*：&rightarrow; 前往[任務 &rightarrow; 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new)。
+                    2. *檢視專案中的工作*：&rightarrow; 在專案導覽中前往[工作包]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages)。
+                    3. *建立新工作包*：&rightarrow; 前往[工作包 &rightarrow; 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new)。
                     4. *建立並更新專案計畫*：&rightarrow; 在專案導覽中前往[專案計畫]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan)。
                     5. *啟用更多模組*：&rightarrow; 前往[專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules)。
-                    6. *完成專案中的任務*：&rightarrow; 前往[任務 &rightarrow; 任務]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks)。
+                    6. *完成專案中的任務*：&rightarrow; 前往[工作包 &rightarrow; 任務]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks)。
 
                     您可以在此找到我們的[使用手冊](https://www.openproject.org/docs/user-guide/)。
                     如有任何問題或需要支援，請與我們聯絡：[support[at]openproject.com](mailto:support@openproject.com)。
               item_5:
                 options:
-                  name: 任務
+                  name: 工作包
               item_6:
                 options:
                   name: 里程碑
@@ -259,7 +259,7 @@ zh-TW:
 
             將 Wiki 頁面加入專案選單中
 
-            使用巨集插入內容，例如目錄、任務清單或甘特圖
+            使用巨集插入內容，例如目錄、工作包清單或甘特圖
 
             將 Wiki 頁面嵌入其他文字欄位中，例如專案總覽頁
 
@@ -289,7 +289,7 @@ zh-TW:
 
                   _請在此記錄此版本包含的內容。_
 
-                  * 此版本的任務，是目標版本為 1.0 的任務。
+                  * 此版本的工作包，是目標版本為 1.0 的工作包。
                   * 發布日期為 *Release v1.0* 里程碑的日期。
                   * 開啟[路線圖]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap)以追蹤所有版本的進度。
                   * 開啟[專案設定 &rightarrow; 版本]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions)，將其他 Wiki 頁面連結到版本。
@@ -333,9 +333,9 @@ zh-TW:
 
                     1. *邀請新成員加入專案*：&rightarrow; 在專案導覽中前往[成員]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members)。
                     2. *檢視產品待辦事項與衝刺待辦事項*：&rightarrow; 在專案導覽中前往[待辦事項]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)。
-                    3. *建立衝刺*：&rightarrow; 前往[待辦事項]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)，按一下「+ 衝刺」建立新的衝刺。將任務從待辦事項移至衝刺，以規劃要完成的工作。準備就緒後，按一下「開始衝刺」。
+                    3. *建立衝刺*：&rightarrow; 前往[待辦事項]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs)，按一下「+ 衝刺」建立新的衝刺。將工作包從待辦事項移至衝刺，以規劃要完成的工作。準備就緒後，按一下「開始衝刺」。
                     4. *檢視衝刺看板*：&rightarrow; 前往[看板]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; 按一下衝刺名稱以開啟該衝刺的看板。
-                    5. *建立新任務*：&rightarrow; 前往[任務 &rightarrow; 建立]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new)。
+                    5. *建立新工作包*：&rightarrow; 前往[工作包 &rightarrow; 建立]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new)。
                     6. *建立並更新專案計畫*：&rightarrow; 在專案導覽中前往[專案計畫](##query:scrum_project__query__project_plan)。
                     7. *啟用更多模組*：&rightarrow; 前往[專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules)。
 
@@ -344,7 +344,7 @@ zh-TW:
                     如有任何問題或需要支援，請與我們聯絡：[support[at]openproject.com](mailto:support@openproject.com)。
               item_5:
                 options:
-                  name: 任務
+                  name: 工作包
               item_6:
                 options:
                   name: 專案計畫

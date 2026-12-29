@@ -511,7 +511,7 @@ zh-TW:
     page_titles:
       file_storages:
         delete: 刪除檔案儲存空間？
-        subtitle: 新增外部檔案儲存空間，以便上傳、連結和管理任務中的檔案。
+        subtitle: 新增外部檔案儲存空間，以便上傳、連結和管理工作包中的檔案。
       managed_project_folders:
         subtitle: 讓 OpenProject 自動為每個專案建立資料夾。建議使用此選項，因為能確保每位團隊成員都擁有正確的存取權限。
         subtitle_short: 讓 OpenProject 自動為每個專案建立資料夾。
@@ -519,7 +519,7 @@ zh-TW:
       project_settings:
         edit: 編輯此專案中的儲存空間
         members_connection_status: 成員連接狀態
-        members_connection_status_for_storage: 'Members connection status: %{storage}'
+        members_connection_status_for_storage: 成員連線狀態：%{storage}
         new: 增加一個儲存空間至此專案
       project_storage_members:
         subtitle_html: 檢查所有專案成員對儲存空間 %{storage_name_link} 的連線狀態。
@@ -546,8 +546,8 @@ zh-TW:
         name: Sharepoint
         name_placeholder: 例如 SharePoint
     show_attachments_toggle:
-      description: 停用此選項將隱藏任務「檔案」分頁上的附件清單。任務描述中附加的檔案仍會上傳至內部附件儲存空間。
-      label: 顯示與任務相關之附件
+      description: 停用此選項將隱藏工作包「檔案」分頁上的附件清單。工作包描述中附加的檔案仍會上傳至內部附件儲存空間。
+      label: 顯示與工作包相關之附件
     storage_audience:
       documentation_intro: 請參閱我們的說明文件，以瞭解以下選項及身分提供者的相關設定細節。
       idp:
@@ -562,8 +562,8 @@ zh-TW:
     successful_storage_connection: 儲存已成功連接！請記住在每個所需專案的專案索引標籤中啟動儲存，以便使用。
     upsell:
       one_drive:
-        description: 將您的 OneDrive 磁碟機整合為 OpenProject 的檔案儲存空間。上傳檔案並直接連結至專案中的任務。
+        description: 將您的 OneDrive 磁碟機整合為 OpenProject 的檔案儲存空間。上傳檔案並直接連結至專案中的工作包。
         title: OneDrive 整合
       sharepoint:
-        description: 將您的 SharePoint 網站整合為 OpenProject 的檔案儲存空間。上傳檔案並直接連結至專案中的任務。
+        description: 將您的 SharePoint 網站整合為 OpenProject 的檔案儲存空間。上傳檔案並直接連結至專案中的工作包。
         title: SharePoint 整合

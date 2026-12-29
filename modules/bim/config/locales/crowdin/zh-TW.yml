@@ -148,7 +148,7 @@ zh-TW:
   permission_manage_bcf: 匯入及管理 BCF 問題集
   permission_manage_bcf_explanation: |
     允許管理 BCF 問題，包括批次匯入與更新。
-    BCF 匯入會將檔案中的中繼資料對應到專案資源，並可使用匯入檔案中的作者與時間戳記建立或更新工作套件
+    BCF 匯入會將檔案中的中繼資料對應到專案資源，並可使用匯入檔案中的作者與時間戳記建立或更新工作包
     及留言，實際上等同於代表使用者執行操作。
   permission_manage_ifc_models: 匯入及管理 IFC 模型
   permission_view_ifc_models: 檢視 IFC 模型

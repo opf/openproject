@@ -35,13 +35,13 @@ zh-TW:
         project_timeline:
           accessible_date_range: "%{start} 至 %{end}"
           accessible_gate: 階段閘道 %{name}： %{date}
-          accessible_milestone: 'Milestone %{name}: %{date}'
+          accessible_milestone: 里程碑 %{name}：%{date}
           accessible_phase: 階段 %{name}： %{date}
-          accessible_sprint: 'Sprint %{name}: %{date}. Status: %{status}'
+          accessible_sprint: 衝刺 %{name}：%{date}。狀態：%{status}
           sprint_status:
-            active: Active
-            completed: Completed
-            in_planning: In planning
+            active: 啟用
+            completed: 已完成
+            in_planning: 規劃中
           tooltip_type_gate: 階段閘道
           tooltip_type_milestone: 里程碑
           tooltip_type_phase: 階段
@@ -55,20 +55,20 @@ zh-TW:
           no_results: 過去7天沒有時間記錄。
           title: 工時（最近7天）
         work_packages_accountable:
-          title: 我負責的工作套件
+          title: 我負責的工作包
         work_packages_assigned:
-          title: 分配給我的工作套件
+          title: 分配給我的工作包
         work_packages_calendar:
           title: 行事曆
         work_packages_created:
-          title: 我所建立的工作套件
+          title: 我所建立的工作包
         work_packages_graph:
-          summary: "%{chartType} 圖表，顯示符合 %{description} 條件的工作套件。"
-          title: 工作套件關聯圖
+          summary: "%{chartType} 圖表，顯示符合 %{description} 條件的工作包。"
+          title: 工作包關聯圖
         work_packages_overview:
           placeholder: 點擊編輯
-          title: 工作套件總覽
+          title: 工作包總覽
         work_packages_table:
-          title: 工作套件表單
+          title: 工作包表單
         work_packages_watched:
-          title: 我所關注的工作套件
+          title: 我所關注的工作包

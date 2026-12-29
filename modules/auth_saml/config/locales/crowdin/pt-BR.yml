@@ -48,7 +48,7 @@ pt-BR:
         '
       title: Parâmetros de configuração do protocolo SAML
     instructions:
-      allow_remapping_of_existing_users: 'Se ativado, este provedor autentica usuários existentes cujo login ou e-mail corresponda, incluindo administradores. Ative esta opção somente se você pretende migrar usuários existentes para este provedor, pois ela permite assumir o controle de contas existentes, o que pode representar um risco de segurança.
+      allow_remapping_of_existing_users: 'Se habilitado, este provedor autentica usuários existentes cujos nomes de usuário ou endereços de e-mail correspondam, incluindo administradores. Habilite esta opção somente se você pretende migrar usuários existentes para este provedor, pois ela permite assumir o controle de contas existentes, o que pode representar um risco à segurança.
 
         '
       allowed_clock_drift: 'Tolerância, em segundos, aplicada ao validar os registros de data e hora da resposta do provedor de identidade. Frações de segundo são aceitas. Use esta opção somente se os relógios do OpenProject e do provedor de identidade estiverem comprovadamente dessincronizados e mantenha o valor o mais baixo possível (Padrão: 0).

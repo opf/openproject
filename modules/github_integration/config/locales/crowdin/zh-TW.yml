@@ -24,21 +24,21 @@ zh-TW:
   activerecord:
     models:
       deploy_status_check:
-        other: Deployment status checks
+        other: 部署狀態檢查
       deploy_target:
-        other: Deployment targets
+        other: 部署目標
       github_check_run:
-        other: GitHub check runs
+        other: GitHub 檢查執行
       github_pull_request:
-        other: GitHub pull requests
+        other: GitHub Pull 請求
       github_user:
-        other: GitHub users
+        other: GitHub 使用者
   attributes:
     additions_count: 新增數量
     changed_files_count: 更改的檔案
     comments_count: 留言次數
     deletions_count: 刪除數量
-    github: GitHub identifier
+    github: GitHub 識別碼
     github_app_owner_avatar_url: 主要頭像URL
     github_avatar_url: 大頭貼網址
     github_html_url: 拉取請求 URL
@@ -52,9 +52,9 @@ zh-TW:
   label_deploy_target: 部署目標
   label_deploy_target_new: 新部署目標
   label_deploy_target_plural: 部署目標
-  label_github_comment_user: GitHub actor
+  label_github_comment_user: GitHub 執行者
   label_github_integration: GitHub 整合
-  label_github_webhook_secret: Webhook secret
+  label_github_webhook_secret: Webhook 密鑰
   notice_deploy_target_created: 已建立部署目標
   notice_deploy_target_destroyed: 已刪除部署目標
   permission_show_github_content: 顯示 GitHub 內容
@@ -68,13 +68,13 @@ zh-TW:
   text_deploy_target_type_info: '到目前為止，我們只支援 OpenProject 本身。
 
     '
-  text_github_comment_user_info: 'The OpenProject user whose API key must be used to authenticate incoming webhook requests. When set, requests authenticated with any other user''s credentials are rejected. This user also posts automated deploy-status comments on work packages. Defaults to the system user when not set.
+  text_github_comment_user_info: '用於以 API 金鑰驗證連入 Webhook 請求的 OpenProject 使用者。設定後，使用其他使用者憑證驗證的請求將遭到拒絕。此使用者也會在工作包上發布自動部署狀態留言。未設定時預設為系統使用者。
 
     '
-  text_github_webhook_secret_info: 'A secret token shared with GitHub when configuring the webhook. When set, OpenProject verifies the X-Hub-Signature-256 header on every incoming request, rejecting payloads that do not match. Leave blank to skip verification (not recommended).
+  text_github_webhook_secret_info: '設定 Webhook 時與 GitHub 共用的密鑰權杖。設定後，OpenProject 會驗證每個連入請求的 X-Hub-Signature-256 標頭，並拒絕不相符的 payload。留空則略過驗證（不建議）。
 
     '
-  text_github_webhook_secret_missing_warning: 'No webhook secret is configured. Any request to the GitHub webhook endpoint will be accepted without verification, which may allow unauthorized actors to forge events. It is strongly recommended to set a secret.
+  text_github_webhook_secret_missing_warning: '未設定 Webhook 密鑰。所有對 GitHub Webhook 端點的請求都會在未經驗證的情況下被接受，這可能讓未經授權的執行者偽造事件。強烈建議設定密鑰。
 
     '
   text_pull_request_deployed_to: "%{pr_link} 部署到 %{deploy_target_link}"

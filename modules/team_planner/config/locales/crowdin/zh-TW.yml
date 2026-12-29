@@ -5,7 +5,7 @@ zh-TW:
       team_planner_view: 團隊規劃
     upsell:
       team_planner_view:
-        description: 使用 「團隊規劃器(Team Planner)」 全面掌握團隊的規劃。您可以拉伸、縮短或拖放工作套件，以調整日期、移動位置或更換指派對象。
+        description: 使用 「團隊規劃器(Team Planner)」 全面掌握團隊的規劃。您可以拉伸、縮短或拖放工作包，以調整日期、移動位置或更換指派對象。
         title: 團隊規劃
   permission_manage_team_planner: 管理「團隊規劃」
   permission_view_team_planner: 查看團隊規劃

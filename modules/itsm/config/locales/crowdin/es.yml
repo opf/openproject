@@ -52,7 +52,7 @@ es:
         itsm/incoming_mailbox:
           attributes:
             base:
-              address_not_allowed: El servidor de correo resuelve a una dirección bloqueada. Si se ejecuta en una red interna, permita su IP a través de la variable de entorno OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.
+              address_not_allowed: El servidor de correo resuelve a una dirección bloqueada. Si se ejecuta en una red interna, permite su IP a través de la variable de entorno OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.
               authentication_failed: 'El servidor de correo ha rechazado el inicio de sesión: %{server_message}'
               fetch_in_progress: El buzón ya se está comprobando.
               inactive: El buzón está en pausa.

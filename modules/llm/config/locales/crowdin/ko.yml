@@ -50,7 +50,7 @@ ko:
         inference_provider:
           attributes:
             api_format:
-              not_supported: 개별 시크릿 키 또는 리전과 같이 OpenProject에 저장할 수 없는 자격 증명이 필요합니다.
+              not_supported: "- 개별 시크릿 키 또는 리전과 같이 OpenProject에서 저장할 수 없는 자격 증명이 필요합니다."
             api_key:
               invalid_api_key: "- LLM 서버에 의해 거부되었습니다."
             base:
@@ -58,7 +58,7 @@ ko:
             base_url:
               cannot_be_connected_to: "- 연결할 수 없습니다. LLM 서버가 실행 중이며 OpenProject에서 연결 가능한지 확인하세요."
               models_endpoint_missing: "- 이 주소에 모델 목록이 없으므로 API 키도 확인할 수 없습니다. URL을 확인하세요. 특히 URL에 API 버전 세그먼트(예: https://example.com/v1)가 포함되어 있는지 확인하세요."
-              not_openai_compatible: "- 올바른 모델 목록을 반환하지 않았습니다. URL이 API 버전 세그먼트(예: https://example.com/v1)를 포함하여 OpenAI API 호환 엔드포인트를 가리키는지 확인하세요."
+              not_openai_compatible: "- 올바른 모델 목록을 반환하지 않았습니다. URL이 API 버전 세그먼트(예: https://example.com/v1)를 포함하여, OpenAI API 호환 엔드포인트를 가리키는지 확인하세요."
               request_timed_out: "- 제때 응답하지 않았습니다. LLM 서버에 연결할 수 있고 과부하 상태가 아닌지 확인하세요."
               ssl_error: "- 보안 연결을 통해 연결할 수 없습니다. LLM 서버의 TLS 인증서를 확인하거나, 서버에서 TLS를 제공하지 않는 경우 http:// URL을 사용하세요."
               ssrf_filtered: "- 차단된 주소로 확인됩니다. LLM 서버가 내부 네트워크에서 실행되는 경우 %{env_name} 환경 변수를 통해 해당 IP를 허용하세요."
@@ -83,21 +83,21 @@ ko:
         llm_model:
           attributes:
             base:
-              configured_from_env: 환경에서 이 모델을 기본값으로 구성하므로 여기에서 삭제하거나 이름을 변경할 수 없습니다.
-              discovered: 직접 입력한 모델만 삭제할 수 있습니다. LLM 서버가 보고하는 모델은 해당 서버에서 관리합니다.
+              configured_from_env: 환경에서 이 모델을 기본값으로 구성하므로 여기에서 제거하거나 이름을 변경할 수 없습니다.
+              discovered: 직접 입력한 모델만 제거할 수 있습니다. LLM 서버가 보고하는 모델은 해당 서버에서 관리합니다.
               in_use: "%{model} 모델은 사용 중이므로 제거할 수 없습니다: %{uses}."
             external_id:
               conflicting_capabilities: "- 이 모델의 기능 선언과 충돌하는 기능 선언이 저장되어 있습니다."
         semantic_index:
           attributes:
             base:
-              limit_reached: 시맨틱 인덱스는 최대 %{count}개까지 만들 수 있습니다. 새로 만들려면 기존 인덱스를 하나 삭제하세요.
+              limit_reached: 시맨틱 색인은 최대 %{count}개까지 만들 수 있습니다. 새로 만들려면 기존 색인을 하나 삭제하세요.
               locked_while_indexing: "- 색인이 생성되는 동안에는 변경할 수 없습니다."
             llm_model_id:
-              custom_dimensions_unknown: 의 사용자 지정 차원 지원 여부를 확인할 수 없습니다. 모델 설정에서 지정하세요.
-              dimensions_too_large: 의 벡터는 %{size}차원으로 고정되어 있어 저장 가능한 최대 %{maximum}차원을 초과합니다.
-              dimensions_unknown: 고정 차원을 알 수 없습니다. 모델 설정에서 지정하세요.
-              locked_while_indexing: "- 시맨틱 인덱스의 색인이 생성되는 동안에는 변경할 수 없습니다."
+              custom_dimensions_unknown: "- 사용자 지정 차원 지원 여부를 확인할 수 없습니다. 모델 설정에서 지정하세요."
+              dimensions_too_large: "- 고정 벡터 크기가 %{size}차원이며, 저장 가능한 최대값인 %{maximum}차원을 초과합니다."
+              dimensions_unknown: "- 고정 차원을 알 수 없습니다. 모델 설정에서 지정하세요."
+              locked_while_indexing: "- 시맨틱 색인이 생성되는 동안에는 변경할 수 없습니다."
               not_offered: "- 어떤 추론 공급자도 제공하지 않는 임베딩 모델입니다."
     models:
       inference_provider:
@@ -114,7 +114,7 @@ ko:
         new_label: Add provider
         title: 추론 공급자
       destroy:
-        description: API 키를 포함하여 저장된 설정과 모델 목록이 제거됩니다. 이 작업은 실행 취소할 수 없습니다.
+        description: API 키를 비롯한 저장된 설정 및 모델 목록이 제거됩니다. 이 작업은 취소할 수 없습니다.
         heading: "%{title} 삭제?"
         title: 추론 공급자 삭제
         use: "%{use}(%{model})"
@@ -122,12 +122,12 @@ ko:
         description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: 서버가 지원하는 API입니다. 대부분의 게이트웨이 및 자체 호스팅 서버에는 OpenAI를 선택하세요.
-        api_format_caption_stored: 서버에서 사용하는 API입니다. 변경한 후에는 모델 탭에서 모델 목록을 새로 고치세요.
+        api_format_caption_stored: 서버가 지원하는 API입니다. 변경한 후에는 모델 탭에서 모델 목록을 새로 고치세요.
         api_key_caption: OpenProject가 인증에 사용하는 키입니다. 서버에 인증이 필요하지 않은 경우 비워 두세요.
         api_key_caption_discarded: 입력한 키가 저장되지 않았으며 다시 표시되지 않습니다. 저장하려면 한 번 더 입력하세요.
         api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: '서버의 기본 URL입니다(예: https://example.com/v1).'
-        base_url_caption_locked: 다른 서버를 사용하려면 새 제공자를 생성하세요.
+        base_url_caption_locked: 다른 서버를 사용하려면 새 공급자를 생성하세요.
         save_anyway: Save anyway
         server_description: AI 기능에서 사용할 수 있도록, %{api_format} API를 지원하는 서버에 OpenProject를 연결합니다. 아래 호스트 URL에 따라 연결할 서버가 결정됩니다.
         title_caption: 서버의 기본값을 사용하려면 비워 두세요.
@@ -137,12 +137,12 @@ ko:
         caption: 상태
         checking_models: 모델 확인 중…
         failures:
-          other: 실패 %{count}건
+          other: 실패 %{count}개
         healthy: 정상
         never: 아직 확인 안 됨
         running_checks: 검사 실행 중…
         warnings:
-          other: 경고 %{count}건
+          other: 경고 %{count}개
       menu:
         delete: 삭제
         results: 결과
@@ -174,18 +174,18 @@ ko:
         title: 시맨틱 색인 삭제
       dialog:
         edit_title: '"%{title}" 편집'
-        limit_reached: 시맨틱 색인은 최대 %{count}개까지 만들 수 있습니다. 새 색인을 만들려면 기존 색인을 하나 삭제하세요.
+        limit_reached: 시맨틱 색인은 최대 %{count}개까지 만들 수 있습니다. 새로 만들려면 기존 색인을 하나 삭제하세요.
         new_title: 새 시맨틱 색인
       form:
-        automatic_updates_caption: 활성화하면 사용자 작업 없이 백그라운드에서 색인이 자동으로 업데이트됩니다.
+        automatic_updates_caption: 이 옵션을 활성화하면 사용자 작업 없이 백그라운드에서 색인이 자동으로 업데이트됩니다.
         batch_size_caption: 요청당 임베딩 API로 전송되는 작업 패키지 수입니다.
         context_token_length_caption: 작업 패키지당 임베딩되는 최대 토큰 수입니다.
         dimensions_custom_caption: 이 모델은 사용자 지정 차원을 지원합니다.
         dimensions_fixed_caption: 모델에서 고정한 값입니다. 이 모델은 사용자 지정 차원을 지원하지 않습니다.
         dimensions_unknown_caption: 사용자 지정 차원 지원 여부를 확인할 수 없습니다. 모델 설정에서 지정하세요.
         embedding_vector_dimensions_caption: 선택한 모델과 일치해야 합니다.
-        fixed_parameters: 컨텍스트 길이 및 차원은 생성 후 변경할 수 없습니다. 이 매개변수와 호환되는 모델만 사용하세요.
-        locked_while_indexing: 시맨틱 색인의 색인 작업이 진행되는 동안에는 모델, 컨텍스트 길이 및 차원을 변경할 수 없습니다.
+        fixed_parameters: 컨텍스트 길이 및 차원은 생성 후 변경할 수 없습니다. 이러한 매개변수와 호환되는 모델만 사용하세요.
+        locked_while_indexing: 시맨틱 색인이 생성되는 동안에는 모델, 컨텍스트 길이 및 차원을 변경할 수 없습니다.
         model_caption: 임베딩을 생성하는 것으로 알려진 모델만 제공됩니다.
         option_too_large: "%{model}(벡터가 너무 큼)"
         option_unqualified: "%{model}(더 이상 적합하지 않음)"
@@ -193,8 +193,8 @@ ko:
         failed_work_packages:
           other: 작업 패키지 %{count}개의 색인 생성에 실패했습니다.
         not_ready:
-          model_missing: 추론 제공자에서 %{model} 모델을 더 이상 제공하지 않습니다.
-          no_connection: LLM 기능이 꺼져 있거나 구성된 추론 제공자가 없습니다.
+          model_missing: 해당 추론 공급자가 %{model} 모델을 더 이상 제공하지 않습니다.
+          no_connection: LLM 기능이 꺼져 있거나 구성된 추론 공급자가 없습니다.
           pgvector_missing: pgvector 확장이 설치되지 않았습니다. 색인 생성을 시작하려면 pgvector를 설치하고 마이그레이션을 다시 실행하세요.
         progress: "%{percentage}% 완료"
         run_failed: '색인 생성 실패: %{error}'
@@ -209,8 +209,8 @@ ko:
         not_indexed: 색인 생성되지 않음
         ready: 준비 완료
       toggle_automatic_indexing:
-        disabled: "'%{title}' 자동 색인 생성이 비활성화되었습니다."
-        enabled: "'%{title}' 자동 색인 생성이 활성화되었습니다."
+        disabled: '"%{title}"의 자동 색인 생성이 비활성화되었습니다.'
+        enabled: '"%{title}"의 자동 색인 생성이 활성화되었습니다.'
     semantic_searches:
       show:
         llm_disabled_button: Go to LLM settings
@@ -245,15 +245,15 @@ ko:
       form:
         temperature:
           caption: 값이 높을수록 응답이 더 다양해집니다. 각 작업에서 이 값을 재정의할 수 있습니다.
-          caption_free_text: 값이 높을수록 응답이 더 다양해집니다. 각 작업에서 이 값을 재정의할 수 있습니다. 저장 시 짧은 요청으로 이 값을 테스트합니다.
-          muted_by_thinking: 사고 기능이 켜져 있으면 전송되지 않습니다. 모델 제공업체가 온도와 사고 수준을 함께 설정하는 것을 허용하지 않기 때문입니다.
+          caption_free_text: 값이 높을수록 응답이 더 다양해집니다. 각 작업에서 이 값을 재정의할 수 있습니다. 저장 시 짧은 요청으로 테스트합니다.
+          muted_by_thinking: 사고 기능이 켜져 있으면 전송되지 않습니다. 모델 공급자가 사고 강도와 온도의 동시 사용을 허용하지 않기 때문입니다.
           unavailable: 기본 온도를 설정하려면 LLM 서버에서 제공하는 모델을 저장하세요.
           unsupported: 선택한 모델은 사용자 지정 온도를 허용하지 않습니다.
         thinking:
           caption: 답변 품질과 속도 및 비용 간의 균형을 조정합니다.
-          caption_free_text: '모델에서 요구하는 값입니다(예: ''low'', 끄려면 ''none''). 아무것도 보내지 않으려면 비워 두세요. 저장 시 짧은 요청으로 이 값을 테스트합니다.'
-          unavailable: 사고 수준을 설정하려면 LLM 서버에서 제공하는 모델을 저장하세요.
-          unsupported: 선택한 모델은 사용자 지정 사고 수준을 허용하지 않습니다.
+          caption_free_text: '모델에 필요한 값입니다(예: "low", 끄려면 "none"). 아무것도 전송하지 않으려면 비워 두세요. 저장 시 짧은 요청으로 테스트합니다.'
+          unavailable: 사고 강도를 설정하려면 LLM 서버에서 제공하는 모델을 저장하세요.
+          unsupported: 선택한 모델은 사용자 지정 사고 강도를 허용하지 않습니다.
         thinking_levels:
           high: 높음
           low: 낮음
@@ -268,7 +268,7 @@ ko:
       inherit_without_default: 기본 모델(설정되지 않음)
       option_unqualified: "%{model}(이 기능에 더 이상 적합하지 않음)"
       update:
-        success_text_assistant: 텍스트 도우미 설정이 저장되었습니다.
+        success_text_assistant: 텍스트 어시스턴트의 설정이 저장되었습니다.
     llm_health_status:
       create:
         success: '검사가 실행되었습니다: 통과 %{passed}개, 경고 %{warnings}개, 실패 %{failures}개.'
@@ -290,7 +290,7 @@ ko:
         success: "%{model} 모델이 추가되었습니다."
       defaults:
         chat_caption: 임베딩 모델은 제공되지 않습니다.
-        chat_caption_with_text_assistant: 임베딩 모델은 제공되지 않습니다. [텍스트 도우미](text_assistant_url)의 모델은 해당 페이지에서 설정합니다.
+        chat_caption_with_text_assistant: 임베딩 모델은 제공되지 않습니다. [텍스트 어시스턴트](text_assistant_url)의 모델은 해당 페이지에서 설정되어 있습니다.
         chat_provider: 채팅 모델 공급자
         description: 모델을 직접 선택하지 않는 AI 기능에서 사용됩니다.
         embedding_caption: 임베딩을 생성하는 것으로 알려진 모델만 제공됩니다. 모델 유형에 대해 [자세히 알아보세요](docs_url).
@@ -314,7 +314,7 @@ ko:
         context_window_known: "%{value}, %{source} 값을 사용하려면 비워 두세요."
         custom_dimensions_caption: 기능이 사용자 지정 차원의 벡터를 요청할 수 있는지 여부입니다.
         dimensions_caption: 각 벡터에 포함된 숫자의 개수입니다. 모르는 경우 비워 두세요.
-        dimensions_known: 비워 두면 모델 기능을 확인할 때 측정된 값(%{value})을 사용합니다.
+        dimensions_known: 모델 기능을 확인할 때 측정된 %{value} 값을 사용하려면 비워 두세요.
         display_name_caption: 모델 ID 대신 표시되는 선택적 표시 이름입니다.
         external_id_caption: 서버에서 예상하는 정확한 모델 이름입니다.
         model_type: 모델 유형
@@ -328,7 +328,7 @@ ko:
       index:
         add_model: 모델
         blank_description: 서버에서 보고한 모델이 없습니다. 서버에 연결할 수 있게 되면 목록을 새로 고치거나 직접 추가하세요.
-        blank_description_unfetched: 이 공급자에는 아직 모델 목록이 없습니다. 모델 목록은 공급자가 추가된 후 백그라운드에서 가져옵니다. 목록이 표시되지 않으면 '모델 새로 고침'을 사용하세요.
+        blank_description_unfetched: 이 공급자의 모델 목록이 아직 없습니다. 공급자를 추가하면 백그라운드에서 가져옵니다. 목록이 표시되지 않으면 "모델 새로 고침"을 사용하세요.
         blank_title: 사용 가능한 모델 없음
         context_window: 컨텍스트 윈도우
         dimensions: 차원
@@ -354,7 +354,7 @@ ko:
       update:
         success: "%{model} 모델이 업데이트되었습니다."
       uses:
-        semantic_index: "'%{title}' 시맨틱 색인"
+        semantic_index: 시맨틱 색인 "%{title}"
   attributes:
     hybrid_score: 관련성
     semantic_similarity: 유사도
@@ -363,7 +363,7 @@ ko:
       semantic_search: 시맨틱 검색
     upsell:
       semantic_search:
-        description: 키워드뿐 아니라 의미로 작업 패키지를 찾을 수 있습니다. 찾고 있는 내용을 자유롭게 설명하세요.
+        description: 단순히 키워드가 아닌 의미 기반으로 작업 패키지를 찾을 수 있습니다. 찾으려는 내용을 자유롭게 설명하세요.
         title: 시맨틱 검색
   label_search_by_meaning: 의미로 검색
   label_search_hybrid: 텍스트 및 의미로 검색
@@ -421,7 +421,7 @@ ko:
         connection_disabled: 공급자가 구성되었지만 LLM 기능이 꺼져 있으므로, 어떤 기능도 이 공급자를 사용하지 않습니다.
         connection_error: 서버에 연결할 수 없습니다. 서버가 실행 중이며 OpenProject에서 연결 가능한지 확인하세요.
         default_model_missing: 서버에서 %{model} 모델을 더 이상 제공하지 않습니다.
-        embedding_failed: 서버가 %{model} 모델에 대한 임베딩 요청을 거부했으며, 상태는 %{status}입니다.
+        embedding_failed: 서버가 %{model}에 대한 임베딩 요청을 거부했으며, 상태는 %{status}입니다.
         empty_completion: "%{model} 모델에서 빈 메시지로 응답했습니다."
         feature_flag_off: LLM 기능 플래그가 꺼져 있으므로 아직 이 공급자가 사용되지 않습니다.
         features_incapable: '선택한 모델이 다음을 제공하지 않아 %{features} 기능을 실행할 수 없습니다: %{capabilities}.'
@@ -438,14 +438,14 @@ ko:
         semantic_index_model_missing: 활성 시맨틱 색인 "%{title}" 항목은 서버에서 더 이상 제공하지 않는 %{model} 모델로 구축되었습니다. 의미 기반 검색이 계속 작동하도록 다른 시맨틱 색인을 활성화하세요.
         server_error: 서버가 %{status} 상태로 응답했습니다.
         ssrf_filtered: 엔드포인트가 차단된 주소로 확인됩니다.
-        text_assistant_settings_unfit: '다음 텍스트 도우미 설정은 %{model} 모델에 맞지 않으므로 요청 시 조정되거나 제외됩니다: %{settings}. 텍스트 도우미 페이지에서 변경하세요.'
-        text_assistant_temperature_unused: "%{model} 모델의 제공자는 사고 수준과 온도를 함께 지정하는 것을 허용하지 않으므로 요청 시 다음 항목이 제외됩니다: %{settings}. 텍스트 도우미 페이지에서 사고를 끄거나 이 항목을 지우세요."
+        text_assistant_settings_unfit: '다음 텍스트 어시스턴트 설정은 %{model}에 맞지 않으므로 요청 시 조정되거나 제외됩니다: %{settings}. 텍스트 어시스턴트 페이지에서 변경하세요.'
+        text_assistant_temperature_unused: "%{model}의 공급자는 사고 강도와 온도의 동시 사용을 허용하지 않으므로 요청 시 다음 항목이 제외됩니다: %{settings}. 텍스트 어시스턴트 페이지에서 사고를 끄거나 이 항목을 지우세요."
         unsupported_api_format: "%{api_format} 형식에는 OpenProject가 저장할 수 없는 자격 증명이 필요합니다."
       features:
         active_semantic_index_intact: 활성 시맨틱 색인에 해당 모델이 여전히 있습니다
         bindings_resolvable: 모든 기능에는 사용 가능한 모델이 있습니다
         header: AI 기능
-        text_assistant_settings: 텍스트 도우미 설정이 해당 모델에 적합함
+        text_assistant_settings: 텍스트 어시스턴트 설정이 해당 모델에 적합합니다
       inference:
         chat_round_trip: 서버가 요청에 응답합니다
         embedding_round_trip: 서버가 임베딩 요청에 응답합니다

@@ -56,7 +56,7 @@ zh-TW:
             end_date:
               greater_than_start_date: 必須在開始日期之後。
             principal:
-              not_a_member: 不是此任務所屬專案的成員。
+              not_a_member: 不是此工作包所屬專案的成員。
         resource_planner:
           attributes:
             end_date:
@@ -67,7 +67,7 @@ zh-TW:
         resource_work_package_list:
           attributes:
             query:
-              must_be_work_package_query: 必須是任務查詢。
+              must_be_work_package_query: 必須是工作包查詢。
     models:
       resource_allocation:
         other: 資源分配
@@ -78,9 +78,9 @@ zh-TW:
       resource_user_timeline:
         other: 使用者時間軸
       resource_work_package_list:
-        other: 任務清單
+        other: 工作包清單
       resource_work_package_timeline:
-        other: 任務時程表
+        other: 工作包時程表
   api_v3:
     undisclosed:
       allocatedPrincipal: 未公開 - 因權限不足，無法查看被分配的使用者。
@@ -90,11 +90,11 @@ zh-TW:
       resource_management: 資源管理
     upsell:
       resource_management:
-        description: 使用資源規劃器規劃並平衡團隊的工作量。將人員分配到任務、追蹤隨時間變化的產能，並一眼看出資源分配過多或不足的情況。
+        description: 使用資源規劃器規劃並平衡團隊的工作量。將人員分配到工作包、追蹤隨時間變化的產能，並一眼看出資源分配過多或不足的情況。
         title: 資源管理
   label_resource_management: 資源管理
   permission_allocate_user_resources: 分配使用者資源
-  permission_allocate_user_resources_explanation: 允許使用者在資源規劃器中建立、更新與刪除資源分配，包括將使用者或佔位符使用者分配到任務，以及調整分配的時間與日期範圍。
+  permission_allocate_user_resources_explanation: 允許使用者在資源規劃器中建立、更新與刪除資源分配，包括將使用者或佔位符使用者分配到工作包，以及調整分配的時間與日期範圍。
   permission_assign_users_to_generic_allocations: 將使用者指派至佔位符使用者的分配
   permission_assign_users_to_generic_allocations_explanation: 允許使用者透過「人力配置」檢視，將使用者指派至為佔位符使用者建立的資源分配。不允許建立或編輯分配。
   permission_manage_public_global_resource_planners: 管理公開的全域資源規劃器
@@ -126,7 +126,7 @@ zh-TW:
         none: 所選使用者在這些日期未設定工作時數，因此視為沒有產能。
         partial: 所選使用者在 %{dates} 未設定工作時數，因此這些天視為沒有產能。
       outside_dates:
-        description: 所選的資源日期 %{resource_dates} 超出任務日期 %{work_package_dates} 的範圍。
+        description: 所選的資源日期 %{resource_dates} 超出工作包日期 %{work_package_dates} 的範圍。
       overbooking:
         description: 在此期間，所選使用者 %{user} 的分配將超出其工作時數。
         overtime_summary_html: 此分配在 %{start_date} 至 %{end_date} 之間增加 %{hours}，<strong>造成 %{overtime_start_date} 至 %{overtime_end_date} 之間 %{overtime} 的加班</strong>。
@@ -142,7 +142,7 @@ zh-TW:
       title: 分配資源
     allocation:
       hours: "%{value} 小時"
-      no_work: 此任務沒有規劃工作
+      no_work: 此工作包沒有規劃工作
       summary: "%{allocated} / %{scheduled}"
     assignment_dialog:
       available: "%{hours} 可用"
@@ -152,7 +152,7 @@ zh-TW:
         description: 沒有專案成員符合此佔位符使用者的條件。
         title: 沒有相符的成員
       no_schedule: 此使用者未設定工作排程，因此無法判斷此分配是否合適。
-      overbooked_detail: 此使用者在此期間有 %{available} 可用，任務需要 %{requested}。
+      overbooked_detail: 此使用者在此期間有 %{available} 可用，工作包需要 %{requested}。
       requested_for: 需求對象
       select_user: 請選擇要指派的使用者。
       submit: 指派
@@ -182,16 +182,16 @@ zh-TW:
     favorite_caption: 將此檢視加入最愛，即可顯示在側邊欄選單的最上方。
     filters:
       resource_management_enabled: 已啟用資源管理
-    global_public_caption: 將此檢視公開給所有有權檢視全域資源規劃器的人。這不會影響任務的可見性，任務的可見性仍取決於各使用者的權限。
+    global_public_caption: 將此檢視公開給所有有權檢視全域資源規劃器的人。這不會影響工作包的可見性，工作包的可見性仍取決於各使用者的權限。
     label_edit_resource_planner: 編輯資源規劃器
     label_new_resource_planner: 新增資源規劃器
     label_resource_planner: 資源規劃器
     label_resource_planner_plural: 資源規劃器
     my_time_management:
-      hidden_work_package: 您無法查看此任務
+      hidden_work_package: 您無法查看此工作包
     new_view_dialog:
       title: 新增檢視
-    public_caption: 將此檢視公開給專案的所有成員。這不會影響任務的可見性，任務的可見性仍取決於各使用者的權限。
+    public_caption: 將此檢視公開給專案的所有成員。這不會影響工作包的可見性，工作包的可見性仍取決於各使用者的權限。
     show:
       placeholder: 此資源規劃器的詳細檢視功能即將推出。
     sidebar:
@@ -206,7 +206,7 @@ zh-TW:
         dates: 日期
         requested_time: 需求時間
         resource: 資源
-        work_package: 任務
+        work_package: 工作包
       context_menu_label: 分配動作
       delete_confirmation: 確定要刪除此分配嗎？
       menu_item: 人力配置
@@ -231,12 +231,12 @@ zh-TW:
         settings: 設定檢視
       undisclosed:
         tooltip: 您沒有權限查看此已分配的資源
-        work_package: 您無法查看此任務
+        work_package: 您無法查看此工作包
     user_allocations_dialog:
-      allocate_work_package: 分配任務
-      blank: 此使用者目前沒有被分配的任務。
-      blank_in_timeframe: 此使用者在所選時間範圍內沒有被分配的任務。
-      hidden_work_package: 您無法查看此任務
+      allocate_work_package: 分配工作包
+      blank: 此使用者目前沒有被分配的工作包。
+      blank_in_timeframe: 此使用者在所選時間範圍內沒有被分配的工作包。
+      hidden_work_package: 您無法查看此工作包
       title: 使用率
     user_card_list:
       add_user_dialog:
@@ -272,7 +272,7 @@ zh-TW:
         manual_description: 將使用者加入此檢視，即可查看他們隨時間變化的分配情形。
         title: 沒有可顯示的使用者
       no_work_schedule: 此使用者沒有規劃工作排程
-      no_working_time: No working time in this period
+      no_working_time: 此期間沒有工作時間
       overbooked: 此使用者在所選期間的分配超量。
       overbooked_tooltip:
         dates: "%{dates} 超出工作時數"
@@ -287,14 +287,14 @@ zh-TW:
         caption: 建立以使用者為基礎的檢視，在時間軸上查看其隨時間變化的分配
         label: 使用者時間軸
       resource_work_package_list:
-        caption: 建立以任務為基礎的檢視，以清單查看其詳細資料與分配
-        label: 任務清單
+        caption: 建立以工作包為基礎的檢視，以清單查看其詳細資料與分配
+        label: 工作包清單
       resource_work_package_timeline:
-        caption: 建立以任務為基礎的檢視，在時間軸上查看其隨時間變化的分配
-        label: 任務時間軸
+        caption: 建立以工作包為基礎的檢視，在時間軸上查看其隨時間變化的分配
+        label: 工作包時間軸
       user_card:
-        caption: Create a view based on users and see their details and allocation in a list of user cards
-        label: Users card list
+        caption: 建立以使用者為基礎的檢視，以使用者名片清單查看其詳細資料與分配
+        label: 使用者名片清單
     work_package_allocations_dialog:
       allocate_resource: 分配資源
       context_menu_label: 分配動作
@@ -305,7 +305,7 @@ zh-TW:
       title: 分配
     work_package_list:
       add_work_package_dialog:
-        title: 新增任務
+        title: 新增工作包
       allocated_members:
         additional: "+%{count}"
         other_users:
@@ -313,8 +313,8 @@ zh-TW:
         unassigned: 未指派
       allocation_placeholder: "—"
       blank:
-        description: 目前沒有符合此檢視篩選條件的任務。
-        title: 沒有可顯示的任務
+        description: 目前沒有符合此檢視篩選條件的工作包。
+        title: 沒有可顯示的工作包
       columns:
         allocated_members: 已分配成員
         allocation: 分配
@@ -330,13 +330,13 @@ zh-TW:
         move_to_top: 移到頂部
         move_up: 向上移
         remove: 移除
-        remove_confirmation: 要從此檢視移除此任務嗎？
+        remove_confirmation: 要從此檢視移除此工作包嗎？
         see_allocation: 查看分配
-      mobile_title: 任務
-      query_name: 資源管理任務：%{name}
+      mobile_title: 工作包
+      query_name: 資源管理工作包：%{name}
       subheader:
         add: 新增
-        add_work_package: 新增任務
+        add_work_package: 新增工作包
         allocate: 分配
         settings: 設定檢視
     work_package_timeline:
@@ -344,11 +344,11 @@ zh-TW:
         matching_members_description:
           other: 此專案有 %{count} 位成員符合此佔位符使用者的條件。
       blank:
-        add_work_package: 新增任務
+        add_work_package: 新增工作包
         configure_view: 設定檢視
-        description: 目前沒有符合此檢視篩選條件的任務。
-        manual_description: 將任務加入此檢視，即可規劃它們隨時間變化的分配。
-        title: 沒有可顯示的任務
-      query_name: 資源管理任務時程表：%{name}
+        description: 目前沒有符合此檢視篩選條件的工作包。
+        manual_description: 將工作包加入此檢視，即可規劃它們隨時間變化的分配。
+        title: 沒有可顯示的工作包
+      query_name: 資源管理工作包時程表：%{name}
       subheader:
-        add_work_package: 新增任務
+        add_work_package: 新增工作包

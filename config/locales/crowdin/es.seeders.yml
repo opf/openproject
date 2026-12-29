@@ -278,12 +278,12 @@ es:
               wiki:
                 title: Versión 1.0
                 content: |
-                  ### Lanzamiento 1.0
+                  ### Versión 1.0
 
-                  _Documenta aquí lo que contiene este lanzamiento._
+                  _Describe aquí el contenido de esta versión._
 
-                  * Los paquetes de trabajo de este lanzamiento son los que tienen la versión objetivo 1.0.
-                  * La fecha de lanzamiento es la fecha del hito *Lanzamiento v1.0*.
+                  * Los paquetes de trabajo de esta versión son aquellos cuya versión objetivo es la 1.0.
+                  * La fecha de lanzamiento es la fecha del hito *Versión v1.0*.
                   * Abre la [Hoja de ruta]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) para seguir el progreso de todas las versiones.
                   * Abre [Configuración del proyecto &rightarrow; Versiones]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) para vincular otra página wiki a una versión.
           categories:

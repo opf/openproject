@@ -13,7 +13,7 @@ zh-TW:
           assignee: 選擇使用者至新的「執行者」列表
           status: 依選擇狀態新增清單
           subproject: 依選擇子專案新增清單
-          subtasks: 依選擇任務新增清單
+          subtasks: 依選擇工作包新增清單
           version: 依選擇版本新增清單
         warning:
           add_members: <a href="%{link}">新增成員至此專案</a> 再次選擇使用者。
@@ -25,19 +25,19 @@ zh-TW:
       board_type:
         action: 行動項看板
         action_by_attribute: 行動項看板 (%{attribute})
-        action_text: '一個依據 %{attribute} 屬性進行篩選的看板。將工作套件移動到其他列表時，會自動更新其該屬性值。
+        action_text: '一個依據 %{attribute} 屬性進行篩選的看板。將工作包移動到其他列表時，會自動更新其該屬性值。
 
           '
-        action_text_assignee: '具備依指派使用者自動分類欄位的看板，非常適合用於派發工作套件。
+        action_text_assignee: '具備依指派使用者自動分類欄位的看板，非常適合用於派發工作包。
 
           '
         action_text_status: '基本看板樣式的面板，包含「待辦」、「正在進行」、「已完成」等狀態的列。
 
           '
-        action_text_subprojects: '具備子專案自動欄位的看板。將工作套件拖放到其他列表時，會相應地更新其（子）專案。
+        action_text_subprojects: '具備子專案自動欄位的看板。將工作包拖放到其他列表時，會相應地更新其（子）專案。
 
           '
-        action_text_subtasks: '具備子元件的看板。將工作套件拖動到其他列表時，會相應地更新其父工作套件。
+        action_text_subtasks: '具備子元件的看板。將工作包拖動到其他列表時，會相應地更新其父工作包。
 
           '
         action_text_version: '基於版本屬性的自動列面板。理想用於產品開發規劃。
@@ -70,8 +70,8 @@ zh-TW:
           table_mode: 顯示為預覽圖
         title: 設定此看板
       create_new: 建立看板
-      error_attribute_not_writable: 無法移動該工作套件, %{attribute} 不可寫入。
-      error_cannot_move_into_self: 不可將任務移入自己的欄位
+      error_attribute_not_writable: 無法移動該工作包, %{attribute} 不可寫入。
+      error_cannot_move_into_self: 不可將工作包移入自己的欄位
       error_loading_the_list: '列表讀取錯誤: %{error_message}'
       error_permission_missing: 缺少建立公開查詢的權限
       label_board_type: 看板類型

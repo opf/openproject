@@ -1511,7 +1511,7 @@ fr:
         label_who: Qui ?
         no_results_description_text: Choisissez « Tout afficher » pour afficher toutes les activités et tous les commentaires
         no_results_title_text: Aucune activité à afficher
-        regular_comment: Regular comment
+        regular_comment: Commentaire habituel
         regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: Voulez-vous vraiment supprimer votre commentaire ? Le contenu que vous avez rédigé sera perdu.
   activity:
@@ -1569,11 +1569,11 @@ fr:
         failures_title: Login errors
         forgery_warning: Error messages can contain text from the login request. Do not trust instructions or links in these messages, as any user could forge the text coming from the identity provider.
         last_success: 'Last successful login: %{time}'
-        no_failures: No login errors recorded.
-        no_success: No successful login recorded.
-        retention: Entries are kept for %{retention}.
-        showing_newest: Showing the newest %{count} of %{total} login errors.
-        title: Last logins
+        no_failures: Aucune erreur de connexion n'a été enregistrée.
+        no_success: Aucune connexion réussie n'a été enregistrée.
+        retention: Les inscriptions sont conservées sur le site %{retention}.
+        showing_newest: Affichage des %{count} sur %{total} dernières erreurs de connexion.
+        title: Dernières connexions
     banners:
       environment_configured_readonly: Ces valeurs sont configurées par des variables d'environnement et ne peuvent pas être modifiées ici.
     custom_fields:

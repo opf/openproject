@@ -109,7 +109,7 @@ pt-BR:
       note_issue_referenced_comment: "**Mencionado na issue:** [%{gitlab_user}](%{gitlab_user_url}) mencionou este pacote de trabalho na issue %{issue_number} [%{issue_title}](%{issue_url}) em [%{repository}](%{repository_url}): %{issue_note}\n"
       note_mr_commented_comment: "**Comentou na solicitação de merge:** [%{gitlab_user}](%{gitlab_user_url}) comentou sobre este pacote de trabalho na solicitação de merge %{mr_number} [%{mr_title}](%{mr_url}) em [%{repository}](%{repository_url}): %{mr_note}\n"
       note_mr_referenced_comment: "**Mencionado na solicitação de merge:** [%{gitlab_user}](%{gitlab_user_url}) mencionou este pacote de trabalho na solicitação de merge %{mr_number} [%{mr_title}](%{mr_url}) em [%{repository}](%{repository_url}): %{mr_note}\n"
-      note_snippet_referenced_comment: "**Referenciado no snippet:** [%{gitlab_user}](%{gitlab_user_url}) referenciou este pacote de trabalho no snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) em [%{repository}](%{repository_url}): %{snippet_note}\n"
+      note_snippet_referenced_comment: "**Mencionado no snippet:** [%{gitlab_user}](%{gitlab_user_url}) mencionou este pacote de trabalho no snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) em [%{repository}](%{repository_url}): %{snippet_note}\n"
       push_single_commit_comment_with_ref: "**Enviado para %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) enviou [%{commit_number}](%{commit_url}) para [%{repository}](%{repository_url}) em %{commit_timestamp}: %{commit_note}\n"
     issue_component:
       states:
@@ -118,7 +118,7 @@ pt-BR:
       updated_at: Atualizado em %{date_time}.
       updated_by: Atualizado pela última vez por %{name}.
     merge_request_component:
-      job_list_title: Jobs do pipeline
+      job_list_title: Tarefas do pipeline
       pipeline_statuses:
         canceled: Cancelado
         canceling: Cancelando

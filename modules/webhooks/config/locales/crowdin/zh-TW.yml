@@ -24,8 +24,8 @@ zh-TW:
   webhooks:
     outgoing:
       deliveries:
-        body: Body
-        headers: Headers
+        body: 本文
+        headers: 標頭
         no_results_table: 過去幾天內，此 webhook 沒有任何傳送記錄。
         time: 傳送時間
         title: 最近傳送記錄
@@ -34,7 +34,7 @@ zh-TW:
         created: 已建立
         internal_comment: 內部留言
         updated: 已更新
-      explanation_html: '發生事件時（例如建立任務或更新專案），OpenProject 會向設定的網路端點傳送 POST 請求。事件通常會在[設定的合併期間](aggregation_path)過後才傳送。
+      explanation_html: '發生事件時（例如建立工作包或更新專案），OpenProject 會向設定的網路端點傳送 POST 請求。事件通常會在[設定的合併期間](aggregation_path)過後才傳送。
 
         '
       form:
@@ -46,7 +46,7 @@ zh-TW:
 
             '
         events:
-          description: Select the events that trigger this webhook.
+          description: 選擇會觸發此 Webhook 的事件。
           title: 已啟用的事件
         introduction: '針對您訂閱的專案中的任何事件，傳送 POST 請求至下方的 payload URL。Payload 將對應於被修改物件的 APIv3 表示。
 
