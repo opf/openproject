@@ -48,7 +48,9 @@ module Backlogs
     end
 
     def index
-      @sprints = helpers.paginate_within_bounds(Sprint.for_project(@project).includes(:project, :executions).order_by_activity)
+      @sprints = helpers.paginate_within_bounds(
+        Sprint.for_project(@project).includes(:project, :executions).order_by_activity_in(@project)
+      )
 
       @work_package_counts = WorkPackage
                                .where(sprint: @sprints, project: @project)

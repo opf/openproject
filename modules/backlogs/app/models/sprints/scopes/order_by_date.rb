@@ -32,7 +32,17 @@ module Sprints::Scopes::OrderByDate
 
   class_methods do
     def order_by_date
-      order(*%i[started_at completed_at start_date finish_date].map { arel_table[it].asc.nulls_last },
+      order_by_dates(arel_table[:started_at], arel_table[:completed_at])
+    end
+
+    def order_by_date_in(project)
+      order_by_dates(*started_and_completed_at_in(project))
+    end
+
+    private
+
+    def order_by_dates(started_at, completed_at)
+      order(*[started_at, completed_at, arel_table[:start_date], arel_table[:finish_date]].map { it.asc.nulls_last },
             arel_table[:name].asc,
             arel_table[:id].asc)
     end

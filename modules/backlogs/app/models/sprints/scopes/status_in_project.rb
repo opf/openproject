@@ -48,6 +48,21 @@ module Sprints::Scopes::StatusInProject
 
     private
 
+    def started_and_completed_at_in(project)
+      central = [arel_table[:started_at], arel_table[:completed_at]]
+      return central unless OpenProject::FeatureDecisions.team_managed_sprints_active?
+
+      central.map { |column| column_in(project, column) }
+    end
+
+    def column_in(project, column)
+      own_execution = execution_of(project).reselect("executions.#{column.name}")
+
+      Arel::Nodes::Case.new
+        .when(team_managed_owner.arel.exists).then(Arel::Nodes::Grouping.new(own_execution.arel))
+        .else(column)
+    end
+
     def status_in(central:, team:)
       return central unless OpenProject::FeatureDecisions.team_managed_sprints_active?
 

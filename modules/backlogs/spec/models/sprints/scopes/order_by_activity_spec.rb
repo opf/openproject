@@ -138,4 +138,39 @@ RSpec.describe Sprints::Scopes::OrderByActivity do
     idx_b = Sprint.order_by_activity.to_a.index(duplicate_b)
     expect(idx_a).to be < idx_b
   end
+
+  describe ".order_by_activity_in", with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:receiver) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    let!(:completed_in_receiver) do
+      create(:sprint, :in_planning, project: owner, name: "Completed in receiver",
+                                    start_date: Date.new(2025, 8, 1), finish_date: Date.new(2025, 8, 31))
+    end
+    let!(:active_in_owner_only) do
+      create(:sprint, :in_planning, project: owner, name: "Active in owner only",
+                                    start_date: Date.new(2025, 9, 1), finish_date: Date.new(2025, 9, 10))
+    end
+    let!(:active_in_receiver) do
+      create(:sprint, :in_planning, project: owner, name: "Active in receiver",
+                                    start_date: Date.new(2025, 9, 11), finish_date: Date.new(2025, 9, 20))
+    end
+
+    before do
+      create(:sprint_execution, :completed, sprint: completed_in_receiver, project: receiver)
+      create(:sprint_execution, sprint: active_in_owner_only, project: owner)
+      create(:sprint_execution, sprint: active_in_receiver, project: receiver)
+    end
+
+    it "orders by the project's status: active first, then in planning, then completed" do
+      expect(Sprint.where(project: owner).order_by_activity_in(receiver))
+        .to eq([active_in_receiver, active_in_owner_only, completed_in_receiver])
+    end
+
+    it "orders centrally managed sprints by their central status" do
+      expect(Sprint.where(project:).order_by_activity_in(project)).to eq(Sprint.where(project:).order_by_activity.to_a)
+    end
+  end
 end

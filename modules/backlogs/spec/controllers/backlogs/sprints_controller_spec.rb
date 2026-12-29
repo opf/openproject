@@ -62,6 +62,28 @@ RSpec.describe Backlogs::SprintsController do
         expect(response).to be_successful
         expect(assigns(:sprint)).to be_nil
       end
+
+      context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+        let(:owner) do
+          create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                           sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+        end
+        let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+        let!(:planned_first) do
+          create(:sprint, project: owner, start_date: Date.new(2025, 9, 1), finish_date: Date.new(2025, 9, 10))
+        end
+        let!(:started_second) do
+          create(:sprint, project: owner, start_date: Date.new(2025, 9, 11), finish_date: Date.new(2025, 9, 20))
+        end
+
+        before { create(:sprint_execution, sprint: started_second, project:) }
+
+        it "places the sprint the project started first" do
+          get :index, params: { project_id: project.id }
+
+          expect(assigns(:sprints)).to eq([started_second, planned_first])
+        end
+      end
     end
 
     describe "GET #new_dialog" do

@@ -121,4 +121,71 @@ RSpec.describe Sprints::Scopes::OrderByDate do
       expect(Sprint.order_by_date.where(id: [duplicate_b, duplicate_a])).to eq([duplicate_a, duplicate_b])
     end
   end
+
+  describe ".order_by_date_in" do
+    let(:day) { Date.new(2025, 10, 1) }
+    let(:owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:receiver) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    let!(:planned_first) do
+      create(:sprint, :in_planning, project: owner, name: "Planned first", start_date: day, finish_date: day + 9.days)
+    end
+    let!(:planned_second) do
+      create(:sprint, :in_planning, project: owner, name: "Planned second",
+                                    start_date: day + 10.days, finish_date: day + 19.days)
+    end
+    let(:sprints) { Sprint.where(id: [planned_first, planned_second]) }
+
+    context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+      it "places the sprint the project started first" do
+        create(:sprint_execution, sprint: planned_second, project: receiver, started_at: day.in_time_zone)
+
+        expect(sprints.order_by_date_in(receiver)).to eq([planned_second, planned_first])
+      end
+
+      it "ignores sprints only other projects started" do
+        create(:sprint_execution, sprint: planned_second, project: owner, started_at: day.in_time_zone)
+
+        expect(sprints.order_by_date_in(receiver)).to eq([planned_first, planned_second])
+      end
+
+      it "orders by the project's actual start" do
+        create(:sprint_execution, sprint: planned_first, project: receiver,
+                                  started_at: day.in_time_zone + 5.days, completed_at: day.in_time_zone + 6.days)
+        create(:sprint_execution, sprint: planned_second, project: receiver, started_at: day.in_time_zone + 2.days)
+
+        expect(sprints.order_by_date_in(receiver)).to eq([planned_second, planned_first])
+      end
+
+      it "orders by the project's actual completion when the starts are equal" do
+        planned_second.update_columns(start_date: day)
+        create(:sprint_execution, sprint: planned_first, project: receiver,
+                                  started_at: day.in_time_zone, completed_at: day.in_time_zone + 9.days)
+        create(:sprint_execution, sprint: planned_second, project: receiver,
+                                  started_at: day.in_time_zone, completed_at: day.in_time_zone + 3.days)
+
+        expect(sprints.order_by_date_in(receiver)).to eq([planned_second, planned_first])
+      end
+
+      it "orders centrally managed sprints by their central state" do
+        central_owner = create(:project)
+        central_planned = create(:sprint, :in_planning, project: central_owner, start_date: day, finish_date: day + 9.days)
+        central_started = create(:sprint, :active, project: central_owner, start_date: day + 10.days,
+                                                   finish_date: day + 19.days, started_at: day.in_time_zone)
+
+        expect(Sprint.where(id: [central_planned, central_started]).order_by_date_in(central_owner))
+          .to eq([central_started, central_planned])
+      end
+    end
+
+    context "when the team_managed_sprints flag is inactive" do
+      it "orders by the central state" do
+        create(:sprint_execution, sprint: planned_second, project: receiver, started_at: day.in_time_zone)
+
+        expect(sprints.order_by_date_in(receiver)).to eq([planned_first, planned_second])
+      end
+    end
+  end
 end
