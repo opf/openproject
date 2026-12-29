@@ -59,7 +59,7 @@ module OpPrimer
     # derived from the cell's contents, which can include an action menu's trigger text and
     # is uppercased by the `text-transform` styling.
     def th_arguments
-      { "aria-label": caption.presence, "aria-sort": ARIA_SORT[order] }
+      { "aria-label": caption.presence, "aria-sort": ARIA_SORT[order], scope: "col" }
         .compact
         .merge(@th_arguments)
         .merge(class: class_names("table-header-cell", @th_arguments[:class]))
