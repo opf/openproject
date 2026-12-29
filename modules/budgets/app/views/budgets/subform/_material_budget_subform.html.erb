@@ -63,7 +63,7 @@ See COPYRIGHT and LICENSE files for more details.
                 <% if User.current.allowed_in_project?(:view_cost_rates, @project) %>
                   <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:budget), class: "currency", id: "material_budget_items_price") %>
                 <% end %>
-                <th></th>
+                <th scope="col"></th>
               </tr>
             </thead>
             <tbody

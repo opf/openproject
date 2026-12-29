@@ -40,7 +40,7 @@ See COPYRIGHT and LICENSE files for more details.
             <% headers.each do |name, options| %>
               <%= helpers.sort_header_tag(name, sortable: sortable_column?(name), **options) %>
             <% end %>
-            <th>
+            <th scope="col">
               <%# last column for buttons %>
               <div class="generic-table--empty-header">
                 <span class="sr-only"><%= I18n.t(:label_actions) %></span>

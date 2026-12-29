@@ -43,7 +43,7 @@ See COPYRIGHT and LICENSE files for more details.
         </colgroup>
       <thead>
         <tr>
-          <th><div class="generic-table--empty-header"></div></th>
+          <th scope="col"><div class="generic-table--empty-header"></div></th>
           <% column_names.each do |name| %>
             <%= render OpPrimer::TableHeaderCellComponent.new(caption: name) %>
           <% end %>
