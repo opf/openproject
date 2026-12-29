@@ -74,7 +74,7 @@ export class RowStatePainter {
     const tableElement = this.table.tbody.closest('table');
     if (tableElement?.tHead) {
       setOrRemove(tableElement.tHead, 'role', 'rowgroup');
-      Array.from(tableElement.tHead.rows).forEach((row) => paintRowRole(row, 1, 'columnheader'));
+      Array.from(tableElement.tHead.rows).forEach((row) => paintRowRole(row, 1, null));
     }
     const sections = Array.from(tableElement?.tBodies ?? []);
     sections

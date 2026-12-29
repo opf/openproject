@@ -264,7 +264,7 @@ describe('TreegridSemantics', () => {
     await harness.render();
     const row = harness.row('17');
     row.setAttribute('aria-labelledby', 'stale');
-    paintRowRole(row, 1, 'columnheader');
+    paintRowRole(row, 1, null);
     expect(row).not.toHaveAttribute('aria-labelledby');
 
     const sums = harness.tbody.insertRow();

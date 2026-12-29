@@ -49,7 +49,7 @@ export function setOrRemove(element:Element, name:string, value:string|null):voi
 export function paintRowRole(
   row:HTMLTableRowElement,
   level:number,
-  cellRole:'gridcell'|'columnheader' = 'gridcell',
+  cellRole:'gridcell'|null = 'gridcell',
   nameIdPrefix:string|null = null,
 ):void {
   setOrRemove(row, 'role', 'row');

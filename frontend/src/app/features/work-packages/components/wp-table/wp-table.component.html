@@ -38,7 +38,7 @@
           <thead class="-sticky">
             <tr>
               @if (configuration.dragAndDropEnabled) {
-                <th class="wp-table--manual-sort-th -short hide-when-print">
+                <th class="wp-table--manual-sort-th -short hide-when-print" scope="col">
                   <div class="generic-table--empty-header">
                     <span class="sr-only">{{text.sorting}}</span>
                     @if (view.manualSortEnabled) {
@@ -49,6 +49,7 @@
               }
               @if (view.baselineEnabled) {
                 <th class="wp-table--baseline-th -short hide-when-print"
+                  scope="col"
                   [attr.aria-label]="text.baselineHeader">
                   <div class="generic-table--empty-header op-table-baseline--column-header">
                     <svg op-baseline-icon size="small" />

@@ -813,12 +813,13 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       expect(headerRow()).not.toHaveAttribute('aria-expanded');
     });
 
-    it('paints the column header role on every header cell', async () => {
+    it('exposes every header cell as a column header without an explicit role', async () => {
       baselineActive = true;
       await mount({ dragAndDropEnabled: true, actionsColumnEnabled: true });
       const cells = Array.from((headerRow() as HTMLTableRowElement).cells);
 
-      expect(cells.map((cell) => cell.getAttribute('role'))).toEqual(cells.map(() => 'columnheader'));
+      expect(within(headerRow()).getAllByRole('columnheader')).toEqual(cells);
+      cells.forEach((cell) => expect(cell).not.toHaveAttribute('role'));
     });
 
     it('names the drag, baseline, query and actions column headers', async () => {
