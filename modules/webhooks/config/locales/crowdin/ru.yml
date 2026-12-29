@@ -30,6 +30,8 @@ ru:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: В последние дни для этого вебхука не было сделано ни одной доставки.
         time: Время рассылки
         title: Последние рассылки
@@ -50,6 +52,7 @@ ru:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Включенные события
         introduction: 'Отправлять POST-запрос на указанный ниже URL-адрес для любого события в проекте, на который вы подписаны. Нагрузка будет соответствовать представлению модифицируемого объекта APIv3.
 

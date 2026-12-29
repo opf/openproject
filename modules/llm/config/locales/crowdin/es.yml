@@ -109,34 +109,31 @@ es:
         none: Ninguna
         stored: Almacenada
       box:
-        empty_description: Añade un proveedor de inferencia para conectar OpenProject a un servidor LLM.
-        empty_title: Aún no hay ningún proveedor de inferencia
-        new: Nuevo proveedor
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: Proveedores de inferencia
-      delete_api_key:
-        description: OpenProject dejará de enviar una clave de API a este servidor. Las funciones solo seguirán funcionando si el servidor no requiere autenticación. Puedes introducir una nueva clave en cualquier momento.
-        heading: "¿Eliminar la clave de API almacenada?"
-        menu_label: Eliminar clave de API
-        success: Se ha eliminado la clave de API.
-        title: Eliminar clave de API
       destroy:
         description: Se eliminarán su configuración almacenada, incluida la clave de API, y su lista de modelos. Esta acción no se puede deshacer.
         heading: "¿Eliminar %{title}?"
         title: Eliminar proveedor de inferencia
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Editar «%{title}»
-        new_title: Nuevo proveedor de inferencia
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: Qué API utiliza el servidor. Elige OpenAI para la mayoría de pasarelas y servidores autohospedados.
         api_format_caption_stored: Qué API utiliza el servidor. Después de cambiarla, actualiza la lista de modelos en la pestaña «Modelos».
         api_key_caption: La clave con la que se autentica OpenProject. Déjala en blanco si el servidor no requiere autenticación.
         api_key_caption_discarded: La clave que has introducido no se ha guardado y no se volverá a mostrar. Introdúcela de nuevo para guardarla.
-        api_key_remove: Eliminar clave
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: La URL base del servidor, por ejemplo https://example.com/v1.
         base_url_caption_locked: Para usar otro servidor, crea un nuevo proveedor.
+        save_anyway: Save anyway
         server_description: Conecta OpenProject a un servidor que utilice la API %{api_format} para que las funciones de IA puedan usarla. La URL del host que aparece a continuación determina de qué servidor se trata.
         title_caption: Déjalo en blanco para usar un valor predeterminado del servidor.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: Estado
         checking_models: Comprobando modelos…
@@ -153,6 +150,9 @@ es:
         delete: Eliminar
         results: Resultados
         run_health_check: Ejecutar comprobación de estado
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: La búsqueda semántica utilizará <b>%{title}</b> de inmediato.
@@ -220,16 +220,24 @@ es:
         llm_disabled_button: Go to LLM settings
         llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: Las funciones de LLM deben estar activadas y conectadas a un proveedor de inferencia. Configúralo primero aquí.
       form:
         env_applied: Las variables de entorno se aplicaron el %{time}. La próxima inicialización de la base de datos las volverá a aplicar.
         env_changed: Las variables de entorno han cambiado desde que se aplicaron el %{time}. Los nuevos valores entrarán en vigor la próxima vez que se inicialice la base de datos.
         env_pending: Las variables de entorno configuran un proveedor de inferencia, pero aún no se han aplicado. La próxima inicialización de la base de datos las aplicará.
         label_connecting: Contactando con el servidor LLM…
-        llm_features_enabled_caption: Cuando está desactivado, todas las funciones de IA basadas en LLM dejan de funcionar. Los proveedores de inferencia se conservan.
         llm_features_enabled_caption_env: Este interruptor permanece bloqueado mientras lo establezca el entorno.
-        server_group: Servidor
       header_description: Conecte OpenProject a un servidor LLM y revise los modelos que ofrece.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: Proveedores de inferencia
         models: Modelos
@@ -343,6 +351,7 @@ es:
       new:
         description: Indique el nombre de un modelo que este servidor pueda usar pero no anuncie y describa lo que puede hacer.
         title: Añadir un modelo
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: No se pudo actualizar la lista de modelos. Compruebe que el servidor LLM siga siendo accesible.
         success: Se ha actualizado la lista de modelos.

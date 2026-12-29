@@ -82,7 +82,6 @@ ar:
   label_github_webhook_secret: Webhook secret
   notice_deploy_target_created: نشر هدف تم إنشاؤه
   notice_deploy_target_destroyed: تم حذف نشر الهدف
-  permission_introspection: قراءة تشغيل الإصدار الأساسي من OpenProject وبناء SHA
   permission_show_github_content: عرض محتوى GitHub
   plugin_openproject_github_integration:
     description: Integrates OpenProject and GitHub for a better workflow

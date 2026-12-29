@@ -180,7 +180,7 @@ sl:
       label_active_strategies: Aktivne 2FA strategije
       label_enforced: Izvršite 2FA
       label_remember: Zapomnite si 2FA prijavo
-      text_configuration: 'Opomba: Te vrednosti predstavljajo trenutno konfiguracijo celotne aplikacije. Ne morete onemogočiti nastavitev, ki jih izvrši konfiguracija, ali spremeniti trenutnih aktivnih strategij, saj zahtevajo ponovni zagon strežnika.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Za več informacij preverite vodnik konfiguracije.

@@ -3,12 +3,12 @@ sv:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Användare i GitLab
         url: GitLab-URL
         webhook_secret: Webkrokens hemlighet
       repositories/provider:
         created_at: Skapad
         name: Namn
+        webhook_user: Webbkrokens användare
     errors:
       models: {}
     models:

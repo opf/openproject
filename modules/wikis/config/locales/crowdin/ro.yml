@@ -101,9 +101,6 @@ ro:
         show_redirect_uri: Show redirect URI
       side_panel:
         health_status_component:
-          last_check: 'Last check: %{datetime}'
-          open_report: Open full health report
-          run_checks: Run checks now
           title: Health status report
       wiki_provider_list_component:
         label_creation_time: Created

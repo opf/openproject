@@ -24,6 +24,8 @@ vi:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Không có đợt giao hàng nào được thực hiện cho webhook này trong những ngày qua.
         time: thời gian giao hàng
         title: Giao hàng gần đây
@@ -44,6 +46,7 @@ vi:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Sự kiện đã bật
         introduction: 'Gửi yêu cầu POST tới URL tải trọng bên dưới cho bất kỳ sự kiện nào trong dự án mà bạn đã đăng ký. Tải trọng sẽ tương ứng với biểu diễn APIv3 của đối tượng đang được sửa đổi.
 

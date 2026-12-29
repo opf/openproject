@@ -109,34 +109,31 @@ fa:
         none: هیچ‌کدام
         stored: ذخیره‌شده
       box:
-        empty_description: برای اتصال OpenProject به یک سرور LLM، یک ارائه‌دهنده خدمات استنتاج اضافه کنید.
-        empty_title: هنوز ارائه‌دهنده‌ای برای خدمات استنتاج اضافه نشده است
-        new: ارائه‌دهنده جدید
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: ارائه‌دهندگان خدمات استنتاج
-      delete_api_key:
-        description: پس از این تغییر، OpenProject دیگر کلید API را به این سرور نمی‌فرستد. قابلیت‌ها فقط در صورتی به کار خود ادامه می‌دهند که سرور به احراز هویت نیاز نداشته باشد. هر زمان بخواهید می‌توانید کلید جدیدی وارد کنید.
-        heading: کلید API ذخیره‌شده حذف شود؟
-        menu_label: حذف کلید API
-        success: کلید API حذف شد.
-        title: حذف کلید API
       destroy:
         description: تنظیمات ذخیره‌شده این ارائه‌دهنده، از جمله کلید API و فهرست مدل‌های آن، حذف می‌شوند. این کار بازگشت‌پذیر نیست.
         heading: "«%{title}» حذف شود؟"
         title: حذف ارائه‌دهنده خدمات استنتاج
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: ویرایش «%{title}»
-        new_title: ارائه‌دهنده جدید خدمات استنتاج
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: نوع API مورد پشتیبانی سرور را انتخاب کنید. برای بیشتر درگاه‌ها و سرورهایی که خودتان میزبانی می‌کنید، OpenAI را انتخاب کنید.
         api_format_caption_stored: نوع API مورد پشتیبانی سرور را انتخاب کنید. پس از تغییر آن، فهرست مدل‌ها را در زبانه «مدل‌ها» به‌روز کنید.
         api_key_caption: کلیدی که OpenProject با آن احراز هویت می‌کند. اگر سرور به احراز هویت نیاز ندارد، خالی بگذارید.
         api_key_caption_discarded: کلیدی که وارد کردید ذخیره نشد و دوباره نمایش داده نمی‌شود. برای ذخیره کلید، آن را دوباره وارد کنید.
-        api_key_remove: حذف کلید
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: نشانی پایه سرور، برای مثال https://example.com/v1.
         base_url_caption_locked: برای استفاده از سروری دیگر، ارائه‌دهنده جدیدی ایجاد کنید.
+        save_anyway: Save anyway
         server_description: برای استفاده از قابلیت‌های هوش مصنوعی، OpenProject را به سروری متصل کنید که از API با قالب %{api_format} پشتیبانی می‌کند. نشانی میزبان در زیر مشخص می‌کند که اتصال به کدام سرور برقرار شود.
         title_caption: برای استفاده از مقدار پیش‌فرض سرور، این فیلد را خالی بگذارید.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: وضعیت سلامت
         checking_models: در حال بررسی مدل‌ها…
@@ -153,6 +150,9 @@ fa:
         delete: حذف
         results: نتایج
         run_health_check: اجرای بررسی سلامت
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: جستجوی معنایی بلافاصله از <b>%{title}</b> استفاده خواهد کرد.
@@ -220,16 +220,24 @@ fa:
         llm_disabled_button: Go to LLM settings
         llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: ابتدا در همین بخش قابلیت‌های LLM را فعال و به یک ارائه‌دهنده خدمات استنتاج متصل کنید.
       form:
         env_applied: متغیرهای محیطی در %{time} اعمال شدند. در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده، دوباره اعمال می‌شوند.
         env_changed: متغیرهای محیطی از زمان اعمال آن‌ها در %{time} تغییر کرده‌اند. مقادیر جدید در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده اعمال می‌شوند.
         env_pending: یک ارائه‌دهنده خدمات استنتاج در متغیرهای محیطی تعریف شده است، اما این متغیرها هنوز اعمال نشده‌اند. در نوبت بعدی بارگذاری داده‌های اولیه در پایگاه داده اعمال می‌شوند.
         label_connecting: در حال برقراری ارتباط با سرور LLM…
-        llm_features_enabled_caption: با خاموش کردن این گزینه، همه قابلیت‌های هوش مصنوعی مبتنی بر LLM از کار می‌افتند. تنظیمات ارائه‌دهندگان خدمات استنتاج حفظ می‌شوند.
         llm_features_enabled_caption_env: تا زمانی که این گزینه از طریق متغیرهای محیطی تنظیم می‌شود، تغییر آن در اینجا امکان‌پذیر نیست.
-        server_group: سرور
       header_description: OpenProject را به سرور LLM متصل کنید و مدل‌های ارائه‌شده آن را بررسی کنید.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: ارائه‌دهندگان خدمات استنتاج
         models: مدل‌ها
@@ -343,6 +351,7 @@ fa:
       new:
         description: نام مدلی را که این سرور می‌تواند استفاده کند ولی در فهرستش اعلام نمی‌کند وارد کنید و قابلیت‌های آن را مشخص کنید.
         title: افزودن مدل
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: فهرست مدل‌ها تازه‌سازی نشد. بررسی کنید که سرور LLM همچنان در دسترس باشد.
         success: فهرست مدل‌ها تازه‌سازی شد.

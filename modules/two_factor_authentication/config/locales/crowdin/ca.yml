@@ -170,7 +170,7 @@ ca:
       label_active_strategies: Activa les estratègies de 2FA
       label_enforced: Força el 2FA
       label_remember: Recorda la sessió de 2FA
-      text_configuration: 'Nota: Aquests valors representen la configuració actual de tota l''aplicació. No es poden desactivar els paràmetres forçats per aquesta configuració o canviar les estratègies actives, ja que requeririen un reinici del servidor.
+      text_configuration: 'Aquests valors representen la configuració actual de tota l''aplicació. No podeu desactivar els paràmetres que imposa la configuració ni canviar les estratègies actives actuals, perquè cal reiniciar el servidor.
 
         '
       text_configuration_guide: Per més informació, mira les guies de configuració.

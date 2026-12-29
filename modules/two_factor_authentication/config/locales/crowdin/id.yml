@@ -165,7 +165,7 @@ id:
       label_active_strategies: Aktifkan strategi 2FA
       label_enforced: Menegakkan 2FA
       label_remember: Ingat 2FA login
-      text_configuration: 'Catatan: Nilai-nilai ini mewakili konfigurasi aplikasi-lebar saat ini. Anda tidak dapat menonaktifkan pengaturan yang dilaksanakan oleh konfigurasi atau mengubah strategi aktif saat ini, karena mereka memerlukan server restart.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Untuk informasi lebih lanjut, periksa panduan konfigurasi.

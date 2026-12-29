@@ -95,9 +95,6 @@ ca:
         show_redirect_uri: Mostra l'URI de redirecció
       side_panel:
         health_status_component:
-          last_check: 'Última comprovació: %{datetime}'
-          open_report: Obre l'informe de salut complet
-          run_checks: Executa les comprovacions ara
           title: Informe de l'estat de salut
       wiki_provider_list_component:
         label_creation_time: Creats
