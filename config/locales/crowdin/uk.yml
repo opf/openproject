@@ -559,6 +559,7 @@ uk:
         done_ratio: "% завершення"
         duration: Тривалість
         end_deletion: Кінець видалення
+        has_spent_time: Has spent time
         end_insertion: Кінець вставки
         external_links: Зовнішні посилання
         identifier: Ідентифікатор

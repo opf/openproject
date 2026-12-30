@@ -559,6 +559,7 @@ fr:
         done_ratio: "% réalisé"
         duration: Durée
         end_deletion: Fin de la suppression
+        has_spent_time: Has spent time
         end_insertion: Fin de l'insertion
         external_links: Liens externes
         identifier: Identifiant

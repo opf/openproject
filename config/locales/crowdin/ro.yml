@@ -561,6 +561,7 @@ ro:
         end_deletion: Sfârșit de ștergere
         end_insertion: Sfârșitul inserării
         external_links: External links
+        has_spent_time: Has spent time
         identifier: Identifier
         ignore_non_working_days: Ignoră zilele nelucrătoare
         include_non_working_days:

@@ -561,6 +561,7 @@ fil:
         end_deletion: Katapusan ng pagbubura
         end_insertion: Katapusan na
         external_links: External links
+        has_spent_time: Has spent time
         identifier: Identifier
         ignore_non_working_days: Ignore non working days
         include_non_working_days:

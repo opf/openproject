@@ -563,6 +563,7 @@ nl:
         external_links: External links
         identifier: Identifier
         ignore_non_working_days: Negeer niet-werkdagen
+        has_spent_time: Has spent time
         include_non_working_days:
           false: Alleen werkdagen
           title: Werkdagen

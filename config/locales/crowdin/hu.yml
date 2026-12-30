@@ -561,6 +561,7 @@ hu:
         done_ratio: "%-ban kész"
         duration: Időtartam
         end_deletion: Törlés vége
+        has_spent_time: Has spent time
         end_insertion: Beillesztés vége
         external_links: External links
         identifier: Identifier
