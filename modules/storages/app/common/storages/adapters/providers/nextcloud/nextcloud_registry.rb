@@ -94,6 +94,7 @@ module Storages
           namespace("services") do
             register(:upkeep_managed_folders, NextcloudManagedFolderCreateService)
             register(:upkeep_managed_folder_permissions, NextcloudManagedFolderPermissionsService)
+            register(:managed_project_storage_sync, Services::ManagedProjectStorageSync)
           end
 
           namespace("validators") do
