@@ -37,4 +37,4 @@ You will then **receive the Enterprise on-premises trial token by email**, along
 ![Enterprise on-premises edition free trial via OpenProject website](openproject_enterprise_guide_free_trial_button_website.png)
 
 > [!NOTE]
-> There is no need to cancel the trial. The license expires automatically after 14 day
+> There is no need to cancel the trial. The license expires automatically after 14 days.
