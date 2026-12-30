@@ -129,4 +129,43 @@ RSpec.describe WorkPackages::UpdateContract do
       end
     end
   end
+
+  describe "assigning a team managed sprint", with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, enabled_module_names: %w[backlogs work_package_tracking],
+                       sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:team) do
+      create(:project, parent: owner, enabled_module_names: %w[backlogs work_package_tracking],
+                       sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+    end
+    let(:sprint) { create(:sprint, project: owner) }
+    let(:work_package) { create(:work_package, project: team) }
+    let(:user) { create(:user, member_with_permissions: { team => permissions }) }
+
+    subject(:contract) { described_class.new(work_package, user) }
+
+    before { work_package.sprint = sprint }
+
+    context "when the project has completed the sprint" do
+      before { create(:sprint_execution, :completed, sprint:, project: team) }
+
+      it "refuses the sprint" do
+        contract.validate
+
+        expect(contract.errors.symbols_for(:sprint)).to include(:not_assignable)
+      end
+    end
+
+    context "when only another project has completed the sprint" do
+      before { create(:sprint_execution, :completed, sprint:, project: owner) }
+
+      it "accepts the sprint" do
+        contract.validate
+
+        expect(contract.errors.symbols_for(:sprint)).to be_empty
+      end
+    end
+  end
 end
