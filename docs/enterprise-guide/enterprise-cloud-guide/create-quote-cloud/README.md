@@ -10,7 +10,7 @@ keywords: quote, request, offer, tender, bid
 
 If you would like to request a quote for OpenProject Enterprise cloud you can do so within your trial instance. Alternatively, you can refer to our website for the [Enterprise cloud edition pricing](https://www.openproject.org/pricing/).
 
-To create a quote, click the **Buy now** button in the application header or or in the project menu.
+To create a quote, click the **Buy now** button in the application header or in the project menu.
 
 ![Buy now button in the application header and in the project menu in an OpenProject Enterprise cloud test instance](openproject_enterprise_guide_buy_now_button.png)
 

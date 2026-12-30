@@ -18,7 +18,7 @@ To create a new OpenProject trial, either go to the [OpenProject website](https:
 
 **Enter your organization domain**. This name will become part of the URL of your OpenProject installation, for example `myneworganization.openproject.com`.
 
-You can include a hyphen "-" in the organization name, e.g. _myneworganization.openproject.com_. 
+You can include a hyphen "-" in the organization name, e.g. _my-new-organization.openproject.com_.
 
 > [!TIP]
 > We also support [custom domains](../enterprise-cloud-faq/#can-i-get-a-custom-domain-name-instead-of-exampleopenprojectcom). 

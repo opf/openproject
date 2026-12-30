@@ -28,7 +28,7 @@ Launch an interactive console to directly interact with the underlying Ruby on R
 
 ```shell
 sudo openproject run console
-# if user the docker all-in-one container: docker exec -it openproject bundle exec rails console
+# if using the docker all-in-one container: docker exec -it openproject bundle exec rails console
 # if using docker-compose: docker-compose run --rm web bundle exec rails console
 ```
 
@@ -36,7 +36,7 @@ Manually launch the database migrations:
 
 ```shell
 sudo openproject run rake db:migrate
-# if user the docker all-in-one container: docker exec -it openproject bundle exec rake db:migrate
+# if using the docker all-in-one container: docker exec -it openproject bundle exec rake db:migrate
 # if using docker-compose: docker-compose run --rm web bundle exec rake db:migrate
 ```
 
@@ -44,7 +44,7 @@ Check the version of Ruby used by OpenProject:
 
 ```shell
 sudo openproject run ruby -v
-# if user the docker all-in-one container: docker exec -it openproject ruby -v
+# if using the docker all-in-one container: docker exec -it openproject ruby -v
 # if using docker-compose: docker-compose run --rm web ruby -v
 ```
 

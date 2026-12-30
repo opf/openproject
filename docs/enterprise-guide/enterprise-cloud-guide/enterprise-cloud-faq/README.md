@@ -134,15 +134,15 @@ A list of all sub-processors used in the OpenProject Enterprise cloud can be fou
 
 Please note: For the OpenProject Enterprise cloud we currently have two SaaS infrastructures:
 
-**OpenProject.com**
+**openproject.com**
 
 This infrastructure is hosted at AWS in Frankfurt, Germany. For sending transactional emails we use the service Postmark which is based in the US.
 
-**OpenProject.eu**
+**openproject.eu**
 
 This hosting infrastructure all sub-processors are located in the EU. There is no transfer to sub-processors outside the EU (e.g. AWS). We send transactional emails with Rapidmail. 
 
-**Old OpenProject.eu Shard (Germany)**
+**Old openproject.eu Shard (Germany)**
 
 Prior to March 2026, our services were hosted across both Netways and Scaleway data center environments. Starting with March 2026, Scaleway will become our sole data center provider for the EU shard.
 

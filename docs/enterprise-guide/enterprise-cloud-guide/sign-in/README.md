@@ -22,7 +22,7 @@ Enter your OpenProject instance name. This is the name that appears in the first
 
 Click the **Sign in** button to access your OpenProject installation.
 
-![Enter the name of your test cloud instance on OpeProject sign in page](openproject_enterprise_guide_sign_in_page.png)
+![Enter the name of your test cloud instance on OpenProject sign in page](openproject_enterprise_guide_sign_in_page.png)
 
 ## Forgot organization name of OpenProject Enterprise cloud
 
