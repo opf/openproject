@@ -77,6 +77,10 @@ module Storages
       UrlBuilder.path(managed_project_folder_path)
     end
 
+    def managed?
+      project_folder_automatic? && storage&.automatic_management_enabled?
+    end
+
     def file_inside_project_folder?(escaped_file_path)
       escaped_file_path.match?(%r|^/#{project_folder_path_escaped}|)
     end
