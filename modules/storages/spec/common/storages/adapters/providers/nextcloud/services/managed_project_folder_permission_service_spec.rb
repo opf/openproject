@@ -36,6 +36,8 @@ module Storages
       module Nextcloud
         module Services
           RSpec.describe ManagedProjectFolderPermissionService, :disable_ssrf_filter, :webmock do
+            include NextcloudGroupUserHelper
+
             shared_let(:admin) { create(:admin) }
             shared_let(:project_admin) { create(:user, firstname: "Project Admin") }
             shared_let(:member) { create(:user, firstname: "Member") }
@@ -106,7 +108,7 @@ module Storages
 
                   expect(result).to be_success
 
-                  set_permissions = remote_acls(folder)
+                  set_permissions = remote_user_acls(auth_strategy, project_storage.storage, folder)
 
                   expect(set_permissions.keys).not_to include("user0005")
                   expect(set_permissions["user0001"]).to match_array(described_class::FILE_PERMISSIONS)
@@ -131,7 +133,7 @@ module Storages
 
                   expect(result).to be_success
 
-                  set_permissions = remote_acls(folder)
+                  set_permissions = remote_user_acls(auth_strategy, project_storage.storage, folder)
 
                   aggregate_failures do
                     expect(set_permissions["user0001"]).to match_array(described_class::FILE_PERMISSIONS)
@@ -154,7 +156,7 @@ module Storages
                   result = service.call(project_storage.reload)
 
                   expect(result).to be_success
-                  set_permissions = remote_acls(folder)
+                  set_permissions = remote_user_acls(auth_strategy, project_storage.storage, folder)
 
                   aggregate_failures do
                     expect(set_permissions.keys).to contain_exactly("OpenProject")
@@ -203,46 +205,6 @@ module Storages
 
               input_data = Input::DeleteFolder.build(location: folder.location).value_or { fail it }
               Registry["nextcloud.commands.delete_folder"].call(storage:, auth_strategy:, input_data:).value_or { fail it }
-            end
-
-            def remote_acls(folder)
-              response = Authentication[auth_strategy].call(storage:, http_options: {
-                                                              headers: {
-                                                                "Accept" => "application/xml", "OCS-APIRequest" => "true"
-                                                              }
-                                                            }) do |http|
-                http.request(:propfind, folder_uri(folder), xml: request_xml).raise_for_status
-              end
-
-              acls = response.xml.xpath("//nc:acl-list").children.filter_map do |acl|
-                next if acl.xpath("nc:acl-mapping-type").inner_text == "group"
-
-                [acl.xpath("nc:acl-mapping-id").inner_text, acl.xpath("nc:acl-permissions").inner_text.to_i]
-              end.to_h
-
-              acls.transform_values { reverse_bitmask(it) }
-            end
-
-            def reverse_bitmask(acl)
-              Commands::SetPermissionsCommand::PERMISSIONS_MAP.filter_map do |(permission, bit)|
-                next if acl & bit != bit
-
-                permission
-              end
-            end
-
-            def folder_uri(folder)
-              UrlBuilder.url(storage.uri, "remote.php/dav/files", storage.username, folder.location)
-            end
-
-            def request_xml
-              Nokogiri::XML::Builder.new do |xml|
-                xml["d"].propfind(
-                  "xmlns:d" => "DAV:", "xmlns:oc" => "http://owncloud.org/ns", "xmlns:nc" => "http://nextcloud.org/ns"
-                ) do
-                  xml["d"].prop { xml["nc"].send(:"acl-list") }
-                end
-              end.to_xml
             end
           end
         end
