@@ -79,14 +79,14 @@ module Storages
             context "when the project_storage isn't automatically managed" do
               shared_let(:project_storage) { create(:project_storage, storage:, project:) }
 
-              it "returns a success" do
-                expect(service.call(project_storage)).to be_success
+              it "returns a failure(simple_error)" do
+                expect(service.call(project_storage)).to be_failure
               end
 
-              it "has a value of :non_managed" do
+              it "has a code of :non_managed" do
                 result = service.call(project_storage)
 
-                expect(result.result).to eq(:non_managed)
+                expect(result.failure.code).to eq(:non_managed)
               end
 
               it "makes no requests" do
@@ -97,7 +97,7 @@ module Storages
             context "when the project storage is automatically managed" do
               shared_let(:project_storage) { create(:project_storage, :as_automatically_managed, storage:, project:) }
 
-              describe "non public project", vcr: "nextcloud/project_storage_set_permissions" do
+              context "when the project is private", vcr: "nextcloud/project_storage_set_permissions" do
                 it "sets the remote permissions in Nextcloud" do
                   folder = create_remote_folder(project_storage)
 
@@ -116,32 +116,72 @@ module Storages
                 ensure
                   delete_folder(folder)
                 end
+              end
 
-                context "when the project is public", vcr: "nextcloud/project_storage_set_permissions_public" do
-                  shared_let(:project_storage) do
-                    create(:project_storage, :as_automatically_managed, storage:, project: public_project)
+              context "when the project is public", vcr: "nextcloud/project_storage_set_permissions_public" do
+                shared_let(:project_storage) do
+                  create(:project_storage, :as_automatically_managed, storage:, project: public_project)
+                end
+
+                it "gives access to all users that have file permissions in any project" do
+                  folder = create_remote_folder(project_storage)
+
+                  project_storage.update!(project_folder_id: folder.id)
+                  result = service.call(project_storage.reload)
+
+                  expect(result).to be_success
+
+                  set_permissions = remote_acls(folder)
+
+                  aggregate_failures do
+                    expect(set_permissions["user0001"]).to match_array(described_class::FILE_PERMISSIONS)
+                    expect(set_permissions["user0002"]).to contain_exactly(:read_files)
+                    expect(set_permissions["user0003"]).to contain_exactly(:read_files)
+                    expect(set_permissions["user0004"]).to contain_exactly(:read_files, :write_files)
+                    expect(set_permissions["user0005"]).to contain_exactly(:read_files)
                   end
+                ensure
+                  delete_folder(folder)
+                end
+              end
 
-                  it "gives access to all users that have file permissions in any project" do
-                    folder = create_remote_folder(project_storage)
+              context "when the project is archived", vcr: "nextcloud/project_storage_set_permissions_archived" do
+                it "removes all permissions from the project users" do
+                  folder = create_remote_folder(project_storage)
+                  project_storage.update!(project_folder_id: folder.id)
+                  project_storage.project.toggle!(:active)
 
-                    project_storage.update!(project_folder_id: folder.id)
-                    result = service.call(project_storage.reload)
+                  result = service.call(project_storage.reload)
 
-                    expect(result).to be_success
+                  expect(result).to be_success
+                  set_permissions = remote_acls(folder)
 
-                    set_permissions = remote_acls(folder)
-
-                    aggregate_failures do
-                      expect(set_permissions["user0001"]).to match_array(described_class::FILE_PERMISSIONS)
-                      expect(set_permissions["user0002"]).to contain_exactly(:read_files)
-                      expect(set_permissions["user0003"]).to contain_exactly(:read_files)
-                      expect(set_permissions["user0004"]).to contain_exactly(:read_files, :write_files)
-                      expect(set_permissions["user0005"]).to contain_exactly(:read_files)
-                    end
-                  ensure
-                    delete_folder(folder)
+                  aggregate_failures do
+                    expect(set_permissions.keys).to contain_exactly("OpenProject")
+                    expect(set_permissions["OpenProject"]).to match_array(described_class::FILE_PERMISSIONS)
                   end
+                ensure
+                  delete_folder(folder)
+                end
+              end
+
+              context "when project storage has a duplicated folder id" do
+                let(:project_storage) { create(:project_storage, :as_automatically_managed, storage:, project_folder_id: "-1") }
+
+                before { create(:project_storage, storage:, project_folder_id: "-1") }
+
+                it "returns a failure(simple_error)" do
+                  expect(service.call(project_storage)).to be_failure
+                end
+
+                it "has a code of :non_managed" do
+                  result = service.call(project_storage)
+
+                  expect(result.failure.code).to eq(:folder_id_collision)
+                end
+
+                it "makes no requests" do
+                  expect { service.call(project_storage) }.not_to change { WebMock.executed_requests.size }
                 end
               end
             end

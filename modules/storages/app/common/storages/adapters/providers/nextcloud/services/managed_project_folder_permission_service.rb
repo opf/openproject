@@ -32,7 +32,10 @@ module Storages
     module Providers
       module Nextcloud
         module Services
-          class ManagedProjectFolderPermissionService < BaseService
+          class ManagedProjectFolderPermissionService
+            include Dry::Monads::Result(SimpleError)
+            include TaggedLogging
+
             FILE_PERMISSIONS = OpenProject::Storages::Engine.external_file_permissions
 
             def self.call(project_storage)
@@ -40,30 +43,53 @@ module Storages
             end
 
             def initialize(project_storage)
-              super()
               @project_storage = project_storage
             end
 
-            def call
-              unless @project_storage.project_folder_automatic?
-                @result.result = :non_managed
-                return @result
+            def call # rubocop:disable Metrics/AbcSize
+              with_tagged_logger([self.class.name, @project_storage.id]) do
+                project_storage_checks.bind do
+                  input_data = Input::SetPermissions
+                                 .build(file_id: @project_storage.project_folder_id, user_permissions: complete_permissions)
+                                 .value_or { return log_validation_error(it) }
+
+                  info "Setting permissions for #{input_data.user_permissions.count} users on folder #{input_data.file_id}..."
+                  Registry["nextcloud.commands.set_permissions"].call(storage:, auth_strategy:, input_data:).alt_map do |errors|
+                    log_adapter_error(errors, { permissions: input_data.user_permissions })
+                    errors
+                  end
+                end
               end
-
-              complete_permissions = base_permissions + instance_admin_permissions + project_member_permissions
-              input_data = Input::SetPermissions
-                             .build(file_id: @project_storage.project_folder_id, user_permissions: complete_permissions)
-                             .value_or { return add_validation_error(it) }
-
-              set_permissions_command.call(auth_strategy:, input_data:).or { add_error(:base, it) }
-              @result
             end
 
             private
 
             def storage = @project_storage.storage
             def auth_strategy = Registry["nextcloud.authentication.userless"].call
-            def set_permissions_command = Registry["nextcloud.commands.set_permissions"].new(storage)
+
+            def project_storage_checks
+              unless @project_storage.managed?
+                error "Project Storage #{@project_storage.id} isn't automatically managed. Stopping."
+                return Failure(SimpleError.new(source: self.class.name, code: :non_managed))
+              end
+
+              if @project_storage.project_folder_id_duplicated?
+                error(
+                  "Project Storage #{@project_storage.id} has a duplicated project_folder_id #{@project_storage.project_folder_id}."
+                )
+                return Failure(SimpleError.new(source: self.class.name, code: :folder_id_collision))
+              end
+
+              Success(:passed_checks)
+            end
+
+            def complete_permissions
+              if @project_storage.project.active?
+                base_permissions + instance_admin_permissions + project_member_permissions
+              else
+                base_permissions
+              end
+            end
 
             def base_permissions
               [{ user_id: storage.username, permissions: FILE_PERMISSIONS },
@@ -86,26 +112,8 @@ module Storages
               filtered_users.map { |(user_id, permissions)| { user_id:, permissions: } }
             end
 
-            def identity_permissions_query(public: false, instance_admin: false)
-              public_part = "OR m.user_id IS NULL AND r.builtin = 1"
-              query = <<~SQL.squish
-                SELECT ri.origin_user_id, ARRAY_AGG(DISTINCT (rp.permission))
-                FROM users u
-                         LEFT JOIN remote_identities ri ON u.id = ri.user_id
-                         LEFT JOIN members m
-                                   ON (u.id = m.user_id AND m.project_id = #{@project_storage.project_id}
-                                       AND m.entity_type IS NULL AND m.entity_id IS NULL)
-                         LEFT JOIN member_roles mr ON m.id = mr.member_id
-                         LEFT JOIN roles r ON (r.id = mr.role_id #{public_part if public})
-                         LEFT JOIN role_permissions rp ON r.id = rp.role_id
-                WHERE rp.permission IN ('read_files', 'write_files', 'create_files', 'delete_files', 'share_files')
-                  AND ri.integration_id = #{@project_storage.storage_id}
-                  AND ri.integration_type = 'Storages::Storage'
-                  AND u.type = 'User' AND u.status = 1 AND u.admin = #{instance_admin}
-                GROUP BY ri.origin_user_id
-              SQL
-
-              ActiveRecord::Base.connection.select_all(query).cast_values
+            def identity_permissions_query(public: false, instance_admins_only: false)
+              RemoteIdentifierPermissionsQuery.new(project_storage: @project_storage).call(public:, instance_admins_only:)
             end
           end
         end

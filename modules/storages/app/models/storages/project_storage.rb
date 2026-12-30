@@ -55,7 +55,12 @@ module Storages
         .active
         .where(storage: Storage.automatic_management_enabled)
     end
+
     scope :with_project_folder, -> { where.not(project_folder_id: [nil, ""]) }
+
+    def project_folder_id_duplicated?
+      self.class.where(storage_id:, project_folder_id:).where.not(id:).exists?
+    end
 
     def project_folder_mode_possible?(project_folder_mode)
       storage.present? && storage.available_project_folder_modes&.include?(project_folder_mode)
