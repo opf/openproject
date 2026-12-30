@@ -727,6 +727,10 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
             expect(menu_items).not_to include("Burndown chart")
           end
+
+          it "does not render the complete-sprint action" do
+            expect(rendered_component).to have_no_selector(:link_or_button, "Complete sprint")
+          end
         end
 
         context "when the sprint is active centrally" do
@@ -741,10 +745,20 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
         context "when the project started the sprint" do
           before { create(:sprint_execution, sprint:, project:) }
 
-          it "renders neither the start- nor the complete-sprint action", :aggregate_failures do
-            expect(rendered_component).to have_text("Sprint 1")
+          it "renders the complete-sprint action but not the start-sprint action", :aggregate_failures do
+            expect(rendered_component).to have_link("Complete sprint")
             expect(rendered_component).to have_no_selector(:link_or_button, "Start sprint")
-            expect(rendered_component).to have_no_selector(:link_or_button, "Complete sprint")
+          end
+
+          context "when the user may complete sprints only in the owning project" do
+            let(:user) do
+              create(:user, member_with_permissions: { owner => %i[view_sprints start_complete_sprint show_board_views] })
+            end
+
+            it "does not render the complete-sprint action" do
+              expect(rendered_component).to have_text("Sprint 1")
+              expect(rendered_component).to have_no_selector(:link_or_button, "Complete sprint")
+            end
           end
 
           it "renders the burndown chart menu item" do
@@ -783,6 +797,14 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           it "does not render the start-sprint action" do
             expect(rendered_component).to have_text("Sprint 1")
             expect(rendered_component).to have_no_selector(:link_or_button, "Start sprint")
+          end
+
+          context "when the project started the sprint before" do
+            before { create(:sprint_execution, sprint:, project:) }
+
+            it "renders the complete-sprint action" do
+              expect(rendered_component).to have_link("Complete sprint")
+            end
           end
         end
       end

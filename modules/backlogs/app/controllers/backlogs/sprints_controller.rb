@@ -180,7 +180,10 @@ module Backlogs
         Backlogs::FinishSprintDialogComponent.new(
           sprint: @sprint,
           project: @project,
-          available_sprints: Sprint.native_to_sprint_source(@project).in_planning.where.not(id: @sprint.id).order_by_date
+          available_sprints: Sprint.native_to_sprint_source(@project)
+                                   .in_planning_in(@project)
+                                   .where.not(id: @sprint.id)
+                                   .order_by_date_in(@project)
         )
       )
     end
@@ -242,7 +245,7 @@ module Backlogs
 
     def finish_sprint
       ::Backlogs::Sprints::FinishService
-        .new(user: current_user, model: @sprint)
+        .new(user: current_user, model: @sprint, project: @project)
         .call(
           unfinished_action: params[:unfinished_action],
           move_to_sprint_id: params[:move_to_sprint_id],
@@ -283,7 +286,7 @@ module Backlogs
 
     def authorize_finish!
       deny_access unless current_user.allowed_in_project?(:view_sprints, @project) &&
-        ::Backlogs::Sprints::StartContract.can_start_or_complete?(user: current_user, sprint: @sprint)
+        ::Backlogs::Sprints::StartContract.can_start_or_complete?(user: current_user, sprint: @sprint, project: @project)
     end
   end
 end

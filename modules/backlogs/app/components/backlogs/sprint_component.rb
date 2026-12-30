@@ -87,10 +87,9 @@ module Backlogs
         ::Backlogs::Sprints::StartContract.can_start?(user: current_user, sprint:, project:)
     end
 
-    # Completing team managed sprints is not supported yet.
     def show_finish_sprint_action?
-      !sprint.team_managed? && sprint.active? &&
-        ::Backlogs::Sprints::StartContract.can_start_or_complete?(user: current_user, sprint:)
+      active_in_project? &&
+        ::Backlogs::Sprints::StartContract.can_start_or_complete?(user: current_user, sprint:, project:)
     end
 
     def disable_start_sprint_action?
