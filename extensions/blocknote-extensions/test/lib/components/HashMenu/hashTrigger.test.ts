@@ -7,7 +7,7 @@ import {
 } from '../../../../lib/components/HashMenu/hashTrigger';
 import type { HashTarget } from '../../../../lib/components/HashMenu/hashTrigger';
 import {
-  chipContent,
+  inlineWpContent,
   createHeadlessEditor,
   createHeadlessEditorWithText,
   textContent,
@@ -18,7 +18,7 @@ function targetFor(blockText:string, query:string):HashTarget {
 }
 
 describe('hashTargetFor', () => {
-  it('maps a hash run to an inline chip size', () => {
+  it('maps a hash run to an inline WP size', () => {
     expect(targetFor('#bug', 'bug')).toEqual({ kind: 'inline', size: 'xxs' });
     expect(targetFor('##bug', 'bug')).toEqual({ kind: 'inline', size: 'xs' });
     expect(targetFor('###bug', 'bug')).toEqual({ kind: 'inline', size: 's' });
@@ -43,10 +43,10 @@ describe('hashTargetFor', () => {
     expect(targetFor('#### #bug', 'bug')).toEqual({ kind: 'inline', size: 'xxs' });
   });
 
-  it('does not join runs separated by an inline chip', () => {
+  it('does not join runs separated by an inline WP', () => {
     const editor = createHeadlessEditor([
       textContent('##'),
-      chipContent('1', 'xxs'),
+      inlineWpContent('1', 'xxs'),
       textContent('##bug'),
     ]);
     editor.setTextCursorPosition(editor.document[0], 'end');

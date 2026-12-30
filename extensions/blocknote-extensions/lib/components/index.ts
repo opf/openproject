@@ -1,7 +1,7 @@
-export { openProjectWorkPackageBlockSpec } from './BlockWorkPackage';
-export { openProjectWorkPackageInlineSpec } from './InlineWorkPackage';
-export { openProjectWorkPackageAttributeInlineSpec, openProjectWorkPackageAttributeBlockSpec } from './WorkPackageAttribute';
-export type { AttributeDisplay } from './WorkPackageAttribute';
+export { openProjectWorkPackageBlockSpec } from './WorkPackage/Block';
+export { openProjectWorkPackageInlineSpec } from './WorkPackage/Inline';
+export { openProjectWorkPackageAttributeInlineSpec, openProjectWorkPackageAttributeBlockSpec } from './Attribute/WorkPackage';
+export type { AttributeDisplay } from './Attribute/WorkPackage';
 export { getOpenProjectSlashMenuItems } from './SlashMenu';
 export { ShadowDomWrapper } from './ShadowDomWrapper';
 export { OpenProjectFormattingToolbar, useCreateWorkPackageFromSelection } from './FormattingToolbar';

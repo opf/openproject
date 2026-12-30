@@ -3,7 +3,7 @@ import { render, cleanup } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { InlineWorkPackageChip } from '../../../../lib/components/InlineWorkPackage/InlineWorkPackageChip';
+import { InlineWorkPackage } from '../../../../lib/components/WorkPackage/Inline/InlineWorkPackage';
 import { ShadowDomWrapper } from '../../../../lib/components/ShadowDomWrapper';
 import { renderEditor } from '../../../helpers/renderEditor';
 import {
@@ -18,7 +18,7 @@ afterEach(() => {
   cleanup();
 });
 
-function ChipWrapper({ initialSize, wpid = '123' }:{
+function InlineWpWrapper({ initialSize, wpid = '123' }:{
   initialSize:string;
   wpid?:string;
 }) {
@@ -26,7 +26,7 @@ function ChipWrapper({ initialSize, wpid = '123' }:{
 
   return (
     <div style={{ paddingTop: '200px', paddingLeft: '20px' }}>
-      <InlineWorkPackageChip
+      <InlineWorkPackage
         inlineContent={{ props: { wpid, size, displayId: wpid } }}
         contentRef={vi.fn()}
         updateInlineContent={(update) => setSize(update.props.size)}
@@ -35,7 +35,7 @@ function ChipWrapper({ initialSize, wpid = '123' }:{
   );
 }
 
-async function waitForResolvedChip() {
+async function waitForResolvedInlineWp() {
   await expect.element(page.getByText('#123', { exact: true })).toBeVisible();
 }
 
@@ -62,10 +62,10 @@ async function openSizeMenu() {
   await expect.element(page.getByTestId('size-menu')).toBeVisible();
 }
 
-describe('Inline chip size transitions (user-visible content)', () => {
+describe('Inline WP size transitions (user-visible content)', () => {
   it('switching from XXS to XS reveals the type badge and subject', async () => {
-    render(<ChipWrapper initialSize="xxs" />);
-    await waitForResolvedChip();
+    render(<InlineWpWrapper initialSize="xxs" />);
+    await waitForResolvedInlineWp();
 
     await expect.element(page.getByTestId('op-bn-work-package--type')).not.toBeInTheDocument();
     await expect.element(page.getByText('Fix login bug')).not.toBeInTheDocument();
@@ -80,8 +80,8 @@ describe('Inline chip size transitions (user-visible content)', () => {
   });
 
   it('switching from XS to S reveals the status label', async () => {
-    render(<ChipWrapper initialSize="xs" />);
-    await waitForResolvedChip();
+    render(<InlineWpWrapper initialSize="xs" />);
+    await waitForResolvedInlineWp();
 
     await expect.element(page.getByText('In Progress')).not.toBeInTheDocument();
 
@@ -92,8 +92,8 @@ describe('Inline chip size transitions (user-visible content)', () => {
   });
 
   it('switching from S back to XXS hides the type, status, and subject', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
 
     await expect.element(page.getByTestId('op-bn-work-package--type')).toBeVisible();
     await expect.element(page.getByText('In Progress')).toBeVisible();
@@ -108,7 +108,7 @@ describe('Inline chip size transitions (user-visible content)', () => {
     await expect.element(page.getByText('Fix login bug')).not.toBeInTheDocument();
   });
 
-  it('removing a chip deletes it from the document and closes the popover', async () => {
+  it('removing an inline WP deletes it from the document and closes the popover', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await openInlineWorkPackagePopover();
@@ -121,21 +121,21 @@ describe('Inline chip size transitions (user-visible content)', () => {
 });
 
 describe('Options popover portal', () => {
-  it('inline chip: popover is rendered outside the chip DOM so it is not clipped by overflow', async () => {
+  it('inline WP: popover is rendered outside the inline WP DOM so it is not clipped by overflow', async () => {
     render(
-      <div data-testid="chip-wrapper">
-        <InlineWorkPackageChip
+      <div data-testid="inlineWp-wrapper">
+        <InlineWorkPackage
           inlineContent={{ props: { wpid: '123', size: 's', displayId: '123' } }}
           contentRef={vi.fn()}
         />
       </div>,
     );
 
-    await waitForResolvedChip();
+    await waitForResolvedInlineWp();
     await openPopover();
 
-    const chipWrapper = document.querySelector('[data-testid="chip-wrapper"]');
-    const popoverInsideWrapper = chipWrapper?.querySelector('[data-testid="popover-content"]');
+    const inlineWpWrapper = document.querySelector('[data-testid="inlineWp-wrapper"]');
+    const popoverInsideWrapper = inlineWpWrapper?.querySelector('[data-testid="popover-content"]');
     expect(popoverInsideWrapper).toBeNull();
 
     const popoverInDocument = document.querySelector('[data-testid="popover-content"]');
@@ -159,23 +159,23 @@ describe('Options popover portal', () => {
 });
 
 describe('Options popover positioning', () => {
-  it('opens at the start of a chip that wraps across multiple lines', async () => {
+  it('opens at the start of an inline WP that wraps across multiple lines', async () => {
     render(
       <div style={{ width: '140px', paddingTop: '200px' }}>
         <span style={{ display: 'inline-block', width: '90px' }} />
-        <InlineWorkPackageChip
+        <InlineWorkPackage
           inlineContent={{ props: { wpid: '123', size: 's', displayId: '123' } }}
           contentRef={vi.fn()}
         />
       </div>,
     );
 
-    await waitForResolvedChip();
+    await waitForResolvedInlineWp();
 
-    const chip = document.querySelector('.op-bn-inline-wp')!;
-    const fragments = chip.getClientRects();
+    const inlineWp = document.querySelector('.op-bn-inline-wp')!;
+    const fragments = inlineWp.getClientRects();
     expect(fragments.length).toBeGreaterThan(1);
-    expect(fragments[0].left).toBeGreaterThan(chip.getBoundingClientRect().left);
+    expect(fragments[0].left).toBeGreaterThan(inlineWp.getBoundingClientRect().left);
 
     await openPopover();
 
@@ -185,21 +185,21 @@ describe('Options popover positioning', () => {
     expect(popoverRect.bottom).toBeLessThanOrEqual(fragments[0].top);
   });
 
-  it('stays inside the viewport when the chip starts near the right edge', async () => {
+  it('stays inside the viewport when the inline WP starts near the right edge', async () => {
     render(
       <div style={{ paddingTop: '200px' }}>
         <span style={{ display: 'inline-block', width: 'calc(100vw - 80px)' }} />
-        <InlineWorkPackageChip
+        <InlineWorkPackage
           inlineContent={{ props: { wpid: '123', size: 's', displayId: '123' } }}
           contentRef={vi.fn()}
         />
       </div>,
     );
 
-    await waitForResolvedChip();
+    await waitForResolvedInlineWp();
 
-    const chip = document.querySelector('.op-bn-inline-wp')!;
-    expect(chip.getClientRects()[0].left).toBeGreaterThan(window.innerWidth - 120);
+    const inlineWp = document.querySelector('.op-bn-inline-wp')!;
+    expect(inlineWp.getClientRects()[0].left).toBeGreaterThan(window.innerWidth - 120);
 
     await openPopover();
 
@@ -225,11 +225,11 @@ function PageWithScroller({ height = 240, children }:{ height?:number; children:
   );
 }
 
-function EditorContent({ chipOffset }:{ chipOffset:number }) {
+function EditorContent({ inlineWpOffset }:{ inlineWpOffset:number }) {
   return (
     <div className="bn-container" style={{ position: 'relative' }}>
-      <div style={{ paddingTop: `${chipOffset}px`, height: '900px' }}>
-        <InlineWorkPackageChip
+      <div style={{ paddingTop: `${inlineWpOffset}px`, height: '900px' }}>
+        <InlineWorkPackage
           inlineContent={{ props: { wpid: '123', size: 's', displayId: '123' } }}
           contentRef={vi.fn()}
         />
@@ -238,10 +238,10 @@ function EditorContent({ chipOffset }:{ chipOffset:number }) {
   );
 }
 
-function ScrollHarness({ chipOffset = 150, height = 240 }:{ chipOffset?:number; height?:number }) {
+function ScrollHarness({ inlineWpOffset = 150, height = 240 }:{ inlineWpOffset?:number; height?:number }) {
   return (
     <PageWithScroller height={height}>
-      <EditorContent chipOffset={chipOffset} />
+      <EditorContent inlineWpOffset={inlineWpOffset} />
     </PageWithScroller>
   );
 }
@@ -249,7 +249,7 @@ function ScrollHarness({ chipOffset = 150, height = 240 }:{ chipOffset?:number; 
 describe('Options popover while the document scrolls', () => {
   it('scrolls under the page header instead of hovering above it', async () => {
     render(<ScrollHarness />);
-    await waitForResolvedChip();
+    await waitForResolvedInlineWp();
     await openPopover();
 
     const scroller = page.getByTestId('scroller').element();
@@ -274,7 +274,7 @@ describe('Options popover while the document scrolls', () => {
 });
 
 // Same layout with the editor in a shadow root, as OpenProject mounts it.
-function ShadowScrollHarness({ chipOffset }:{ chipOffset:number }) {
+function ShadowScrollHarness({ inlineWpOffset }:{ inlineWpOffset:number }) {
   const [shadowRoot, setShadowRoot] = useState<ShadowRoot | null>(null);
   const attachHost = (host:HTMLDivElement | null) => {
     if (host && !host.shadowRoot) setShadowRoot(host.attachShadow({ mode: 'open' }));
@@ -285,7 +285,7 @@ function ShadowScrollHarness({ chipOffset }:{ chipOffset:number }) {
       <div ref={attachHost} data-testid="editor-host" />
       {shadowRoot && createPortal(
         <ShadowDomWrapper target={shadowRoot}>
-          <EditorContent chipOffset={chipOffset} />
+          <EditorContent inlineWpOffset={inlineWpOffset} />
         </ShadowDomWrapper>,
         shadowRoot,
       )}
@@ -295,8 +295,8 @@ function ShadowScrollHarness({ chipOffset }:{ chipOffset:number }) {
 
 describe('Options popover on the first row', () => {
   it('stops at the page header edge instead of opening half hidden behind it', async () => {
-    render(<ScrollHarness chipOffset={2} />);
-    await waitForResolvedChip();
+    render(<ScrollHarness inlineWpOffset={2} />);
+    await waitForResolvedInlineWp();
     await openPopover();
 
     const scrollerRect = getScrollerRect();
@@ -306,9 +306,9 @@ describe('Options popover on the first row', () => {
     expect(popoverRect.bottom).toBeLessThanOrEqual(scrollerRect.bottom);
   });
 
-  it('is parked inside the visible area when neither side of the chip has room', async () => {
-    render(<ScrollHarness chipOffset={16} height={60} />);
-    await waitForResolvedChip();
+  it('is parked inside the visible area when neither side of the inline WP has room', async () => {
+    render(<ScrollHarness inlineWpOffset={16} height={60} />);
+    await waitForResolvedInlineWp();
     await openPopover();
 
     const scrollerRect = getScrollerRect();
@@ -319,8 +319,8 @@ describe('Options popover on the first row', () => {
   });
 
   it('stays inside the scroll container when the editor is in a shadow root', async () => {
-    render(<ShadowScrollHarness chipOffset={2} />);
-    await waitForResolvedChip();
+    render(<ShadowScrollHarness inlineWpOffset={2} />);
+    await waitForResolvedInlineWp();
     await openPopover();
 
     const shadowRoot = page.getByTestId('editor-host').element().shadowRoot!;
@@ -334,8 +334,8 @@ describe('Options popover on the first row', () => {
 
 describe('Size menu placement', () => {
   it('opens below the size button while there is room for it', async () => {
-    render(<ScrollHarness chipOffset={40} height={400} />);
-    await waitForResolvedChip();
+    render(<ScrollHarness inlineWpOffset={40} height={400} />);
+    await waitForResolvedInlineWp();
     await openSizeMenu();
 
     const menuRect = getSizeMenu().getBoundingClientRect();
@@ -345,9 +345,9 @@ describe('Size menu placement', () => {
     expect(menuRect.bottom).toBeLessThanOrEqual(getScrollerRect().bottom);
   });
 
-  it('opens above the size button for a chip at the bottom edge (BNE-147)', async () => {
-    render(<ScrollHarness chipOffset={340} height={400} />);
-    await waitForResolvedChip();
+  it('opens above the size button for an inline WP at the bottom edge (BNE-147)', async () => {
+    render(<ScrollHarness inlineWpOffset={340} height={400} />);
+    await waitForResolvedInlineWp();
     await openSizeMenu();
 
     const menuRect = getSizeMenu().getBoundingClientRect();
@@ -359,8 +359,8 @@ describe('Size menu placement', () => {
   });
 
   it('stays reachable and scrolls itself when neither side has room', async () => {
-    render(<ScrollHarness chipOffset={16} height={60} />);
-    await waitForResolvedChip();
+    render(<ScrollHarness inlineWpOffset={16} height={60} />);
+    await waitForResolvedInlineWp();
     await openSizeMenu();
 
     const menu = getSizeMenu();
@@ -374,8 +374,8 @@ describe('Size menu placement', () => {
   });
 
   it('stays inside the scroll container when the editor is in a shadow root', async () => {
-    render(<ShadowScrollHarness chipOffset={200} />);
-    await waitForResolvedChip();
+    render(<ShadowScrollHarness inlineWpOffset={200} />);
+    await waitForResolvedInlineWp();
     await openSizeMenu();
 
     const shadowRoot = page.getByTestId('editor-host').element().shadowRoot!;
@@ -387,33 +387,33 @@ describe('Size menu placement', () => {
   });
 });
 
-describe('Inline chip popover UX', () => {
-  it('popover is not visible before clicking the chip', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+describe('Inline WP popover UX', () => {
+  it('popover is not visible before clicking the inline WP', async () => {
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
     await expect.element(page.getByTestId('popover-content')).not.toBeInTheDocument();
   });
 
-  it('clicking the chip opens the popover', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+  it('clicking the inline WP opens the popover', async () => {
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
     await openPopover();
     await expect.element(page.getByTestId('popover-content')).toBeVisible();
   });
 
-  it('clicking the chip again closes the popover', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+  it('clicking the inline WP again closes the popover', async () => {
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
     await openPopover();
 
     await userEvent.click(page.getByText('#123', { exact: true }));
     await expect.element(page.getByTestId('popover-content')).not.toBeInTheDocument();
   });
 
-  it('clicking outside the chip closes the popover', async () => {
+  it('clicking outside the inline WP closes the popover', async () => {
     render(
       <div style={{ paddingTop: '200px', paddingLeft: '20px' }}>
-        <InlineWorkPackageChip
+        <InlineWorkPackage
           inlineContent={{ props: { wpid: '123', size: 's', displayId: '123' } }}
           contentRef={vi.fn()}
         />
@@ -421,7 +421,7 @@ describe('Inline chip popover UX', () => {
       </div>,
     );
 
-    await waitForResolvedChip();
+    await waitForResolvedInlineWp();
     await openPopover();
     await userEvent.click(page.getByTestId('outside'));
     await expect.element(page.getByTestId('popover-content')).not.toBeInTheDocument();
@@ -429,8 +429,8 @@ describe('Inline chip popover UX', () => {
 
   it('"Open" button opens the work package in a new tab', async () => {
     const openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
 
     await openPopover();
     await expect.element(page.getByTitle('Open in new tab')).toHaveTextContent('Open #123');
@@ -445,37 +445,37 @@ describe('Inline chip popover UX', () => {
   });
 
   it('size menu is hidden before clicking the size button', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
     await openPopover();
     await expect.element(page.getByTestId('size-menu')).not.toBeInTheDocument();
   });
 
   it('size menu appears after clicking the size button', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
     await openSizeMenu();
     await expect.element(page.getByTestId('size-menu')).toBeVisible();
   });
 
   it('size menu closes after selecting a size', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
     await openSizeMenu();
     await userEvent.click(page.getByRole('menuitemradio', { name: 'Compact', exact: true }));
     await expect.element(page.getByTestId('size-menu')).not.toBeInTheDocument();
   });
 
-  it('size button label reflects the current chip size', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+  it('size button label reflects the current inline WP size', async () => {
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
     await openPopover();
     await expect.element(page.getByTitle('Change size')).toMatchTextContent('Regular');
   });
 
   it('inline size menu shows all 6 options', async () => {
-    render(<ChipWrapper initialSize="s" />);
-    await waitForResolvedChip();
+    render(<InlineWpWrapper initialSize="s" />);
+    await waitForResolvedInlineWp();
     await openSizeMenu();
 
     for (const label of [
@@ -490,7 +490,7 @@ describe('Inline chip popover UX', () => {
 });
 
 describe('Options popover coexists with the editor', () => {
-  it('inline chip: opening the size menu summons no formatting toolbar', async () => {
+  it('inline WP: opening the size menu summons no formatting toolbar', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await openInlineWorkPackagePopover();
@@ -501,7 +501,7 @@ describe('Options popover coexists with the editor', () => {
     expect(formattingToolbarVisible()).toBe(false);
   });
 
-  it('inline chip: resizing summons no formatting toolbar', async () => {
+  it('inline WP: resizing summons no formatting toolbar', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await openInlineWorkPackagePopover();
@@ -512,15 +512,15 @@ describe('Options popover coexists with the editor', () => {
     expect(formattingToolbarVisible()).toBe(false);
   });
 
-  it('inline chip: a scroll keeps the popover anchored to the chip', async () => {
+  it('inline WP: a scroll keeps the popover anchored to the inline WP', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await openInlineWorkPackagePopover();
 
-    const chip = document.querySelector('.op-bn-inline-wp')!;
+    const inlineWp = document.querySelector('.op-bn-inline-wp')!;
     const popover = document.querySelector('[data-testid="popover-content"]')!;
     const distance = () =>
-      chip.getBoundingClientRect().top - popover.getBoundingClientRect().top;
+      inlineWp.getBoundingClientRect().top - popover.getBoundingClientRect().top;
     const distanceBefore = distance();
 
     window.dispatchEvent(new Event('scroll'));

@@ -5,7 +5,7 @@ import { insertInlineWorkPackageViaSlashMenu, convertToCompactCard } from '../..
 import {
   computeWorkPackageBlockExternalData,
   buildWorkPackageBlockExternalDOM,
-} from '../../../../lib/components/BlockWorkPackage/externalHtml';
+} from '../../../../lib/components/WorkPackage/Block/externalHtml';
 
 // Paste the serialized external HTML of a block card into the editor.
 // Dispatch directly on the contenteditable so we can test paste independence

@@ -1,6 +1,6 @@
 import { createExtension } from '@blocknote/core';
 import { NodeSelection, Plugin, PluginKey, Selection } from 'prosemirror-state';
-import { pendingBlockRegistry } from '../components/BlockWorkPackage/pendingBlockRegistry';
+import { pendingBlockRegistry } from '../components/WorkPackage/Block/pendingBlockRegistry';
 import { BLOCK_WP_TYPE } from '../utils/nodeTypes';
 
 // A work package block without a work package renders nothing unless this client is the one

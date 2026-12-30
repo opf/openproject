@@ -31,7 +31,7 @@ describe('Work package surface color', () => {
     expect(surfaceOf('[data-testid="block-wp-wrapper"]')).toBe(PRIMER_MUTED_LIGHT);
   });
 
-  it('paints the inline chip on the same surface as the block card', async () => {
+  it('paints the inline WP on the same surface as the block card', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 

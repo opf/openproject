@@ -70,7 +70,7 @@ describe('Create work package from a text selection', () => {
     expect(editor.document[0].type).toBe('openProjectWorkPackageBlock');
   });
 
-  it('leaves the text around a chip that lands in the middle of a line spaced as it was', async () => {
+  it('leaves the text around an inline WP that lands in the middle of a line spaced as it was', async () => {
     let editor!:EditorUnderTest;
     renderEditor({ onEditor: (created) => { editor = created as EditorUnderTest; } });
     await openEditorAndType('Before selected after');

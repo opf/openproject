@@ -5,20 +5,20 @@ const PREVIEW_OPEN_DELAY = 300;
 const PREVIEW_CLOSE_DELAY = 150;
 
 interface UseWorkPackagePreviewOptions {
-  // Only tiny (xxs) chips show just the ID, so only they get a preview trigger.
+  // Only tiny (xxs) inline WPs show just the ID, so only they get a preview trigger.
   enabled:boolean;
-  // Suppress opening while another popover (the options menu) owns the chip.
+  // Suppress opening while another popover (the options menu) owns the inline WP.
   suppressed:boolean;
   // Called before the preview opens, for the caller to clear what suppressed it.
   onOpen?:() => void;
 }
 
-interface ChipHoverProps {
+interface InlineWpHoverProps {
   onMouseEnter:() => void;
   onMouseLeave:() => void;
 }
 
-export interface ChipIndicatorProps {
+export interface InlineWpIndicatorProps {
   expanded:boolean;
   toggle:() => void;
 }
@@ -26,9 +26,9 @@ export interface ChipIndicatorProps {
 export interface WorkPackagePreview {
   previewOpen:boolean;
   closePreview:() => void;
-  triggerProps:ChipHoverProps | undefined;
-  indicatorProps:ChipIndicatorProps | undefined;
-  cardProps:Partial<ChipHoverProps>;
+  triggerProps:InlineWpHoverProps | undefined;
+  indicatorProps:InlineWpIndicatorProps | undefined;
+  cardProps:Partial<InlineWpHoverProps>;
 }
 
 export function useWorkPackagePreview({ enabled, suppressed, onOpen }:UseWorkPackagePreviewOptions):WorkPackagePreview {
@@ -45,7 +45,7 @@ export function useWorkPackagePreview({ enabled, suppressed, onOpen }:UseWorkPac
 
   useEffect(() => clearTimers, [clearTimers]);
 
-  // Stable identity: the chip closes the preview from an effect keyed on it, so
+  // Stable identity: the inline WP closes the preview from an effect keyed on it, so
   // it must not change every render.
   const closePreview = useCallback(() => {
     clearTimers();

@@ -9,40 +9,40 @@
 // React variant uses, so client copy-to-clipboard and server save-as-markdown
 // produce byte-identical HTML (and therefore byte-identical markdown).
 
-export { blockConfig } from './components/BlockWorkPackage/blockConfig';
-export { openProjectWorkPackageStaticBlockSpec } from './components/BlockWorkPackage/staticSpec';
+export { blockConfig } from './components/WorkPackage/Block/blockConfig';
+export { openProjectWorkPackageStaticBlockSpec } from './components/WorkPackage/Block/staticSpec';
 export {
   buildWorkPackageBlockExternalDOM,
   computeWorkPackageBlockExternalData,
   parseWorkPackageBlockExternalHTML,
-} from './components/BlockWorkPackage/externalHtml';
+} from './components/WorkPackage/Block/externalHtml';
 export type {
   WorkPackageBlockExternalData,
   WorkPackageBlockProps,
-} from './components/BlockWorkPackage/externalHtml';
+} from './components/WorkPackage/Block/externalHtml';
 
-export { inlineConfig } from './components/InlineWorkPackage/inlineConfig';
-export { openProjectWorkPackageStaticInlineSpec } from './components/InlineWorkPackage/staticSpec';
+export { inlineConfig } from './components/WorkPackage/Inline/inlineConfig';
+export { openProjectWorkPackageStaticInlineSpec } from './components/WorkPackage/Inline/staticSpec';
 export {
   buildWorkPackageInlineExternalDOM,
   computeWorkPackageInlineExternalData,
   parseWorkPackageInlineExternalHTML,
-} from './components/InlineWorkPackage/externalHtml';
+} from './components/WorkPackage/Inline/externalHtml';
 export type {
   WorkPackageInlineExternalData,
   WorkPackageInlineProps,
-} from './components/InlineWorkPackage/externalHtml';
+} from './components/WorkPackage/Inline/externalHtml';
 
-export { attributeInlineConfig } from './components/WorkPackageAttribute/inlineConfig';
-export { openProjectWorkPackageAttributeStaticInlineSpec } from './components/WorkPackageAttribute/staticSpec';
-export { attributeBlockConfig } from './components/WorkPackageAttribute/blockConfig';
-export { openProjectWorkPackageAttributeStaticBlockSpec } from './components/WorkPackageAttribute/staticBlockSpec';
+export { attributeInlineConfig } from './components/Attribute/WorkPackage/inlineConfig';
+export { openProjectWorkPackageAttributeStaticInlineSpec } from './components/Attribute/WorkPackage/staticSpec';
+export { attributeBlockConfig } from './components/Attribute/WorkPackage/blockConfig';
+export { openProjectWorkPackageAttributeStaticBlockSpec } from './components/Attribute/WorkPackage/staticBlockSpec';
 export {
   buildWorkPackageAttributeExternalDOM,
   computeWorkPackageAttributeExternalData,
   parseWorkPackageAttributeExternalHTML,
-} from './components/WorkPackageAttribute/externalHtml';
+} from './components/Attribute/WorkPackage/externalHtml';
 export type {
   WorkPackageAttributeExternalData,
   WorkPackageAttributeProps,
-} from './components/WorkPackageAttribute/externalHtml';
+} from './components/Attribute/WorkPackage/externalHtml';

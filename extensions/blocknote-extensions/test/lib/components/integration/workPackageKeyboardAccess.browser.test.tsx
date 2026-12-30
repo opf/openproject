@@ -13,7 +13,7 @@ import { selectBlockNode } from '../../../../lib/utils/selection';
 
 const NEXT_LINE = 'next line';
 
-const chipDocumentOfSize = (size:'xxs' | 'xs' | 's') => [
+const inlineWpDocumentOfSize = (size:'xxs' | 'xs' | 's') => [
   {
     type: 'paragraph',
     content: [
@@ -24,7 +24,7 @@ const chipDocumentOfSize = (size:'xxs' | 'xs' | 's') => [
   { type: 'paragraph', content: NEXT_LINE },
 ];
 
-const chipDocument = chipDocumentOfSize('s');
+const inlineWpDocument = inlineWpDocumentOfSize('s');
 
 const blockDocument = [
   { type: 'paragraph', content: 'above' },
@@ -33,26 +33,26 @@ const blockDocument = [
 
 // Placed through the editor: a caret the browser moves natively reaches
 // ProseMirror only after a key pressed straight after it has been handled.
-// The chip shows "#123" for a moment before it starts loading, while it has no options yet.
-async function waitForLoadedChip() {
+// The inline WP shows "#123" for a moment before it starts loading, while it has no options yet.
+async function waitForLoadedInlineWp() {
   await expect.element(page.getByRole('button', { name: 'Work package #123' })).toBeVisible();
 }
 
-function putCaretBehindChip(editor:any) {
+function putCaretBehindInlineWp(editor:any) {
   editor.focus();
   editor.setTextCursorPosition(editor.document[0], 'end');
 }
 
-async function renderChipWithCaretBehindIt(initialContent = chipDocument) {
+async function renderInlineWpWithCaretBehindIt(initialContent = inlineWpDocument) {
   let editor:any;
   renderEditor({ initialContent, onEditor: (created) => { editor = created; } });
-  await waitForLoadedChip();
+  await waitForLoadedInlineWp();
 
-  putCaretBehindChip(editor);
+  putCaretBehindInlineWp(editor);
 }
 
-async function selectChipWithKeyboard(initialContent = chipDocument) {
-  await renderChipWithCaretBehindIt(initialContent);
+async function selectInlineWpWithKeyboard(initialContent = inlineWpDocument) {
+  await renderInlineWpWithCaretBehindIt(initialContent);
   await userEvent.keyboard('{ArrowLeft}');
 }
 
@@ -64,14 +64,14 @@ const liveRegion = () => document.querySelector('.op-bn-live-region');
 const firstParagraphText = () => document.querySelector('.bn-inline-content')?.textContent;
 
 async function openOptionsWithKeyboard() {
-  await selectChipWithKeyboard();
+  await selectInlineWpWithKeyboard();
   await userEvent.keyboard('{Enter}');
   await expect.element(openItem()).toHaveFocus();
 }
 
-describe('Work package keyboard access - selecting an inline chip', () => {
-  it('selects the chip with the arrow key before moving past it', async () => {
-    await selectChipWithKeyboard();
+describe('Work package keyboard access - selecting an inline WP', () => {
+  it('selects the inline WP with the arrow key before moving past it', async () => {
+    await selectInlineWpWithKeyboard();
 
     await expect.poll(() => liveRegion()?.textContent)
       .toBe('Work package #123, Bug, In Progress, Fix login bug. Press Enter to open its options.');
@@ -80,7 +80,7 @@ describe('Work package keyboard access - selecting an inline chip', () => {
     expect(firstParagraphText()).toMatch(/^before x#123/);
   });
 
-  it('announces a chip selected while it was still loading once it has loaded', async () => {
+  it('announces an inline WP selected while it was still loading once it has loaded', async () => {
     let respond = () => {};
     const responded = new Promise<void>((resolve) => { respond = resolve; });
     worker.use(http.get('http://localhost:3000/api/v3/work_packages', async () => {
@@ -90,10 +90,10 @@ describe('Work package keyboard access - selecting an inline chip', () => {
     onTestFinished(() => worker.resetHandlers());
 
     let editor:any;
-    renderEditor({ initialContent: chipDocument, onEditor: (created) => { editor = created; } });
+    renderEditor({ initialContent: inlineWpDocument, onEditor: (created) => { editor = created; } });
     await expect.element(page.getByText('#123…')).toBeVisible();
 
-    putCaretBehindChip(editor);
+    putCaretBehindInlineWp(editor);
     await userEvent.keyboard('{ArrowLeft}');
     respond();
 
@@ -101,15 +101,15 @@ describe('Work package keyboard access - selecting an inline chip', () => {
       .toBe('Work package #123, Bug, In Progress, Fix login bug. Press Enter to open its options.');
   });
 
-  it('announces only what a compact chip shows', async () => {
-    await selectChipWithKeyboard(chipDocumentOfSize('xs'));
+  it('announces only what a compact inline WP shows', async () => {
+    await selectInlineWpWithKeyboard(inlineWpDocumentOfSize('xs'));
 
     await expect.poll(() => liveRegion()?.textContent)
       .toBe('Work package #123, Bug, Fix login bug. Press Enter to open its options.');
   });
 
-  it('announces what the hover preview of a tiny chip shows', async () => {
-    await selectChipWithKeyboard(chipDocumentOfSize('xxs'));
+  it('announces what the hover preview of a tiny inline WP shows', async () => {
+    await selectInlineWpWithKeyboard(inlineWpDocumentOfSize('xxs'));
 
     await expect.poll(() => liveRegion()?.textContent)
       .toBe('Work package #123, Bug, In Progress, Fix login bug. Press Enter to open its options.');
@@ -126,22 +126,22 @@ describe('Work package keyboard access - selecting an inline chip', () => {
     });
     await expect.element(page.getByRole('button', { name: 'Work package DWPS-1' })).toBeVisible();
 
-    putCaretBehindChip(editor);
+    putCaretBehindInlineWp(editor);
     await userEvent.keyboard('{ArrowLeft}');
 
     await expect.poll(() => liveRegion()?.textContent)
       .toBe('Work package DWPS dash 1, Feature, Open, Semantic ID work package. Press Enter to open its options.');
   });
 
-  it('keeps the formatting toolbar closed while the chip is selected', async () => {
-    await selectChipWithKeyboard();
+  it('keeps the formatting toolbar closed while the inline WP is selected', async () => {
+    await selectInlineWpWithKeyboard();
     await expect.poll(() => liveRegion()?.textContent).not.toBe('');
 
     expect(formattingToolbarVisible()).toBe(false);
   });
 
-  it('selects the chip coming from the other side as well', async () => {
-    await renderChipWithCaretBehindIt();
+  it('selects the inline WP coming from the other side as well', async () => {
+    await renderInlineWpWithCaretBehindIt();
     await userEvent.keyboard('{ArrowLeft}{ArrowLeft}{ArrowRight}');
 
     await userEvent.keyboard('{Enter}');
@@ -150,9 +150,9 @@ describe('Work package keyboard access - selecting an inline chip', () => {
   });
 });
 
-describe('Work package keyboard access - the options menu of an inline chip', () => {
+describe('Work package keyboard access - the options menu of an inline WP', () => {
   it('opens on Enter and takes the focus onto its first item', async () => {
-    await selectChipWithKeyboard();
+    await selectInlineWpWithKeyboard();
 
     await userEvent.keyboard('{Enter}');
 
@@ -162,8 +162,8 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
     await expect.element(page.getByText(NEXT_LINE)).toBeVisible();
   });
 
-  it('opens on Space without replacing the chip', async () => {
-    await selectChipWithKeyboard();
+  it('opens on Space without replacing the inline WP', async () => {
+    await selectInlineWpWithKeyboard();
 
     await userEvent.keyboard(' ');
 
@@ -172,7 +172,7 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
   });
 
   it('moves between its items with the arrow keys, Home and End', async () => {
-    await selectChipWithKeyboard();
+    await selectInlineWpWithKeyboard();
     await userEvent.keyboard('{Enter}');
     await expect.element(openItem()).toHaveFocus();
 
@@ -192,8 +192,8 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
     await expect.element(openItem()).toHaveFocus();
   });
 
-  it('closes on Escape and hands the focus back to the editor with the chip still selected', async () => {
-    await selectChipWithKeyboard();
+  it('closes on Escape and hands the focus back to the editor with the inline WP still selected', async () => {
+    await selectInlineWpWithKeyboard();
     await userEvent.keyboard('{Enter}');
     await expect.element(openItem()).toHaveFocus();
 
@@ -207,7 +207,7 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
   });
 
   it('closes on Tab and hands the focus back to the editor', async () => {
-    await selectChipWithKeyboard();
+    await selectInlineWpWithKeyboard();
     await userEvent.keyboard('{Enter}');
     await expect.element(openItem()).toHaveFocus();
 
@@ -247,8 +247,8 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
     await expect.element(regular).toHaveFocus();
   });
 
-  it('opens its options rather than the preview of a tiny chip', async () => {
-    await selectChipWithKeyboard(chipDocumentOfSize('xxs'));
+  it('opens its options rather than the preview of a tiny inline WP', async () => {
+    await selectInlineWpWithKeyboard(inlineWpDocumentOfSize('xxs'));
 
     await userEvent.keyboard('{Enter}');
 
@@ -268,7 +268,7 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
     await expect.element(sizeItem()).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('removes the chip from the keyboard and hands the focus back to the editor', async () => {
+  it('removes the inline WP from the keyboard and hands the focus back to the editor', async () => {
     await openOptionsWithKeyboard();
     await userEvent.keyboard('{End}{Enter}');
 
@@ -278,7 +278,7 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
   });
 
   it('leaves the focus in the editor when a pointer opened it, and keeps it there on Escape', async () => {
-    renderEditor({ initialContent: chipDocument });
+    renderEditor({ initialContent: inlineWpDocument });
     await openInlineWorkPackagePopover();
 
     await expect.element(page.getByRole('textbox')).toHaveFocus();
@@ -289,7 +289,7 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
   });
 
   it('only closes on Tab when a pointer opened it, instead of moving the focus on', async () => {
-    renderEditor({ initialContent: chipDocument });
+    renderEditor({ initialContent: inlineWpDocument });
     await openInlineWorkPackagePopover();
 
     await userEvent.keyboard('{Tab}');
@@ -307,7 +307,7 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
     document.head.appendChild(hostStyles);
     onTestFinished(() => hostStyles.remove());
 
-    await selectChipWithKeyboard();
+    await selectInlineWpWithKeyboard();
     await userEvent.keyboard('{Enter}');
     await expect.element(openItem()).toHaveFocus();
     expect(getComputedStyle(openItem().element()).boxShadow).toBe('rgb(100, 160, 255) 0px 0px 0px 2px inset');
@@ -321,14 +321,14 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
   it('works inside a shadow root', async () => {
     let editor:any;
     const { shadowRoot } = await renderEditorInShadowDom({
-      initialContent: chipDocument,
+      initialContent: inlineWpDocument,
       onEditor: (created) => { editor = created; },
     });
-    await waitForLoadedChip();
+    await waitForLoadedInlineWp();
     // toHaveFocus compares against document.activeElement, which is only the shadow host.
     const focused = () => shadowRoot.activeElement;
 
-    putCaretBehindChip(editor);
+    putCaretBehindInlineWp(editor);
     await userEvent.keyboard('{ArrowLeft}{Enter}');
 
     await expect.poll(focused).toBe(openItem().element());
@@ -338,9 +338,9 @@ describe('Work package keyboard access - the options menu of an inline chip', ()
   });
 });
 
-describe('Work package keyboard access - what a screen reader is told about an inline chip', () => {
+describe('Work package keyboard access - what a screen reader is told about an inline WP', () => {
   it('exposes the identifier as the button that opens the options, next to the subject link', async () => {
-    renderEditor({ initialContent: chipDocument });
+    renderEditor({ initialContent: inlineWpDocument });
     const menuButton = page.getByRole('button', { name: 'Work package #123' });
     await expect.element(menuButton).toBeVisible();
 

@@ -5,10 +5,10 @@ import { insertInlineWorkPackageViaSlashMenu, convertToCompactCard } from '../..
 import { worker } from '../../../mocks/browser';
 import { requestsDuring } from '../../../helpers/requestHelpers';
 
-describe('Drag and drop - inline chip', () => {
+describe('Drag and drop - inline WP', () => {
   afterEach(() => worker.resetHandlers());
 
-  it('chip has data-drag-handle and is not independently draggable', async () => {
+  it('inline WP has data-drag-handle and is not independently draggable', async () => {
     renderEditor();
 
     const editor = page.getByRole('textbox');
@@ -18,13 +18,13 @@ describe('Drag and drop - inline chip', () => {
 
     await expect.element(page.getByText('#123')).toBeVisible();
 
-    const chipEl = page.getByText('#123').element().closest('.op-bn-inline-wp')!;
-    expect(chipEl).not.toBeNull();
-    expect(chipEl.hasAttribute('data-drag-handle')).toBe(true);
-    expect(chipEl.getAttribute('draggable')).not.toBe('true');
+    const inlineWpEl = page.getByText('#123').element().closest('.op-bn-inline-wp')!;
+    expect(inlineWpEl).not.toBeNull();
+    expect(inlineWpEl.hasAttribute('data-drag-handle')).toBe(true);
+    expect(inlineWpEl.getAttribute('draggable')).not.toBe('true');
   });
 
-  it('dragging chip block does not create a duplicate', async () => {
+  it('dragging a paragraph with an inline WP does not create a duplicate', async () => {
     renderEditor();
 
     const editor = page.getByRole('textbox');
@@ -46,11 +46,11 @@ describe('Drag and drop - inline chip', () => {
     await expect.element(page.getByText('#123')).toBeVisible();
     expect(document.querySelectorAll('.op-bn-inline-wp')).toHaveLength(1);
 
-    // Verify chip actually moved into the "Last line" block (inline drop splits the text node,
+    // Verify inline WP actually moved into the "Last line" block (inline drop splits the text node,
     // so getByText('Last line') won't find it whole - check via the block container instead)
-    const chipEl = document.querySelector('.op-bn-inline-wp')!;
-    const chipBlock = chipEl.closest('[data-node-type="blockOuter"]');
-    expect(chipBlock?.textContent).toContain('Last');
+    const inlineWpEl = document.querySelector('.op-bn-inline-wp')!;
+    const inlineWpBlock = inlineWpEl.closest('[data-node-type="blockOuter"]');
+    expect(inlineWpBlock?.textContent).toContain('Last');
   });
 
   it('drag and drop does not re-fetch the work package from the server', async () => {

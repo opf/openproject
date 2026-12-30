@@ -38,7 +38,7 @@ export function createHeadlessEditorWithText(text:string) {
   return editor;
 }
 
-export function chipContent(wpid:string, size = 's') {
+export function inlineWpContent(wpid:string, size = 's') {
   return { type: INLINE_WP_TYPE, props: { wpid, size } };
 }
 
@@ -58,7 +58,7 @@ export function blockText(editor:AnyEditor, blockIndex = 0):string {
   return blockContent(editor, blockIndex).map((node) => node.text ?? '').join('');
 }
 
-export function nthChipPosition(editor:AnyEditor, ordinal = 0):number {
+export function nthInlineWpPosition(editor:AnyEditor, ordinal = 0):number {
   let seen = -1;
   let found = -1;
   editor.prosemirrorState.doc.descendants((node, position) => {

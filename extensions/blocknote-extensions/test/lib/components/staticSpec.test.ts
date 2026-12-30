@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeAll } from 'vitest';
 import { initOpenProjectApi } from '../../../lib/services/openProjectApi/client';
-import { openProjectWorkPackageStaticBlockSpec } from '../../../lib/components/BlockWorkPackage/staticSpec';
-import { openProjectWorkPackageStaticInlineSpec } from '../../../lib/components/InlineWorkPackage/staticSpec';
+import { openProjectWorkPackageStaticBlockSpec } from '../../../lib/components/WorkPackage/Block/staticSpec';
+import { openProjectWorkPackageStaticInlineSpec } from '../../../lib/components/WorkPackage/Inline/staticSpec';
 import {
   computeWorkPackageBlockExternalData,
   buildWorkPackageBlockExternalDOM,
-} from '../../../lib/components/BlockWorkPackage/externalHtml';
+} from '../../../lib/components/WorkPackage/Block/externalHtml';
 import {
   computeWorkPackageInlineExternalData,
   buildWorkPackageInlineExternalDOM,
-} from '../../../lib/components/InlineWorkPackage/externalHtml';
+} from '../../../lib/components/WorkPackage/Inline/externalHtml';
 import {openProjectWorkPackageBlockSpec, openProjectWorkPackageInlineSpec} from '../../../lib';
 
 // The static spec wraps the same externalHtml functions in a BlockNote-compatible

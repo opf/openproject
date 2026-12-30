@@ -2,14 +2,15 @@ import type { BlockNoteEditor } from '@blocknote/core';
 import { CodeSquareIcon, LinkIcon, PlusIcon } from '@primer/octicons-react';
 import i18n from '../services/i18n.ts';
 import { getAliases } from '../services/slashMenuAliases';
-import { insertPendingInlineWorkPackage } from './InlineWorkPackage/pending';
-import { insertPendingAttribute } from './WorkPackageAttribute/pending';
-import { pendingBlockRegistry } from './BlockWorkPackage/pendingBlockRegistry';
+import { insertPendingInlineWorkPackage } from './WorkPackage/Inline/pending';
+import { insertPendingAttribute } from './Attribute/Shared/pending';
+import { workPackageAttributes } from './Attribute/WorkPackage/source';
+import { pendingBlockRegistry } from './WorkPackage/Block/pendingBlockRegistry';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent.ts';
 import { canCreateWorkPackages } from '../services/openProjectApi/workPackageCreation.ts';
 import { uniqueId } from '../utils/id';
 import type { AnyEditor } from '../editorTypes';
-import type { PendingMode } from './WorkPackage/types';
+import type { PendingMode } from './WorkPackage/Shared/types';
 
 function insertBlockWorkPackage(editor:AnyEditor, mode:PendingMode):void {
   const blockId = editor.getTextCursorPosition()?.block?.id as string | undefined;
@@ -68,7 +69,7 @@ const createWorkPackageSlashMenu = (editor:BlockNoteEditor<any>) => ({
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const workPackageAttributeSlashMenu = (editor:BlockNoteEditor<any>) => ({
   title: i18n.t('slashMenu.attribute.title'),
-  onItemClick: () => insertPendingAttribute(editor),
+  onItemClick: () => insertPendingAttribute(editor, workPackageAttributes),
   aliases: [...getAliases('attribute')],
   group: 'OpenProject',
   icon: <CodeSquareIcon size={18} />,

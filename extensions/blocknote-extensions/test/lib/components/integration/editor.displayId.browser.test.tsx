@@ -7,7 +7,7 @@ import {
 } from '../../../helpers/editorHelpers';
 
 describe('displayId - classic (numeric)', () => {
-  it('inline chip shows #123 for numeric displayId', async () => {
+  it('inline WP shows #123 for numeric displayId', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu('123');
 
@@ -25,7 +25,7 @@ describe('displayId - classic (numeric)', () => {
 });
 
 describe('displayId - semantic (alphanumeric)', () => {
-  it('inline chip shows DWPS-1 without # for semantic displayId', async () => {
+  it('inline WP shows DWPS-1 without # for semantic displayId', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu('DWPS-1', 'Semantic');
 

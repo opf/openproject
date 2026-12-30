@@ -11,9 +11,9 @@ async function setupEditorWithSurroundingText() {
   return editor;
 }
 
-describe('Cursor position after chip insertion', () => {
-  describe('/wp slash command (S chip)', () => {
-    it('cursor lands right after the chip, not at end of line', async () => {
+describe('Cursor position after inline WP insertion', () => {
+  describe('/wp slash command (S inline WP)', () => {
+    it('cursor lands right after the inline WP, not at end of line', async () => {
       renderEditor();
       const editor = await setupEditorWithSurroundingText();
 
@@ -34,8 +34,8 @@ describe('Cursor position after chip insertion', () => {
     });
   });
 
-  describe('# hash menu (XXS chip — ID only)', () => {
-    it('cursor lands right after the chip, not on the next line', async () => {
+  describe('# hash menu (XXS inline WP — ID only)', () => {
+    it('cursor lands right after the inline WP, not on the next line', async () => {
       renderEditor();
       const editor = await setupEditorWithSurroundingText();
 
@@ -50,8 +50,8 @@ describe('Cursor position after chip insertion', () => {
     });
   });
 
-  describe('## hash menu (XS chip — ID + type + subject)', () => {
-    it('cursor lands right after the chip, not on the next line', async () => {
+  describe('## hash menu (XS inline WP — ID + type + subject)', () => {
+    it('cursor lands right after the inline WP, not on the next line', async () => {
       renderEditor();
       const editor = await setupEditorWithSurroundingText();
 
@@ -66,8 +66,8 @@ describe('Cursor position after chip insertion', () => {
     });
   });
 
-  describe('### hash menu (S chip — ID + type + status + subject)', () => {
-    it('cursor lands right after the chip, not on the next line', async () => {
+  describe('### hash menu (S inline WP — ID + type + status + subject)', () => {
+    it('cursor lands right after the inline WP, not on the next line', async () => {
       renderEditor();
       const editor = await setupEditorWithSurroundingText();
 

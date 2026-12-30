@@ -251,7 +251,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     vi.restoreAllMocks();
   });
 
-  it('collapses the phantom selection when an inline chip is clicked', { tags: ['webkit'] }, async () => {
+  it('collapses the phantom selection when an inline WP is clicked', { tags: ['webkit'] }, async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     pretendToBeSafari();

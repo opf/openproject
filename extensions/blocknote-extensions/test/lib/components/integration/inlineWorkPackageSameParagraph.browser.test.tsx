@@ -2,12 +2,12 @@ import { describe, it, expect, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
 
-// Regression coverage for chip actions when two *identical* chips (same wpid)
-// sit in the *same* paragraph. Actions are targeted by the chip's own
+// Regression coverage for inline WP actions when two *identical* inline WPs (same wpid)
+// sit in the *same* paragraph. Actions are targeted by the inline WP's own
 // ProseMirror position, so — unlike the copy/paste tests, which put each
-// chip in its own paragraph — this exercises the ordinal mapping used to
-// find the right chip among several siblings.
-async function renderTwoIdenticalChipsInOneParagraph():Promise<void> {
+// inline WP in its own paragraph — this exercises the ordinal mapping used to
+// find the right inline WP among several siblings.
+async function renderTwoIdenticalInlineWpsInOneParagraph():Promise<void> {
   let editor:{ document:unknown; replaceBlocks:(oldBlocks:unknown, newBlocks:unknown) => void };
   renderEditor({ onEditor: (e) => { editor = e; } });
 
@@ -28,9 +28,9 @@ async function renderTwoIdenticalChipsInOneParagraph():Promise<void> {
   expect((await page.getByText('#123').all()).length).toBe(2);
 }
 
-describe('Inline chip - identical chips in the same paragraph', () => {
-  it('resizing the second chip does not affect the first', async () => {
-    await renderTwoIdenticalChipsInOneParagraph();
+describe('Inline WP - identical inline WPs in the same paragraph', () => {
+  it('resizing the second inline WP does not affect the first', async () => {
+    await renderTwoIdenticalInlineWpsInOneParagraph();
 
     await userEvent.click(page.getByText('#123').nth(1));
     await expect.element(page.getByTestId('popover-content')).toBeVisible();
@@ -38,15 +38,15 @@ describe('Inline chip - identical chips in the same paragraph', () => {
     await expect.element(page.getByTestId('size-menu')).toBeVisible();
     await userEvent.click(page.getByRole('menuitemradio', { name: 'Tiny', exact: true }));
 
-    // Only the second chip shrank to XXS (no status label); the first chip
+    // Only the second inline WP shrank to XXS (no status label); the first inline WP
     // stays at S and keeps its status label.
     const statusBadges = page.getByText('In Progress');
     expect((await statusBadges.all()).length).toBe(1);
     expect((await page.getByText('#123').all()).length).toBe(2);
   });
 
-  it('resizing the first chip does not affect the second', async () => {
-    await renderTwoIdenticalChipsInOneParagraph();
+  it('resizing the first inline WP does not affect the second', async () => {
+    await renderTwoIdenticalInlineWpsInOneParagraph();
 
     await userEvent.click(page.getByText('#123').nth(0));
     await expect.element(page.getByTestId('popover-content')).toBeVisible();
@@ -59,8 +59,8 @@ describe('Inline chip - identical chips in the same paragraph', () => {
     expect((await page.getByText('#123').all()).length).toBe(2);
   });
 
-  it('removing the second chip leaves the first and the surrounding text intact', async () => {
-    await renderTwoIdenticalChipsInOneParagraph();
+  it('removing the second inline WP leaves the first and the surrounding text intact', async () => {
+    await renderTwoIdenticalInlineWpsInOneParagraph();
 
     await userEvent.click(page.getByText('#123').nth(1));
     await expect.element(page.getByTestId('popover-content')).toBeVisible();
@@ -70,8 +70,8 @@ describe('Inline chip - identical chips in the same paragraph', () => {
     await expect.element(page.getByText('and', { exact: false })).toBeVisible();
   });
 
-  it('removing the first chip leaves the second and the surrounding text intact', async () => {
-    await renderTwoIdenticalChipsInOneParagraph();
+  it('removing the first inline WP leaves the second and the surrounding text intact', async () => {
+    await renderTwoIdenticalInlineWpsInOneParagraph();
 
     await userEvent.click(page.getByText('#123').nth(0));
     await expect.element(page.getByTestId('popover-content')).toBeVisible();
@@ -81,8 +81,8 @@ describe('Inline chip - identical chips in the same paragraph', () => {
     await expect.element(page.getByText('and', { exact: false })).toBeVisible();
   });
 
-  it('promoting the second chip to a block card leaves the first chip inline', async () => {
-    await renderTwoIdenticalChipsInOneParagraph();
+  it('promoting the second inline WP to a block card leaves the first one in the paragraph', async () => {
+    await renderTwoIdenticalInlineWpsInOneParagraph();
 
     await userEvent.click(page.getByText('#123').nth(1));
     await expect.element(page.getByTestId('popover-content')).toBeVisible();
@@ -91,7 +91,7 @@ describe('Inline chip - identical chips in the same paragraph', () => {
     await userEvent.click(page.getByRole('menuitemradio', { name: 'Compact card', exact: true }));
 
     await expect.element(page.getByTestId('block-card')).toBeVisible();
-    // The first chip remains an inline chip; only the second became a block card.
+    // The first inline WP remains an inline WP; only the second became a block card.
     await vi.waitFor(() => {
       expect(document.querySelectorAll('.op-bn-inline-wp').length).toBe(1);
     });

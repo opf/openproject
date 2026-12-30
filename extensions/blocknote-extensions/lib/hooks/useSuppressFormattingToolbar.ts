@@ -12,7 +12,7 @@ interface ToolbarHost {
 
 // Keeps BlockNote's built-in formatting toolbar closed while `active`. BlockNote
 // re-opens it on any pointerup over a focused editor with a non-empty selection,
-// and our chip/block holds a NodeSelection the whole time its popover is open -
+// and our inline WP/block holds a NodeSelection the whole time its popover is open -
 // so each tap on a popover button would otherwise stack a second toolbar.
 export function useSuppressFormattingToolbar(
   editor:ToolbarHost | undefined,

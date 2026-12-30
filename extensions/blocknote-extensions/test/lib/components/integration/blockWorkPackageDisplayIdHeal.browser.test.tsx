@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { page } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
-import { computeWorkPackageBlockExternalData } from '../../../../lib/components/BlockWorkPackage/externalHtml';
+import { computeWorkPackageBlockExternalData } from '../../../../lib/components/WorkPackage/Block/externalHtml';
 
 describe('BlockWorkPackage — displayId self-healing', () => {
   it('backfills displayId on a legacy block that was stored without it', async () => {

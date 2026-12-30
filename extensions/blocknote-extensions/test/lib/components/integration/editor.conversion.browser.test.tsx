@@ -10,8 +10,8 @@ import {
   openBlockCardSizeMenu,
 } from '../../../helpers/editorHelpers';
 
-describe('Inline chip - convert to block card', () => {
-  it('inline -> Compact card replaces chip with block card', async () => {
+describe('Inline WP - convert to block card', () => {
+  it('inline -> Compact card replaces inline WP with block card', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 
@@ -23,7 +23,7 @@ describe('Inline chip - convert to block card', () => {
     await expect.element(page.getByTestId('op-bn-work-package--type')).toBeVisible();
   });
 
-  // it('inline → Regular card replaces chip with block card', async () => {
+  // it('inline → Regular card replaces inline WP with block card', async () => {
   //   renderEditor();
   //   await insertInlineWorkPackageViaSlashMenu();
 
@@ -36,8 +36,8 @@ describe('Inline chip - convert to block card', () => {
   // });
 });
 
-describe('Block card - convert to inline chip', () => {
-  it('block -> Tiny replaces card with XXS chip', async () => {
+describe('Block card - convert to inline WP', () => {
+  it('block -> Tiny replaces card with XXS inline WP', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await convertToCompactCard();
@@ -51,7 +51,7 @@ describe('Block card - convert to inline chip', () => {
     await expect.element(page.getByText('In Progress')).not.toBeInTheDocument();
   });
 
-  it('block -> Compact (inline) replaces card with XS chip', async () => {
+  it('block -> Compact (inline) replaces card with XS inline WP', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await convertToCompactCard();
@@ -66,7 +66,7 @@ describe('Block card - convert to inline chip', () => {
     await expect.element(page.getByText('In Progress')).not.toBeInTheDocument();
   });
 
-  it('block -> Regular (inline) replaces card with S chip', async () => {
+  it('block -> Regular (inline) replaces card with S inline WP', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     await convertToCompactCard();
@@ -80,8 +80,8 @@ describe('Block card - convert to inline chip', () => {
   });
 });
 
-describe('Inline chip -> block: surrounding text is split at chip position', () => {
-  it('WP - text: text after chip moves to new paragraph below block', async () => {
+describe('Inline WP -> block: surrounding text is split at inline WP position', () => {
+  it('WP - text: text after inline WP moves to new paragraph below block', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
     await userEvent.keyboard(' World');
@@ -124,7 +124,7 @@ describe('Inline chip -> block: surrounding text is split at chip position', () 
     expect(blockCardEl.contains(worldEl)).toBe(false);
   });
 
-  it('text - WP: text before chip stays in paragraph above block', async () => {
+  it('text - WP: text before inline WP stays in paragraph above block', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHashWithTextBefore('Hello ');
 
@@ -142,7 +142,7 @@ describe('Inline chip -> block: surrounding text is split at chip position', () 
     expect(blockCardEl.contains(helloEl)).toBe(false);
   });
 
-  it('text - WP1 WP2 WP3 - text: converting the middle chip splits correctly, leaving adjacent chips intact', async () => {
+  it('text - WP1 WP2 WP3 - text: converting the middle inline WP splits correctly, leaving adjacent inline WPs intact', async () => {
     renderEditor();
     const editorEl = page.getByRole('textbox');
     await expect.element(editorEl).toBeVisible();
@@ -163,7 +163,7 @@ describe('Inline chip -> block: surrounding text is split at chip position', () 
 
     await userEvent.keyboard(' World');
 
-    // Convert middle chip (#456) to block card
+    // Convert middle inline WP (#456) to block card
     await openInlineWorkPackageSizeMenu('#456');
     await userEvent.click(page.getByRole('menuitemradio', { name: 'Compact card', exact: true }));
 
@@ -192,7 +192,7 @@ describe('Inline chip -> block: surrounding text is split at chip position', () 
 });
 
 describe('Round-trip conversion', () => {
-  it('inline chip survives block card round-trip and retains WP data', async () => {
+  it('inline WP survives block card round-trip and retains WP data', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 
@@ -210,7 +210,7 @@ describe('Round-trip conversion', () => {
     await expect.element(page.getByText('Fix login bug')).toBeVisible();
   });
 
-  it('XXS chip inserted via # survives block card round-trip', async () => {
+  it('XXS inline WP inserted via # survives block card round-trip', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 

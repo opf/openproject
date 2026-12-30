@@ -5,7 +5,7 @@ import { page, userEvent } from 'vitest/browser';
 import { http, HttpResponse, delay } from 'msw';
 import { SearchDropdown } from '../../../../lib/components/Search/SearchDropdown';
 import { SearchContainer } from '../../../../lib/components/Search/SearchContainer';
-import { BlockCard } from '../../../../lib/components/BlockWorkPackage/BlockCard';
+import { BlockCard } from '../../../../lib/components/WorkPackage/Block/BlockCard';
 import { mockWorkPackage, mockWorkPackage2 } from '../../../mocks/handlers';
 import { worker } from '../../../mocks/browser';
 import type { WorkPackage } from '../../../../lib/openProjectTypes';

@@ -10,8 +10,8 @@ import {
   openInlineWorkPackageSizeMenu,
 } from '../../../helpers/editorHelpers';
 
-describe('Inline chip - insert', () => {
-  it('inserts S chip via slash menu - shows ID, type, status, subject', async () => {
+describe('Inline WP - insert', () => {
+  it('inserts S inline WP via slash menu - shows ID, type, status, subject', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 
@@ -21,7 +21,7 @@ describe('Inline chip - insert', () => {
     await expect.element(page.getByText('Fix login bug')).toBeVisible();
   });
 
-  it('inserts XXS chip via # - shows only ID', async () => {
+  it('inserts XXS inline WP via # - shows only ID', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 
@@ -30,7 +30,7 @@ describe('Inline chip - insert', () => {
     await expect.element(page.getByText('In Progress')).not.toBeInTheDocument();
   });
 
-  it('inserts XS chip via ## - shows ID, type, subject but no status', async () => {
+  it('inserts XS inline WP via ## - shows ID, type, subject but no status', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('##');
 
@@ -39,7 +39,7 @@ describe('Inline chip - insert', () => {
     await expect.element(page.getByText('In Progress')).not.toBeInTheDocument();
   });
 
-  it('inserts S chip via ### — shows ID, type, status, subject', async () => {
+  it('inserts S inline WP via ### — shows ID, type, status, subject', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('###');
 
@@ -49,7 +49,7 @@ describe('Inline chip - insert', () => {
   });
 });
 
-describe('Inline chip - resize', () => {
+describe('Inline WP - resize', () => {
   it('S -> XXS: hides type, status, subject - shows only ID', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
@@ -101,15 +101,15 @@ describe('Inline chip - resize', () => {
   });
 });
 
-describe('Inline chip - popover UX', () => {
-  it('popover is not visible before clicking the chip', async () => {
+describe('Inline WP - popover UX', () => {
+  it('popover is not visible before clicking the inline WP', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 
     await expect.element(page.getByTestId('popover-content')).not.toBeInTheDocument();
   });
 
-  it('clicking the chip opens the popover', async () => {
+  it('clicking the inline WP opens the popover', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 
@@ -134,8 +134,8 @@ describe('Inline chip - popover UX', () => {
   });
 });
 
-describe('Inline chip - remove', () => {
-  it('removing an inline chip removes it from the editor', async () => {
+describe('Inline WP - remove', () => {
+  it('removing an inline WP removes it from the editor', async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
 
@@ -147,19 +147,19 @@ describe('Inline chip - remove', () => {
   });
 });
 
-describe('Inline chip - selection', () => {
-  it('the chip is not text-selectable', async () => {
+describe('Inline WP - selection', () => {
+  it('the inline WP is not text-selectable', async () => {
     renderEditor();
     await insertInlineWorkPackageViaHash('#');
 
-    const chip = page.getByText('#123').first().element().closest('.op-bn-inline-wp')!;
+    const inlineWp = page.getByText('#123').first().element().closest('.op-bn-inline-wp')!;
 
-    expect(getComputedStyle(chip).userSelect).toBe('none');
+    expect(getComputedStyle(inlineWp).userSelect).toBe('none');
   });
 });
 
-describe('Inline chip - cancel', () => {
-  it('takes the space inserted after the pending chip along', async () => {
+describe('Inline WP - cancel', () => {
+  it('takes the space inserted after the pending inline WP along', async () => {
     let editor:{ document:{ content?:unknown[] }[] } | undefined;
     renderEditor({ onEditor: (instance) => { editor = instance; } });
     await openEditorAndType('Before /');
