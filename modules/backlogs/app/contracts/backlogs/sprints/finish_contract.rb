@@ -42,7 +42,7 @@ module Backlogs::Sprints
     private
 
     def project
-      @project ||= StartContract.acting_project(sprint: model, project: options[:project] || model.project)
+      @project ||= model.acting_project(options[:project] || model.project)
     end
 
     def sprint_must_be_active

@@ -131,6 +131,10 @@ class Sprint < ApplicationRecord
     project.present? && project.shares_own_sprints? && project.team_managed_sprints?
   end
 
+  def acting_project(project)
+    team_managed? ? project : self.project
+  end
+
   def execution_for(project)
     executions.find { |execution| execution.project_id == project.id }
   end

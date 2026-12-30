@@ -46,7 +46,7 @@ module Backlogs::Sprints
     end
 
     def self.can_start_or_complete?(user:, sprint:, project: sprint.project)
-      user.allowed_in_project?(:start_complete_sprint, acting_project(sprint:, project:))
+      user.allowed_in_project?(:start_complete_sprint, sprint.acting_project(project))
     end
 
     def self.can_start?(user:, sprint:, project:)
@@ -58,14 +58,10 @@ module Backlogs::Sprints
       sprint.finish_date? && sprint.finish_date < user.time_zone.today
     end
 
-    def self.acting_project(sprint:, project:)
-      sprint.team_managed? ? project : sprint.project
-    end
-
     private
 
     def project
-      @project ||= self.class.acting_project(sprint: model, project: options[:project] || model.project)
+      @project ||= model.acting_project(options[:project] || model.project)
     end
 
     def in_planning?

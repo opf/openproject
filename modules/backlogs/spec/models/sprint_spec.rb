@@ -601,6 +601,20 @@ RSpec.describe Sprint do
       end
     end
 
+    describe "#acting_project" do
+      it "is the given project" do
+        expect(sprint.acting_project(team)).to eq(team)
+      end
+
+      context "when the sprint is centrally managed" do
+        let(:sprint_management) { Projects::SprintSettings::CENTRALLY_MANAGED }
+
+        it "is the owner" do
+          expect(sprint.acting_project(team)).to eq(owner)
+        end
+      end
+    end
+
     describe "per project timestamps and status" do
       context "when the project has an active execution" do
         before { create(:sprint_execution, sprint:, project: team, started_at: team_started_at) }

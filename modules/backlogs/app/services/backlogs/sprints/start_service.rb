@@ -33,7 +33,7 @@ class Backlogs::Sprints::StartService < BaseServices::BaseContracted
   def initialize(user:, model:, project: model.project, contract_class: ::Backlogs::Sprints::StartContract)
     super(user:, contract_class:, contract_options: { project: })
     self.model = model
-    @project = ::Backlogs::Sprints::StartContract.acting_project(sprint: model, project:)
+    @project = model.acting_project(project)
   end
 
   private
