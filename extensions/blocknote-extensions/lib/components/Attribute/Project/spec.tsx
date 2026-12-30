@@ -1,7 +1,8 @@
 import { createReactInlineContentSpec } from '@blocknote/react';
 import { InlineAttribute } from '../Inline/InlineAttribute';
+import { computeProjectAttributeExternalData, parseProjectAttributeExternalHTML } from './externalHtml';
 import { projectAttributeInlineConfig } from './inlineConfig';
-import { externalTextOf, projectAttributes, referenceOf } from './source';
+import { projectAttributes, referenceOf } from './source';
 
 export const openProjectProjectAttributeInlineSpec = createReactInlineContentSpec(
   projectAttributeInlineConfig,
@@ -20,9 +21,12 @@ export const openProjectProjectAttributeInlineSpec = createReactInlineContentSpe
     ),
 
     toExternalHTML: ({ inlineContent }) => {
-      const text = externalTextOf(inlineContent.props);
-      return text ? <span>{text}</span> : <></>;
+      const data = computeProjectAttributeExternalData(inlineContent.props);
+      if (!data) return <></>;
+      return <span>{data.text}</span>;
     },
+
+    parse: (element) => parseProjectAttributeExternalHTML(element),
 
     meta: {
       draggable: true,

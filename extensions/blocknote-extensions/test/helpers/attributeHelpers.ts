@@ -17,3 +17,17 @@ export async function pickAttribute(name:string) {
   await userEvent.click(attributeField());
   await userEvent.click(page.getByRole('option', { name, exact: true }));
 }
+
+export function pasteHtml(html:string, text:string) {
+  const editable = document.querySelector('.bn-editor');
+  if (!(editable instanceof HTMLElement)) throw new Error('No [contenteditable] to paste into');
+  const data = new DataTransfer();
+  data.setData('text/html', html);
+  data.setData('text/plain', text);
+  editable.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+}
+
+// CKEditor keeps attribute macros as plain text, so that is what it copies.
+export function pasteFromCKEditor(text:string) {
+  pasteHtml(text.split('\n').map((line) => `<p>${line.replace(/"/g, '&quot;')}</p>`).join(''), text);
+}

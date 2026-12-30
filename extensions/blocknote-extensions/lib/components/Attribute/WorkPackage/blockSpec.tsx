@@ -6,7 +6,7 @@ import {
   computeWorkPackageAttributeExternalData,
   parseWorkPackageAttributeExternalHTML,
 } from './externalHtml';
-import { PasteWorkPackageAttributeExtension } from '../../../plugins/pasteWorkPackageAttributeExtension';
+import { PasteAttributeMacrosExtension } from '../../../plugins/pasteAttributeMacrosExtension';
 
 export const openProjectWorkPackageAttributeBlockSpec = createReactBlockSpec(
   attributeBlockConfig,
@@ -30,5 +30,5 @@ export const openProjectWorkPackageAttributeBlockSpec = createReactBlockSpec(
     parse: (element) => parseWorkPackageAttributeExternalHTML(element, 'block'),
   },
 
-  [PasteWorkPackageAttributeExtension]
+  [PasteAttributeMacrosExtension]
 );

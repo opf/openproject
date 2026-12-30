@@ -1,7 +1,7 @@
 import { afterEach, describe, it, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
-import { recordFrames, untilStill } from '../../../helpers/animationHelpers';
+import { holdNextAnimation, untilStill } from '../../../helpers/animationHelpers';
 import {
   DESKTOP,
   holdBackFormLoads,
@@ -17,25 +17,7 @@ const TALL_SCREEN_HEIGHT = 900;
 
 afterEach(() => { worker.resetHandlers(); });
 
-interface Frame {
-  height:number;
-  growing:boolean;
-}
-
-const recordPanel = () => recordFrames<Frame>(() => ({
-  height: modalPanel().getBoundingClientRect().height,
-  growing: modalBody().dataset.growing !== undefined,
-}));
-
 const panelHeight = ():number => modalPanel().getBoundingClientRect().height;
-
-function expectCrossing(frames:Frame[], from:number, to:number) {
-  const crossed = frames.map(({ height }) => height);
-
-  expect(new Set(crossed).size).toBeGreaterThan(2);
-  expect(Math.min(...crossed)).toBe(Math.min(from, to));
-  expect(Math.max(...crossed)).toBeLessThanOrEqual(Math.max(from, to));
-}
 
 describe('Create work package - growing to fit its fields', () => {
   it('crosses to the height the picked project brings rather than jumping onto it', async () => {
@@ -45,14 +27,17 @@ describe('Create work package - growing to fit its fields', () => {
     await untilStill(modalPanel());
     const before = panelHeight();
 
-    const recorded = recordPanel();
+    const growthStarted = holdNextAnimation(modalPanel());
     await pickProject();
-    await expect.element(page.getByLabelText('Type *')).toBeVisible();
-    await untilStill(modalPanel());
-    recorded.stop();
+    const growth = await growthStarted();
 
-    expect(panelHeight()).toBeGreaterThan(before);
-    expectCrossing(recorded.frames, before, panelHeight());
+    expect(growth.heightAt(0)).toBeCloseTo(before);
+    const halfway = growth.heightAt(0.5);
+    expect(halfway).toBeGreaterThan(before);
+
+    await expect.element(page.getByLabelText('Type *')).toBeVisible();
+    await growth.finish();
+    expect(panelHeight()).toBeGreaterThan(halfway);
   });
 
   it('crosses back down when the picks that brought the fields are taken away', async () => {
@@ -65,14 +50,17 @@ describe('Create work package - growing to fit its fields', () => {
     await untilStill(modalPanel());
     const before = panelHeight();
 
-    const recorded = recordPanel();
+    const shrinkingStarted = holdNextAnimation(modalPanel());
     await userEvent.fill(page.getByLabelText('Project *'), '');
-    await expect.element(page.getByLabelText('Supervisor *')).not.toBeInTheDocument();
-    await untilStill(modalPanel());
-    recorded.stop();
+    const shrinking = await shrinkingStarted();
 
-    expect(panelHeight()).toBeLessThan(before);
-    expectCrossing(recorded.frames, before, panelHeight());
+    expect(shrinking.heightAt(0)).toBeCloseTo(before);
+    const halfway = shrinking.heightAt(0.5);
+    expect(halfway).toBeLessThan(before);
+
+    await expect.element(page.getByLabelText('Supervisor *')).not.toBeInTheDocument();
+    await shrinking.finish();
+    expect(panelHeight()).toBeLessThan(halfway);
   });
 
   it('holds the scrollbar of the body back only for as long as the panel moves', async () => {
@@ -83,13 +71,13 @@ describe('Create work package - growing to fit its fields', () => {
     await untilStill(modalPanel());
     expect(modalBody().dataset.growing).toBeUndefined();
 
-    const recorded = recordPanel();
+    const growthStarted = holdNextAnimation(modalPanel());
     await pickProject();
-    await expect.element(page.getByLabelText('Type *')).toBeVisible();
-    await untilStill(modalPanel());
-    recorded.stop();
+    const growth = await growthStarted();
+    expect(getComputedStyle(modalBody()).overflowY).toBe('hidden');
 
-    expect(recorded.frames.some(({ growing }) => growing)).toBe(true);
+    await expect.element(page.getByLabelText('Type *')).toBeVisible();
+    await growth.finish();
     expect(modalBody().dataset.growing).toBeUndefined();
     expect(getComputedStyle(modalBody()).overflowY).toBe('auto');
   });

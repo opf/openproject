@@ -1,7 +1,9 @@
 import { createReactBlockSpec } from '@blocknote/react';
 import { BlockAttribute } from '../Block/BlockAttribute';
 import { projectAttributeBlockConfig } from './blockConfig';
-import { externalTextOf, projectAttributes, referenceOf } from './source';
+import { computeProjectAttributeExternalData, parseProjectAttributeExternalHTML } from './externalHtml';
+import { projectAttributes, referenceOf } from './source';
+import { PasteAttributeMacrosExtension } from '../../../plugins/pasteAttributeMacrosExtension';
 
 export const openProjectProjectAttributeBlockSpec = createReactBlockSpec(
   projectAttributeBlockConfig,
@@ -17,8 +19,13 @@ export const openProjectProjectAttributeBlockSpec = createReactBlockSpec(
     ),
 
     toExternalHTML: ({ block }) => {
-      const text = externalTextOf(block.props);
-      return text ? <p>{text}</p> : <></>;
+      const data = computeProjectAttributeExternalData(block.props, 'block');
+      if (!data) return <></>;
+      return <div {...data.attrs}><p>{data.text}</p></div>;
     },
-  }
+
+    parse: (element) => parseProjectAttributeExternalHTML(element, 'block'),
+  },
+
+  [PasteAttributeMacrosExtension]
 );

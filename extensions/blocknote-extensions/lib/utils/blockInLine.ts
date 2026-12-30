@@ -89,7 +89,7 @@ function insertAfterLine(tr:Transaction, position:number, blockNode:Node):void {
   tr.insert(lineEnd + 1, nested ? blockNode.copy(blockNode.content.addToEnd(nested)) : blockNode);
 }
 
-function blockIdOf(node:Node):string | undefined {
+export function blockIdOf(node:Node):string | undefined {
   const id = node.attrs.id as unknown;
   return typeof id === 'string' ? id : undefined;
 }
@@ -110,7 +110,7 @@ function textOf(fragment:Fragment):string {
   return fragment.textBetween(0, fragment.size, '', '\ufffc');
 }
 
-function isBlank(fragment:Fragment):boolean {
+export function isBlank(fragment:Fragment):boolean {
   return textOf(fragment).trim() === '';
 }
 

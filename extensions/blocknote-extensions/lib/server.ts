@@ -46,3 +46,8 @@ export type {
   WorkPackageAttributeExternalData,
   WorkPackageAttributeProps,
 } from './components/Attribute/WorkPackage/externalHtml';
+
+export { projectAttributeInlineConfig } from './components/Attribute/Project/inlineConfig';
+export { openProjectProjectAttributeStaticInlineSpec } from './components/Attribute/Project/staticSpec';
+export { projectAttributeBlockConfig } from './components/Attribute/Project/blockConfig';
+export { openProjectProjectAttributeStaticBlockSpec } from './components/Attribute/Project/staticBlockSpec';

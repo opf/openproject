@@ -14,6 +14,9 @@ export interface AttributeChoice extends AttributeReference {
 
 export type AttributeNodeKind = 'inline' | 'block';
 
+/** What the attribute macros call the kind of resource. */
+export type MacroModel = 'workPackage' | 'project';
+
 export interface AttributeResource {
   _links?:object | null;
 }

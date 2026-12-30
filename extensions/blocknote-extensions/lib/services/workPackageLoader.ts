@@ -1,5 +1,6 @@
 import type { HalElement, HalLink, WorkPackage, WorkPackageSchema } from '../openProjectTypes';
 import { OpenProjectApiError } from './openProjectApi/errors';
+import { createBatchLoader } from '../utils/batchLoader';
 import { track } from '../utils/inFlight';
 import { fetchLinkedCollection, fetchWorkPackages, type WorkPackageBatch } from './openProjectApi/workPackages';
 
@@ -13,17 +14,11 @@ interface LoadedWorkPackage {
   schemas:Map<string, WorkPackageSchema>;
 }
 
-interface PendingBatch {
-  ids:Set<number>;
-  loaded:Promise<LoadedBatch>;
-}
-
 const cache = new Map<number, WorkPackage>();
 const schemaCache = new Map<string, WorkPackageSchema>();
 const inFlight = new Map<number, Promise<LoadedWorkPackage>>();
 const collectionCache = new Map<string, HalElement[]>();
 const collectionsInFlight = new Map<string, Promise<HalElement[]>>();
-let nextBatch:PendingBatch | null = null;
 
 export function cachedWorkPackage(id:number):WorkPackage | undefined {
   return cache.get(id);
@@ -40,7 +35,6 @@ export function clearWorkPackageCache():void {
   inFlight.clear();
   collectionCache.clear();
   collectionsInFlight.clear();
-  nextBatch = null;
 }
 
 function selfHref(schema:WorkPackageSchema):string | null | undefined {
@@ -57,25 +51,7 @@ function indexBatch({ workPackages, schemas }:WorkPackageBatch):LoadedBatch {
   };
 }
 
-function loadBatch(ids:readonly number[]):Promise<LoadedBatch> {
-  return fetchWorkPackages(ids).then(indexBatch);
-}
-
-function joinNextBatch(id:number):Promise<LoadedBatch> {
-  if (!nextBatch) {
-    const ids = new Set<number>();
-    // Waits for the other node views of the document to ask for theirs.
-    const loaded = new Promise((resolve) => { setTimeout(resolve, 0); })
-      .then(() => {
-        nextBatch = null;
-        return loadBatch([...ids]);
-      });
-    nextBatch = { ids, loaded };
-  }
-
-  nextBatch.ids.add(id);
-  return nextBatch.loaded;
-}
+const loadInBatch = createBatchLoader(async (ids) => indexBatch(await fetchWorkPackages(ids)));
 
 function workPackageIn(batch:LoadedBatch, id:number):WorkPackage {
   const workPackage = batch.workPackages.get(id);
@@ -92,10 +68,7 @@ export function loadWorkPackage(id:number):Promise<WorkPackage> {
   const loaded = inFlight.get(id) ?? track(
     inFlight,
     id,
-    joinNextBatch(id)
-      // One broken work package fails the whole batch, so only that one may end up showing the error.
-      .catch(() => loadBatch([id]))
-      .then((batch) => ({ workPackage: workPackageIn(batch, id), schemas: batch.schemas })),
+    loadInBatch(id).then((batch) => ({ workPackage: workPackageIn(batch, id), schemas: batch.schemas })),
     ({ workPackage, schemas }) => {
       cache.set(id, workPackage);
       schemas.forEach((schema, href) => schemaCache.set(href, schema));
