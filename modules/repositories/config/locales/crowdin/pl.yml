@@ -3,12 +3,12 @@ pl:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Użytkownik webhooka
         url: Adres URL GitLab
         webhook_secret: Klucz tajny obiektu webhook
       repositories/provider:
         created_at: Utworzono
         name: Nazwa
+        webhook_user: Webhook user
     errors:
       models: {}
     models:

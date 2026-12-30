@@ -109,34 +109,31 @@ fr:
         none: Aucune
         stored: Enregistrée
       box:
-        empty_description: Ajoutez un fournisseur d'inférence pour connecter OpenProject à un serveur LLM.
-        empty_title: Aucun fournisseur d'inférence pour le moment
-        new: Nouveau fournisseur
+        empty_description: Please add an inference provider to start using its LLM features.
+        empty_title: No provider setup
+        new: Provider
+        new_label: Add provider
         title: Fournisseurs d'inférence
-      delete_api_key:
-        description: OpenProject cessera d'envoyer une clé API à ce serveur. Les fonctionnalités ne resteront opérationnelles que si le serveur ne nécessite aucune authentification. Vous pouvez saisir une nouvelle clé à tout moment.
-        heading: Supprimer la clé API enregistrée ?
-        menu_label: Supprimer la clé API
-        success: La clé API a été supprimée.
-        title: Supprimer la clé API
       destroy:
         description: Ses paramètres enregistrés, y compris la clé API, et sa liste de modèles seront supprimés. Cette action est irréversible.
         heading: Supprimer %{title} ?
         title: Supprimer le fournisseur d'inférence
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Modifier « %{title} »
-        new_title: Nouveau fournisseur d'inférence
+      edit:
+        description: Change the display name, API format or key. To use another server, create a new provider.
       form:
         api_format_caption: L'API utilisée par le serveur. Choisissez OpenAI pour la plupart des passerelles et des serveurs autohébergés.
         api_format_caption_stored: L'API utilisée par le serveur. Après l'avoir modifiée, actualisez la liste des modèles dans l'onglet Modèles.
         api_key_caption: La clé avec laquelle OpenProject s'authentifie. Laissez ce champ vide si le serveur ne nécessite aucune authentification.
         api_key_caption_discarded: La clé que vous avez saisie n'a pas été enregistrée et n'est plus affichée. Saisissez-la à nouveau pour l'enregistrer.
-        api_key_remove: Supprimer la clé
+        api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
         base_url_caption: L'URL de base du serveur, par exemple https://example.com/v1.
         base_url_caption_locked: Pour utiliser un autre serveur, créez un nouveau fournisseur.
+        save_anyway: Save anyway
         server_description: Connectez OpenProject à un serveur prenant en charge l'API %{api_format}, afin que les fonctionnalités d'IA puissent l'utiliser. L'URL de l'hôte ci-dessous détermine de quel serveur il s'agit.
         title_caption: Laissez ce champ vide pour attribuer un nom par défaut à ce serveur.
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: Validate and save
       health:
         caption: État de santé
         checking_models: Vérification des modèles en cours...
@@ -153,6 +150,9 @@ fr:
         delete: Supprimer
         results: Résultats
         run_health_check: Vérifier l'état de santé
+      new:
+        description: Add another LLM server that AI features can use.
+        title: New inference provider
     semantic_indexes:
       activate:
         body_html: La recherche sémantique utilisera immédiatement <b>%{title}</b>.
@@ -220,16 +220,24 @@ fr:
         llm_disabled_button: Go to LLM settings
         llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure semantic search works.
     llm_connections:
+      disable_dialog:
+        description: All LLM-backed AI features stop working. The inference providers, their models and the semantic indexes are kept and return once LLMs are enabled again.
+        heading: Disable LLMs for this instance?
+        title: Disable LLMs
+      disabled:
+        description: Enable the LLMs for this instance to turn on all LLM-backed AI features. Previous connection settings will be restored.
+        title: LLMs are disabled for this instance
       disabled_notice: Les fonctionnalités LLM doivent être activées et connectées à un fournisseur d'inférence. Commencez par les configurer ici.
       form:
         env_applied: Les variables d'environnement ont été appliquées le %{time}. La prochaine initialisation de la base de données les appliquera à nouveau.
         env_changed: Les variables d'environnement ont changé depuis leur application le %{time}. Les nouvelles valeurs prendront effet lors de la prochaine initialisation de la base de données.
         env_pending: Des variables d'environnement configurent un fournisseur d'inférence, mais n'ont pas encore été appliquées. La prochaine initialisation de la base de données les appliquera.
         label_connecting: Connexion au serveur LLM en cours...
-        llm_features_enabled_caption: Lorsque cette option est désactivée, toutes les fonctionnalités d'IA reposant sur un LLM cessent de fonctionner. Les fournisseurs d'inférence sont conservés.
         llm_features_enabled_caption_env: Ce commutateur reste verrouillé tant que sa valeur est définie par une variable d'environnement.
-        server_group: Serveur
       header_description: Connectez OpenProject à un serveur LLM et consultez les modèles qu'il propose.
+      switch:
+        disable: Disable LLMs
+        enable: Enable LLMs
       tabs:
         connection: Fournisseurs d'inférence
         models: Modèles
@@ -343,6 +351,7 @@ fr:
       new:
         description: Indiquez un modèle que ce serveur peut utiliser mais qui ne figure pas dans sa liste, et décrivez les capacités de ce modèle.
         title: Ajouter un modèle
+      no_provider: Models belong to an inference provider. Add a provider to see the models it offers.
       refresh:
         failure: La liste des modèles n'a pas pu être actualisée. Veuillez vérifier que le serveur LLM est toujours accessible.
         success: La liste des modèles a été actualisée.

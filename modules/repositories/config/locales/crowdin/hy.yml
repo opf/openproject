@@ -3,12 +3,12 @@ hy:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Վեբհուկի օգտատեր
         url: GitLab-ի URL
         webhook_secret: Վեբհուկի գաղտնի բանալի
       repositories/provider:
         created_at: Ստեղծված
         name: Անվանում
+        webhook_user: Վեբհուկի օգտատեր
     errors:
       models: {}
     models:

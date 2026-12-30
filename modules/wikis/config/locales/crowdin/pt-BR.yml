@@ -95,9 +95,6 @@ pt-BR:
         show_redirect_uri: Mostrar URI de redirecionamento
       side_panel:
         health_status_component:
-          last_check: 'Última verificaçã: %{datetime}'
-          open_report: Abrir relatório completo de integridade
-          run_checks: Executar as verificações agora
           title: Relatório de status de integridade
       wiki_provider_list_component:
         label_creation_time: Criado

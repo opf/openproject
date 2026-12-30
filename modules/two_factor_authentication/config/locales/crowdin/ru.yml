@@ -45,7 +45,7 @@ ru:
         few: WebAuthn
         many: WebAuthn
         other: WebAuthn
-  button_continue: Продолжить
+  button_continue: Далее
   button_make_active: Активировать
   button_make_default: Задать по умолчанию
   button_otp_by_sms: SMS
@@ -180,7 +180,7 @@ ru:
       label_active_strategies: Активные стратегии 2ФА
       label_enforced: Принудительная 2ФА
       label_remember: Запомнить логин 2ФА
-      text_configuration: 'Примечание: Эти значения представляют текущую конфигурацию для приложения в целом. Вы не можете отключить параметры, заданные конфигурацией, или изменить текущие активные стратегии, так как это требует перезапуска сервера.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Для дополнительной информации обратитесь к руководству по настройке.

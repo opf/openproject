@@ -180,7 +180,7 @@ cs:
       label_active_strategies: Aktivní 2FA strategie
       label_enforced: Vynutit 2FA
       label_remember: Zapamatovat 2FA přihlášení
-      text_configuration: 'Poznámka: Tyto hodnoty představují aktuální konfiguraci celé aplikace. Nelze zakázat nastavení vynucená konfigurací nebo změnit stávající aktivní strategie, protože vyžadují restartování serveru.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Další informace naleznete v příručce konfigurace.

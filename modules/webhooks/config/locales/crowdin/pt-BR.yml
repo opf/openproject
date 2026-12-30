@@ -26,6 +26,8 @@ pt-BR:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Nenhuma entrega foi realizada para este webhook nos últimos dias.
         time: Tempo de entrega
         title: Entregas recentes
@@ -46,6 +48,7 @@ pt-BR:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Eventos habilitados
         introduction: 'Envie uma solicitação POST para o URL do conteúdo abaixo para qualquer evento no projeto onde você está inscrito. O conteúdo corresponderá à representação APIv3 do objeto a ser modificado.
 

@@ -95,9 +95,6 @@ de:
         show_redirect_uri: Weiterleitungs-URI anzeigen
       side_panel:
         health_status_component:
-          last_check: 'Zuletzt geprüft: %{datetime}'
-          open_report: Vollständigen Gesundheitsbericht öffnen
-          run_checks: Überprüfungen jetzt ausführen
           title: Gesundheitsstatusbericht
       wiki_provider_list_component:
         label_creation_time: Angelegt

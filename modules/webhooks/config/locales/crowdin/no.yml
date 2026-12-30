@@ -26,6 +26,8 @@
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Ingen leveranser er gjennomført for denne webhooken de siste dagene.
         time: Tid for levering
         title: Nylige leveranser
@@ -46,6 +48,7 @@
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Aktiverte hendelser
         introduction: 'Send en POST-forespørsel til URL-adressen for nyttelast nedenfor for enhver hendelse i prosjektet du abonnerer på. Lasten vil tilsvare APIv3-representasjonen av objektet som endres.
 
