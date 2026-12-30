@@ -59,6 +59,8 @@ module Storages
     scope :with_project_folder, -> { where.not(project_folder_id: [nil, ""]) }
 
     def project_folder_id_duplicated?
+      return false if project_folder_id.blank?
+
       self.class.where(storage_id:, project_folder_id:).where.not(id:).exists?
     end
 

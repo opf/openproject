@@ -97,7 +97,7 @@ module Storages
             end
 
             def instance_admin_permissions
-              RemoteIdentity.where(user_id: User.admin.active).pluck(:origin_user_id)
+              RemoteIdentity.where(user_id: User.admin.active, integration: storage).pluck(:origin_user_id)
                             .map { |user_id| { user_id:, permissions: FILE_PERMISSIONS } }
             end
 
