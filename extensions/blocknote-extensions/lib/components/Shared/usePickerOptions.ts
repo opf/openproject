@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { fetchAllowedValues } from '../../services/openProjectApi/allowedValues';
+import { fetchAllowedValueById, fetchAllowedValues } from '../../services/openProjectApi/allowedValues';
 import type { AllowedValuesQuery } from '../../services/openProjectApi/allowedValues';
-import { listedValues, toAllowedValues } from './formSchema';
-import type { AllowedValue, ListedValue } from '../Shared/options';
+import { listedValues, toAllowedValues, type AllowedValue, type ListedValue } from './options';
 
 const SEARCH_DEBOUNCE = 300;
+// The API answers 500 for an id beyond bigint, which would fail the whole search.
+const NUMERIC_ID = /^\s*\d{1,18}\s*$/;
 
 const rememberedValues = new Map<string, Promise<AllowedValue[]>>();
 
@@ -21,6 +22,8 @@ export interface PickerOptionsInput {
   favoredOnly?:boolean;
   nested?:boolean;
   searchedInBrowser?:boolean;
+  /** Whether a number also finds the resource with that id, which the typeahead leaves out. */
+  searchesById?:boolean;
 }
 
 export interface PickerOptions {
@@ -34,6 +37,17 @@ export interface PickerOptions {
 function matching(values:AllowedValue[], query:string):AllowedValue[] {
   const term = query.trim().toLowerCase();
   return term ? values.filter((value) => value.label.toLowerCase().includes(term)) : values;
+}
+
+async function askApiForIdAndTerm(href:string, query:string, asking:AllowedValuesQuery):Promise<AllowedValue[]> {
+  const [resource, byTerm] = await Promise.all([
+    fetchAllowedValueById(href, query.trim()),
+    askApi(href, query, asking),
+  ]);
+  const [byId] = toAllowedValues(resource ? [resource] : []);
+  if (!byId || (asking.favoredOnly && !byId.favored)) return byTerm;
+
+  return [byId, ...byTerm.filter((option) => option.href !== byId.href)];
 }
 
 function askApi(href:string, query:string, asking:AllowedValuesQuery):Promise<AllowedValue[]> {
@@ -66,6 +80,7 @@ export function usePickerOptions({
   favoredOnly = false,
   nested = false,
   searchedInBrowser = false,
+  searchesById = false,
 }:PickerOptionsInput):PickerOptions {
   const [fetched, setFetched] = useState<AllowedValue[]>([]);
   const [loaded, setLoaded] = useState<string | null>(null);
@@ -87,8 +102,9 @@ export function usePickerOptions({
 
     const read = () => {
       const asking = { favoredOnly, nested, notServerSideFilterable: searchedHere };
+      const ask = searchesById && NUMERIC_ID.test(apiTerm) ? askApiForIdAndTerm : askApi;
 
-      remember(asked, () => askApi(href, apiTerm, asking))
+      remember(asked, () => ask(href, apiTerm, asking))
         .then((found) => {
           if (!active) return;
           setFetched(found);
@@ -96,7 +112,7 @@ export function usePickerOptions({
         })
         .catch((error:unknown) => {
           if (!active) return;
-          console.error('[create work package] Failed to load allowed values:', error);
+          console.error('[picker] Failed to load allowed values:', error);
           setFetched([]);
         })
         .finally(() => {
@@ -115,7 +131,7 @@ export function usePickerOptions({
       active = false;
       clearTimeout(timer);
     };
-  }, [href, apiTerm, isOpen, favoredOnly, nested, asked, listedBySchema, searchedHere]);
+  }, [href, apiTerm, isOpen, favoredOnly, nested, asked, listedBySchema, searchedHere, searchesById]);
 
   const options = useMemo(() => {
     const offered = values ?? fetched;

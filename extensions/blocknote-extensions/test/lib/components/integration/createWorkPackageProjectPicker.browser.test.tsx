@@ -405,6 +405,24 @@ describe('Create work package - project picker', () => {
     expect(params.get('offset')).toBe(null);
   });
 
+  it('finds a project by its id', async () => {
+    await openProjectPicker();
+    await search('1');
+
+    await expect.poll(optionLabels).toEqual(['Demo project', 'Demo sub 1']);
+  });
+
+  it('searches for a number too long to be an id only as a term', async () => {
+    await openProjectPicker();
+
+    const asked = await requestsDuring('/api/v3/work_packages/available_projects', async () => {
+      await search('12345678901234567890');
+      await expect.element(page.getByText('No results')).toBeVisible();
+    });
+
+    expect(asked.filter((url) => url.includes('12345678901234567890'))).toHaveLength(1);
+  });
+
   it('closes and reopens the list from the arrows on the right', async () => {
     await openProjectPicker();
 

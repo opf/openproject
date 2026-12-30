@@ -2,6 +2,7 @@ import type { AnyEditor } from '../../../editorTypes';
 import { createPendingRegistry } from '../../../utils/pending';
 import { insertBlockInLine } from '../../../utils/blockInLine';
 import { findPendingInline, inPlaceHandlers, insertPendingInline, rangeWithSpacer } from '../../../utils/pendingInline';
+import { DEFAULT_ATTRIBUTE_DISPLAY } from './display';
 import type { AttributeSource } from './source';
 import type { AttributeChoice, AttributeNodeKind, AttributeResource } from './types';
 
@@ -17,6 +18,7 @@ export function insertPendingAttribute<Resource extends AttributeResource>(edito
 
   insertPendingInline(editor, pendingAttributes, {
     type,
+    props: (id) => source.propsOf({ id, displayId: '', attribute: '', display: DEFAULT_ATTRIBUTE_DISPLAY }),
     entry: (pendingId) => {
       const inline = inPlaceHandlers(editor, type, pendingId, ({ choice }:AttributeInsertion) => source.propsOf(choice));
       return {

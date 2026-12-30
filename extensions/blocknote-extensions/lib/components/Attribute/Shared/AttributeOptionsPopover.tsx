@@ -29,13 +29,18 @@ export const AttributeOptionsPopover = <Resource extends AttributeResource>({
   const { t } = useTranslation();
 
   const { displayId, attributeName } = attributeIdentity(source, resolved, reference);
+  const id = source.formatId(displayId);
   const displayLabel = (display:AttributeDisplay) => t(`workPackageAttribute.display.${display}`);
 
   return (
     <OptionsPopover
       {...popoverProps}
-      ariaLabel={t(source.texts.menuAriaLabel, { attribute: attributeName, id: source.formatId(displayId) })}
-      openId={displayId}
+      ariaLabel={t(source.texts.menuAriaLabel, { attribute: attributeName, id })}
+      link={{
+        href: source.linkTo(displayId),
+        label: t('options.openWorkPackage', { id }),
+        ariaLabel: t(source.texts.openAriaLabel, { id }),
+      }}
       activeSize={active}
       sizeLabel={displayLabel(active)}
       sizeGroups={[{

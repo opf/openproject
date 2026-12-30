@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { linkToWorkPackage } from '../../../services/openProjectApi/workPackages';
 import styled from 'styled-components';
 import { nodeVariables, menuItemFocusStyles, menuSurfaceStyles } from '../styles';
 import { useAnchoredPopover, PopoverPortal } from '../anchoredPopover';
@@ -12,13 +11,18 @@ import {
   TrashIcon,
   ChevronDownIcon,
 } from '@primer/octicons-react';
-import { formatWorkPackageId } from '../../../utils/id';
 import { useTapActivation } from '../../../utils/tapActivation';
 import { focusMenuItem, hasFocusWithin, isKeyboardClick, KEYBOARD_FOCUS, navigateMenu } from '../../../utils/a11y';
 
+export interface OpenLink {
+  href:string;
+  label:string;
+  ariaLabel:string;
+}
+
 export interface OptionsPopoverProps {
   ariaLabel?:string;
-  openId?:string;
+  link?:OpenLink;
   activeSize:string;
   sizeLabel:string;
   sizeGroups:SizeGroup[];
@@ -91,7 +95,7 @@ const IcChevron = () => <ChevronDownIcon size={10} />;
 
 export const OptionsPopover = ({
   ariaLabel,
-  openId,
+  link,
   activeSize,
   sizeLabel,
   sizeGroups,
@@ -180,19 +184,19 @@ export const OptionsPopover = ({
       onMouseDown={(e) => e.stopPropagation()}
       onTouchStart={(e) => e.stopPropagation()}
     >
-      {openId && (
+      {link && (
         <>
           <PopBtn
             role="menuitem"
             tabIndex={-1}
             title={t('options.openInNewTab')}
-            aria-label={t('options.openAriaLabel', { id: formatWorkPackageId(openId) })}
+            aria-label={link.ariaLabel}
             {...tapProps((event) => {
               event?.stopPropagation();
-              window.open(linkToWorkPackage(openId), '_blank', 'noopener,noreferrer');
+              window.open(link.href, '_blank', 'noopener,noreferrer');
             })}
           >
-            <IcOpen /> {t('options.openWorkPackage', { id: formatWorkPackageId(openId) })}
+            <IcOpen /> {link.label}
           </PopBtn>
 
           <Divider />

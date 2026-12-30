@@ -1,13 +1,13 @@
 import type { AnyEditor } from '../../editorTypes';
-import { WORK_PACKAGE_NODE_TYPES } from '../../utils/nodeTypes';
+import { OPENPROJECT_NODE_TYPES } from '../../utils/nodeTypes';
 import { subjectOf } from '../../utils/subject';
 
-function selectionHoldsWorkPackage(editor:AnyEditor):boolean {
+function selectionHoldsOpenProjectNode(editor:AnyEditor):boolean {
   const { doc, selection } = editor.prosemirrorState;
   let held = false;
 
   doc.nodesBetween(selection.from, selection.to, (node) => {
-    if (WORK_PACKAGE_NODE_TYPES.includes(node.type.name)) held = true;
+    if (OPENPROJECT_NODE_TYPES.includes(node.type.name)) held = true;
     return !held;
   });
 
@@ -15,7 +15,7 @@ function selectionHoldsWorkPackage(editor:AnyEditor):boolean {
 }
 
 export function selectedSubject(editor:AnyEditor):string {
-  if (selectionHoldsWorkPackage(editor)) return '';
+  if (selectionHoldsOpenProjectNode(editor)) return '';
 
   const { doc, selection } = editor.prosemirrorState;
   // Not `editor.getSelectedText()`: it runs the blocks of a selection together

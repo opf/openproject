@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertIcon, HistoryIcon } from '@primer/octicons-react';
-import { useColors } from '../../../services/colors';
 import { Modal, ModalBody } from '../../Shared/modal';
 import { Button } from '../../Shared/Button';
 import { AllowedValuesSelect } from '../../Shared/AllowedValuesSelect';
@@ -81,7 +80,6 @@ export const InsertAttributeModal = <Resource extends AttributeResource>({
 }:InsertAttributeModalProps<Resource>) => {
   const { t, i18n } = useTranslation();
   const panelRef = useRef<HTMLDivElement>(null);
-  useColors();
 
   const [prefilled, setPrefilled] = useState(prefill);
   const [picked, setPicked] = useState<Resource | null>(null);
@@ -96,7 +94,8 @@ export const InsertAttributeModal = <Resource extends AttributeResource>({
   const { resource: loaded, schema: loadedSchema, unauthorized, error, retry } = source.useResource(wantedId);
   // Until the load of another resource settles, the hook still holds the previous one.
   const loadedWanted = loaded && source.idOf(loaded).id === wantedId ? loaded : null;
-  const resource = picked ?? loadedWanted;
+  // A picker may know less of a resource than the resource loaded on its own.
+  const resource = loadedWanted ?? picked;
   const schema = loadedWanted ? loadedSchema : undefined;
   const schemaError = unauthorized || error || (!!loadedWanted && !schema);
   // What was prefilled is nothing the user would miss.
@@ -119,7 +118,7 @@ export const InsertAttributeModal = <Resource extends AttributeResource>({
   useEffect(() => {
     if (!schema || !attribute || findAttribute(schema, attribute, source.keyAliases) || !resource) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setNotice(t(source.texts.notAvailable, { attribute: attributeLabel, id: displayIdOfResource }));
+    setNotice(t('workPackageAttribute.dialog.notAvailable', { attribute: attributeLabel, id: displayIdOfResource }));
     setAttribute('');
   }, [schema, attribute, attributeLabel, resource, displayIdOfResource, source, t]);
 
@@ -219,7 +218,7 @@ export const InsertAttributeModal = <Resource extends AttributeResource>({
             <FieldHint $error role="alert">
               <AlertIcon size={14} />
               <span>
-                {t(source.texts.loadFailed, { id: displayIdOfResource })}{' '}
+                {t('workPackageAttribute.dialog.loadFailed', { id: displayIdOfResource })}{' '}
                 <LinkButton onClick={retry}>{t('workPackageAttribute.dialog.retry')}</LinkButton>
               </span>
             </FieldHint>

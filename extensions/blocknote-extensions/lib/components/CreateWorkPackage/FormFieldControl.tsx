@@ -8,7 +8,7 @@ import { AllowedValuesSelect } from '../Shared/AllowedValuesSelect';
 import { AllowedValuesTypeahead } from './AllowedValuesTypeahead';
 import { DatePicker } from './DatePicker';
 import { MultiValueTypeahead } from './MultiValueTypeahead';
-import { ProjectPicker } from './ProjectPicker';
+import { ProjectPicker } from '../Shared/ProjectPicker';
 import {
   CheckboxRow,
   FieldError,
@@ -139,12 +139,17 @@ export const FormFieldControl = ({
         placeholder: placeholder ?? t('createWorkPackage.searchPlaceholder'),
         invalid: Boolean(message),
         describedBy,
-        onChange,
       };
 
       control = field.key === PROJECT_KEY
-        ? <ProjectPicker {...picker} />
-        : <AllowedValuesTypeahead {...picker} searchedInBrowser={field.searchedInBrowser} />;
+        ? (
+          <ProjectPicker
+            {...picker}
+            onPick={(project) => onChange(project.href, project.label)}
+            onDeselect={() => onChange('')}
+          />
+        )
+        : <AllowedValuesTypeahead {...picker} searchedInBrowser={field.searchedInBrowser} onChange={onChange} />;
       break;
     }
     case 'multiSelect':

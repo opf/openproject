@@ -1,7 +1,7 @@
 import { NodeSelection } from 'prosemirror-state';
 import type { Node as ProsemirrorNode } from 'prosemirror-model';
 import type { AnyEditor } from '../editorTypes';
-import { WORK_PACKAGE_NODE_TYPES } from './nodeTypes';
+import { OPENPROJECT_NODE_TYPES } from './nodeTypes';
 
 /**
  * Selection utilities.
@@ -40,7 +40,7 @@ export function hideSafariPhantomSelection(editor:AnyEditor):void {
     if (!view) return;
 
     const selectedNode = (view.state.selection as { node?:ProsemirrorNode }).node;
-    if (!selectedNode || !WORK_PACKAGE_NODE_TYPES.includes(selectedNode.type.name)) return;
+    if (!selectedNode || !OPENPROJECT_NODE_TYPES.includes(selectedNode.type.name)) return;
 
     const domObserver = (view as unknown as { domObserver?:DomObserver }).domObserver;
     if (!domObserver) return;
@@ -70,7 +70,7 @@ export function selectBlockNode(editor:AnyEditor, blockId:string):void {
       if ((node.attrs as { id?:string }).id !== blockId) return true;
 
       const content = node.firstChild;
-      position = content && WORK_PACKAGE_NODE_TYPES.includes(content.type.name) ? pos + 1 : pos;
+      position = content && OPENPROJECT_NODE_TYPES.includes(content.type.name) ? pos + 1 : pos;
       return false;
     });
 
@@ -79,11 +79,11 @@ export function selectBlockNode(editor:AnyEditor, blockId:string):void {
   hideSafariPhantomSelection(editor);
 }
 
-/** The DOM of the work package the editor has node-selected, if it has one selected. */
-export function selectedWorkPackageDom(editor:AnyEditor):Node | null {
+/** The DOM of the OpenProject node the editor has node-selected, if it has one selected. */
+export function selectedNodeDom(editor:AnyEditor):Node | null {
   const { selection } = editor.prosemirrorState;
   if (!(selection instanceof NodeSelection)) return null;
-  if (!WORK_PACKAGE_NODE_TYPES.includes(selection.node.type.name)) return null;
+  if (!OPENPROJECT_NODE_TYPES.includes(selection.node.type.name)) return null;
 
   return editor.prosemirrorView?.nodeDOM(selection.from) ?? null;
 }
@@ -96,6 +96,6 @@ export function isGapCursor(editor:AnyEditor):boolean {
   return type === 'gapcursor';
 }
 
-export function isWorkPackageNodeSelected(editor:AnyEditor, element:Element | null):boolean {
-  return Boolean(element && selectedWorkPackageDom(editor)?.contains(element));
+export function isNodeSelected(editor:AnyEditor, element:Element | null):boolean {
+  return Boolean(element && selectedNodeDom(editor)?.contains(element));
 }

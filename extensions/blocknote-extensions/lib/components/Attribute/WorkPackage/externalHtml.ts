@@ -2,7 +2,7 @@
 // is the same attribute macro OpenProject renders for work package
 // attributes inserted with CKEditor.
 
-import { isPendingWpid } from '../../../utils/pending';
+import { isPendingId } from '../../../utils/pending';
 import { BLOCK_WP_ATTRIBUTE_TYPE, INLINE_WP_ATTRIBUTE_TYPE } from '../../../utils/nodeTypes';
 import { normalizeDisplay, type AttributeDisplay } from '../Shared/display';
 import type { AttributeNodeKind } from '../Shared/types';
@@ -46,7 +46,7 @@ export function computeWorkPackageAttributeExternalData(
   kind:AttributeNodeKind = 'inline',
 ):WorkPackageAttributeExternalData | null {
   const { wpid, attribute } = props;
-  if (!wpid || isPendingWpid(wpid) || !attribute) return null;
+  if (!wpid || isPendingId(wpid) || !attribute) return null;
   // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
   const displayId = props.displayId || wpid;
   const display = normalizeDisplay(props.display);

@@ -1,6 +1,6 @@
 import type { Node as ProsemirrorNode } from 'prosemirror-model';
 import type { AnyEditor } from '../editorTypes';
-import { isPendingWpid, makePendingWpid } from './pending';
+import { isPendingId, makePendingId } from './pending';
 import type { PendingHandlers, PendingRegistry } from './pending';
 
 const SPACER = { type: 'text', text: ' ', styles: {} };
@@ -12,27 +12,27 @@ export interface FoundPendingInline {
 
 interface PendingInlineOptions<Entry> {
   type:string;
-  props?:Record<string, unknown>;
+  props:(pendingId:string) => Record<string, unknown>;
   withSpacer?:boolean;
-  entry:(pendingWpid:string) => Entry;
+  entry:(pendingId:string) => Entry;
 }
 
 export function insertPendingInline<Result, Entry extends PendingHandlers<Result>>(
   editor:AnyEditor,
   registry:PendingRegistry<Result, Entry>,
-  { type, props = {}, withSpacer = true, entry }:PendingInlineOptions<Entry>,
+  { type, props, withSpacer = true, entry }:PendingInlineOptions<Entry>,
 ):void {
-  const pendingWpid = makePendingWpid();
-  registry.register(pendingWpid, entry(pendingWpid));
+  const pendingId = makePendingId();
+  registry.register(pendingId, entry(pendingId));
 
   try {
     (editor.insertInlineContent as (content:unknown[]) => void)([
-      { type, props: { ...props, wpid: pendingWpid } },
+      { type, props: props(pendingId) },
       ...(withSpacer ? [SPACER] : []),
     ]);
   } catch (error) {
     console.error(`[${type}] insertInlineContent failed:`, error);
-    registry.unregister(pendingWpid);
+    registry.unregister(pendingId);
   }
 }
 
@@ -44,12 +44,12 @@ export function insertPendingInline<Result, Entry extends PendingHandlers<Result
 export function inPlaceHandlers<Result>(
   editor:AnyEditor,
   type:string,
-  pendingWpid:string,
+  pendingId:string,
   attrsOf:(result:Result) => Record<string, unknown>,
 ):PendingHandlers<Result> {
   return {
     onResolve: (result) => {
-      const found = findPendingInline(editor.prosemirrorState.doc, pendingWpid, type);
+      const found = findPendingInline(editor.prosemirrorState.doc, pendingId, type);
       if (!found) return;
 
       editor.focus();
@@ -59,18 +59,18 @@ export function inPlaceHandlers<Result>(
     },
     onCancel: () => {
       editor.focus();
-      removePendingInline(editor, pendingWpid, type, { withSpacer: true });
+      removePendingInline(editor, pendingId, type, { withSpacer: true });
     },
   };
 }
 
-export function findPendingInline(doc:ProsemirrorNode, wpid:string, type:string):FoundPendingInline | null {
-  if (!isPendingWpid(wpid)) return null;
+export function findPendingInline(doc:ProsemirrorNode, pendingId:string, type:string):FoundPendingInline | null {
+  if (!isPendingId(pendingId)) return null;
 
   let found:FoundPendingInline | null = null;
   doc.descendants((node, position) => {
     if (found) return false;
-    if (node.type.name === type && node.attrs.wpid === wpid) {
+    if (node.type.name === type && Object.values(node.attrs).includes(pendingId)) {
       found = { position, node };
       return false;
     }
@@ -81,12 +81,12 @@ export function findPendingInline(doc:ProsemirrorNode, wpid:string, type:string)
 
 export function removePendingInline(
   editor:AnyEditor,
-  wpid:string,
+  pendingId:string,
   type:string,
   { withSpacer = false }:{ withSpacer?:boolean } = {},
 ):boolean {
   return editor.transact((tr) => {
-    const found = findPendingInline(tr.doc, wpid, type);
+    const found = findPendingInline(tr.doc, pendingId, type);
     if (!found) return false;
 
     const [from, to] = withSpacer

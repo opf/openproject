@@ -1,9 +1,10 @@
 import type { BlockNoteEditor } from '@blocknote/core';
-import { CodeSquareIcon, LinkIcon, PlusIcon } from '@primer/octicons-react';
+import { CodeSquareIcon, LinkIcon, PlusIcon, ProjectIcon } from '@primer/octicons-react';
 import i18n from '../services/i18n.ts';
 import { getAliases } from '../services/slashMenuAliases';
 import { insertPendingInlineWorkPackage } from './WorkPackage/Inline/pending';
 import { insertPendingAttribute } from './Attribute/Shared/pending';
+import { projectAttributes } from './Attribute/Project/source';
 import { workPackageAttributes } from './Attribute/WorkPackage/source';
 import { pendingBlockRegistry } from './WorkPackage/Block/pendingBlockRegistry';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent.ts';
@@ -77,8 +78,23 @@ const workPackageAttributeSlashMenu = (editor:BlockNoteEditor<any>) => ({
 });
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
+const projectAttributeSlashMenu = (editor:BlockNoteEditor<any>) => ({
+  title: i18n.t('slashMenu.projectAttribute.title'),
+  onItemClick: () => insertPendingAttribute(editor, projectAttributes),
+  aliases: [...getAliases('projectAttribute')],
+  group: 'OpenProject',
+  icon: <ProjectIcon size={18} />,
+  subtext: i18n.t('slashMenu.projectAttribute.subtext'),
+});
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const supportsProjectAttributes = (editor:BlockNoteEditor<any>) =>
+  projectAttributes.inlineType in editor.schema.inlineContentSchema;
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getOpenProjectSlashMenuItems = (editor:BlockNoteEditor<any>) => [
   workPackageSlashMenu(editor),
   ...(canCreateWorkPackages() ? [createWorkPackageSlashMenu(editor)] : []),
   workPackageAttributeSlashMenu(editor),
+  ...(supportsProjectAttributes(editor) ? [projectAttributeSlashMenu(editor)] : []),
 ];

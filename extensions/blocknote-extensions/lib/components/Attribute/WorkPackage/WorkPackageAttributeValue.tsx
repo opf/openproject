@@ -1,5 +1,5 @@
 import type { WorkPackage } from '../../../openProjectTypes';
-import { priorityColor, statusColor, typeColor } from '../../../services/colors';
+import { priorityColor, statusColor, typeColor, useColors } from '../../../services/colors';
 import { WorkPackageType } from '../../WorkPackage/Shared/atoms';
 import { EMPTY_VALUE } from '../Shared/attributes';
 import { AttributeValue } from '../Shared/AttributeView';
@@ -8,6 +8,8 @@ import type { ReadyAttribute } from '../Shared/types';
 
 export function WorkPackageAttributeValue({ resolved }:{ resolved:ReadyAttribute<WorkPackage> }) {
   const { resource: workPackage, attribute, value } = resolved;
+  useColors();
+
   if (value === EMPTY_VALUE) return <AttributeValueText>{value}</AttributeValueText>;
 
   switch (attribute.key) {

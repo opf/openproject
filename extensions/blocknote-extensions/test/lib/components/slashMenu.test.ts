@@ -1,10 +1,15 @@
 // @vitest-environment jsdom
 
 import { describe, it, expect, beforeEach, afterAll, vi } from 'vitest';
+import { BlockNoteEditor } from '@blocknote/core';
+import { filterSuggestionItems } from '@blocknote/core/extensions';
 import { CodeSquareIcon } from '@primer/octicons-react';
 import { getOpenProjectSlashMenuItems } from '../../../lib/components/SlashMenu';
 import { probeCreateWorkPackagePermission } from '../../../lib/services/openProjectApi/workPackageCreation';
 import i18n from '../../../lib/services/i18n';
+import { createHeadlessEditor } from '../../helpers/headlessEditor';
+
+const editor = createHeadlessEditor('') as any;
 
 const setLang = async (lang:string) => i18n.changeLanguage(lang);
 
@@ -19,8 +24,8 @@ function answerPermissionProbeWith(status:number):Promise<boolean> {
 }
 
 describe('getOpenProjectSlashMenuItems', () => {
-  const linkItem = () => getOpenProjectSlashMenuItems({} as any)[0];
-  const createItem = () => getOpenProjectSlashMenuItems({} as any)[1];
+  const linkItem = () => getOpenProjectSlashMenuItems(editor)[0];
+  const createItem = () => getOpenProjectSlashMenuItems(editor)[1];
 
   beforeEach(() => answerPermissionProbeWith(200));
 
@@ -75,12 +80,14 @@ describe('getOpenProjectSlashMenuItems', () => {
     await setLang('en');
   });
 
-  const titles = () => getOpenProjectSlashMenuItems({} as any).map((item) => item.title);
+  const itemTitled = (title:string) => getOpenProjectSlashMenuItems(editor).find((item) => item.title === title)!;
+
+  const titles = () => getOpenProjectSlashMenuItems(editor).map((item) => item.title);
 
   it('offers the create item next to the link item', async () => {
     await setLang('en');
 
-    expect(titles()).toEqual(['Link existing work package', 'Create new work package', 'Work package attribute']);
+    expect(titles()).toEqual(['Link existing work package', 'Create new work package', 'Work package attribute', 'Project attribute']);
     expect(createItem().aliases).toContain('openproject work package create');
   });
 
@@ -88,19 +95,47 @@ describe('getOpenProjectSlashMenuItems', () => {
     await setLang('en');
     await answerPermissionProbeWith(403);
 
-    expect(titles()).toEqual(['Link existing work package', 'Work package attribute']);
+    expect(titles()).toEqual(['Link existing work package', 'Work package attribute', 'Project attribute']);
   });
 
   it('finds the attribute item by its aliases', async () => {
     await setLang('en');
-    const attributeItem = getOpenProjectSlashMenuItems({} as any).at(-1)!;
+    const attributeItem = itemTitled('Work package attribute');
 
     expect(attributeItem.aliases).toContain('openproject work package attribute');
     expect(attributeItem.aliases).toContain('wp attribute op');
   });
 
   it('shows the attribute item with the code-square icon', () => {
-    const attributeItem = getOpenProjectSlashMenuItems({} as any).at(-1)!;
+    const attributeItem = itemTitled('Work package attribute');
     expect(attributeItem.icon.type).toBe(CodeSquareIcon);
+  });
+
+  it('finds the project attribute item by its aliases', async () => {
+    await setLang('en');
+    const { aliases } = itemTitled('Project attribute');
+
+    expect(aliases).toContain('openproject project attribute');
+    expect(aliases).toContain('attribute project op');
+    expect(aliases.filter((alias) => alias.includes('work package'))).toEqual([]);
+  });
+
+  it.each(['en', 'de'])('offers the project attribute alone to a search for it in "%s"', async (lang) => {
+    await setLang(lang);
+    const [title] = titles().slice(-1);
+    const found = (query:string) => filterSuggestionItems(getOpenProjectSlashMenuItems(editor), query).map((item) => item.title);
+
+    expect(found('project attribute')).toEqual([title]);
+    expect(found(title)).toEqual([title]);
+    expect(found('attribute')).toHaveLength(2);
+
+    await setLang('en');
+  });
+
+  it('offers no project attribute in an editor that cannot hold one', async () => {
+    await setLang('en');
+    const items = getOpenProjectSlashMenuItems(BlockNoteEditor.create() as any);
+
+    expect(items.map((item) => item.title)).not.toContain('Project attribute');
   });
 });

@@ -2,7 +2,6 @@ import styled, { createGlobalStyle, css, keyframes } from 'styled-components';
 import flatpickrStyles from 'flatpickr/dist/flatpickr.css?inline';
 import {
   borderColor,
-  controlBorderColor,
   controlStyles,
   radius,
   surfaceColor,
@@ -98,30 +97,6 @@ const spin = keyframes`
 export const Spinner = styled.span`
   display: inline-flex;
   animation: ${spin} 0.9s linear infinite;
-`;
-
-export const FilterModes = styled.div.attrs({ role: 'group' })`
-  display: flex;
-  flex-shrink: 0;
-`;
-
-export const FilterMode = styled.button.attrs({ type: 'button' })<{ $active:boolean }>`
-  && {
-    padding: 3px var(--spacer-l);
-    border: 1px solid ${({ $active }) => ($active ? controlBorderColor : 'transparent')};
-    border-radius: ${radius};
-    background: ${({ $active }) => ($active ? 'var(--op-create-wp-neutral)' : 'transparent')};
-    color: ${({ $active }) => ($active ? textColor : 'var(--op-create-wp-muted)')};
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: ${({ $active }) => ($active ? 600 : 400)};
-    line-height: 1.4;
-    cursor: pointer;
-  }
-
-  &&:hover {
-    color: ${textColor};
-  }
 `;
 
 const calendarRadius = '5px';

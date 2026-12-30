@@ -4,12 +4,18 @@ function documentKey():string {
   return typeof window === 'undefined' ? '' : window.location.pathname;
 }
 
-export function createDocumentMemory<T>() {
+export interface DocumentMemory<T> {
+  recall:() => T | undefined;
+  remember:(value:T) => void;
+  forget:() => void;
+}
+
+export function createDocumentMemory<T>():DocumentMemory<T> {
   let remembered:{ document:string, value:T } | undefined;
 
   return {
-    recall: ():T | undefined => (remembered?.document === documentKey() ? remembered.value : undefined),
-    remember: (value:T):void => { remembered = { document: documentKey(), value }; },
-    forget: ():void => { remembered = undefined; },
+    recall: () => (remembered?.document === documentKey() ? remembered.value : undefined),
+    remember: (value) => { remembered = { document: documentKey(), value }; },
+    forget: () => { remembered = undefined; },
   };
 }

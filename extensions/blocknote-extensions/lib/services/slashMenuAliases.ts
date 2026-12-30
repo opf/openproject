@@ -1,6 +1,6 @@
 import i18n from '../services/i18n.ts';
 
-export type SlashMenuFunction = 'link' | 'create' | 'attribute';
+export type SlashMenuFunction = 'link' | 'create' | 'attribute' | 'projectAttribute';
 
 const aliases:Partial<Record<SlashMenuFunction, string[]>> = {};
 
@@ -12,13 +12,14 @@ i18n.on('languageChanged', () => {
   delete aliases.link;
   delete aliases.create;
   delete aliases.attribute;
+  delete aliases.projectAttribute;
 });
 
 function calculateAliases(functionName:SlashMenuFunction):string[] {
   const combinations:string[] = [];
 
   for (const namespace of namespaces()) {
-    for (const objectType of objectTypes()) {
+    for (const objectType of objectTypes(functionName)) {
       for (const name of functionNames(functionName)) {
         combinations.push(`${namespace} ${objectType} ${name}`);
         combinations.push(`${namespace} ${name} ${objectType}`);
@@ -30,14 +31,23 @@ function calculateAliases(functionName:SlashMenuFunction):string[] {
     }
   }
 
-  return combinations;
+  return functionName === 'attribute'
+    ? combinations.filter((alias) => !matchesProjectAttribute(alias))
+    : combinations;
+}
+
+// The menu matches any part of an alias, so "openproject attribute wp" would also answer to "project attribute".
+function matchesProjectAttribute(alias:string):boolean {
+  return [...functionNames('attribute')].some((name) => alias.includes(`project ${name}`));
 }
 
 function namespaces() {
   return ['openproject', 'op'];
 }
 
-function objectTypes() {
+function objectTypes(functionName:SlashMenuFunction) {
+  if (functionName === 'projectAttribute') return new Set(['project', i18n.t('slashMenu.aliases.project')]);
+
   const types = new Set<string>();
   types.add('wp');
   types.add('work package');
@@ -50,9 +60,10 @@ function objectTypes() {
 }
 
 function functionNames(functionName:SlashMenuFunction) {
+  const name = functionName === 'projectAttribute' ? 'attribute' : functionName;
   const names = new Set<string>();
-  names.add(functionName);
-  names.add(i18n.t(`slashMenu.aliases.${functionName}`));
+  names.add(name);
+  names.add(i18n.t(`slashMenu.aliases.${name}`));
 
   return names;
 }
