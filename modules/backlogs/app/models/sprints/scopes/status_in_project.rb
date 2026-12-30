@@ -56,7 +56,7 @@ module Sprints::Scopes::StatusInProject
     end
 
     def column_in(project, column)
-      own_execution = execution_of(project).reselect("executions.#{column.name}")
+      own_execution = execution_of(project).reselect(SprintExecution.arel_table.alias("executions")[column.name])
 
       Arel::Nodes::Case.new
         .when(team_managed_owner.arel.exists).then(Arel::Nodes::Grouping.new(own_execution.arel))
