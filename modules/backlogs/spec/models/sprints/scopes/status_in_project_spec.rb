@@ -83,6 +83,13 @@ RSpec.describe Sprints::Scopes::StatusInProject, with_flag: { team_managed_sprin
     end
   end
 
+  describe ".not_completed_in" do
+    it "returns team managed sprints without a completed execution of the project and centrally open sprints" do
+      expect(Sprint.not_completed_in(team))
+        .to contain_exactly(team_in_planning, team_active, team_active_elsewhere, central_in_planning, central_active)
+    end
+  end
+
   it "can be combined with other scopes" do
     expect(Sprint.for_project(team).active_in(team)).to contain_exactly(team_active)
   end

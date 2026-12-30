@@ -46,6 +46,11 @@ module Sprints::Scopes::StatusInProject
                 team: where(execution_of(project).where.not(executions: { completed_at: nil }).arel.exists))
     end
 
+    def not_completed_in(project)
+      status_in(central: where(completed_at: nil),
+                team: where(execution_of(project).where.not(executions: { completed_at: nil }).arel.exists.not))
+    end
+
     private
 
     def started_and_completed_at_in(project)
