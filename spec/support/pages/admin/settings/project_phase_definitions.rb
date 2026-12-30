@@ -104,8 +104,8 @@ module Pages
         end
 
         def select_color(color)
-          input = find("label", text: "Color").ancestor(".FormControl").find("input")
-          input.fill_in(with: color)
+          input = find("label", text: "Color").ancestor(".FormControl").find(".ng-input input", visible: :all)
+          input.set(color)
           input.send_keys(:return)
         end
 

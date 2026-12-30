@@ -100,13 +100,13 @@ RSpec.describe "Semantic index administration",
       expect(page).to have_field("Context length", with: "")
       expect(page).to have_field("Dimensions", with: "512")
       expect(page).to have_field("Display name", with: "Docs")
-      expect(find_test_selector("llm-semantic-index--model")).to have_css("input:focus")
+      expect(find_test_selector("llm-semantic-index--model")).to have_css("input:focus", visible: :all)
 
       select_autocomplete(find_test_selector("llm-semantic-index--model"), query: "nomic", select_text: "nomic-embed",
                                                                            results_selector: "#llm-semantic-index-dialog")
 
       expect(page).to have_field("Context length", with: "2048")
-      expect(find_test_selector("llm-semantic-index--model")).to have_css("input:focus")
+      expect(find_test_selector("llm-semantic-index--model")).to have_css("input:focus", visible: :all)
       expect(page).to be_axe_clean.within("#llm-semantic-index-dialog")
 
       find_test_selector("llm-semantic-index--submit").click

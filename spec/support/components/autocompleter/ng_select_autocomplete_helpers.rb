@@ -178,9 +178,10 @@ module Components::Autocompleter
     end
 
     ##
-    # Get the ng_select input element
+    # Get the ng_select input element. A closed single select with a value renders
+    # its input with `opacity: 0`, which Capybara treats as not visible.
     def ng_select_input(from_element = page)
-      from_element.find(".ng-input input")
+      from_element.find(".ng-input input", visible: :all)
     end
 
     ##

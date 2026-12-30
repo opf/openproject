@@ -131,7 +131,7 @@ module Components
         else
           # Fields that auto-submit (e.g. boolean checkboxes) may have already closed the form.
           # Use `first` with minimum: 0 to return nil instead of raising when no input is present.
-          within_field { page.first("input, textarea", minimum: 0)&.send_keys(:return) }
+          within_field { page.first(input_selector, visible: :all, minimum: 0)&.send_keys(:return) }
         end
 
         wait_for_network_idle
@@ -143,7 +143,7 @@ module Components
         elsif cancel_button_present?
           within_field { click_on "Cancel" }
         else
-          within_field { find("input, textarea").send_keys(:escape) }
+          within_field { find(input_selector, visible: :all).send_keys(:escape) }
         end
 
         wait_for_network_idle
@@ -158,6 +158,10 @@ module Components
       end
 
       private
+
+      def input_selector
+        "input:not([type=hidden]), textarea"
+      end
 
       def save_button_present?
         within_field { page.has_button?("Save") }

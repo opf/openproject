@@ -299,9 +299,9 @@ module Components
         input_selector = "#filter_#{id} .advanced-filters--filter-value .ng-input input"
 
         page.document.synchronize do
-          return unless page.has_selector?(input_selector, wait: 0)
+          return unless page.has_selector?(input_selector, visible: :all, wait: 0)
 
-          yield page.find(input_selector, wait: 0)
+          yield page.find(input_selector, visible: :all, wait: 0)
         end
       end
 

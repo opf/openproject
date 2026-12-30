@@ -53,7 +53,7 @@ module FormFields
           within(".ng-value", text: val, visible: :all) { find(".ng-value-icon").click }
           expect_not_selected(val)
         end
-        field_container.find(".ng-input input").send_keys(:escape)
+        field_container.find(".ng-input input", visible: :all).send_keys(:escape)
         expect(field_container).to have_no_css("ng-select.ng-select-opened")
       end
 
@@ -73,8 +73,8 @@ module FormFields
       end
 
       def close_autocompleter
-        if page.has_css?(".ng-select-container input", wait: 0.1)
-          field_container.find(".ng-select-container input").send_keys :escape
+        if page.has_css?(".ng-select-container input", visible: :all, wait: 0.1)
+          field_container.find(".ng-select-container input", visible: :all).send_keys :escape
         end
       end
 
@@ -164,7 +164,7 @@ module FormFields
       private
 
       def dropdown
-        input = field_container.find(".ng-select-container input")
+        input = field_container.find(".ng-select-container input", visible: :all)
         page.document.find(:combo_box_list_box, input)
       end
     end

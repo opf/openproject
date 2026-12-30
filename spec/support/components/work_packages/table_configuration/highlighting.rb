@@ -47,7 +47,7 @@ module Components
 
         # Open select field
         within(page.all(".form--field")[3]) do
-          page.find(".ng-input input").click
+          page.find(".ng-input input", visible: :all).click
         end
         page.find(".ng-dropdown-panel .ng-option", text: label).click
         apply
@@ -59,7 +59,7 @@ module Components
 
         # Open select field
         within(page.all(".form--field")[1]) do
-          page.find(".ng-input input").click
+          page.find(".ng-input input", visible: :all).click
         end
 
         # Delete all previously selected options

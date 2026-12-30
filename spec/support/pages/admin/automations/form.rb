@@ -145,7 +145,7 @@ module Pages
                 autocomplete = true
               end
 
-              target = page.find_field(name)
+              target = page.find_field(name, visible: :all)
               has_no_css?(".ng-spinner-loader") # wait for possible async loading of options for ng-select
               target.send_keys val
             end
@@ -158,7 +158,7 @@ module Pages
         end
 
         def autocomplete?
-          has_selector?(".ng-input")
+          has_selector?(".ng-input", visible: :all)
         end
       end
     end

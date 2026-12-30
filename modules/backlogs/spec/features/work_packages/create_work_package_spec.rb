@@ -87,7 +87,7 @@ RSpec.describe "Create work package", :js do
         # TODO: removed in OP #57688, to be reimplemented
         # fill_in "Story Points", with: "5"
 
-        select_combo_box_option type2.name, from: "Type"
+        select_combo_box_option type2.name, from: "Type", visible: :all
 
         # saving the new story
         click_on "Create"

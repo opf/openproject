@@ -42,6 +42,6 @@ class ProjectStatusField < EditField
   end
 
   def set_to(status_name)
-    page.find(".ng-input input").set("#{status_name}\n")
+    page.find(".ng-input input", visible: :all).set("#{status_name}\n")
   end
 end

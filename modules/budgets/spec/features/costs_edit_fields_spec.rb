@@ -54,7 +54,6 @@ RSpec.describe "Work Package budget fields",
 
     field = create_page.edit_field(:budget)
     field.set_value budget.name
-    page.find(".ng-dropdown-panel .ng-option", text: budget.name).click
 
     field = create_page.edit_field(:subject)
     field.set_value "Some subject"
