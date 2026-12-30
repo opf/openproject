@@ -28,6 +28,8 @@
 #++
 
 module Backlogs::Sprints
+  # Team managed sprints are completed per project, so the acting project is
+  # passed as +options[:project]+, as for the StartContract.
   class FinishContract < ModelContract
     validate :sprint_must_be_active
     validate :user_allowed_to_finish
@@ -39,18 +41,28 @@ module Backlogs::Sprints
 
     private
 
+    def project
+      @project ||= StartContract.acting_project(sprint: model, project: options[:project] || model.project)
+    end
+
     def sprint_must_be_active
-      errors.add(:status, :not_active) unless model.active?
+      errors.add(:status, :not_active) unless model.status_for(project) == "active"
     end
 
     def user_allowed_to_finish
-      errors.add(:base, :error_unauthorized) unless user.allowed_in_project?(:start_complete_sprint, model.project)
+      return if StartContract.can_start_or_complete?(user:, sprint: model, project:)
+
+      errors.add(:base, :error_unauthorized)
     end
 
     def no_unfinished_work_packages
-      unfinished_work_package_count = model.work_packages.without_status_considered_closed.count
+      unfinished_work_package_count = work_packages.without_status_considered_closed.count
 
       errors.add(:base, :unfinished_work_packages, count: unfinished_work_package_count) if unfinished_work_package_count > 0
+    end
+
+    def work_packages
+      model.team_managed? ? model.work_packages.where(project:) : model.work_packages
     end
   end
 end

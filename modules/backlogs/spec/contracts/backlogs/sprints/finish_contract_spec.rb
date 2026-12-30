@@ -93,5 +93,67 @@ RSpec.describe Backlogs::Sprints::FinishContract do
 
       it_behaves_like "contract is valid"
     end
+
+    context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+      let(:owner) do
+        create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                         sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+      end
+      let(:team) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+      let(:other_team) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+      let(:sprint) { create(:sprint, :in_planning, project: owner) }
+      let(:project) { team }
+
+      subject(:contract) { described_class.new(sprint, user, options: { project: team }) }
+
+      before do
+        allow(sprint).to receive(:work_packages).and_call_original
+        create(:sprint_execution, sprint:, project: team)
+      end
+
+      it_behaves_like "contract is valid"
+
+      context "with the permission only in the owning project" do
+        before do
+          mock_permissions_for(user) do |mock|
+            mock.allow_in_project(*permissions, project: owner)
+          end
+        end
+
+        it_behaves_like "contract is invalid", base: :error_unauthorized
+      end
+
+      context "when only another project started the sprint" do
+        subject(:contract) { described_class.new(sprint, user, options: { project: other_team }) }
+
+        let(:project) { other_team }
+
+        it_behaves_like "contract is invalid", status: :not_active
+      end
+
+      context "when the project already completed the sprint" do
+        before { sprint.executions.find_by(project: team).update!(completed_at: Time.zone.now) }
+
+        it_behaves_like "contract is invalid", status: :not_active
+      end
+
+      context "when the project has unfinished work packages in the sprint" do
+        before { create(:work_package, project: team, sprint:) }
+
+        it_behaves_like "contract is invalid", base: :unfinished_work_packages
+      end
+
+      context "when only another project has unfinished work packages in the sprint" do
+        before { create(:work_package, project: other_team, sprint:) }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when the project no longer receives the sprint" do
+        let(:team) { create(:project) }
+
+        it_behaves_like "contract is valid"
+      end
+    end
   end
 end
