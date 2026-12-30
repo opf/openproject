@@ -37,6 +37,11 @@ module Projects::SprintSettings
 
   SPRINT_SHARING_MODES = [NO_SHARING, SHARE_ALL_PROJECTS, SHARE_SUBPROJECTS, RECEIVE_SHARED].freeze
 
+  CENTRALLY_MANAGED = "centrally_managed"
+  TEAM_MANAGED      = "team_managed"
+
+  SPRINT_MANAGEMENT_MODES = [CENTRALLY_MANAGED, TEAM_MANAGED].freeze
+
   BACKLOGS_UNIT_STORY_POINTS = "story_points"
   BACKLOGS_UNIT_TIME = "time"
   BACKLOGS_UNIT_NONE = "none"
@@ -45,6 +50,7 @@ module Projects::SprintSettings
 
   included do
     store_attribute :settings, :sprint_sharing, :string
+    store_attribute :settings, :sprint_management, :string
     store_attribute :settings, :allow_multiple_active_sprints, :boolean
     store_attribute :settings, :estimation_unit, :string
 
@@ -132,6 +138,22 @@ module Projects::SprintSettings
     super || NO_SHARING
   end
 
+  def sprint_management
+    if OpenProject::FeatureDecisions.team_managed_sprints_active?
+      super || CENTRALLY_MANAGED
+    else
+      CENTRALLY_MANAGED
+    end
+  end
+
+  def centrally_managed_sprints?
+    sprint_management == CENTRALLY_MANAGED
+  end
+
+  def team_managed_sprints?
+    sprint_management == TEAM_MANAGED
+  end
+
   def allow_multiple_active_sprints
     super || false
   end
@@ -162,6 +184,10 @@ module Projects::SprintSettings
 
   def share_sprints_with_subprojects?
     sprint_sharing == SHARE_SUBPROJECTS
+  end
+
+  def shares_own_sprints?
+    share_sprints_with_all_projects? || share_sprints_with_subprojects?
   end
 
   def receive_shared_sprints?

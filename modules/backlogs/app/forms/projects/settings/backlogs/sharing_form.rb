@@ -31,6 +31,8 @@ module Projects
   module Settings
     module Backlogs
       class SharingForm < ApplicationForm
+        SHARING_MODES_WITH_MANAGEMENT = [Project::SHARE_ALL_PROJECTS, Project::SHARE_SUBPROJECTS].freeze
+
         form do |sharing_form|
           # TODO: Remove this hidden field, once the `radio_button_group` supports rendering
           # the hidden empty field.
@@ -65,7 +67,12 @@ module Projects
                                sharing: Project::RECEIVE_SHARED)
           end
 
-          sharing_form.html_content { banner_for(Project::SHARE_SUBPROJECTS, type: :info) }
+          if team_managed_sprints_active?
+            sprint_management_group(sharing_form)
+          else
+            sharing_form.html_content { banner_for(Project::SHARE_SUBPROJECTS, type: :info) }
+          end
+
           sharing_form.html_content { banner_for(Project::RECEIVE_SHARED, type: :warning) }
 
           sharing_form.submit(
@@ -88,6 +95,49 @@ module Projects
         private
 
         attr_reader :only_fallback_allowed
+
+        def team_managed_sprints_active?
+          OpenProject::FeatureDecisions.team_managed_sprints_active?
+        end
+
+        def sprint_management_group(sharing_form)
+          sharing_form.group(
+            mt: 4,
+            hidden: SHARING_MODES_WITH_MANAGEMENT.exclude?(model.sprint_sharing),
+            data: {
+              values: SHARING_MODES_WITH_MANAGEMENT.join(" "),
+              "show-when-value-selected-target": "effect"
+            }
+          ) do |group|
+            group.html_content { sprint_management_subhead }
+            sprint_management_radio_buttons(group)
+          end
+        end
+
+        def sprint_management_subhead
+          render(Primer::Beta::Subhead.new(mb: 0)) do |subhead|
+            subhead.with_heading(tag: :h3, size: :medium) { sprint_management_text(:heading) }
+            subhead.with_description { sprint_management_text(:description) }
+          end
+        end
+
+        def sprint_management_radio_buttons(group)
+          group.radio_button_group(name: :sprint_management,
+                                   label: sprint_management_text(:heading),
+                                   visually_hide_label: true) do |radios|
+            Project::SPRINT_MANAGEMENT_MODES.each do |option|
+              radios.radio_button(value: option,
+                                  label: sprint_management_text(:"options.#{option}.label"),
+                                  caption: sprint_management_text(:"options.#{option}.caption"),
+                                  checked: option == model.sprint_management,
+                                  disabled: only_fallback_allowed)
+            end
+          end
+        end
+
+        def sprint_management_text(key)
+          I18n.t("projects.settings.backlog_sharing.sprint_management.#{key}")
+        end
 
         def group_radio_button(group,
                                sharing:,

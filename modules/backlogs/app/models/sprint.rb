@@ -38,6 +38,11 @@ class Sprint < ApplicationRecord
            inverse_of: :sprint,
            dependent: :delete_all
 
+  has_many :executions,
+           class_name: "SprintExecution",
+           inverse_of: :sprint,
+           dependent: :delete_all
+
   accepts_nested_attributes_for :goals,
                                 allow_destroy: true,
                                 reject_if: ->(attributes) {
@@ -61,6 +66,7 @@ class Sprint < ApplicationRecord
          :order_by_date,
          :preceding,
          :receiving_projects,
+         :status_in_project,
          :visible,
          :native_to_sprint_source
 
@@ -119,6 +125,29 @@ class Sprint < ApplicationRecord
 
   def visible_to?(project)
     self.class.for_project(project).exists?(id:)
+  end
+
+  def team_managed?
+    project.present? && project.shares_own_sprints? && project.team_managed_sprints?
+  end
+
+  def execution_for(project)
+    executions.find { |execution| execution.project_id == project.id }
+  end
+
+  def started_at_for(project)
+    team_managed? ? execution_for(project)&.started_at : started_at
+  end
+
+  def completed_at_for(project)
+    team_managed? ? execution_for(project)&.completed_at : completed_at
+  end
+
+  def status_for(project)
+    return "completed" if completed_at_for(project)
+    return "active" if started_at_for(project)
+
+    "in_planning"
   end
 
   def goal_for(project)

@@ -234,7 +234,7 @@ module Backlogs
 
     def start_sprint
       ::Backlogs::Sprints::StartService
-        .new(user: current_user, model: @sprint)
+        .new(user: current_user, model: @sprint, project: @project)
         .call(send_notifications: false)
     end
 

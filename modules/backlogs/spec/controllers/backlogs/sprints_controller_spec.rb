@@ -363,7 +363,7 @@ RSpec.describe Backlogs::SprintsController do
       before do
         allow(Backlogs::Sprints::StartService)
           .to receive(:new)
-          .with(user:, model: sprint)
+          .with(user:, model: sprint, project:)
           .and_return(service)
       end
 
@@ -411,6 +411,31 @@ RSpec.describe Backlogs::SprintsController do
             expect(response).to have_http_status(:forbidden)
             expect(service).not_to have_received(:call)
           end
+        end
+      end
+
+      context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+        let(:owner) do
+          create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                           sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+        end
+        let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+        let!(:sprint) { create(:sprint, project: owner) }
+        let!(:board) { create(:board_grid_with_query, project:, linked: sprint) }
+
+        before do
+          allow(Backlogs::Sprints::StartService)
+            .to receive(:new)
+            .with(user:, model: sprint, project:)
+            .and_return(service)
+        end
+
+        it "starts the sprint for the project without permissions in the owning project", :aggregate_failures do
+          post :start, format: :turbo_stream, params: request_params
+
+          expect(response).to be_successful
+          expect(response).to have_turbo_stream(action: "redirect_to")
+          expect(service).to have_received(:call)
         end
       end
 

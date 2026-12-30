@@ -81,7 +81,7 @@ module Backlogs
     end
 
     def filtered_sprints_for(project)
-      relation = all_sprints_for(project).includes(:project, :task_boards, :goals)
+      relation = all_sprints_for(project).includes(:project, :task_boards, :goals, :executions)
       backlog_filters.sprint_ids.present? ? relation.where(id: backlog_filters.sprint_ids) : relation
     end
 
