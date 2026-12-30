@@ -764,6 +764,30 @@ RSpec.describe CustomField do
         end
       end
     end
+
+    context "on a hierarchy custom field", with_ee: %i[custom_field_hierarchies] do
+      let(:field) { create(:project_custom_field, :hierarchy) }
+      let(:root) { field.hierarchy_root }
+      let!(:europe) { create(:hierarchy_item, parent: root, label: "Europe") }
+      let!(:germany) { create(:hierarchy_item, parent: europe, label: "Germany", short: "DE") }
+      let!(:berlin) { create(:hierarchy_item, parent: germany, label: "Berlin") }
+      let!(:asia) { create(:hierarchy_item, parent: root, label: "Asia") }
+
+      it "returns every item with its full path" do
+        expect(field.possible_values)
+          .to eq([["Europe", europe.id],
+                  ["Europe / Germany (DE)", germany.id],
+                  ["Europe / Germany / Berlin", berlin.id],
+                  ["Asia", asia.id]])
+      end
+
+      it "does not load the ancestors of each item" do
+        field.reload
+
+        expect { field.possible_values }
+          .to have_a_query_limit(3)
+      end
+    end
   end
 
   describe "nested attributes for custom options" do
