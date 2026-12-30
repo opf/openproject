@@ -48,6 +48,8 @@ import {
   openProjectWorkPackageInlineSpec,
   openProjectWorkPackageAttributeInlineSpec,
   openProjectWorkPackageAttributeBlockSpec,
+  openProjectProjectAttributeInlineSpec,
+  openProjectProjectAttributeBlockSpec,
   getOpenProjectSlashMenuItems,
   OpenProjectHashMenu,
 } from '@openproject/blocknote-extensions';
@@ -85,12 +87,14 @@ const schema = BlockNoteSchema.create().extend({
     codeBlock: createCodeBlockSpec(),
     openProjectWorkPackageBlock: openProjectWorkPackageBlockSpec(),
     openProjectWorkPackageAttributeBlock: openProjectWorkPackageAttributeBlockSpec(),
+    openProjectProjectAttributeBlock: openProjectProjectAttributeBlockSpec(),
     mathBlock: createReactMathBlockSpec(),
     diagram: createReactDiagramBlockSpec(),
   },
   inlineContentSpecs: {
     openProjectWorkPackageInline: openProjectWorkPackageInlineSpec,
     openProjectWorkPackageAttributeInline: openProjectWorkPackageAttributeInlineSpec,
+    openProjectProjectAttributeInline: openProjectProjectAttributeInlineSpec,
     math: createReactInlineMathSpec(),
   },
 });
