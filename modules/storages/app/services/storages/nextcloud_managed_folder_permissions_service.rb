@@ -70,6 +70,7 @@ module Storages
       Success(:folder_permissions)
     end
 
+    # rubocop:disable-next Metrics/AbcSize
     def add_remove_users_to_group
       info "Updating user access on automatically managed project folders"
       remote_users = remote_group_users.value_or { return Failure() }

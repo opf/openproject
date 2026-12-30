@@ -75,7 +75,7 @@ module Storages
 
               if @project_storage.project_folder_id_duplicated?
                 error(
-                  "Project Storage #{@project_storage.id} has a duplicated project_folder_id #{@project_storage.project_folder_id}."
+                  "ProjectStorage #{@project_storage.id} has a duplicated folder_id #{@project_storage.project_folder_id}."
                 )
                 return Failure(SimpleError.new(source: self.class.name, code: :folder_id_collision))
               end
