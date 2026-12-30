@@ -116,7 +116,7 @@
     "@mantine/core": "^9.9.2",
     "@mantine/hooks": "^9.9.2",
     "@mantine/utils": "^6.0.22",
-    "@ng-select/ng-select": "^24.2.3",
+    "@ng-select/ng-select": "^24.2.5",
     "@ngneat/content-loader": "^7.0.0",
     "@openproject/blocknote-extensions": "^0.3.7",
     "@openproject/octicons-angular": "^19.40.0",
