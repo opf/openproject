@@ -12,6 +12,7 @@ import {
   openProjectWorkPackageAttributeInlineSpec,
   openProjectWorkPackageAttributeBlockSpec,
   openProjectProjectAttributeInlineSpec,
+  openProjectProjectAttributeBlockSpec,
   getOpenProjectSlashMenuItems,
   OpenProjectFormattingToolbar,
   OpenProjectHashMenu,
@@ -26,6 +27,7 @@ const defaultSchema = BlockNoteSchema.create().extend({
   blockSpecs: {
     openProjectWorkPackageBlock: openProjectWorkPackageBlockSpec(),
     openProjectWorkPackageAttributeBlock: openProjectWorkPackageAttributeBlockSpec(),
+    openProjectProjectAttributeBlock: openProjectProjectAttributeBlockSpec(),
   },
   inlineContentSpecs: {
     openProjectWorkPackageInline: openProjectWorkPackageInlineSpec,

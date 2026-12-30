@@ -2,7 +2,7 @@ import { page, userEvent } from 'vitest/browser';
 
 interface InlineNode { type:string, props?:Record<string, unknown> }
 
-export interface EditorDocument { document:{ content?:InlineNode[] }[] }
+export interface EditorDocument { document:{ type:string, props?:Record<string, unknown>, content?:InlineNode[] }[] }
 
 export const attributePropsIn = (editor:EditorDocument, type:string) => editor.document
   .flatMap((block) => block.content ?? [])

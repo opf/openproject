@@ -11,6 +11,8 @@ export const formattingToolbarVisible = () =>
     return getComputedStyle(he).display !== 'none' && he.childElementCount > 0;
   });
 
+export const liveRegion = () => document.querySelector('.op-bn-live-region');
+
 function touchAt(element:Element) {
   const rect = element.getBoundingClientRect();
   return new Touch({

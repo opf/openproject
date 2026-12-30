@@ -6,6 +6,7 @@ import { mockWorkPackage, workPackageCollection } from '../../../mocks/handlers'
 import { renderEditor, renderEditorInShadowDom } from '../../../helpers/renderEditor';
 import {
   formattingToolbarVisible,
+  liveRegion,
   openBlockCardPopover,
   openInlineWorkPackagePopover,
 } from '../../../helpers/editorHelpers';
@@ -60,7 +61,6 @@ const optionsMenu = () => page.getByRole('menu', { name: 'Options for work packa
 const openItem = () => page.getByRole('menuitem', { name: 'Open work package #123 in new tab' });
 const sizeItem = () => page.getByRole('menuitem', { name: /^Change size/ });
 const removeItem = () => page.getByRole('menuitem', { name: 'Remove work package' });
-const liveRegion = () => document.querySelector('.op-bn-live-region');
 const firstParagraphText = () => document.querySelector('.bn-inline-content')?.textContent;
 
 async function openOptionsWithKeyboard() {

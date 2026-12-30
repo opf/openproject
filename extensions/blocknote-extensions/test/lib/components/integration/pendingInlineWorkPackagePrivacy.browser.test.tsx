@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { InlineWorkPackage } from '../../../../lib/components/WorkPackage/Inline/InlineWorkPackage';
 import { renderEditor } from '../../../helpers/renderEditor';
+import type { AnyEditor } from '../../../../lib/editorTypes';
 
 // Regression coverage for real-time collaboration privacy: a pending inline
 // or block work package is only "resolvable" (shows a search dialog) on the
@@ -37,6 +38,27 @@ describe('Pending inline work package/block privacy', () => {
     const inlineWp = document.querySelector('.op-bn-inline-wp');
     expect(inlineWp).not.toBeNull();
     expect(inlineWp?.textContent).toBe('');
+  });
+
+  it.each([
+    { type: 'openProjectWorkPackageInline', props: { wpid: 'pending:foreign' } },
+    { type: 'openProjectWorkPackageAttributeInline', props: { wpid: 'pending:foreign' } },
+    { type: 'openProjectProjectAttributeInline', props: { projectId: 'pending:foreign' } },
+  ])('inline: typing next to a foreign pending $type keeps it', async (pending) => {
+    let editor!:AnyEditor;
+    renderEditor({
+      initialContent: [{ type: 'paragraph', content: [pending, 'after'] }],
+      onEditor: (created) => { editor = created; },
+    });
+    await expect.element(page.getByText('after')).toBeVisible();
+
+    editor.focus();
+    editor.setTextCursorPosition(editor.document[0], 'start');
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.keyboard('typed');
+
+    await expect.poll(() => JSON.stringify(editor.document[0].content)).toContain('typed');
+    expect(editor.document[0].content).toContainEqual(expect.objectContaining({ type: pending.type }));
   });
 
   it('block: renders no search dropdown for a work package block that was never registered locally', async () => {

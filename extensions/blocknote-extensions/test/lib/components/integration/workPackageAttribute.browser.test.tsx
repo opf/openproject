@@ -407,7 +407,7 @@ describe('Size menu of a long text taller than the screen', () => {
     await expect.element(page.getByText('A long line', { exact: false }).first()).toBeVisible();
 
     await userEvent.click(document.querySelector('.op-bn-wp-attribute-block')!);
-    await userEvent.click(page.getByRole('menuitem', { name: /^Change size/ }));
+    await userEvent.click(page.getByRole('menuitem', { name: /^Change what is shown/ }));
     const menu = page.getByTestId('size-menu').element();
     const menuBox = menu.getBoundingClientRect();
 
@@ -430,8 +430,11 @@ describe('Options of a work package attribute', () => {
     const menu = page.getByRole('menu', { name: 'Options for Status of work package PROJ-321' });
     await expect.element(menu).toBeVisible();
     await expect.element(menu.getByRole('menuitem', { name: 'Open work package PROJ-321 in new tab' })).toHaveTextContent('Open PROJ-321');
-    await expect.element(menu.getByRole('menuitem', { name: 'Change size: Value' })).toHaveTextContent('Value');
+    await expect.element(menu.getByRole('menuitem', { name: 'Change what is shown: Value' })).toHaveTextContent('Value');
     await expect.element(menu.getByRole('menuitem', { name: 'Remove work package attribute' })).toHaveTextContent('Remove');
+
+    await userEvent.click(menu.getByTitle('Change what is shown'));
+    await expect.element(page.getByRole('menu', { name: 'Change what is shown' })).toBeVisible();
   });
 
   it('open the work package in a new tab', async () => {
@@ -453,7 +456,7 @@ describe('Options of a work package attribute', () => {
     });
     await userEvent.click(page.getByRole('button', { name: 'In progress' }));
 
-    await userEvent.click(page.getByRole('menuitem', { name: 'Change size: Value' }));
+    await userEvent.click(page.getByRole('menuitem', { name: 'Change what is shown: Value' }));
     await userEvent.click(page.getByRole('menuitemradio', { name: 'Label + value' }));
 
     await expect.element(page.getByRole('button', { name: 'Status: In progress' })).toBeVisible();

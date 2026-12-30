@@ -64,6 +64,10 @@ export function inPlaceHandlers<Result>(
   };
 }
 
+export function isPendingNode(node:ProsemirrorNode):boolean {
+  return Object.values(node.attrs).some((value) => typeof value === 'string' && isPendingId(value));
+}
+
 export function findPendingInline(doc:ProsemirrorNode, pendingId:string, type:string):FoundPendingInline | null {
   if (!isPendingId(pendingId)) return null;
 

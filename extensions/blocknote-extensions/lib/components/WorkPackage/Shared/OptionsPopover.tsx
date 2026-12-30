@@ -41,6 +41,7 @@ export const WpOptionsPopover = ({
   const openId = wp?.displayId ?? displayId;
   const id = openId ? formatWorkPackageId(openId) : undefined;
   const activeSize = isBlock ? (currentBlockSize ?? 'm') : currentSize;
+  const sizeLabel = t(`sizes.${activeSize}.label`);
 
   const sizeOption = (size:InlineWpSize | BlockWpSize, pick:() => void) => ({
     key: size,
@@ -72,7 +73,9 @@ export const WpOptionsPopover = ({
         ariaLabel: t('options.openAriaLabel', { id }),
       } : undefined}
       activeSize={activeSize}
-      sizeLabel={t(`sizes.${activeSize}.label`)}
+      sizeLabel={sizeLabel}
+      changeSizeLabel={t('options.changeSize')}
+      changeSizeAriaLabel={t('options.changeSizeAriaLabel', { size: sizeLabel })}
       sizeGroups={sizeGroups}
       removeAriaLabel={t('options.removeAriaLabel')}
     />
