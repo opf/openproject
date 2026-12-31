@@ -8,6 +8,13 @@ keywords: development setup docker
 
 # OpenProject development setup via docker
 
+> **Note**: The development environment has been unified into devcontainers — see
+> [`.devcontainer/README.md`](../../../../.devcontainer/) for the recommended setup
+> (VS Code, RubyMine, the Dev Container CLI, or `bin/compose`). This document covers what remains
+> docker-compose-specific: the system test stack, the optional companion services, and the
+> standalone TLS proxy. A [migration table](#migration-from-the-legacy-compose-setup) maps the old
+> services, commands and environment variables onto the new ones.
+
 The quickest way to get started developing OpenProject is to use the docker setup.
 
 ## Requirements
@@ -18,7 +25,12 @@ And nothing else!
 
 ## Existing PostgreSQL data
 
-The development databases now use PostgreSQL 18 with pgvector. Existing PostgreSQL 17 volumes require an explicit upgrade or a PostgreSQL 17 image and mount override. Follow the [PostgreSQL 18 migration guide](../../../installation-and-operations/misc/migration-to-postgresql18/) before starting the new containers. Apply the instructions to both `db` and `db-test`, and rebuild the backend image for PostgreSQL 18 client tools.
+The development database runs PostgreSQL 17 with pgvector (set `POSTGRES_VERSION` in `.env` to change
+it) and lives in its own volume, so legacy development data is not picked up automatically. The test
+database uses PostgreSQL 18; existing PostgreSQL 17 volumes for it require an explicit upgrade or a
+PostgreSQL 17 image and mount override — follow the
+[PostgreSQL 18 migration guide](../../../installation-and-operations/misc/migration-to-postgresql18/)
+before starting those containers.
 
 ## Quick start
 
@@ -27,7 +39,9 @@ To get right into it and just start the application you can just do the followin
 ```shell
 git clone https://github.com/opf/openproject.git
 cd openproject
-cp .env.example .env
+
+bin/compose setup   # provisions the database and installs the dependencies (run once)
+bin/compose start   # starts the stack and the backend, frontend and worker screens
 ```
 
 Optional: In case you want to develop on the OpenProject _BIM edition_ you need to set the
@@ -37,33 +51,19 @@ environmental variable accordingly in your `.env` file.
 OPENPROJECT_EDITION=bim
 ```
 
-Then continue the setup:
-
-```shell
-cp docker-compose.override.example.yml docker-compose.override.yml
-
-# Required: create the `gateway` docker network. Services like hocuspocus
-# join it; the optional TLS proxy (see "TLS support" below) and other
-# external services such as Nextcloud or Keycloak join the same network
-# when present. Safe to run multiple times.
-docker network create gateway 2>/dev/null || true
-
-bin/compose setup
-docker compose up -d backend
-```
-
-`bin/compose setup` sets up the database and installs the backend, frontend and `hocuspocus` dependencies. It refuses to
-run while a local `config/database.yml` exists.
+The backend, frontend and worker run as `screen` sessions inside the `openproject` container
+(`screen -x backend|frontend|worker` to attach, see the
+devcontainer [README](../../../../.devcontainer/)). Once everything is done booting you
+can access the application under `http://localhost:3000`.
 
 Optional: In case you want to develop on the OpenProject _BIM edition_ you need
 to install all the required dependencies and command line tools to convert IFC
 files into XKT files, so that the BIM models can be viewed via the _Xeokit_
 BIM viewer. As the conversions are done by background jobs you need install
-those tools within the `worker` service:
+those tools within the worker screen:
 
 ```shell
-docker compose up -d worker
-docker compose exec -u root worker setup-bim
+bin/compose exec openproject sudo -u root setup-bim
 ```
 
 Please find below instructions on how to start and stop the workers.
@@ -113,18 +113,20 @@ Copy the env example to `.env`
 cp .env.example .env
 ```
 
-Afterward, set the environment variables to your liking. `DEV_UID` and `DEV_GID` are required to be set so your project
-directory will not end up with files owned by root.
+Afterward, set the environment variables to your liking. (`DEV_UID` and `DEV_GID` are no longer needed —
+the devcontainer adjusts the user IDs automatically.)
 
 `docker compose` will load the env from this file.
 
-`docker-compose.yml` publishes the `backend` on `PORT` (default `3000`) and the `frontend` on `FE_PORT` (default `4200`).
+The stack publishes the backend on `PORT` (default `3000`) and the frontend on `FE_PORT` (default `4200`).
 If one of these ports is already in use, change `PORT` or `FE_PORT` in your `.env` file.
 
 You will also want to create a `docker-compose.override.yml` file for local changes, e.g. exposing further ports such
 as the database or VNC. To replace a setting from `docker-compose.yml` rather than extending it, see the instructions
 for [!reset](https://docs.docker.com/reference/compose-file/merge/#reset-value) and
-[!override](https://docs.docker.com/reference/compose-file/merge/#replace-value).
+[!override](https://docs.docker.com/reference/compose-file/merge/#replace-value). Note that when using the devcontainer
+tooling (VS Code, Dev Container CLI) instead of `bin/compose`, the override file is
+`.devcontainer/docker-compose.override.yml`.
 
 There is an example you can use out of the box.
 
@@ -132,112 +134,79 @@ There is an example you can use out of the box.
 cp docker-compose.override.example.yml docker-compose.override.yml
 ```
 
-### 3) Create the shared `gateway` network
+### 3) Create the shared `gateway` network (optional)
 
-Services like `hocuspocus` (and, when added, external dev services such as
-Nextcloud or Keycloak, plus the optional TLS proxy described under
-[TLS support](#tls-support)) all join a shared docker network called
-`gateway`. It's declared in `docker-compose.yml` as an externally-managed
-network, so docker compose expects it to exist before any service starts.
-
-Create it once:
+The development and test stacks do not need it. The optional companion services (GitLab, Garage,
+Nextcloud, Forgejo, Jira Software) and the TLS proxy described under [TLS support](#tls-support)
+join a shared docker network called `gateway` — create it once if you run any of them:
 
 ```shell
-docker network create gateway
+docker network create gateway 2>/dev/null || true
 ```
-
-`docker network create gateway 2>/dev/null || true` is the idempotent form if
-you want to fold it into a setup script.
 
 ### 4) Setup database and install dependencies
 
 ```shell
-# This will start the database as a dependency
-# and then run the migrations and seeders,
-# and will install all required server dependencies
-docker compose run --rm backend setup
-
-# This will install the web dependencies
-docker compose run --rm frontend npm install
-
-# This will install the dependencies of the collaborative editing server
-docker compose run --rm hocuspocus npm install
+bin/compose setup
 ```
 
-`bin/compose setup` runs these three commands for you.
+This starts the stack and runs `.devcontainer/update.sh` inside the `openproject` container, which
+installs the dependencies, creates and seeds the database, and prepares the test database. The script
+is idempotent and also brings the database back into sync after switching branches.
 
 ### 5) Start the stack
 
-The docker compose file also has the test containers defined. The easiest way to start only the development stack, use
-
 ```shell
-docker compose up backend
+bin/compose start
 ```
 
-If you want to see the frontend logs, too.
+This starts the `openproject` container (with the database and the certificate bundle as dependencies)
+and launches the backend, frontend and worker as `screen` sessions inside it. Attach to them with
+`screen -x backend|frontend|worker` (detach with `Ctrl+A+D`); their logs are also written to
+`.devcontainer/logs/`.
 
-```shell
-docker compose up backend frontend
-```
+The test containers are defined in `.devcontainer/testing/` behind the `testing` profile — see
+[Running tests](#running-tests).
 
-Alternatively, if you do want to detach from the process you can use the `-d` option.
+The first run can take quite a long time while all gems are installed. They are cached in a docker
+volume, so subsequent runs start a lot quicker.
 
-```shell
-docker compose up -d backend
-```
-
-The logs can still be accessed like this.
-
-```shell
-# Print the logs of the `frontend` service until the time you execute this command
-docker compose logs frontend
-
-# Print the logs of the `backend` service and follow the log outputs
-docker compose logs -f backend
-```
-
-Those commands only start the frontend and backend containers and their dependencies. This excludes the workers, which
-are needed to execute certain background actions. Nevertheless, for most interactions the worker jobs are not needed. If
-needed, the workers can be started with the following command. Be aware that this process will consume a lot of the
-system's resources.
-
-```shell
-# Start the worker service and let it run continuously
-docker compose up -d worker
-```
-
-This process can take quite a long time on the first run where all gems are installed for the first time. However, these
-are cached in a docker volume. Meaning that from the 2nd run onwards it will start a lot quicker.
-
-Wait until you see `✔ Compiled successfully.` in the frontend logs and the success message from Puma in the backend
-logs. This means both frontend and backend have come up successfully. You can now access OpenProject
-under `http://localhost:3000`. The `frontend` service on port `4200` only serves the frontend assets, which it rebuilds
-when you change frontend code; it does not serve the application itself.
+Wait until you see `✔ Compiled successfully.` in the frontend screen and the success message from Puma
+in the backend screen. You can now access OpenProject under `http://localhost:3000`. The frontend on
+port `4200` only serves the frontend assets, which it rebuilds when you change frontend code; it does
+not serve the application itself.
 
 Again the first request to the server can take some time too. But subsequent requests will be a lot faster.
 
-Changes you make to the code will be picked up automatically. No need to restart the containers.
+Changes you make to the code will be picked up automatically. No need to restart anything.
 
 ### Volumes
 
-There are volumes for
+The development stack has volumes for
 
-- the attachments (`_opdata`)
-- the database (`_pgdata`)
+- the database (`_postgresql-data`)
 - the bundle (rubygems) (`_bundle`)
-- the tmp directory (`_tmp`)
-- the test database (`_pgdata-test`)
-- the test tmp directory (`_tmp-test`)
+- the tmp directory (`_openproject-tmp`) — including `tmp/local_secret.txt` (the development secret
+  key, keep it or everyone gets logged out and encrypted data becomes unreadable) and `tmp/files/`
+  (uploaded attachments)
+
+The test stack has volumes for
+
+- the test database (`_pgdata-test`) and the test tmp directory (`_tmp-test`)
+- the test frontend assets (`_fedata-test`) and the browser downloads (`_downloads-test`)
+- the shared attachments (`_opdata`) and bundle (`_bundle`)
 
 This means these will stay between runs even if you stop (or remove) and restart the containers. If you want to reset
-the data you can delete the docker volumes via `docker volume rm`.
+the data you can delete the docker volumes via `docker volume rm`, or `bin/compose reset` for everything of this
+checkout.
 
 ## Running tests
 
-Start all linked containers and migrate the test database first:
+`bin/compose rspec` starts the test stack (`.devcontainer/testing/`, profile `testing`), waits until
+it is ready, and runs the specs inside the `backend-test` container. To start the stack manually:
 
 ```shell
-docker compose up -d backend-test
+docker compose --profile testing up -d backend-test
 ```
 
 Afterward, you can start the tests in the running `backend-test` container:
@@ -444,52 +413,15 @@ It will take a couple of seconds to start, as there is a health check in the ste
 
 ### Amend Docker services for local TLS
 
-When running the local setup with TLS, some services in `docker-compose.yml` require additional
-configuration so that `traefik` knows which requests to route.
+The `docker/dev/tls` proxy stack routes HTTPS for services on the shared `gateway` network. For a
+companion service, add its traefik labels and the `external` network via your
+`docker-compose.override.yml` — an example configuration is provided in
+`docker/dev/tls/docker-compose.core-override.example.yml`; adjust hostnames as necessary.
 
-You need to specify, for each service, the `traefik` labels that define its HTTP router.
-An example configuration is provided in `docker/dev/tls/docker-compose.core-override.example.yml`.
-Copy its contents into your own `docker-compose.override.yml` in the repository root, and adjust hostnames if necessary.
-
-Ensure that both the `backend` and `frontend` services:
-
-- are attached to the same `networks` as `traefik`
-- have the appropriate `traefik` labels
-
-Example:
-
-```yaml
-frontend:
-  networks:
-    - external
-  labels:
-    - "traefik.enable=true"
-  ...
-
-backend:
-  networks:
-    - external
-  labels:
-    - "traefik.enable=true"
-  ...
-```
-
-This ensures that traefik will route HTTPS requests for `openproject.local` and `openproject-assets.local` to the
-correct containers in your local setup.
-
-In addition, we need to alter the environmental variables used in the new overrides. So we need to amend the `.env` file
-like that:
-
-```shell
-OPENPROJECT_DEV_HOST=openproject.local
-OPENPROJECT_DEV_URL=https://${OPENPROJECT_DEV_HOST}
-```
-
-After amending the override file and the `.env`, ensure that you restart the stack.
-
-```shell
-docker compose up -d backend
-```
+For OpenProject itself, prefer the integrated TLS editions instead: the `*-traefik` devcontainer
+configurations (`.devcontainer/keycloak-traefik`, `.devcontainer/hocuspocus-traefik`,
+`.devcontainer/xwiki-traefik`, `.devcontainer/all`) bring up the proxy and the CA for the development
+stack — see the [devcontainer README](../../../../.devcontainer/).
 
 ### Adding a new service
 
@@ -562,7 +494,8 @@ Cached assets from a previous build may prevent the updated frontend from loadin
 
 ## GitLab CE Service
 
-Within `docker/dev/gitlab` a compose file is provided for running local Gitlab instance with TLS support. This provides
+Within `.devcontainer/services/gitlab` (the old `docker/dev/gitlab` path keeps working) a compose file
+is provided for running local Gitlab instance with TLS support. This provides
 a production like environment for testing the OpenProject GitLab integration against a community edition GitLab instance
 accessible on `https://gitlab.local`.
 
@@ -595,42 +528,24 @@ docker compose --project-directory docker/dev/gitlab exec -it gitlab gitlab-rake
 
 ## Keycloak Service
 
-> NOTE: OpenID connect is an enterprise feature in OpenProject. So, to be able to use this feature for development setup, we need to have an Enterprise edition token which is restricted to the domain `openproject.local`
+> NOTE: OpenID connect is an enterprise feature in OpenProject. So, to be able to use this feature for development setup, we need to have an Enterprise edition token which is restricted to the domain `openproject.localhost`
 
-Within `docker/dev/keycloak` a compose file is provided for running local keycloak instance with TLS support. This provides
-a production like environment for testing the OpenProject Keycloak integration against a keycloak instance accessible on `https://keycloak.local`.
+Keycloak is provided as a devcontainer edition: start it with
+`devcontainer up --config .devcontainer/keycloak-traefik/devcontainer.json` (or use
+`.devcontainer/all`) — see the [devcontainer README](../../../../.devcontainer/). It brings
+up Keycloak and the TLS proxy already configured. The standalone `docker/dev/keycloak` compose file
+from before the unification has been removed; its custom theme lives on in
+`.devcontainer/services/keycloak/themes`.
 
-> NOTE: Configure [TLS Support](#tls-support) first before starting the Keycloak service
-
-### Running the Keycloak Instance
-
-Start up the docker compose service for Keycloak as follows:
-
-```shell
-docker compose --project-directory docker/dev/keycloak up -d
-```
-
-Once the keycloak service is started and running, you can access the keycloak instance on `https://keycloak.local`
-and login with initial username and password as `admin`.
-
-Keycloak being an OpenID connect provider, we need to setup an OIDC integration for OpenProject.
-[Setup OIDC (keycloak) integration for OpenProject](../../../system-admin-guide/authentication/openid-providers/)
-
-Once the above setup is completed, In the root `docker-compose.override.yml` file, uncomment all the environment in `backend` service for keycloak and set the values according to configuration done in keycloak for OpenProject Integration.
-
-```shell
-# Stop all the service if already running
-docker compose down
-
-# or else simply start frontend service
-docker compose up -d frontend
-```
-
-Upon setting up all the things correctly, we can see a login with `keycloak` option in login page of `OpenProject`.
+Once Keycloak is up, you can log in with `admin`/`admin`. To connect OpenProject to it, see
+[Setup OIDC (keycloak) integration for OpenProject](../../../system-admin-guide/authentication/openid-providers/).
+Upon setting up everything correctly, a login with `keycloak` option appears on the OpenProject login page.
 
 ## Garage Service (local S3 storage backend)
 
-Within `docker/dev/garage` a compose file is provided for running a local [Garage](https://garagehq.deuxfleurs.fr/) instance, an S3 compatible data store which can be used for simulating uploads of files to S3.
+Within `.devcontainer/services/garage` (the old `docker/dev/garage` path keeps working) a compose file is provided for
+running a local [Garage](https://garagehq.deuxfleurs.fr/) instance, an S3 compatible data store which can be used for
+simulating uploads of files to S3.
 Without TLS, its S3 API is available on `http://localhost:3900`. When running with TLS support, it is accessible on `https://garage.local`, which requires adding `garage.local` to your `/etc/hosts` (see [Resolving host names](#resolving-host-names)).
 
 ### Running the Garage Instance
@@ -643,15 +558,17 @@ docker/dev/garage/setup
 
 This starts Garage in the foreground so you can follow its logs, and creates a bucket named `openproject-uploads` which is used to store uploaded files. Stop it with `Ctrl+C`. Pass `--detach` to run it in the background instead. The bootstrap is idempotent, so the script can be used to start Garage every time.
 
-If you want to use TLS support, make sure to copy and uncomment the Garage configuration environment variables in `docker/dev/tls/docker-compose.core-override.example.yml` to your `docker-compose.override.yml` file in the project root directory. If you want to use Garage without TLS support, make sure to copy the environment variables from `docker/dev/garage/docker-compose.core-override.example.yml` to your `docker-compose.override.yml` file (in the project root directory).
-After that, hard restart the `backend` service to apply the changes:
+To point OpenProject at Garage, copy the environment variables from
+`docker/dev/garage/docker-compose.core-override.example.yml` (or the TLS variant under
+`docker/dev/tls/`) into your `docker-compose.override.yml` for the `openproject` service, or configure
+the S3 storage in OpenProject's administration UI. Afterwards restart the stack to apply the changes:
 
 ```shell
-docker compose down backend
-docker compose up backend
+bin/compose restart
 ```
 
-Another option is to use the Garage service running in docker with OpenProject running locally. To do this, add the environment variables from `docker/dev/garage/docker-compose.core-override.example.yml` to your `.env` file and restart OpenProject after that. As `.env` is loaded in the test environment as well, add `OPENPROJECT_ATTACHMENTS__STORAGE=file` to a `.env.test` file to keep running the test suite against local file storage.
+As `.env` is loaded in the test environment as well, add `OPENPROJECT_ATTACHMENTS__STORAGE=file` to a
+`.env.test` file to keep running the test suite against local file storage.
 
 Garage does not come with a management UI. To inspect the uploaded files, use the AWS CLI provided by the compose file:
 
@@ -670,17 +587,16 @@ pull the latest changes.
 It's common to just start a debugger within ruby code using `binding.pry`. This works as expected with the application
 running as shown above.
 
-However, keep in mind that you won't see the pry console unless you attach to the container of the `backend` service.
-The easiest way to do that is getting the container name from the docker compose list and attaching to it with the
-standard docker command.
+However, keep in mind that you won't see the pry console unless you attach to the container or use
+`bin/compose run` (backend in the foreground). The development container has the fixed name
+`openproject-dev`:
 
 ```shell
 # Check all running services and their containers.
-# As a default the `backend` container has the name `openproject-backend-1`
 docker compose ps
 
 # Attach to the container
-docker attach openproject-backend-1
+docker attach openproject-dev
 ```
 
 Inside the `backend` container you have a standard rails console. If you attached to the container **after** you run
@@ -693,7 +609,7 @@ it will close and restart the backend container.
 
 When a dependency of the image or the base image itself is changed you may need rebuild the image. For instance when the
 Ruby version is updated you may run into an error like the following when
-running `docker compose run --rm backend setup`:
+running `bin/compose setup`:
 
 ```text
 Your Ruby version is 2.7.6, but your Gemfile specified ~> 3.2.3
@@ -702,7 +618,7 @@ Your Ruby version is 2.7.6, but your Gemfile specified ~> 3.2.3
 This means that the current image is out-dated. You can update it like this:
 
 ```shell
-docker compose build --pull
+bin/compose build --pull openproject
 ```
 
 ## Migrating Your Local Database Between Docker Versions
@@ -727,7 +643,8 @@ Make sure the database service is running normally.
 2. Create a database dump using a PostgreSQL-compatible tool such as `pg_dump` or `pg_dumpall`.
 This ensures you have a consistent export of your data before making any destructive changes.
 3. Copy the resulting dump file from inside the database container to your local machine,
-so it remains accessible after removing the Docker volumes.
+so it remains accessible after removing the Docker volumes. The development database runs in the
+container `openproject-dev-db` (service `postgresql`).
 
 ```shell
 # Copying backup to the local machine:
@@ -754,4 +671,21 @@ docker compose cp openproject_backup.sql <db-container-name>:/tmp/openproject_ba
 docker compose exec -T <db-container-name> psql -U <db-user> <db-name> -f /tmp/openproject_backup.sql
 ```
 
-9. Start the remaining services (backend, frontend, etc.) using the standard setup process. The stack should now function as expected, with your previous data restored and the environment updated.
+9. Start the remaining services using the standard setup process (`bin/compose start`). The stack should now function as expected, with your previous data restored and the environment updated.
+
+## Migration from the legacy compose setup
+
+| Before | Now |
+|---|---|
+| `backend`, `frontend`, `worker` services | one `openproject` container; the three run as `screen` sessions inside it (`bin/compose start`) |
+| `db` service | `postgresql` service (container `openproject-dev-db`) |
+| `cache` (memcached) service | dropped — development caching is off by default; re-add it via an override file if you need it |
+| `hocuspocus` service | provided by the devcontainer editions (`.devcontainer/services/hocuspocus`) |
+| standalone `docker/dev/keycloak`, `docker/dev/squashtm`, `docker/dev/xwiki` compose files | devcontainer editions (`.devcontainer/*-traefik`, `.devcontainer/all`) and `.devcontainer/services/*`; the keycloak theme moved into `.devcontainer/services/keycloak/themes` |
+| `DEV_UID` / `DEV_GID` in `.env` | not needed — the devcontainer adjusts user IDs automatically |
+| `LOCAL_DEV_CHECK` | gone with the legacy compose gate |
+| `OPENPROJECT_DEV_HOST` / `OPENPROJECT_DEV_URL` | superseded by `OPENPROJECT_DOCKER_DEV_TLD` (default `localhost`) |
+| hardcoded SSRF allowlist in the legacy compose | the devcontainer computes it from the running services; adjust via `start.user.sh` |
+| `docker compose exec backend …` | `bin/compose exec openproject …` (the legacy names are translated automatically) |
+| root `docker-compose.override.yml` | unchanged for `bin/compose` and plain `docker compose`; use `.devcontainer/docker-compose.override.yml` for the devcontainer tooling |
+| `PORT`, `FE_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`, `DB_HOST`, `DB_PORT`, `OPENPROJECT_EDITION`, `OPENPROJECT_RAILS__RELATIVE__URL__ROOT`, hocuspocus URL/secret, `POSTGRES_VERSION`, `CI_JOBS`, `CKEDITOR_BUILD_DIR` | unchanged — still read from `.env` |

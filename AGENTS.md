@@ -29,7 +29,7 @@ Before building or running checks, verify Ruby against [.ruby-version](.ruby-ver
 - `app/` — Rails application code
 - `config/` — Rails configuration, routes, locales
 - `db/` — Database migrations and seeds
-- `docker/dev/` — Docker development environment
+- `.devcontainer/` — devcontainer development environment; `docker/dev/` holds compatibility symlinks and the standalone TLS proxy stack
 - `frontend/` — TypeScript frontend (Stimulus/Turbo; legacy Angular)
 - `lib/` — Ruby libraries and extensions
 - `lookbook/` — ViewComponent previews (<https://qa.openproject-edge.com/lookbook/>)

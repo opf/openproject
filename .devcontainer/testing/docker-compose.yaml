@@ -1,0 +1,186 @@
+# The system test stack (moved from the root docker-compose.yml verbatim).
+# Start it with `docker compose --profile testing up -d backend-test` from the
+# repository root, or `bin/compose rspec`.
+networks:
+  testing:
+
+volumes:
+  downloads-test:
+  opdata:
+  bundle:
+  pgdata-test:
+  tmp-test:
+  fedata-test:
+
+x-op-hocuspocus: &hocuspocus
+  # On macOS you may need to specify the platform in your `docker-compose.override.yml`:
+  # platform: linux/amd64
+  image: node:24-alpine
+  restart: unless-stopped
+  environment:
+    - SECRET=secret12345
+    - NODE_TLS_REJECT_UNAUTHORIZED=0
+  working_dir: /app
+  command: sh -c "npm run dev"
+  volumes:
+    - ../../extensions/op-blocknote-hocuspocus:/app
+
+services:
+  db-test:
+    profiles:
+      - testing
+    image: openproject/postgres:${POSTGRES_VERSION:-18}
+    stop_grace_period: "3s"
+    volumes:
+      - "pgdata-test:/var/lib/postgresql"
+    environment:
+      POSTGRES_DB: openproject
+      POSTGRES_USER: openproject
+      POSTGRES_PASSWORD: openproject
+    networks:
+      - testing
+
+  hocuspocus-test:
+    <<: *hocuspocus
+    profiles:
+      - testing
+    networks:
+      - testing
+
+  frontend-test:
+    profiles:
+      - testing
+    build:
+      context: ../..
+      dockerfile: .devcontainer/docker/frontend/Dockerfile
+      args:
+        DEV_UID: $DEV_UID
+        DEV_GID: $DEV_GID
+    command: "npm run serve"
+    volumes:
+      - "../../:/home/dev/openproject"
+      - "fedata-test:/home/dev/openproject/public/assets/frontend"
+    environment:
+      PROXY_HOSTNAME: backend-test
+      CHROME_BIN: chromium
+      FE_PORT: 4200
+      FE_HOST: frontend-test
+    networks:
+      - testing
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://frontend-test:4200/"]
+
+  backend-test:
+    profiles:
+      - testing
+    build:
+      context: ../..
+      dockerfile: .devcontainer/docker/backend/Dockerfile
+      args:
+        DEV_UID: $DEV_UID
+        DEV_GID: $DEV_GID
+      target: test
+    command: setup-tests
+    hostname: backend-test
+    networks:
+      - testing
+    depends_on:
+      db-test:
+        condition: service_started
+      selenium-hub:
+        condition: service_started
+      frontend-test:
+        condition: service_healthy
+      cuprite-chrome:
+        condition: service_started
+      hocuspocus-test:
+        condition: service_started
+    environment:
+      RAILS_ENV: test
+      OPENPROJECT_TESTING_WITH_DOCKER: "true"
+      OPENPROJECT_RAILS__RELATIVE__URL__ROOT: "${OPENPROJECT_RAILS__RELATIVE__URL__ROOT:-}"
+      DATABASE_URL: postgresql://openproject:openproject@db-test/openproject
+      DATABASE_CLEANER_ALLOW_REMOTE_DATABASE_URL: "true"
+      SELENIUM_GRID_URL: http://selenium-hub:4444/wd/hub
+      CHROME_WS_URL: ws://cuprite-chrome:3000/chrome
+      CAPYBARA_SERVER_PORT: 3000
+      CAPYBARA_BIND_ADDRESS: "0.0.0.0"
+      CAPYBARA_APP_HOSTNAME: backend-test
+      OPENPROJECT_EMAIL__DELIVERY__METHOD: test
+      OPENPROJECT_CLI_PROXY: http://frontend-test:4200
+      OPENPROJECT_TESTING_NO_HEADLESS: "true"
+      OPENPROJECT_TESTING_AUTO_DEVTOOLS: "true"
+    volumes:
+      - "../../:/home/dev/openproject"
+      - "fedata-test:/home/dev/openproject/public/assets/frontend"
+      - "opdata:/var/openproject/assets"
+      - "bundle:/usr/local/bundle"
+      - "tmp-test:/home/dev/openproject/tmp"
+      - "../../tmp/capybara:/home/dev/openproject/tmp/capybara"
+
+  # https://vitobotta.com/2019/09/04/rails-parallel-system-tests-selenium-docker/
+  selenium-hub:
+    profiles:
+      - testing
+    image: selenium/hub:4
+    container_name: selenium-hub
+    hostname: selenium-hub
+    environment:
+      GRID_MAX_SESSION: "${CI_JOBS:-4}"
+    depends_on:
+      - chrome
+      - firefox
+    networks:
+      - testing
+
+  chrome:
+    profiles:
+      - testing
+    image: selenium/node-chrome:4
+    volumes:
+      - /dev/shm:/dev/shm
+      - "downloads-test:/home/seluser/Downloads"
+    networks:
+      - testing
+    shm_size: 2g
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_EVENT_BUS_PUBLISH_PORT: 4442
+      SE_EVENT_BUS_SUBSCRIBE_PORT: 4443
+      SCREEN_WIDTH: 1920
+      SCREEN_HEIGHT: 1080
+      # in case we want multiple sessions per container
+      NODE_MAX_INSTANCES: "${CI_JOBS:-4}"
+      NODE_MAX_SESSION: "${CI_JOBS:-4}"
+
+  firefox:
+    profiles:
+      - testing
+    image: selenium/node-firefox:4
+    volumes:
+      - /dev/shm:/dev/shm
+      - "downloads-test:/home/seluser/Downloads"
+    networks:
+      - testing
+    shm_size: 2g
+    environment:
+      SE_EVENT_BUS_HOST: selenium-hub
+      SE_EVENT_BUS_PUBLISH_PORT: 4442
+      SE_EVENT_BUS_SUBSCRIBE_PORT: 4443
+      SCREEN_WIDTH: 1920
+      SCREEN_HEIGHT: 1080
+      # in case we want multiple sessions per container
+      NODE_MAX_INSTANCES: "${CI_JOBS:-4}"
+      NODE_MAX_SESSION: "${CI_JOBS:-4}"
+
+  cuprite-chrome:
+    profiles:
+      - testing
+    image: ghcr.io/browserless/chrome:latest
+    networks:
+      - testing
+    environment:
+      HOST: cuprite-chrome
+      # Set connection timeout to avoid timeout exception during debugging
+      # https://docs.browserless.io/docs/docker.html#connection-timeout
+      CONNECTION_TIMEOUT: 600000
