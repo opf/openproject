@@ -98,8 +98,17 @@ test('ignores rules that already handle the direction', () => {
   assert.equal(transform(css), css);
 });
 
-test('ignores keyframes and explicit directions', () => {
-  const css = '@keyframes a { from { left: 0 } } b { direction: ltr }';
+test('mirrors horizontal keyframes and the animations that use them', () => {
+  assert.equal(
+    transform('@keyframes in { from { transform: translateX(100%) } } a { animation: 1s in } b { animation-name: fade, in }'),
+    '@keyframes in { from { transform: translateX(100%) } }@keyframes in-rtl { from { transform: translateX(-100%) } } '
+      + 'a:where(:dir(ltr)) { animation: 1s in } a:where(:dir(rtl)) { animation: 1s in-rtl } '
+      + 'b:where(:dir(ltr)) { animation-name: fade, in } b:where(:dir(rtl)) { animation-name: fade, in-rtl }',
+  );
+});
+
+test('ignores symmetric keyframes and explicit directions', () => {
+  const css = '@keyframes a { from { top: 0 } } b { direction: ltr; animation: a 1s }';
   assert.equal(transform(css), css);
 });
 

@@ -89,8 +89,36 @@ function haveSameEffect(ltr, rtl) {
   return first.join() === second.join();
 }
 
-function directionalDeclarations(declarations) {
+// Keyframes cannot be scoped by :dir(), so right-to-left elements use a mirrored copy
+function mirrorKeyframes(root) {
+  const names = new Map();
+  const originals = [];
+  root.walkAtRules(/keyframes$/i, (keyframes) => { originals.push(keyframes); });
+
+  originals.forEach((keyframes) => {
+    const copy = keyframes.clone();
+    copy.walkRules((step) => {
+      const declarations = step.nodes.filter((node) => node.type === 'decl');
+      const mirrored = mirror(declarations);
+      if (!haveSameEffect(declarations, mirrored)) step.removeAll().append(mirrored);
+    });
+    if (copy.toString() === keyframes.toString()) return;
+
+    names.set(keyframes.params, `${keyframes.params}-rtl`);
+    copy.params = names.get(keyframes.params);
+    keyframes.after(copy);
+  });
+
+  return names;
+}
+
+function directionalDeclarations(declarations, keyframes) {
   const mirrored = mirror(declarations);
+  mirrored.forEach((decl) => {
+    if (!/^(?:-\w+-)?animation(?:-name)?$/.test(decl.prop)) return;
+
+    decl.value = decl.value.replace(/[\w-]+/g, (word) => keyframes.get(word) ?? word);
+  });
   if (mirrored.length !== declarations.length) return null;
 
   const moved = [];
@@ -155,6 +183,8 @@ const plugin = ({ ignore = [] } = {}) => {
       const file = root.source?.input?.file ?? '';
       if (ignored.some((pattern) => pattern.test(file))) return;
 
+      const keyframes = mirrorKeyframes(root);
+
       root.walk((rule) => {
         if (!isStyleContainer(rule) || isInKeyframesOrDirectionAware(rule)) return;
 
@@ -162,7 +192,7 @@ const plugin = ({ ignore = [] } = {}) => {
         const selectors = nested ? ['&'] : rule.selectors;
 
         declarationRuns(rule).forEach((run) => {
-          const directional = directionalDeclarations(run);
+          const directional = directionalDeclarations(run, keyframes);
           if (!directional) return;
 
           const { ltr, rtl } = directional;
