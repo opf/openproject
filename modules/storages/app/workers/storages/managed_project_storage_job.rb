@@ -39,6 +39,8 @@ module Storages
       key: -> { "ProjectStorage-#{arguments.last.storage_id}-#{arguments.last.id}" }
     )
 
+    retry_on GoodJob::ActiveJobExtensions::Concurrency::ConcurrencyExceededError, wait: 5, attempts: 5
+
     def perform(project_storage)
       with_tagged_logger([self.class.name, project_storage.id]) do
         unless project_storage.managed?

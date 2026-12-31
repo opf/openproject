@@ -45,6 +45,8 @@ module Storages
               perform_limit: 1
             )
 
+            retry_on GoodJob::ActiveJobExtensions::Concurrency::ConcurrencyExceededError, wait: 5, attempts: 5
+
             def perform(storage)
               Services::RemoteGroupMaintenanceService.call(storage)
             end
