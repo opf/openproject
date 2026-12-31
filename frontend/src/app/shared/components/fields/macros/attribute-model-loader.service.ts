@@ -28,7 +28,7 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import {
-  firstValueFrom,
+  defer,
   NEVER,
   Observable,
   throwError,
@@ -38,9 +38,9 @@ import {
   map,
   shareReplay,
   take,
+  throwIfEmpty,
 } from 'rxjs/operators';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { multiInput } from '@openproject/reactivestates';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { WP_ID_URL_PATTERN } from 'core-app/shared/helpers/work-package-id-pattern';
@@ -61,14 +61,14 @@ export class AttributeModelLoaderService {
     not_found: this.I18n.t('js.editor.macro.attribute_reference.not_found'),
   };
 
-  // Cache the required model/id values because
+  // Cache the requests per model/id because
   // we may need to expensively filter for them
-  private cache$ = multiInput<HalResource>();
+  private requests = new Map<string, Observable<HalResource|null>>();
 
   constructor() {
     // Clear cached values whenever navigating to a new page
     document.addEventListener('turbo:load', () => {
-      this.cache$.clear();
+      this.requests.clear();
     });
   }
 
@@ -82,26 +82,20 @@ export class AttributeModelLoaderService {
    */
   require(model:SupportedAttributeModels, id:string):Observable<HalResource|null> {
     const identifier = `${model}-${id}`;
-    const state = this.cache$.get(identifier);
+    let request = this.requests.get(identifier);
 
-    if (state.isPristine()) {
-      const observable = this
-        .load(model, id)
+    if (!request) {
+      request = defer(() => this.load(model, id))
         .pipe(
           filter((response) => !!response),
+          throwIfEmpty(() => this.text.not_found),
           shareReplay(1),
         );
 
-      state.clearAndPutFromPromise(firstValueFrom(observable));
-
-      return observable;
+      this.requests.set(identifier, request);
     }
 
-    return state
-      .values$()
-      .pipe(
-        take(1),
-      );
+    return request;
   }
 
   private load(model:SupportedAttributeModels, id?:string|null):Observable<HalResource|null> {

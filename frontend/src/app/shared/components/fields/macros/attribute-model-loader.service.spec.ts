@@ -26,7 +26,7 @@
 //++
 
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom, of } from 'rxjs';
+import { firstValueFrom, of, Subject, throwError } from 'rxjs';
 import { type Mock, vi } from 'vitest';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
@@ -37,6 +37,7 @@ import { AttributeModelLoaderService } from 'core-app/shared/components/fields/m
 describe('AttributeModelLoaderService', () => {
   let service:AttributeModelLoaderService;
   let idSpy:Mock;
+  let projectIdSpy:Mock;
   let filterSpy:Mock;
   let withOptionalProjectSpy:Mock;
 
@@ -44,6 +45,7 @@ describe('AttributeModelLoaderService', () => {
 
   beforeEach(async () => {
     idSpy = vi.fn().mockReturnValue({ get: () => of(wpResource) });
+    projectIdSpy = vi.fn();
 
     filterSpy = vi.fn().mockReturnValue({ get: () => of({ elements: [wpResource] }) });
     withOptionalProjectSpy = vi
@@ -52,6 +54,7 @@ describe('AttributeModelLoaderService', () => {
 
     const apiV3Stub = {
       work_packages: { id: idSpy },
+      projects: { id: projectIdSpy },
       withOptionalProject: withOptionalProjectSpy,
     };
 
@@ -100,5 +103,76 @@ describe('AttributeModelLoaderService', () => {
 
     expect(filterSpy).toHaveBeenCalledWith('Project start', false, { pageSize: '1' });
     expect(idSpy).not.toHaveBeenCalled();
+  });
+
+  describe('when several macros reference the same resource', () => {
+    it('loads the resource only once', async () => {
+      const first = await firstValueFrom(service.require('workPackage', '42'));
+      const second = await firstValueFrom(service.require('workPackage', '42'));
+
+      expect([first, second]).toEqual([wpResource, wpResource]);
+      expect(idSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('passes a failed request on to all of them', async () => {
+      const response = new Subject<HalResource>();
+      projectIdSpy.mockReturnValue({ get: () => response });
+
+      const results = Promise.allSettled([
+        firstValueFrom(service.require('project', 'nowhere')),
+        firstValueFrom(service.require('project', 'nowhere')),
+      ]);
+      response.error('404');
+
+      expect(await results).toEqual([
+        { status: 'rejected', reason: '404' },
+        { status: 'rejected', reason: '404' },
+      ]);
+      expect(projectIdSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('fails for all of them when no work package has the subject', async () => {
+      const response = new Subject<{ elements:HalResource[] }>();
+      filterSpy.mockReturnValue({ get: () => response });
+
+      const results = Promise.allSettled([
+        firstValueFrom(service.require('workPackage', 'Project start')),
+        firstValueFrom(service.require('workPackage', 'Project start')),
+      ]);
+      response.next({ elements: [] });
+
+      const notFound = { status: 'rejected', reason: 'js.editor.macro.attribute_reference.not_found' };
+      expect(await results).toEqual([notFound, notFound]);
+    });
+
+    it('still resolves all of them when the page changes during the request', async () => {
+      const response = new Subject<HalResource>();
+      idSpy.mockReturnValue({ get: () => response });
+
+      const results = Promise.all([
+        firstValueFrom(service.require('workPackage', '42')),
+        firstValueFrom(service.require('workPackage', '42')),
+      ]);
+      document.dispatchEvent(new Event('turbo:load'));
+      response.next(wpResource);
+
+      expect(await results).toEqual([wpResource, wpResource]);
+    });
+  });
+
+  it('requests the resource again after a failed request', async () => {
+    idSpy.mockReturnValueOnce({ get: () => throwError(() => '404') });
+
+    await expect(firstValueFrom(service.require('workPackage', '42'))).rejects.toEqual('404');
+
+    expect(await firstValueFrom(service.require('workPackage', '42'))).toEqual(wpResource);
+  });
+
+  it('requests the resource again on a new page', async () => {
+    await firstValueFrom(service.require('workPackage', '42'));
+    document.dispatchEvent(new Event('turbo:load'));
+    await firstValueFrom(service.require('workPackage', '42'));
+
+    expect(idSpy).toHaveBeenCalledTimes(2);
   });
 });
