@@ -26,6 +26,8 @@ fa:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: در روزهای گذشته هیچ ارسالی برای این Webhook انجام نشده است.
         time: زمان ارسال
         title: ارسال‌های اخیر
@@ -46,6 +48,7 @@ fa:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: رویدادهای فعال
         introduction: 'برای هر رویداد در پروژه‌ای که مشترک آن هستید، یک درخواست POST به URL محموله زیر ارسال کنید. محموله مطابق نمایش APIv3 شیء تغییرکرده خواهد بود.
 

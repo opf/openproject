@@ -87,7 +87,6 @@ hy:
     collaboration_token:
       errors:
         collaboration_disabled: Իրական ժամանակում համագործակցությունը միացված չէ։
-        collaboration_token_not_allowed: Համագործակցության թոքենով նույնականացված հարցումներով հնարավոր չէ համագործակցության թոքեններ պահանջել։
         invalid_previous_token: Համագործակցության նախորդ թոքենն անվավեր է, արդեն չեղարկվել է կամ չի պատկանում այս փաստաթղթին և օգտատիրոջը։
         not_collaborative: Փաստաթուղթը չի աջակցում իրական ժամանակում համագործակցությանը։
     delete_dialog:
@@ -166,6 +165,10 @@ hy:
   label_document_title: Վերնագիր
   label_document_type: Տեսակ
   label_documents: Փաստաթղթեր
+  oauth:
+    scopes:
+      op:resource:documents:read: Կարդալ փաստաթղթեր
+      op:resource:documents:write: Գրել փաստաթղթեր
   permission_manage_documents: Կառավարել փաստաթղթերը
   permission_view_documents: Դիտել փաստաթղթերը
   plugin_openproject_documents:

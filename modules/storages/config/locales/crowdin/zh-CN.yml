@@ -385,7 +385,6 @@ zh-CN:
       label_pending: 待处理
       no_report: 无可用报告
       no_report_description: 立即运行检查以获取此文件存储的完整运行状况报告。
-      open_report: 打开完整的健康报告
       project_folders:
         subtitle: 自动托管项目文件夹
       since: 自从 %{datetime}
@@ -520,6 +519,7 @@ zh-CN:
       project_settings:
         edit: 编辑文件存储到此项目
         members_connection_status: 成员连接状态
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: 将文件存储添加到此项目
       project_storage_members:
         subtitle_html: 检查所有项目成员的存储空间 %{storage_name_link} 的连接状态。

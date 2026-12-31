@@ -63,6 +63,10 @@ si:
               tls_failed: No secure connection to the mail server could be established. Check its certificate.
               unreachable: The mail server could not be reached.
               work_package_not_created: No work package could be created from an email, for example because of a required custom field without a default value. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+        itsm/mail_server:
+          attributes:
+            host:
+              invalid: The host must be a valid hostname or IP address.
     models:
       itsm/email_message:
         one: Email message
@@ -97,9 +101,7 @@ si:
       server_configuration_form:
         encryption: Encryption
         imap:
-          instruction: 'Configure the IMAP server to transform incoming emails to work packages. Note that OpenProject has no mechanism to stop email spoofing, please, ensure that the configured mail server performs SPF, DKIM, and DMARC checks, and quarantines emails that fail them.
-
-            '
+          instruction: Configure the IMAP server to transform incoming emails to work packages. Note that OpenProject has no mechanism to stop email spoofing, please, ensure that the configured mail server performs SPF, DKIM, and DMARC checks, and quarantines emails that fail them.
           title: IMAP server configuration
         name: Server name
         port: Server port
@@ -125,26 +127,16 @@ si:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
-
-            '
+          email_caption: The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
           incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
-
-            '
+          incoming_email_description: Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
         outgoing_mail_configuration_form_component:
           outgoing_email: Outgoing email
           outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
-
-            '
+          sender_email_caption: The email address of this mailbox will be visible as the sending address for outgoing emails.
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
-
-          '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
-
-          '
+        helpdesk_disabled: The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        mail_server_configuration_missing: The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
         mailbox_configuration: Mailbox configuration
       incoming_mail_configuration_component:
         description: Configure an IMAP mailbox for incoming emails.
@@ -154,6 +146,12 @@ si:
         description: Configure an SMTP mailbox for outgoing emails.
         edit: Edit outgoing mail configuration
         title: Outgoing email
+    reply_audience:
+      confirmation_button_text: Reply to recipients
+      confirmation_description: Your comment will be visible to anyone who can access this work package and will be emailed to the requester and the recipients. Are you sure you want to do this?
+      confirmation_title: Email this comment to the recipients?
+      description: Add a regular comment that will also trigger an email to the requester and recipients of this work package.
+      label: Reply to recipients
   label_email_without_subject: "(no subject)"
   label_email_without_text: "(no text)"
   label_helpdesk: Help desk

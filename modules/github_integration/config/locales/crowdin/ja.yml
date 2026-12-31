@@ -57,7 +57,6 @@ ja:
   label_github_webhook_secret: Webhook secret
   notice_deploy_target_created: デプロイ先が作成されました
   notice_deploy_target_destroyed: デプロイ先が削除されました
-  permission_introspection: OpenProjectコアバージョンの読み込みとSHAのビルド
   permission_show_github_content: GitHub コンテンツを表示する
   plugin_openproject_github_integration:
     description: OpenProjectとGitHubを統合してワークフローを改善

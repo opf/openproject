@@ -26,6 +26,8 @@ fr:
   webhooks:
     outgoing:
       deliveries:
+        body: Corps
+        headers: En-têtes
         no_results_table: Aucun envoi pour ce webhook ces derniers jours.
         time: Date d'envoi
         title: Envois récents
@@ -46,6 +48,7 @@ fr:
 
             '
         events:
+          description: Sélectionnez les événements qui déclenchent ce webhook.
           title: Événements déclencheurs
         introduction: 'Une requête POST sera envoyée à l''URL de payload ci-dessous pour tout événement survenant dans les projets concernés. Le payload correspondra à la représentation APIv3 de l''objet lié à l''événement.
 

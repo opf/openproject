@@ -30,6 +30,8 @@ uk:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Для цього вебгуку не виконано жодної доставки.
         time: Час доставки
         title: Останні події
@@ -50,6 +52,7 @@ uk:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Увімкнені події
         introduction: 'Надішліть запит POST на URL-адресу корисних даних нижче для будь-якої події в проєкті, на яку ви підписані. Корисні дані збігатимуться з представленням APIv3 зміненого об’єкта.
 

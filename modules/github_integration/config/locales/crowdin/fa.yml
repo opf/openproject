@@ -62,7 +62,6 @@ fa:
   label_github_webhook_secret: رمز Webhook
   notice_deploy_target_created: مقصد استقرار ایجاد شد
   notice_deploy_target_destroyed: مقصد استقرار حذف شد
-  permission_introspection: خواندن نسخه در حال اجرای OpenProject Core و SHA ساخت
   permission_show_github_content: نمایش محتوای GitHub
   plugin_openproject_github_integration:
     description: OpenProject و GitHub را برای گردش‌کار بهتر یکپارچه می‌کند

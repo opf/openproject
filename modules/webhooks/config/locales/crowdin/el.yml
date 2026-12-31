@@ -26,6 +26,8 @@ el:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: No deliveries have been made for this webhook in the past days.
         time: Χρόνος παράδοσης
         title: Πρόσφατες διανομές
@@ -46,6 +48,7 @@ el:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Ενεργοποιημένα συμβάντα
         introduction: 'Send a POST request to the payload URL below for any event in the project you''re subscribed to. Payload will correspond to the APIv3 representation of the object being modified.
 

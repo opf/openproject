@@ -391,7 +391,6 @@ fr:
       label_pending: En attente
       no_report: Aucun rapport disponible
       no_report_description: Exécutez les vérifications maintenant pour obtenir un rapport complet sur l'état de santé de ce stockage de fichiers.
-      open_report: Ouvrir le rapport complet sur l'état de santé
       project_folders:
         subtitle: Dossiers de projets gérés automatiquement
       since: depuis %{datetime}
@@ -526,6 +525,7 @@ fr:
       project_settings:
         edit: Modifier l'espace de stockage de fichiers pour ce projet
         members_connection_status: Statut de connexion des membres
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Ajouter un stockage de fichiers à ce projet
       project_storage_members:
         subtitle_html: Vérifiez l'état de connexion de tous les membres du projet à l'espace de stockage %{storage_name_link}.

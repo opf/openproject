@@ -30,6 +30,8 @@ lt:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Šiam „webhook“ per paskutines dienas niekas nebuvo atsiųsta.
         time: Pristatymo laikas
         title: Paskutiniai pranešimai
@@ -50,6 +52,7 @@ lt:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Įjungti įvykiai
         introduction: 'Pasiųskite POST užklausa į žemiau pateiktą „krovinio“ URL įvykus bet kuriam įvykiui projektuose, kuriuos jūs prenumeruojate. „Krovinys“ atitiks APIv3 formatą to objekto, kuris turi būti keičiamas.
 
