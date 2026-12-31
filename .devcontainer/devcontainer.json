@@ -1,7 +1,8 @@
 {
   "name": "OpenProject Minimal",
   "dockerComposeFile": [
-    "docker-compose.yaml"
+    "docker-compose.yaml",
+    "docker-compose.override.yml"
   ],
   "containerEnv": {
     "PROFILES": ""
@@ -13,17 +14,16 @@
   "workspaceFolder": "/home/dev/openproject",
   "containerUser": "dev",
   "updateRemoteUserUID": true,
+  "initializeCommand": "touch .devcontainer/docker-compose.override.yml",
   "updateContentCommand": "/home/dev/openproject/.devcontainer/update.sh",
   "postStartCommand": "/home/dev/openproject/.devcontainer/start.sh",
-  "forwardPorts": [
-    "3000/tcp",
-    "4200/tcp"
-  ],
+  "postAttachCommand": "/home/dev/openproject/.devcontainer/start.sh --ensure",
+  "forwardPorts": [3000, 4200],
   "portsAttributes": {
-    "3000/tcp": {
+    "3000": {
       "label": "Backend"
     },
-    "4200/tcp": {
+    "4200": {
       "label": "Frontend"
     }
   },

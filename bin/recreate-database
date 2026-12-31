@@ -3,6 +3,7 @@
 # Correctly rebuilds the database from scratch by dropping it, deleting the structure.sql, creating it again,
 # running all migrations and seeding it.
 
+yell() { echo -e "$0: $*" >&2; }
 die() { yell "$*"; exit 1; }
 try() { eval "$@" || die "\n\nFailed to run '$*'"; }
 

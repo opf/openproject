@@ -53,13 +53,70 @@ devcontainer exec --remote-env RAILS_ENV=test bundle exec rspec spec/models/work
 > [!TIP]
 > `devcontainer exec` does not pass host environment variables into the container, so set things like `RAILS_ENV` inside
 > the command. To use an edition other than the minimal one, pass `--config` to both commands, for example
-> `devcontainer up --config .devcontainer/all/devcontainer.json`. Host ports 3000 and 4200 are fixed, so run
-> `docker compose down` in the `.devcontainer` directory of any other checkout before starting this one.
+> `devcontainer up --config .devcontainer/all/devcontainer.json`. Container names and host ports are fixed, so only
+> one stack runs at a time — see [Multiple worktrees](#multiple-worktrees) when switching checkouts.
 
 ### DevPod
 
 [DevPod](https://devpod.sh/) is a standalone GUI and CLI that can create devcontainers. See the
 [documentation](https://devpod.sh/docs/developing-in-workspaces/devcontainer-json) for details.
+
+## Lifecycle: what runs when
+
+The container is provisioned by three scripts, wired up as dev container lifecycle hooks:
+
+|Script             |Hook                  |When it runs                                                                           |
+|-------------------|----------------------|---------------------------------------------------------------------------------------|
+|`update.sh`        |`updateContentCommand`|when the container is created; later only when forced with `devcontainer up --prebuild`|
+|`start.sh`         |`postStartCommand`    |whenever the container transitions from stopped to running                             |
+|`start.sh --ensure`|`postAttachCommand`   |every time you attach: `devcontainer up` on a running container, or an IDE reconnect   |
+
+`update.sh` provisions the container and keeps it in sync with the current branch: it installs the dependencies (npm
+only when `package-lock.json` changed), creates and migrates the database, seeds it only when it came up empty, and
+restarts the screens. `start.sh` (re)starts the backend, frontend and worker screens and prints the banner; `--ensure`
+only starts screens that are not running, so a crashed puma, frontend or worker comes back on the next `devcontainer up`
+or IDE reconnect.
+
+The dev container tooling does not notice a `git checkout` by itself — `updateContentCommand` only reruns when you force
+it. So after switching branches:
+
+|Situation                                 |Command                                                                                              |
+|------------------------------------------|-----------------------------------------------------------------------------------------------------|
+|Fresh setup                               |`devcontainer up`                                                                                    |
+|Switch branch (servers up or down)        |`git checkout BRANCH && devcontainer up --prebuild`                                                  |
+|A screen died, or just want things running|`devcontainer up`                                                                                    |
+|VS Code                                   |"Rebuild Container", or `.devcontainer/update.sh && .devcontainer/start.sh` in the container terminal|
+|Something got weird                       |`devcontainer up --remove-existing-container`                                                        |
+
+`--remove-existing-container` is cheap: the gem cache, `tmp/` and PostgreSQL volumes survive it, only the container is
+recreated.
+
+### Database recovery
+
+`update.sh` uses `rake db:prepare`, which creates a missing database and migrates it forward. When the database
+carries migrations the current branch does not know, e.g. after renumbered or squashed migrations, or when switching
+across release branches, preparing fails and `update.sh` recreates the database from scratch (local development
+data is lost, the script warns about it). If a migration's body changed but its
+version was already applied, no automation can notice; recreate the database
+manually with `bin/recreate-database`.
+
+## Multiple worktrees
+
+All checkouts and worktrees of this repository use the same fixed container names (`openproject-dev`,
+`openproject-dev-db`, ...) and the same host ports, so only one devcontainer stack can run at a time. They use a good
+amount of RAM anyway, so until anyone complains, switching worktrees requires switching containers:
+
+```bash
+bin/devcontainer-purge   # removes the OpenProject devcontainer containers of this machine
+cd ../other-worktree && devcontainer up
+```
+
+`bin/devcontainer-purge` keeps the volumes (database, gems, `tmp/`); images and their layer cache are reused across
+worktrees as well, so coming back up should not take too long.
+
+Git commands inside a worktree container need the repository's common git directory, which a worktree only references
+through its `.git` file. Create worktrees with `git worktree add --relative-paths` and start them with `devcontainer up
+--mount-git-worktree-common-dir` so git works inside the container.
 
 ## Editions
 
@@ -157,7 +214,7 @@ This brings up all features:
 > S3 is currently not pre-configured in OpenProject due to [OP-20889](https://community.openproject.org/projects/OP/work_packages/OP-20889/activity).
 > See [#27494](https://github.com/opf/openproject/pull/27494) for the automatic configuration of S3.
 
-## Manual start
+## Manual start (without the devcontainer CLI)
 
 > [!WARNING]
 > This mechanism is intended as a fallback if you don't want to install additional tools. For an easier setup, use one
@@ -176,13 +233,14 @@ You can then open a shell inside the container:
 docker compose exec openproject /bin/bash 
 ```
 
-Inside the container you can now update the dependencies:
+Inside the container, provision it (dependencies, database, seed data). `update.sh` is always safe to re-run, e.g. after
+switching branches (see above):
 
 ```bash
 .devcontainer/update.sh
 ```
 
-Finally, you can start the development server:
+Then start the development server:
 
 ```bash
 .devcontainer/start.sh
@@ -224,6 +282,11 @@ screen -x worker
 You can also find the full logs in `.devcontainer/logs` after they have started.
 
 ## Customizing the start and update script
+
+System- and machine-specific compose customizations go into `.devcontainer/docker-compose.override.yml` (git-ignored,
+created on the first `devcontainer up`). The dev container tooling merges it into the minimal edition; a plain
+`docker compose` run in that directory merges it for any edition. Variables for compose interpolation go into
+`.devcontainer/.env` (also git-ignored).
 
 The `update.sh` script updates the container after the start. You can create an `update.user.sh` script that runs
 automatically at the end of `update.sh`.

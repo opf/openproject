@@ -37,6 +37,7 @@ services:
       - cacert:/tls:ro,z
 
   keycloak:
+    container_name: openproject-dev-keycloak
     profiles:
       - keycloak
     image: quay.io/keycloak/keycloak:26.8
@@ -86,6 +87,7 @@ services:
         condition: service_healthy
 
   keycloak-db:
+    container_name: openproject-dev-keycloak-db
     profiles:
       - keycloak
     image: postgres:17.11

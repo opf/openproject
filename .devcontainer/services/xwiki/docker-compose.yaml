@@ -28,6 +28,7 @@ services:
       - apk add --no-cache bash curl jq && exec bash /setup.sh
 
   xwiki:
+    container_name: openproject-dev-xwiki
     profiles:
       - xwiki
     image: xwiki:stable-postgres-tomcat
@@ -62,6 +63,7 @@ services:
       - "traefik.http.services.xwiki.loadbalancer.server.port=8080"
 
   xwiki-db:
+    container_name: openproject-dev-xwiki-db
     profiles:
       - xwiki
     image: postgres:17

@@ -5,6 +5,7 @@ volumes:
 
 services:
   step:
+    container_name: openproject-dev-step
     image: smallstep/step-ca:latest
     restart: unless-stopped
     networks:
