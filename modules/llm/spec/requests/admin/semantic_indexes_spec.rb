@@ -400,6 +400,19 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       end
     end
 
+    it "caps the prefilled dimensions at the storable maximum when the model's vectors are larger" do
+      embedding_model.update!(embedding_vector_dimensions: nil)
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "embeddings")
+              .update!(detail: { "dimensions" => WorkPackageEmbedding::DIMENSIONS + 96 })
+
+      post refresh_form_semantic_indexes_path,
+           params: { semantic_index: { llm_model_id: embedding_model.id, prefilled_from_model_id: "",
+                                       context_token_length: "", embedding_vector_dimensions: "" } },
+           headers: turbo_headers
+
+      expect(field_value(:embedding_vector_dimensions)).to eq(WorkPackageEmbedding::DIMENSIONS.to_s)
+    end
+
     it "fixes the dimensions of a model without custom dimensions support" do
       provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
                 .update!(state: "unsupported")

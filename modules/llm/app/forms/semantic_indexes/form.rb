@@ -82,6 +82,7 @@ module SemanticIndexes
         name: :embedding_vector_dimensions,
         type: :number,
         min: 1,
+        max: WorkPackageEmbedding::DIMENSIONS,
         label: SemanticIndex.human_attribute_name(:embedding_vector_dimensions),
         caption: dimensions_caption,
         required: true,

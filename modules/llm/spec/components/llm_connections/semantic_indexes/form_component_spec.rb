@@ -101,6 +101,12 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_text(I18n.t("admin.semantic_indexes.form.dimensions_fixed_caption"))
     end
 
+    it "limits the dimensions to what can be stored" do
+      rendered_component
+
+      expect(dimensions_field[:max]).to eq(WorkPackageEmbedding::DIMENSIONS.to_s)
+    end
+
     it "says when the support could not be checked" do
       provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
                 .update!(state: "unknown")
