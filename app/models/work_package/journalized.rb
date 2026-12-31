@@ -134,7 +134,7 @@ module WorkPackage::Journalized
                                       :budget_id,
                                       :status_id, :type_id,
                                       :priority_id,
-                                      # version_id is no longer written. To be dropped with the db column.
+                                      # category_id and version_id are no longer written. To be dropped with the db columns.
                                       :category_id, :version_id,
                                       formatter_key: :named_association
     # People are named in the attribute table of the same work package, so the

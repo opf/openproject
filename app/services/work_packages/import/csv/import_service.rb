@@ -48,6 +48,8 @@ module WorkPackages
 
         COUNTED = %i[type status priority category].freeze
 
+        COUNTED_READERS = { category: :effective_category }.freeze
+
         CONTRACT_ATTRIBUTES = { target_versions: :version, categories: :category }.freeze
 
         # What a run accumulates while it walks the rows, before it is turned into a Report.
@@ -230,7 +232,7 @@ module WorkPackages
 
         def count_values(counts_by_attribute, work_package)
           COUNTED.each do |attribute|
-            name = work_package.public_send(attribute)&.name
+            name = work_package.public_send(COUNTED_READERS.fetch(attribute, attribute))&.name
             next if name.nil?
 
             per_value = (counts_by_attribute[attribute.to_s] ||= {})
