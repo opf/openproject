@@ -39,7 +39,8 @@ See COPYRIGHT and LICENSE files for more details.
         id: "active-editors",
         title: t("documents.active_editors"),
         role: :dialog,
-        size: :small
+        size: :small,
+        data: { "documents--live-events-target": "list", user_ids: users.map(&:id) }
       )
     ) do |overlay|
       overlay.with_show_button(scheme: :invisible, aria: { label: active_editors }) do

@@ -37,6 +37,7 @@ interface PendingRequest { resolve:(body:string) => void; reject:(error:Error) =
 const userA = { id: '1', name: 'A', avatarUrl: '' };
 const userB = { id: '2', name: 'B', avatarUrl: '' };
 const userC = { id: '3', name: 'C', avatarUrl: '' };
+const initialUser = { id: '4', name: 'D', avatarUrl: '' };
 
 describe('LiveEventsController', () => {
   let ctx:StimulusTestContext;
@@ -96,7 +97,11 @@ describe('LiveEventsController', () => {
     LiveCollaborationManager.initializeYjsProvider(provider, { destroy: () => undefined } as never, 'doc');
 
     ctx = await setupStimulusTest({ controllers: { 'documents--live-events': LiveEventsController } });
-    await ctx.mount('<div data-controller="documents--live-events"><div id="live-users"></div></div>');
+    await ctx.mount(`
+      <div data-controller="documents--live-events">
+        <div id="live-users"><div data-documents--live-events-target="list" data-user-ids="[${initialUser.id}]"></div></div>
+      </div>
+    `);
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   });
 
@@ -106,6 +111,41 @@ describe('LiveEventsController', () => {
     vi.restoreAllMocks();
     ctx.dispose();
     LiveCollaborationManager.destroyIfOwner(provider);
+  });
+
+  it('does not request the users the page was rendered with', () => {
+    emitAwareness([initialUser]);
+    flushDebounce();
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('ignores awareness states without a user', () => {
+    awarenessListener({ states: [{ clientId: 1 }] });
+    flushDebounce();
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('does not request the same user again for a second tab', () => {
+    emitAwareness([initialUser, initialUser]);
+    flushDebounce();
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('requests a user again who left and came back around an outdated response', async () => {
+    emitAwareness([initialUser, userA]);
+    flushDebounce();
+    emitAwareness([initialUser]);
+    respond('4,1');
+    await ctx.nextFrame();
+
+    emitAwareness([initialUser, userA]);
+    flushDebounce();
+    respond('4,1');
+
+    await vi.waitFor(() => expect(renderedUsers()).toBe('4,1'));
   });
 
   it('does not render an outdated render_avatars response that arrives last', async () => {
