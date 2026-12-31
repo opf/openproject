@@ -45,15 +45,35 @@ module Llm
 
     def pending_count = total_count - indexed_count - failed_count
 
-    def done_count = indexed_count + failed_count
+    def indexed_percentage = percentages.fetch(:indexed)
 
-    def percentage(count)
-      return 0 if total_count.zero?
+    def failed_percentage = percentages.fetch(:failed)
 
-      count * 100 / total_count
-    end
+    def done_percentage = indexed_percentage + failed_percentage
 
     private
+
+    def percentages
+      @percentages ||= begin
+        result = {
+          indexed: percentage(indexed_count),
+          failed: percentage(failed_count),
+          pending: percentage(pending_count)
+        }
+        absorb_rounding_difference(result) if result.values.any?(&:positive?)
+        result
+      end
+    end
+
+    def absorb_rounding_difference(result)
+      largest_percentage = result.values.max
+      largest_segment = result.key(largest_percentage)
+      difference = 100 - result.values.sum
+
+      result[largest_segment] += difference
+    end
+
+    def percentage(count) = count.zero? ? 0 : [count * 100 / total_count, 1].max
 
     attr_reader :semantic_index
 

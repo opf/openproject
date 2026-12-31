@@ -78,16 +78,23 @@ module LlmConnections
 
         render(Primer::Beta::ProgressBar.new(size: :small, style: "width: 10rem",
                                              test_selector: "llm-semantic-index--progress-#{semantic_index.id}")) do |bar|
-          bar.with_item(percentage: indexing_progress.percentage(indexing_progress.indexed_count), bg: :success_emphasis)
-          bar.with_item(percentage: indexing_progress.percentage(indexing_progress.failed_count), bg: :danger_emphasis)
+          add_progress_item(bar, indexing_progress.indexed_percentage, :success_emphasis)
+          add_progress_item(bar, indexing_progress.failed_percentage, :danger_emphasis)
+          bar.with_item(percentage: 0) if indexing_progress.done_percentage.zero?
         end
+      end
+
+      def add_progress_item(bar, percentage, background)
+        return if percentage.zero?
+
+        bar.with_item(percentage:, bg: background)
       end
 
       def progress_percentage
         return unless indexing_progress
 
         render(Primer::Beta::Text.new(tag: :div, color: :subtle, font_size: :small, mt: 1)) do
-          percentage = indexing_progress.percentage(indexing_progress.done_count)
+          percentage = indexing_progress.done_percentage
           I18n.t("admin.semantic_indexes.indexing.progress", percentage:)
         end
       end

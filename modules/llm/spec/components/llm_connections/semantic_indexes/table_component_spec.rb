@@ -118,8 +118,47 @@ RSpec.describe LlmConnections::SemanticIndexes::TableComponent, type: :component
 
     rendered_component
 
+    expect(page).to have_css(".Progress-item.color-bg-success-emphasis[style*='width: 50%']")
     expect(page).to have_css(".Progress-item.color-bg-danger-emphasis[style*='width: 50%']")
     expect(page).to have_text(I18n.t("admin.semantic_indexes.indexing.progress", percentage: 100))
     expect(page).to have_text(I18n.t("admin.semantic_indexes.indexing.failed_work_packages", count: 1))
+  end
+
+  it "omits the failed progress item when no work packages failed" do
+    rendered_component
+
+    expect(page).to have_css(".Progress-item.color-bg-success-emphasis", count: 1)
+    expect(page).to have_no_css(".Progress-item.color-bg-danger-emphasis")
+  end
+
+  context "when no work packages were indexed" do
+    let(:semantic_index) { create(:semantic_index) }
+
+    before do
+      create(:work_package_embedding, semantic_index:, embedding: nil, failed_at: Time.current)
+    end
+
+    it "omits the successful progress item" do
+      rendered_component
+
+      expect(page).to have_css(".Progress-item.color-bg-danger-emphasis", count: 1)
+      expect(page).to have_no_css(".Progress-item.color-bg-success-emphasis")
+    end
+  end
+
+  context "when all work packages are pending" do
+    let(:semantic_index) { create(:semantic_index, :indexing) }
+
+    before do
+      create(:work_package)
+    end
+
+    it "shows an empty progress bar" do
+      rendered_component
+
+      expect(page).to have_test_selector("llm-semantic-index--progress-#{semantic_index.id}")
+      expect(page).to have_css(".Progress-item[style*='width: 0%']", count: 1)
+      expect(page).to have_text(I18n.t("admin.semantic_indexes.indexing.progress", percentage: 0))
+    end
   end
 end

@@ -35,46 +35,72 @@ RSpec.describe Llm::IndexingProgress do
 
   let(:semantic_index) { create(:semantic_index, :indexing) }
 
-  it "splits the work packages into indexed, pending and failed ones" do
-    create(:work_package_embedding, semantic_index:)
-    create(:work_package_embedding, semantic_index:, embedding: nil, failed_at: Time.current)
-    create(:work_package_embedding, semantic_index:, work_package_updated_at: 1.day.ago)
-    create(:work_package)
-
-    expect(progress).to have_attributes(total_count: 4, indexed_count: 1, failed_count: 1, pending_count: 2)
+  def create_indexed(count = 1, **)
+    create_list(:work_package_embedding, count, semantic_index:, **)
   end
 
-  it "counts a failed work package as failed although its text changed since" do
-    create(:work_package_embedding, semantic_index:, embedding: nil, failed_at: Time.current,
-                                    work_package_updated_at: 1.day.ago)
-
-    expect(progress).to have_attributes(failed_count: 1, pending_count: 0)
+  def create_failed(count = 1, **)
+    create_list(:work_package_embedding, count, semantic_index:, embedding: nil, failed_at: Time.current, **)
   end
 
-  it "ignores embeddings of other indexes" do
-    create(:work_package_embedding)
-    create(:work_package_embedding, embedding: nil, failed_at: Time.current)
+  describe "counts" do
+    it "splits the work packages into indexed, failed and pending ones" do
+      create_indexed
+      create_failed
+      create(:work_package_embedding, semantic_index:, work_package_updated_at: 1.day.ago)
+      create(:work_package)
 
-    expect(progress).to have_attributes(total_count: 2, indexed_count: 0, pending_count: 2, failed_count: 0)
-  end
-
-  it "counts indexed and failed work packages as done" do
-    create(:work_package_embedding, semantic_index:)
-    create(:work_package_embedding, semantic_index:, embedding: nil, failed_at: Time.current)
-    create(:work_package)
-
-    expect(progress.done_count).to eq(2)
-  end
-
-  describe "#percentage" do
-    it "is the share of all work packages, rounded down" do
-      create_list(:work_package, 3)
-
-      expect(progress.percentage(2)).to eq(66)
+      expect(progress).to have_attributes(total_count: 4, indexed_count: 1, failed_count: 1, pending_count: 2)
     end
 
-    it "is 0 without work packages" do
-      expect(progress.percentage(0)).to eq(0)
+    it "counts a failed work package as failed although its text changed since" do
+      create_failed(work_package_updated_at: 1.day.ago)
+
+      expect(progress).to have_attributes(failed_count: 1, pending_count: 0)
+    end
+
+    it "ignores embeddings of other indexes" do
+      create(:work_package_embedding)
+      create(:work_package_embedding, embedding: nil, failed_at: Time.current)
+
+      expect(progress).to have_attributes(total_count: 2, indexed_count: 0, failed_count: 0, pending_count: 2)
+    end
+  end
+
+  describe "percentages" do
+    it "reaches 100 percent done once all work packages are indexed or failed" do
+      create_indexed
+      create_failed(2)
+
+      expect(progress).to have_attributes(indexed_percentage: 33, failed_percentage: 67, done_percentage: 100)
+    end
+
+    it "gives the rounding difference to the largest segment" do
+      create_indexed
+      create_failed(7)
+
+      # 12.5% indexed, 87.5% failed
+      expect(progress).to have_attributes(indexed_percentage: 12, failed_percentage: 88, done_percentage: 100)
+    end
+
+    it "gives the rounding difference to the first of equally large segments" do
+      create_indexed
+      create_failed
+      create(:work_package)
+
+      expect(progress).to have_attributes(indexed_percentage: 34, failed_percentage: 33)
+    end
+
+    it "shows every non-empty segment with at least one percent" do
+      create_indexed
+      create_failed
+      allow(WorkPackage).to receive(:count).and_return(1000)
+
+      expect(progress).to have_attributes(indexed_percentage: 1, failed_percentage: 1, done_percentage: 2)
+    end
+
+    it "is zero without work packages" do
+      expect(progress).to have_attributes(indexed_percentage: 0, failed_percentage: 0, done_percentage: 0)
     end
   end
 end
