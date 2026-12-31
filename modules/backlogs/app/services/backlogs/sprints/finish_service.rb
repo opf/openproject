@@ -41,21 +41,18 @@ class Backlogs::Sprints::FinishService < BaseServices::BaseContracted
   # finished sprint reporting nothing remaining however much of it there was.
   def validate_params
     self.params = params.reverse_merge(completed_at: Time.zone.now)
+    self.contract_options = contract_options.merge(move_to_sprint: target_sprint) if moving_to_sprint?
 
     super
   end
 
   def before_perform(service_call)
-    case params[:unfinished_action]
-    when "move_to_sprint"
-      @target_sprint = Sprint.find_by(id: params[:move_to_sprint_id])
-      move_to_sprint(@target_sprint).each { |result| service_call.add_dependent!(result) }
-    when "move_to_top_of_backlog"
-      move_to_backlog(position: 1).each { |result| service_call.add_dependent!(result) }
-    when "move_to_bottom_of_backlog"
-      move_to_backlog(position: nil).each { |result| service_call.add_dependent!(result) }
-    end
+    return service_call unless move_destination
 
+    move_call = Backlogs::WorkPackages::MoveService
+                  .new(user:)
+                  .call(work_packages: open_work_packages.to_a, **move_destination)
+    service_call.add_dependent!(move_call)
     service_call
   end
 
@@ -74,33 +71,24 @@ class Backlogs::Sprints::FinishService < BaseServices::BaseContracted
     model.work_packages.without_status_considered_closed
   end
 
-  def move_to_sprint(target_sprint)
-    open_work_packages.order(position: :desc).map do |wp|
-      move(wp, contract_class: ::Backlogs::WorkPackages::MoveBetweenSprintsContract, sprint: target_sprint, position: 1)
+  def move_destination
+    case params[:unfinished_action]
+    when "move_to_sprint"
+      { sprint: target_sprint, at_bottom: false } if target_sprint
+    when "move_to_top_of_backlog"
+      { sprint: nil, at_bottom: false }
+    when "move_to_bottom_of_backlog"
+      { sprint: nil, at_bottom: true }
     end
   end
 
-  def move_to_backlog(position:)
-    # Process descending for top (each inserted at 1 preserves original order at top),
-    # ascending for bottom (each appended to end preserves original order at bottom).
-    order_direction = position ? :desc : :asc
-    call_args = { sprint: nil }
-    call_args[:position] = position if position
-
-    open_work_packages.order(position: order_direction).map do |wp|
-      # Moving the previous work package out of the sprint shifted this one's
-      # position via update_all, leaving the loaded record stale.
-      wp.reload
-      move(wp, contract_class: ::Backlogs::WorkPackages::MoveToBacklogContract, **call_args)
-    end
+  def moving_to_sprint?
+    params[:unfinished_action] == "move_to_sprint"
   end
 
-  # The sprint reports read which work packages were in the sprint from the journals valid at its
-  # start and completion. Merged into a journal written before then, a move would rewrite that
-  # history and the work package would vanish from the sprint altogether.
-  def move(work_package, contract_class:, **)
-    ::WorkPackages::UpdateService
-      .new(user:, model: work_package, contract_class:)
-      .call(**, journal_skip_aggregation: true)
+  def target_sprint
+    return @target_sprint if defined?(@target_sprint)
+
+    @target_sprint = Sprint.find_by(id: params[:move_to_sprint_id])
   end
 end

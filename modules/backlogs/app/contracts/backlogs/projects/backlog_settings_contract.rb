@@ -114,7 +114,7 @@ module Backlogs::Projects
     end
 
     def validate_multiple_active_sprints_locked_when_active
-      return unless Sprint.for_project(model).active.many?
+      return unless Sprint.native_to_sprint_source(model).active.many?
 
       errors.add :allow_multiple_active_sprints, :locked_by_multiple_active_sprints
     end

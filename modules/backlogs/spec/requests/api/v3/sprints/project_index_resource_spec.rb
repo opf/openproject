@@ -76,5 +76,28 @@ RSpec.describe "API v3 Sprint resource on project", content_type: :json do
 
       it_behaves_like "not found"
     end
+
+    context "with a leftover sprint in the project" do
+      let(:leftover_sprint) { create(:sprint, project: other_project) }
+      let(:returned_ids) { JSON.parse(last_response.body).dig("_embedded", "elements").pluck("id") }
+
+      before do
+        create(:work_package, project:, sprint: leftover_sprint)
+        get get_path
+      end
+
+      it "lists the leftover sprint" do
+        expect(returned_ids).to contain_exactly(sprint.id, finished_sprint.id, leftover_sprint.id)
+      end
+
+      context "when filtering for sprints assignable to the workspace" do
+        let(:filters) { [{ assignableToWorkspace: { operator: "=", values: [project.id.to_s] } }] }
+        let(:get_path) { "#{api_v3_paths.project_sprints(project.id)}?filters=#{CGI.escape(JSON.dump(filters))}" }
+
+        it "lists neither leftover nor completed sprints" do
+          expect(returned_ids).to contain_exactly(sprint.id)
+        end
+      end
+    end
   end
 end

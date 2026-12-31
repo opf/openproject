@@ -685,4 +685,23 @@ RSpec.describe Backlogs::WorkPackageCardMenuComponent, type: :component do
       end
     end
   end
+
+  describe "in a leftover sprint" do
+    let(:sprint) { create(:sprint, project: create(:project), name: "Leftover sprint") }
+
+    it "does not offer to move the work package within the sprint", :aggregate_failures do
+      render_component
+
+      expect(page).to have_element(:button, id: /\Awork_package_#{work_package.id}_menu_move_to_sprint\z/)
+      expect(page).to have_no_selector(:menuitem, text: "Move to position")
+      expect(page).to have_no_css("li[data-sortable-lists--item-target='moveItem']")
+    end
+
+    it "does not offer to move a selection within the sprint", :aggregate_failures do
+      render_component(work_packages: [work_package, third_story])
+
+      expect(page).to have_element(:button, id: /\Awork_package_#{work_package.id}_menu_move_to_sprint\z/)
+      expect(page).to have_no_selector(:menuitem, text: "Move to position")
+    end
+  end
 end

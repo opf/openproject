@@ -37,6 +37,8 @@
 # the top-level transaction, not to the savepoint below: a caller that wraps
 # this in its own transaction would hold every container's lock until that
 # outer transaction ends, serializing unrelated moves behind it.
+#
+# TODO: should be refactored to use the `MoveService`, see `FinishService` and `ResolveLeftoverService`.
 class Backlogs::WorkPackages::BatchUpdateService
   # Enforced by the controller before it loads the batch and by the service
   # itself for every other caller.

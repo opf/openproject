@@ -49,5 +49,17 @@ RSpec.describe Backlogs::BurndownChartController do
       expect(assigns(:project)).to eq(project)
       expect(assigns(:sprint)).to eq(sprint)
     end
+
+    context "for a leftover sprint" do
+      let(:leftover_sprint) { create(:sprint, :active, project: create(:project)) }
+
+      before { create(:work_package, project:, sprint: leftover_sprint) }
+
+      it "responds with not_found" do
+        get :show, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :html
+
+        expect(response).to have_http_status :not_found
+      end
+    end
   end
 end

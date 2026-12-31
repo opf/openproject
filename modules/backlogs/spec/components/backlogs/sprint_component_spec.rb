@@ -500,72 +500,6 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           end
         end
 
-        context "when the sprint is shared into the project via a work package (leftover), without sprint sharing enabled" do
-          let(:project) { create(:project, sprint_sharing: "no_sharing", types: [type_feature, type_task]) }
-          let(:sprint_owner) { create(:project, sprint_sharing: "no_sharing", types: [type_feature, type_task]) }
-          let!(:work_package) do
-            create(:work_package, project:, type: type_feature, status: default_status,
-                                  priority: default_priority, sprint:)
-          end
-
-          context "when the owning project has another active sprint not shared with this project" do
-            let!(:invisible_active_sprint) do
-              create(:sprint, :active, project: sprint_owner,
-                                       start_date: Date.yesterday, finish_date: Date.tomorrow)
-            end
-
-            it "disables the start-sprint button" do
-              expect(rendered_component).to have_selector(:link_or_button, "Start sprint", aria: { disabled: true })
-            end
-
-            it "gives the shared-sprint reason" do
-              expect(rendered_component).to have_element(
-                "tool-tip",
-                text: I18n.t("backlogs.sprint_component.start_sprint_disabled_reason_shared_sprint")
-              )
-            end
-
-            context "and this project also has its own active sprint" do
-              let!(:own_active_sprint) do
-                create(:sprint, :active, project:,
-                                         start_date: Date.yesterday, finish_date: Date.tomorrow)
-              end
-
-              it "disables the start-sprint button" do
-                expect(rendered_component).to have_selector(:link_or_button, "Start sprint", aria: { disabled: true })
-              end
-
-              it "gives the generic active-sprint reason instead, since this project can't start anything either way" do
-                expect(rendered_component).to have_element(
-                  "tool-tip",
-                  text: I18n.t("backlogs.sprint_component.start_sprint_disabled_reason_active_sprint")
-                )
-              end
-            end
-          end
-
-          context "when the owning project allows multiple active sprints" do
-            let(:sprint_owner) do
-              create(:project, sprint_sharing: "no_sharing", allow_multiple_active_sprints: true,
-                               types: [type_feature, type_task])
-            end
-            let!(:invisible_active_sprint) do
-              create(:sprint, :active, project: sprint_owner,
-                                       start_date: Date.yesterday, finish_date: Date.tomorrow)
-            end
-
-            it "renders the start-sprint link enabled" do
-              expect(rendered_component).to have_link("Start sprint")
-            end
-          end
-
-          context "when the owning project has no other active sprint" do
-            it "renders the start-sprint link enabled" do
-              expect(rendered_component).to have_link("Start sprint")
-            end
-          end
-        end
-
         context "when a shared sprint that is visible on this project is active" do
           let(:project) { create(:project, sprint_sharing: "no_sharing", types: [type_feature, type_task]) }
           let(:sprint_owner) { create(:project, sprint_sharing: "no_sharing", types: [type_feature, type_task]) }
@@ -584,37 +518,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
                                             start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
             end
 
-            it "disables the start-sprint button" do
-              expect(rendered_component).to have_selector(:link_or_button, "Start sprint", aria: { disabled: true })
-            end
-
-            it "gives the generic active-sprint reason" do
-              expect(rendered_component).to have_element(
-                "tool-tip",
-                text: I18n.t("backlogs.sprint_component.start_sprint_disabled_reason_active_sprint")
-              )
-            end
-          end
-
-          context "when rendering another leftover sprint from the same owning project" do
-            let(:sprint) do
-              create(:sprint, :in_planning, project: sprint_owner, name: "Second Leftover Sprint",
-                                            start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
-            end
-            let!(:work_package) do
-              create(:work_package, project:, type: type_feature, status: default_status,
-                                    priority: default_priority, sprint:)
-            end
-
-            it "disables the start-sprint button" do
-              expect(rendered_component).to have_selector(:link_or_button, "Start sprint", aria: { disabled: true })
-            end
-
-            it "gives the generic active-sprint reason, since the blocking sprint is visible on this board" do
-              expect(rendered_component).to have_element(
-                "tool-tip",
-                text: I18n.t("backlogs.sprint_component.start_sprint_disabled_reason_active_sprint")
-              )
+            it "renders the start-sprint link enabled, as leftover sprints never count as active" do
+              expect(rendered_component).to have_link("Start sprint")
             end
           end
         end
@@ -658,6 +563,145 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           it "renders the start-sprint link enabled" do
             expect(rendered_component).to have_link("Start sprint")
           end
+        end
+      end
+    end
+  end
+
+  describe "leftover marker" do
+    let(:leftover_border) { ".Box.color-border-attention-emphasis#sprint_#{sprint.id}" }
+
+    context "when the sprint is owned by the project" do
+      it "renders the default border" do
+        expect(rendered_component).to have_css(".Box#sprint_#{sprint.id}")
+        expect(rendered_component).to have_no_css(leftover_border)
+      end
+
+      it "renders the title in the default color" do
+        expect(rendered_component).to have_css("h4", text: "Sprint 1")
+        expect(rendered_component).to have_no_css("h4.color-fg-muted")
+      end
+
+      it "renders the sprint actions menu" do
+        expect(rendered_component).to have_css(".Box-header action-menu")
+      end
+
+      it "does not render a conflict label" do
+        expect(rendered_component).to have_css("h4", text: "Sprint 1")
+        expect(rendered_component).to have_no_text("In conflict")
+      end
+
+      it "does not offer to resolve a conflict" do
+        expect(rendered_component).to have_css("h4", text: "Sprint 1")
+        expect(rendered_component).to have_no_text("Resolve conflict")
+      end
+
+      it "offers its empty state as a drop zone" do
+        render_inline(described_class.new(sprint:, project:, current_user: user, work_packages: []))
+
+        expect(page).to have_css(".op-border-box-list-empty-state--drop-overlay", visible: :all)
+      end
+    end
+
+    context "when the sprint is a leftover in the project" do
+      let(:sprint) { create(:sprint, project: create(:project)) }
+
+      before do
+        create(:work_package, project:, type: type_feature, status: default_status,
+                              priority: default_priority, sprint:)
+      end
+
+      it "renders the attention border" do
+        expect(rendered_component).to have_css(leftover_border)
+      end
+
+      it "renders the title muted" do
+        expect(rendered_component).to have_css("h4.color-fg-muted", text: sprint.name)
+      end
+
+      it "renders an attention label in addition to the status label", :aggregate_failures do
+        expect(rendered_component).to have_css(".Box-header .Label", count: 2)
+        expect(rendered_component).to have_css(".Box-header .Label--attention.color-bg-attention", text: "In conflict")
+        expect(rendered_component).to have_css(".Box-header .Label", text: "In planning")
+      end
+
+      it "describes the sprint heading as in conflict" do
+        expect(rendered_component).to have_heading(sprint.name, level: 4, accessible_description: "In conflict")
+      end
+
+      it "does not render the sprint actions menu" do
+        expect(rendered_component).to have_css("h4", text: sprint.name)
+        expect(rendered_component).to have_no_css(".Box-header action-menu")
+      end
+
+      it "does not offer to start the sprint" do
+        expect(rendered_component).to have_no_text("Start sprint")
+      end
+
+      it "does not offer its empty state as a drop zone", :aggregate_failures do
+        render_inline(described_class.new(sprint:, project:, current_user: user, work_packages: []))
+
+        expect(page).to have_css(".op-border-box-list-empty-state", visible: :all)
+        expect(page).to have_no_css(".op-border-box-list-empty-state--drop-overlay", visible: :all)
+      end
+
+      it "offers to resolve the conflict in a dialog" do
+        expect(rendered_component).to have_link(
+          "Resolve conflict",
+          href: resolve_dialog_project_backlogs_sprint_path(project, sprint)
+        )
+        expect(rendered_component).to have_css("a[data-controller='async-dialog']", text: "Resolve conflict")
+      end
+
+      context "when the user lacks the manage_sprint_items permission" do
+        let(:viewer) { create(:user, member_with_permissions: { project => %i[view_sprints view_work_packages] }) }
+
+        subject(:rendered_component) do
+          render_inline(described_class.new(sprint:, project:, current_user: viewer))
+        end
+
+        it "does not offer to resolve the conflict" do
+          expect(rendered_component).to have_css("h4", text: sprint.name)
+          expect(rendered_component).to have_no_text("Resolve conflict")
+        end
+      end
+
+      it "is not a drop target but keeps its list identity" do
+        expect(rendered_component).to have_css(".Box") do |box|
+          expect(box["data-sortable-lists--list-type-value"]).to eq(Backlogs::Target::SprintId.new(sprint.id).list_type)
+          expect(box["data-sortable-lists--list-accepted-type-value"]).to be_nil
+        end
+      end
+
+      context "and active" do
+        let(:sprint) do
+          create(:sprint, :active, project: create(:project), start_date: Date.yesterday, finish_date: Date.tomorrow)
+        end
+
+        it "does not offer to complete the sprint" do
+          expect(rendered_component).to have_no_text("Complete sprint")
+        end
+      end
+    end
+
+    context "when the leftover sprint ids are passed in" do
+      subject(:rendered_component) do
+        render_inline(described_class.new(sprint:, project:, current_user: user, leftover_sprint_ids:))
+      end
+
+      context "and they include the sprint" do
+        let(:leftover_sprint_ids) { [sprint.id] }
+
+        it "renders the attention border" do
+          expect(rendered_component).to have_css(leftover_border)
+        end
+      end
+
+      context "and they do not include the sprint" do
+        let(:leftover_sprint_ids) { [] }
+
+        it "renders the default border" do
+          expect(rendered_component).to have_no_css(leftover_border)
         end
       end
     end

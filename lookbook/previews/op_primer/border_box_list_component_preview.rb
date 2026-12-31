@@ -38,12 +38,14 @@ module OpPrimer
 
     # @label Default
     # @param padding [Symbol] select [default, condensed, spacious]
+    # @param border_color [Symbol] select [default, accent_emphasis, attention_emphasis, danger_emphasis]
     # @param header_padding [Symbol] select [inherit, condensed, default, spacious]
     # @param description text
     # @param interactive toggle
     # @param collapsible toggle
     def default(
       padding: :default,
+      border_color: :default,
       header_padding: :inherit,
       description: DEFAULT_DESCRIPTION,
       interactive: false,
@@ -51,22 +53,14 @@ module OpPrimer
     )
       render OpPrimer::BorderBoxListComponent.new(
         container: "border-box-list-preview",
+        border_color: border_color_preview_param(border_color),
         padding:,
         header_padding:,
         interactive: boolean_preview_param(interactive),
         collapsible: boolean_preview_param(collapsible)
       ) do |list|
         list.with_header(title: "Things we're building", count: true) do |header|
-          header.with_description_content(description) if description.present?
-          header.with_action_button do |button|
-            button.with_leading_visual_icon(icon: :pencil)
-            "Edit"
-          end
-          header.with_menu(button_arguments: { aria: { label: "List actions" } }) do |menu|
-            menu.with_item(label: "Configure") do |menu_item|
-              menu_item.with_leading_visual_icon(icon: :gear)
-            end
-          end
+          default_header_content(header, description)
         end
 
         list.with_item { "Prioritized project launch" }
@@ -78,12 +72,14 @@ module OpPrimer
 
     # @label Transparent scheme
     # @param padding [Symbol] select [default, condensed, spacious]
+    # @param border_color [Symbol] select [default, accent_emphasis, attention_emphasis, danger_emphasis]
     # @param header_padding [Symbol] select [inherit, condensed, default, spacious]
     # @param description text
     # @param interactive toggle
     # @param collapsible [Boolean] toggle
     def transparent(
       padding: :default,
+      border_color: :default,
       header_padding: :inherit,
       description: TRANSPARENT_DESCRIPTION,
       interactive: false,
@@ -91,6 +87,7 @@ module OpPrimer
     )
       render OpPrimer::BorderBoxListComponent.new(
         container: "border-box-list-transparent-preview",
+        border_color: border_color_preview_param(border_color),
         scheme: :transparent,
         padding:,
         header_padding:,
@@ -385,6 +382,23 @@ module OpPrimer
       when :zero
         0
       end
+    end
+
+    def default_header_content(header, description)
+      header.with_description_content(description) if description.present?
+      header.with_action_button do |button|
+        button.with_leading_visual_icon(icon: :pencil)
+        "Edit"
+      end
+      header.with_menu(button_arguments: { aria: { label: "List actions" } }) do |menu|
+        menu.with_item(label: "Configure") do |menu_item|
+          menu_item.with_leading_visual_icon(icon: :gear)
+        end
+      end
+    end
+
+    def border_color_preview_param(value)
+      value.to_sym unless value.to_s == "default"
     end
 
     def boolean_preview_param(value)

@@ -82,10 +82,19 @@ class Backlogs::WorkPackages::UpdateService
   def attributes_result_from_list(list_type, list_id)
     target = Backlogs::Target.from_list(list_type, list_id)
 
-    if target
-      ServiceResult.success(result: target.attributes)
-    else
+    if target.nil?
       ServiceResult.failure(message: I18n.t("backlogs.work_packages.update_service.invalid_target_type"))
+    elsif leftover_target?(target)
+      ServiceResult.failure(message: I18n.t("backlogs.work_packages.update_service.leftover_target"))
+    else
+      ServiceResult.success(result: target.attributes)
     end
+  end
+
+  # The work package contract only checks a changed sprint, so a reorder within a
+  # leftover sprint would otherwise pass.
+  def leftover_target?(target)
+    target.is_a?(Backlogs::Target::SprintId) &&
+      Sprint.leftover_for(work_package.project).exists?(id: target.id)
   end
 end

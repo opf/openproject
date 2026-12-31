@@ -27,25 +27,32 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Backlogs::WorkPackages
-  # Contract used for moving work packages between two sprints at the end
-  # of a sprint. It does not enforce permissions as this change is carried
-  # out in the background.
-  class MoveBetweenSprintsContract < ModelContract
-    attribute :sprint
-    attribute :position
+class Queries::Sprints::Filters::AssignableToWorkspaceFilter < Queries::Sprints::Filters::SprintFilter
+  def self.key
+    :assignable_to_workspace
+  end
 
-    validate :active_sprint_in_sharer_project
+  def allowed_values_subset
+    @allowed_values_subset ||= ::Project.allowed_to(User.current, :view_sprints)
+  end
 
-    private
+  def available_operators
+    [::Queries::Operators::Equals]
+  end
 
-    def active_sprint_in_sharer_project
-      unless Sprint
-               .native_to_sprint_source(Sprint.find_by(id: model.sprint_id_was).project)
-               .in_planning
-               .exists?(id: model.sprint_id)
-        errors.add(:sprint, :not_eligible_for_moving)
-      end
-    end
+  def type
+    :list
+  end
+
+  def type_strategy
+    @type_strategy ||= ::Queries::Filters::Strategies::HugeList.new(self)
+  end
+
+  def apply_to(query_scope)
+    sprint_sources = ::Project.sprint_source_for(allowed_values_subset.where(id: values))
+
+    query_scope
+      .where(project_id: sprint_sources.select(:id))
+      .not_completed
   end
 end

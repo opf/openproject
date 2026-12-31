@@ -39,6 +39,7 @@ module Backlogs
     skip_before_action :authorize, only: SPRINT_STATE_ACTIONS + SHARED_SPRINT_EDIT_ACTIONS
 
     before_action :load_sprint_from_form_id, only: :refresh_form
+    before_action :deny_leftover_sprint_access!, only: SPRINT_STATE_ACTIONS + SHARED_SPRINT_EDIT_ACTIONS
     before_action :authorize_sprint_edit!, only: SHARED_SPRINT_EDIT_ACTIONS
     before_action :authorize_start!, only: :start
     before_action :authorize_finish!, only: :finish
@@ -48,7 +49,9 @@ module Backlogs
     end
 
     def index
-      @sprints = helpers.paginate_within_bounds(Sprint.for_project(@project).order_by_activity)
+      @sprints = helpers.paginate_within_bounds(
+        Sprint.for_project(@project).where.not(id: Sprint.leftover_for(@project)).order_by_activity
+      )
 
       @work_package_counts = WorkPackage
                                .where(sprint: @sprints, project: @project)
@@ -136,6 +139,27 @@ module Backlogs
       end
     end
 
+    def resolve_dialog
+      respond_with_dialog(
+        Backlogs::ResolveLeftoverSprintDialogComponent.new(
+          sprint: @sprint,
+          project: @project,
+          available_sprints: Sprint.assignable(project: @project).order_by_date
+        )
+      )
+    end
+
+    def resolve
+      result = resolve_leftover_sprint
+
+      if result.success?
+        flash[:notice] = I18n.t(:notice_successful_update)
+        render turbo_stream: turbo_stream.redirect_to(project_backlogs_backlog_path(@project, backlog_filter_params))
+      else
+        respond_with_start_finish_failure(message: result.message)
+      end
+    end
+
     private
 
     def notify_sprint_updated(sprint)
@@ -181,6 +205,10 @@ module Backlogs
           available_sprints: Sprint.native_to_sprint_source(@project).in_planning.where.not(id: @sprint.id).order_by_date
         )
       )
+    end
+
+    def deny_leftover_sprint_access!
+      deny_access if @sprint&.persisted? && @sprint.leftover_in?(@project)
     end
 
     def authorize_sprint_edit!
@@ -236,6 +264,12 @@ module Backlogs
       ::Backlogs::Sprints::StartService
         .new(user: current_user, model: @sprint)
         .call(send_notifications: false)
+    end
+
+    def resolve_leftover_sprint
+      ::Backlogs::Sprints::ResolveLeftoverService
+        .new(user: current_user, sprint: @sprint, project: @project)
+        .call(action: params[:unfinished_action], move_to_sprint_id: params[:move_to_sprint_id])
     end
 
     def finish_sprint

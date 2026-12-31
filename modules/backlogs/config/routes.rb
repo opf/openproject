@@ -92,6 +92,8 @@ Rails.application.routes.draw do
           post :start
           post :finish
           get :edit_dialog
+          get :resolve_dialog
+          post :resolve
         end
       end
 
