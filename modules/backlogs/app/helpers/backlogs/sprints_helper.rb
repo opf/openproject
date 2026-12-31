@@ -31,8 +31,10 @@ module Backlogs
   module SprintsHelper
     # Returns the appropriate path for a sprint based on its status, or nil if no link applies.
     def href_for_sprint(sprint, project)
-      if sprint.active? && sprint_board(sprint, project).present?
-        project_backlogs_sprint_taskboard_path(project, sprint)
+      if active_sprint_board?(sprint)
+        active_sprint_board_path(sprint, project)
+      elsif sprint.active? && (board = sprint_board(sprint, project))
+        project_work_package_board_path(project, board)
       elsif sprint.in_planning?
         project_backlogs_backlog_path(project, sprint_ids: [sprint.id.to_s].to_json)
       elsif sprint.completed?

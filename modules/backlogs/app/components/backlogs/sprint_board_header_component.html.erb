@@ -1,0 +1,83 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= render(Primer::OpenProject::PageHeader.new(border_bottom: 0)) do |header| %>
+  <% header.with_title { title } %>
+  <% header.with_breadcrumbs(breadcrumb_items) %>
+
+  <% if sprint %>
+    <% if show_complete_sprint_action? %>
+      <%
+        header.with_action_button(
+          tag: :a,
+          href: finish_project_backlogs_sprint_path(project, sprint),
+          data: { turbo_method: :post },
+          mobile_icon: :"op-flag",
+          mobile_label: t("backlogs.sprint_component.label_complete_sprint")
+        ) do |button|
+          button.with_leading_visual_icon(icon: :"op-flag")
+          t("backlogs.sprint_component.label_complete_sprint")
+        end
+      %>
+    <% end %>
+
+    <% if show_report_action? %>
+      <%
+        header.with_action_button(
+          tag: :a,
+          href: project_backlogs_sprint_report_path(project, sprint),
+          mobile_icon: :graph,
+          mobile_label: t(".label_view_sprint_report")
+        ) do |button|
+          button.with_leading_visual_icon(icon: :graph)
+          t(".label_view_sprint_report")
+        end
+      %>
+    <% end %>
+
+    <% header.with_description do %>
+      <%= render(Primer::Alpha::Stack.new(direction: :horizontal, align: :center, wrap: :wrap)) do %>
+        <%= render(Backlogs::SprintStatusLabelComponent.new(sprint:)) %>
+
+        <% if displayed_dates.any? %>
+          <%= render(Primer::Beta::Text.new) do %>
+            <%= render(Primer::Beta::Octicon.new(:calendar, mr: 1)) %>
+            <%= format_date_range(displayed_dates.range) %>
+          <% end %>
+        <% end %>
+
+        <% if goal_text.present? %>
+          <%= render(Primer::Beta::Text.new(color: :muted)) do %>
+            <%= render(Primer::Beta::Text.new(font_weight: :semibold)) { "#{Sprint.human_attribute_name(:goal)}:" } %>
+            <%= goal_text %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

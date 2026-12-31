@@ -271,7 +271,7 @@ RSpec.describe "Sprint index", :js do
         planning_sprint,
         href: project_backlogs_backlog_path(project, sprint_ids: [planning_sprint.id.to_s].to_json)
       )
-      sprints_page.expect_sprint_name_link(active_sprint, href: project_backlogs_sprint_taskboard_path(project, active_sprint))
+      sprints_page.expect_sprint_name_link(active_sprint, href: project_work_package_board_path(project, active_board))
 
       default_columns = Setting.work_package_list_default_columns.map(&:to_s)
       completed_link = project_work_packages_path(

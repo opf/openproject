@@ -40,6 +40,10 @@ Rails.application.routes.draw do
               as: :work_package_boards do
       collection do
         get "menu" => "boards/menus#show"
+        constraints(Constraints::FeatureDecision.new(:server_sprint_board)) do
+          get :active_sprint
+          get "active_sprints/:sprint_id", action: :active_sprint, as: :active_sprints
+        end
       end
       member do
         get "details/:work_package_id(/:tab)",

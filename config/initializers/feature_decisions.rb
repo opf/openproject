@@ -71,6 +71,9 @@ OpenProject::FeatureDecisions.add :progressive_web_app,
                                   description: "Lets OpenProject be installed as a desktop application (PWA). " \
                                                "See the SE-647 epic for details."
 
+OpenProject::FeatureDecisions.add :server_sprint_board,
+                                  description: "Add a readonly active sprint board to the backlogs"
+
 OpenProject::FeatureDecisions.add :team_managed_sprints,
                                   description: "Enables tracking the sprint status individually per project (team)." \
                                                "See AGILE-446 for details."

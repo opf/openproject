@@ -41,7 +41,7 @@ module OpenProject::Boards
         enabled_by_default!
 
         permission :show_board_views,
-                   { "boards/boards": %i[index show split_view],
+                   { "boards/boards": %i[index show split_view active_sprint],
                      "boards/menus": %i[show] },
                    permissible_on: :project,
                    dependencies: :view_work_packages,

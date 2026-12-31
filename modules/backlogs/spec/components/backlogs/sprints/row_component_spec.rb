@@ -81,7 +81,7 @@ RSpec.describe Backlogs::Sprints::RowComponent, type: :component do
         end
 
         it "links to the sprint task board" do
-          expect(rendered_component).to have_link("Active sprint", href: project_backlogs_sprint_taskboard_path(project, sprint))
+          expect(rendered_component).to have_link("Active sprint", href: project_work_package_board_path(project, board))
         end
       end
 
@@ -92,6 +92,12 @@ RSpec.describe Backlogs::Sprints::RowComponent, type: :component do
 
         it "renders the sprint name as text instead of a link" do
           expect(rendered_component).to have_no_link("Active sprint")
+        end
+      end
+
+      context "with the server_sprint_board feature flag", with_flag: :server_sprint_board do
+        it "links to the active sprint board" do
+          expect(rendered_component).to have_link("Active sprint", href: active_sprint_project_work_package_boards_path(project))
         end
       end
     end
