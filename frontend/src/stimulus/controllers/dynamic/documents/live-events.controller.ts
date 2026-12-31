@@ -34,10 +34,6 @@ interface LiveUser {id:string, name:string, avatarUrl:string}
 
 export default class extends ApplicationController {
   static debounces = ['triggerUpdateUsersUI'];
-  static targets = ['users', 'popover'];
-
-  declare readonly usersTarget:HTMLElement;
-  declare readonly popoverTarget:HTMLElement;
 
   private provider:HocuspocusProvider|null = null;
   private readyCallback:((provider:HocuspocusProvider) => void) | null = null;
@@ -71,20 +67,6 @@ export default class extends ApplicationController {
     this.provider?.off('stateless', this.onStateless);
 
     this.provider = null;
-  }
-
-  togglePopover() {
-    this.popoverTarget.classList.toggle('d-none');
-  }
-
-  closePopover() {
-    this.popoverTarget.classList.add('d-none');
-  }
-
-  closeOnClickOutside(event:MouseEvent) {
-    if (!this.element.contains(event.target as Node)) {
-      this.closePopover();
-    }
   }
 
   private onAwarenessUpdate = (data:onAwarenessUpdateParameters) => {

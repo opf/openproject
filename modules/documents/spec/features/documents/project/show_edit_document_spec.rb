@@ -49,7 +49,11 @@ RSpec.describe "Show/Edit Document View",
 
   def open_active_editors_list
     click_on "1 active editor"
-    expect(page).to have_text("Active editors")
+    expect(page).to have_dialog("Active editors")
+  end
+
+  def active_editors_list
+    find(:dialog, "Active editors")
   end
 
   def rect_of(element)
@@ -72,17 +76,17 @@ RSpec.describe "Show/Edit Document View",
       open_active_editors_list
 
       find("body").click
-      expect(page).to have_no_text("Active editors")
+      expect(page).to have_no_dialog("Active editors")
 
       open_active_editors_list
 
       page.send_keys(:escape)
-      expect(page).to have_no_text("Active editors")
+      expect(page).to have_no_dialog("Active editors")
 
       open_active_editors_list
 
       click_button accessible_name: "Close"
-      expect(page).to have_no_text("Active editors")
+      expect(page).to have_no_dialog("Active editors")
     end
 
     aggregate_failures "can edit document title" do
@@ -145,10 +149,10 @@ RSpec.describe "Show/Edit Document View",
     it "opens the active editors list below its trigger and fully on screen" do
       visit document_path(document)
 
-      trigger = find_link("1 active editor")
+      trigger = find_button("1 active editor")
       open_active_editors_list
-      heading = find("h4", text: "Active editors")
-      editor_name = find(".op-live-users--popover span", exact_text: member.name)
+      heading = active_editors_list.find(:heading, "Active editors")
+      editor_name = active_editors_list.find("span", exact_text: member.name)
 
       expect(rect_of(heading)["top"]).to be >= rect_of(trigger)["bottom"]
       [heading, editor_name].each do |element|
@@ -159,19 +163,18 @@ RSpec.describe "Show/Edit Document View",
         expect(uncovered?(element)).to be(true), "#{element.text} is covered by another element"
       end
     end
-  end
 
-  context "with an editor name without spaces", with_settings: { real_time_text_collaboration_enabled: true } do
-    before { member.update!(firstname: "OpenProject" * 8, lastname: "Admin") }
+    context "with an editor name without spaces" do
+      before { member.update!(firstname: "OpenProject" * 8, lastname: "Admin") }
 
-    it "wraps the name inside the active editors list" do
-      visit document_path(document)
+      it "wraps the name inside the active editors list" do
+        visit document_path(document)
 
-      open_active_editors_list
-      popover = find(".op-live-users--popover .Popover-message")
-      editor_name = find(".op-live-users--popover span", exact_text: member.name)
+        open_active_editors_list
+        editor_name = active_editors_list.find("span", exact_text: member.name)
 
-      expect(rect_of(editor_name)["right"]).to be <= rect_of(popover)["right"]
+        expect(rect_of(editor_name)["right"]).to be <= rect_of(active_editors_list)["right"]
+      end
     end
   end
 

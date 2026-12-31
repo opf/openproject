@@ -52,7 +52,7 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
         visit document_path(document)
         expect(page).to have_test_selector("blocknote-document-description")
         expect(page).to have_no_text("Armin Admin")
-        page.find_link("1 active editor").click
+        click_on "1 active editor"
         expect(page).to have_text("Armin Admin")
       end
 
