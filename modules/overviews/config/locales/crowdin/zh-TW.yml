@@ -6,5 +6,5 @@ zh-TW:
         other: 總覽
   overviews:
     label_dashboard: 儀表板
-    label_home: "%{workspace_type} 家"
+    label_home: "%{workspace_type} 首頁"
     label_overview: 總覽
