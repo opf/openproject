@@ -7,26 +7,27 @@ keywords: Jira migration, post-migration checklist
 
 # Jira to OpenProject Post-Migration Checklist
 
-Things to do by hand after an import, given the tool's current scope. If you're migrating in multiple batches, repeat the "Right after import" steps for each batch — they're not a one-time event.
+Technical steps to do by hand after an import, given the tool's current scope. If you're migrating in multiple batches, repeat the "Right after import" steps for each batch — they're not a one-time event.
+
+This checklist covers the technical follow-up only. For acceptance by the business unit, go-live criteria and the rollback plan, see the [organizational checklists](../../jira-migration-framework/checklists/).
 
 ## Right after import
 
-- [ ] While still in **review mode**, spot-check a sample of imported work packages, attachments, and custom fields before approving — once approved, it can't be undone.
+- [ ] While still in **review mode**, spot-check a sample of imported work packages, attachments, and custom fields before approving — once approved, it can't be undone. Newly created users remain locked until the approval, so anyone who checks the data needs an existing OpenProject account.
 - [ ] **Specifically verify attachment migration errors.** An attachment that cannot be downloaded from Jira doesn't stop the import. It stays listed on its work package, marked as not imported and not available for download, and the server log contains `Could not download jira import attachment, skipping it`. Search the log for this before approving, and check the affected work packages to confirm what's missing and whether it matters.
 - [ ] **Check that the sprints came across.** A missing Jira Software license or boards the token user cannot see do not stop the import, so check the "Sprints" count in the import result and the backlogs of a few projects. Missing sprints leave these warnings in the server log: `Jira Agile API unavailable, no sprints are imported` (no sprints at all), `Skipping sprints of board` and `Skipping sprint` (single boards or sprints). Fix the cause in Jira (see [Sprints (Jira Software)](../pre-migration-checklist/#sprints-jira-software)), then revert and import again.
-- [ ] Approve once satisfied, or revert and adjust if not.
+- [ ] Approve once the [standard checks](../../jira-migration-framework/checklists/#standard-checks-after-each-migration) are completed, or revert and adjust if not.
 - [ ] **Reset passwords / send invitations** for all newly created users, since Jira passwords can't be migrated. There's an open feature request to automate this on approval: [JIM-116](https://community.openproject.org/projects/JIM/work_packages/JIM-116).
 - [ ] **If you're on LDAP, check for and fix login collisions.** Compare imported logins against your LDAP directory; for any match, edit that user and assign the correct LDAP source manually — otherwise their real LDAP login will keep failing. There's no automatic way to fix this in bulk; it has to be done per affected account. Do this after every batch, since new users can be introduced in each one.
 
 ## Things you'll need to recreate manually
 
-This is where you act on what you decided in the "confirm you can accept what doesn't migrate" review before you started. For anything you chose to keep rather than accept the loss of:
+Recreate the items that you [decided to recreate manually](../../jira-migration-framework/checklists/#data-that-is-not-migrated):
 
 - [ ] **Workflows** (which status transitions are allowed for which roles) — only a basic, permissive setup is created automatically, in the workflow of each imported project's type variant. Recreate the transitions you need under Administration → Work packages → Workflows. Planned: [JIM-153](https://community.openproject.org/projects/JIM/work_packages/JIM-153).
 - [ ] **Permission schemes / roles**, beyond the one basic role the import creates — set these up under Administration → Roles and permissions. Planned: [JIM-97](https://community.openproject.org/projects/JIM/work_packages/JIM-97).
 - [ ] **Agile boards** (Scrum/Kanban setup, filters, swimlanes) — recreate using OpenProject's Backlogs or Agile boards module. Planned: [JIM-106](https://community.openproject.org/projects/JIM/work_packages/JIM-106).
 - [ ] **Epic Links** - recreate from whatever you exported beforehand.
-- [ ] Anything from **Confluence** — entirely out of scope for this tool; plan a separate migration for it if needed.
 
 ## Clean-up and verification
 
@@ -43,4 +44,4 @@ This is where you act on what you decided in the "confirm you can accept what do
 - [ ] **Set up sprint sharing for sprints that spanned several Jira projects.** Each imported sprint belongs to the project with the most issues in it; the other projects only see it as long as some of their work packages are in it. Configure [sprint sharing](../../../user-guide/projects/project-settings/backlogs-settings/#sharing-sprints) (Enterprise add-on) where those projects should keep planning together.
 - [ ] **Review projects with several active sprints.** The import enables [multiple active sprints](../../../user-guide/projects/project-settings/backlogs-settings/#multiple-active-sprints) on every project that has more than one, also on the Community edition. Enabling it again after switching it off requires the Enterprise add-on, and while it is enabled, sprint sharing of the project cannot be changed.
 - [ ] **Grant sprint planning permissions.** The `JiraMember` role can view sprints and boards but cannot move work packages between sprints. Add **Manage sprint items** (which also needs **Edit work packages**) to the roles that should plan sprints. A `JiraMember` role left over from an earlier import has no sprint permissions at all; add **View sprints** and **View boards** to it.
-- [ ] Update the external integrations, webhooks, or tools you identified in the [Pre-Migration checklist](../pre-migration-checklist/).
+- [ ] Update the external integrations, webhooks, or tools that reference Jira's internal IDs (see [Pre-Migration checklist](../pre-migration-checklist/)).
