@@ -39,6 +39,7 @@ import { getMetaElement } from 'core-app/core/setup/globals/global-helpers';
 
 import 'core-app/core/setup/init-vendors';
 import 'core-app/core/setup/init-globals';
+import 'core-app/core/setup/init-rtl';
 import './stimulus/setup';
 import './turbo/setup';
 import { platformBrowser } from '@angular/platform-browser';

@@ -72,4 +72,26 @@ RSpec.describe WorkPackages::Details::TabComponent, type: :component do
       end
     end
   end
+
+  describe "scroll buttons" do
+    let(:project) { create(:project) }
+
+    def scroll_labels
+      subject
+      %w[scrollLeft scrollRight].map do |action|
+        button = page.find("[data-action='click->work-packages--details--tabs##{action}']")
+        page.find("##{button['aria-labelledby']}", visible: :all).text(:all)
+      end
+    end
+
+    it "labels them by the direction they scroll to" do
+      expect(scroll_labels).to eq([I18n.t(:label_scroll_left), I18n.t(:label_scroll_right)])
+    end
+
+    it "swaps the labels in right-to-left languages" do
+      I18n.with_locale(:fa) do
+        expect(scroll_labels).to eq([I18n.t(:label_scroll_right), I18n.t(:label_scroll_left)])
+      end
+    end
+  end
 end

@@ -36,6 +36,7 @@ import {
 } from '@angular/core';
 
 import { setBodyCursor } from 'core-app/shared/helpers/dom/set-window-cursor.helper';
+import { toInlineDistance } from 'core-common/text-direction';
 
 export interface ResizeDelta {
   origin:UIEvent;
@@ -179,11 +180,11 @@ export class ResizerComponent implements OnDestroy {
     return {
       origin: event,
       absolute: {
-        x: this.newX - this.startX,
+        x: toInlineDistance(this.newX - this.startX),
         y: this.newY - this.startY,
       },
       relative: {
-        x: this.newX - this.oldX,
+        x: toInlineDistance(this.newX - this.oldX),
         y: this.newY - this.oldY,
       },
     };

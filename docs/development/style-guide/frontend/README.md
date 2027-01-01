@@ -294,3 +294,11 @@ Do follow BEM directives:
 
 - <https://bem.info/en/methodology/css/>
 - <https://bem.info/en/methodology/html/>
+
+## Right-to-left languages
+
+The `<html>` element carries the writing direction of the current language as its `dir` attribute. Stylesheets can use physical properties such as `margin-left` or `float: right`: `frontend/esbuild/postcss-rtl.cjs` mirrors them for right-to-left documents at build time, including the CSS of dependencies. It adds no specificity, so the cascade is the same in both directions.
+
+- Put `dir="ltr"` on elements that must not be mirrored, such as code or a time axis.
+- Put rules that cannot be derived from the left-to-right styles into `src/global_styles/layout/_rtl.sass`. Rules that mention `:dir()`, `[dir]` or `rtl` are not mirrored.
+- Use `isRtl` and `toInlineDistance` from `core-common/text-direction` when TypeScript works with horizontal positions or distances.

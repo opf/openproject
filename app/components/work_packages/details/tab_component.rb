@@ -57,6 +57,14 @@ class WorkPackages::Details::TabComponent < ApplicationComponent
         end
   end
 
+  def scroll_back_label
+    I18n.t(rtl? ? :label_scroll_right : :label_scroll_left)
+  end
+
+  def scroll_forward_label
+    I18n.t(rtl? ? :label_scroll_left : :label_scroll_right)
+  end
+
   def full_screen_tab
     if @tab.name == "overview"
       return :activity
@@ -64,4 +72,8 @@ class WorkPackages::Details::TabComponent < ApplicationComponent
 
     @tab.name
   end
+
+  private
+
+  def rtl? = OpenProject::Internationalization::TextDirection.rtl?
 end

@@ -31,6 +31,7 @@ See COPYRIGHT and LICENSE files for more details.
 <% main_menu_width = initial_main_menu_width %>
 <% initial_classes = initial_menu_classes(side_displayed, show_decoration, main_menu_width) %>
 <html lang="<%= I18n.locale %>"
+      dir="<%= text_direction %>"
       class="<%= class_names(in_modal: !show_decoration) %>"
       <%= tag.attributes(style: initial_html_styles(side_displayed && show_decoration, main_menu_width)) %>>
 <head>
