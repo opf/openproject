@@ -45,7 +45,7 @@
     "@typescript-eslint/parser": "8.76.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/eslint-plugin": "^1.6.28",
+    "@vitest/eslint-plugin": "^1.6.29",
     "angular-eslint": "^22.8.0",
     "browserslist": "^4.28.8",
     "eslint": "^10.17.0",
