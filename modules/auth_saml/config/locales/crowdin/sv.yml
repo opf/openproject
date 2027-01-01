@@ -149,7 +149,7 @@ sv:
         '
     menu_title: SAML leverantörer
     metadata_parser:
-      error: 'Misslyckades med att hämta metadata för identitetsleverantören: %{error}'
+      error: 'Det gick inte att hämta metadata för identitetsleverantören: %{error}'
       federation_metadata: 'Metadata-URL:en pekar på ett federationsaggregat (många identitetsleverantörer). Använd den direkta metadata-URL:en för din organisation eller ange organisationens IdP-entitets-ID i metadataformuläret och försök igen.
 
         '

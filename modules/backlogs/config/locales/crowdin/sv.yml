@@ -49,7 +49,7 @@ sv:
       sprint_goal:
         text: Sprintmål
       work_package:
-        backlog_bucket: Backlogggrupp
+        backlog_bucket: Grupp i backloggen
         backlog_inbox: Backloggens inkorg
         backlogs_work_package_type: Typ av backlogg
         position: Position
@@ -98,11 +98,11 @@ sv:
               not_eligible_for_moving: är inte en aktiv sprint i projektet som innehåller sprinten som arbetspaketet flyttas ut från.
             version_id:
               task_version_must_be_the_same_as_story_version: måste vara samma som föräldraberättelsens version.
-          backlog_bucket_xor_sprint: kan inte tilldelas både en sprint och en backlogggrupp.
+          backlog_bucket_xor_sprint: kan inte tilldelas både en sprint och en grupp i backloggen.
     models:
       backlog_bucket:
-        one: Backlogggrupp
-        other: Backlogggrupper
+        one: Grupp i backloggen
+        other: Grupper i backloggen
       sprint:
         one: Sprint
         other: Sprintar
@@ -116,12 +116,12 @@ sv:
       text: Vi håller för närvarande på att göra om modulen Backloggar. Administratörsinställningar för sprintar och backloggar kommer att visas här inom kort. Inställningar på projektnivå är fortfarande tillgängliga.
       title: Administratörsinställningarna för backloggar utvecklas
     backlog_component:
-      button_new_backlog_bucket: Ny backlogggrupp
+      button_new_backlog_bucket: Ny grupp i backloggen
     backlog_filter_select_panel_component:
       label_backlog_bucket_filter:
-        one: Backlogggrupp
-        other: Backlogggrupper
-        zero: Alla backlogggrupper
+        one: Grupp i backloggen
+        other: Grupper i backloggen
+        zero: Alla grupper i backloggen
       label_sprint_filter:
         one: Sprint
         other: Sprintar
@@ -132,15 +132,15 @@ sv:
       action_menu:
         add_existing_work_package: Lägg till befintligt arbetspaket
         add_new_work_package: Lägg till nytt arbetspaket
-        delete_backlog_bucket: Ta bort backlogggrupp
-        edit_backlog_bucket: Redigera backlogggrupp
+        delete_backlog_bucket: Ta bort grupp i backloggen
+        edit_backlog_bucket: Redigera grupp i backloggen
       blankslate_description: Dra objekt hit för att lägga till dem
-      blankslate_title: Backlogggruppen är tom
+      blankslate_title: Gruppen i backloggen är tom
       drop_zone_label: Släpp här för att lägga till objektet
-      label_actions: Åtgärder för backlogggrupp
+      label_actions: Åtgärder för gruppen i backloggen
     bucket_destroy_modal_component:
-      details: Backlogggruppen ”%{name}” tas bort och alla arbetspaket flyttas till backloggens inkorg. Inget arbetspaket tas bort.
-      title: Ta bort backlogggruppen?
+      details: Gruppen ”%{name}” tas bort från backloggen och alla arbetspaket flyttas till backloggens inkorg. Inga arbetspaket tas bort.
+      title: Ta bort gruppen i backloggen?
     created_resolved_chart:
       series:
         created: Skapade
@@ -163,7 +163,7 @@ sv:
       action_menu:
         add_existing_work_package: Lägg till befintligt arbetspaket
         add_new_work_package: Lägg till nytt arbetspaket
-      blankslate_description: Öppna arbetspaket som inte ingår i en sprint eller backlogggrupp visas automatiskt här
+      blankslate_description: Öppna arbetspaket som inte ingår i en sprint eller en grupp i backloggen visas automatiskt här
       blankslate_title: Backloggens inkorg är tom
       drop_zone_label: Släpp här för att lägga till objektet
       label_actions: Inkorgsåtgärder
@@ -178,7 +178,7 @@ sv:
     label_sprint_board: Sprinttavla
     label_sprint_report: Sprintrapport
     move_to_bucket_dialog_component:
-      title: Flytta till backlogggrupp
+      title: Flytta till grupp i backloggen
     move_to_sprint_dialog_component:
       label_sprint: Sprint
       title: Flytta till sprint
@@ -450,7 +450,7 @@ sv:
       action_menu:
         copy_work_package_id: Kopiera arbetspakets-ID
         move_menu: Flytta till position
-        move_to_backlog_bucket: Flytta till backlogggrupp
+        move_to_backlog_bucket: Flytta till grupp i backloggen
         move_to_inbox: Flytta till backloggens inkorg
         move_to_sprint: Flytta till sprint
         no_batch_actions: Det finns inga åtgärder för de markerade arbetspaketen.
@@ -477,7 +477,7 @@ sv:
         too_many_work_packages: Högst %{max} arbetspaket kan flyttas samtidigt.
         work_packages_not_found: Minst ett arbetspaket kunde inte hittas i det här projektet.
       move_to_bucket_dialog:
-        no_available_destinations: Det finns inga tillgängliga backlogggrupper för de här arbetspaketen.
+        no_available_destinations: Det finns inga tillgängliga grupper i backloggen för de här arbetspaketen.
       move_to_sprint_dialog:
         no_available_destinations: Det finns inga tillgängliga sprintar för de här arbetspaketen.
       update_service:
@@ -498,8 +498,8 @@ sv:
   label_all_sprints: Alla sprintar
   label_backlog: Backlogg
   label_backlog_and_sprints: Backlogg och sprintar
-  label_backlog_bucket_edit: Redigera backlogggrupp
-  label_backlog_bucket_new: Ny backlogggrupp
+  label_backlog_bucket_edit: Redigera grupp i backloggen
+  label_backlog_bucket_new: Ny grupp i backloggen
   label_backlogs: Backloggar
   label_burndown_chart: Burndown-diagram
   label_inbox: Inkorg
@@ -535,7 +535,7 @@ sv:
   project_module_backlogs: Backloggar
   projects:
     copy:
-      backlog_buckets: Backlogggrupper
+      backlog_buckets: Grupper i backloggen
       sprints: Sprintar
     settings:
       backlog_estimation_unit:

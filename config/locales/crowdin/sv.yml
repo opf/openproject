@@ -683,7 +683,7 @@ sv:
         smaller_than_or_equal_to_max_length: måste vara mindre än eller lika med maximal längd.
         smaller_than_or_equal_to_max_value: måste vara mindre än eller lika med det högsta värdet.
         ssrf_filtered: bryter mot SSRF-policyn för den här OpenProject-instansen.
-        status_transition_invalid: är ogiltig eftersom det finns någon giltig övergång ifrån den gamla till nya statusen för den aktuella användarens roller.
+        status_transition_invalid: är ogiltig eftersom det inte finns någon giltig övergång från den gamla till den nya statusen för den aktuella användarens roller.
         system_wide_non_working_day_exists: står i konflikt med en befintlig systemomfattande arbetsfri dag för detta datum.
         taken: har redan använts.
         too_long: är för långt (maximalt är %{count} tecken).
@@ -777,7 +777,7 @@ sv:
         custom_fields_project:
           attributes:
             project_ids:
-              blank: Vänligen välj ett projekt.
+              blank: Välj ett projekt.
         custom_option:
           attributes:
             project_id:
@@ -906,7 +906,7 @@ sv:
         project_custom_field_project_mapping:
           attributes:
             project_ids:
-              blank: Vänligen välj ett projekt.
+              blank: Välj ett projekt.
         project_type:
           attributes:
             variant:
@@ -973,7 +973,7 @@ sv:
         repository:
           invalid_url: är inte en giltig utvecklingskatalogs-URL eller sökväg.
           must_not_be_ssh: får inte vara en SSH-url.
-          must_not_point_to_openproject_directory: får inte peka på en katalog för ett arkiv som hanteras av OpenProject.
+          must_not_point_to_openproject_directory: får inte peka på en katalog för ett kodförråd som hanteras av OpenProject.
           no_directory: är inte en katalog.
           not_available: SCM leverantör är inte tillgänglig
           not_in_allowed_local_paths: ligger inte i en katalog som är tillåten för lokala kodförråd.
@@ -1148,7 +1148,7 @@ sv:
               violates_relationships: kan endast anges till %{soonest_start} eller senare för att inte skada arbetspaketets relationer.
             status:
               status_invalid_in_type: är ogiltig eftersom aktuell status inte existerar i den här typen.
-              status_transition_invalid: är ogiltig eftersom det finns någon giltig övergång ifrån den gamla till nya statusen för den aktuella användarens roller.
+              status_transition_invalid: är ogiltig eftersom det inte finns någon giltig övergång från den gamla till den nya statusen för den aktuella användarens roller.
             status_id:
               status_invalid_in_type: är ogiltig eftersom aktuell status inte existerar i den här typen.
               status_transition_invalid: är ogiltig eftersom det finns någon giltig övergång ifrån den gamla till nya statusen för den aktuella användarens roller.
@@ -2208,7 +2208,7 @@ sv:
         filter_label: Sök användare
         inheritance_source: "%{type} %{name}"
         inherited_via: "(via: %{source})"
-        title: Medlemsskap
+        title: Medlemskap
     placeholder_users:
       index:
         blank_description: Ingen platshållaranvändare matchar det aktuella filtret.
@@ -2634,7 +2634,7 @@ sv:
         invalid_json: 'är ogiltig json: %{message}'
       expected:
         date: ÅÅÅÅ-MM-DD (endast datum enligt ISO 8601)
-        datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (valfritt kompatibelt ISO 8601-datum och -klockslag)
+        datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (valfritt datum och klockslag enligt ISO 8601)
         duration: ISO 8601 varaktighet
       insufficient_scope: Åtkomsttokenen som användes för begäran ger inte åtkomst till den här resursen. Den ger bara behörighet för de behörighetsomfång som anges i %{granted}, men begäran kräver omfånget ”%{required}”.
       insufficient_scope_any: 'Åtkomsttokenen som användes för begäran ger inte åtkomst till den här resursen. Den ger bara behörighet för de behörighetsomfång som anges i %{granted}, men begäran kräver ett av följande behörighetsomfång: %{accepted}.'
@@ -4504,7 +4504,7 @@ sv:
   label_member_of_group: Medlem i grupp
   label_member_of_project: Medlem i projekt
   label_member_plural: Medlemmar
-  label_membership_plural: Medlemsskap
+  label_membership_plural: Medlemskap
   label_menu: Meny
   label_menu_badge:
     alpha: alfa
@@ -5932,7 +5932,7 @@ sv:
     templated_hint: Genereras automatiskt genom typen %{type}
   plugin_openproject_auth_plugins:
     description: Integrering av OmniAuth-strategileverantörer för autentisering i OpenProject.
-    name: OpenProject Auth plugins
+    name: OpenProject-insticksmoduler för autentisering
   plugin_openproject_auth_saml:
     description: Lägger till OmniAuth SAML-leverantören till OpenProject
     name: OmniAuth SAML / Single-Sign On
@@ -6375,12 +6375,12 @@ sv:
     create_successful: Versionsarkivet har registrerats.
     delete_sucessful: Versionsarkivet har tagits bort.
     destroy_dialog:
-      description: "%{repository_type}-arkivet på %{path} och allt dess innehåll tas bort permanent."
-      description_not_managed: Den länkade %{repository_type} på %{url} tas bort från projektet. Innehållet i arkivet tas inte bort eftersom det inte hanteras av OpenProject.
+      description: Kodförrådet %{repository_type} på %{path} och allt dess innehåll tas bort permanent.
+      description_not_managed: Det länkade kodförrådet %{repository_type} på %{url} tas bort från projektet. Innehållet i kodförrådet tas inte bort eftersom det inte hanteras av OpenProject.
       heading: Ta bort detta %{repository_type}-arkiv?
       heading_not_managed: Ta bort det här länkade %{repository_type}-arkivet?
-      title: Ta bort arkiv
-      title_not_managed: Ta bort arkiv
+      title: Ta bort kodförråd
+      title_not_managed: Ta bort kodförråd
     errors:
       build_failed: Det gick inte att skapa versionsarkivet med den valda konfigurationen. %{reason}
       disabled_or_unknown_type: Den valda typen %{type} är inaktiverad eller inte längre tillgänglig för versionsarkivsleverantören %{vendor}.
@@ -7770,7 +7770,7 @@ sv:
         required:
           group: Välj en grupp
           placeholder: Välj en platshållare
-          user: Vänligen välj en användare
+          user: Välj en användare
       project:
         label: Projekt
         next_button: Nästa

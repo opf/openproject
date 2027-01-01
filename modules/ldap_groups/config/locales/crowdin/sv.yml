@@ -52,7 +52,7 @@ sv:
           '
         filter_string_text: Ange RFC4515 LDAP-filtret som returnerar grupper i din LDAP för att synkronisera med OpenProject.
         group_name_attribute_text: Ange attribut för LDAP-gruppen som används för att ange namnet på OpenProject-gruppen.
-        member_lookup_attribute_text: 'Lämna tomt för att använda den omvända standardsökningen: OpenProject söker efter användare vars memberOf-attribut matchar gruppens DN. Detta kräver att memberOf-attributet finns i användarposterna (Active Directory, OpenLDAP med memberof-overlay).\nAnge i stället namnet på det attribut i grupposterna som listar medlemmarnas DN för att använda framåtriktad sökning. Exempel: ”uniqueMember” (groupOfUniqueNames), ”member” (groupOfNames). Använd detta för LDAP-servrar som inte upprätthåller memberOf-attributet i användarposterna.
+        member_lookup_attribute_text: 'Lämna tomt för att använda den omvända standardsökningen: OpenProject söker efter användare vars memberOf-attribut matchar gruppens DN. Detta kräver att memberOf-attributet finns i användarposterna (Active Directory, OpenLDAP med memberof-overlay). Ange i stället namnet på det attribut i grupposterna som listar medlemmarnas DN för att använda framåtriktad sökning. Exempel: ”uniqueMember” (groupOfUniqueNames), ”member” (groupOfNames). Använd detta för LDAP-servrar som inte upprätthåller memberOf-attributet i användarposterna.
 
           '
       label_n_groups_found:

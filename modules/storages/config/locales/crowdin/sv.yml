@@ -60,7 +60,7 @@ sv:
             project_folder_mode:
               mode_unavailable: är inte tillgänglig för denna lagring.
             project_ids:
-              blank: Vänligen välj ett projekt.
+              blank: Välj ett projekt.
         storages/storage:
           attributes:
             host:
