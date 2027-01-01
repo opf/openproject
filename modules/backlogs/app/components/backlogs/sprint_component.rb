@@ -36,10 +36,12 @@ module Backlogs
     include ContainerComponentHelper
     include Redmine::I18n
 
-    attr_reader :sprint, :project, :work_packages, :current_user, :active_sprints, :visible_sprint_ids
+    attr_reader :sprint, :project, :work_packages, :current_user, :active_sprints, :visible_sprint_ids,
+                :native_sprint_ids, :native_active_sprint_ids
 
     def initialize(sprint:, project:, work_packages: nil, current_user: User.current,
-                   active_sprints: nil, visible_sprint_ids: nil)
+                   active_sprints: nil, visible_sprint_ids: nil,
+                   native_sprint_ids: nil, native_active_sprint_ids: nil)
       super()
 
       @sprint = sprint
@@ -47,6 +49,8 @@ module Backlogs
       @current_user = current_user
       @active_sprints = active_sprints
       @visible_sprint_ids = visible_sprint_ids
+      @native_sprint_ids = native_sprint_ids
+      @native_active_sprint_ids = native_active_sprint_ids
       @work_packages = work_packages || sprint.work_packages_for(project)
                                               .includes(:status, :type, :assigned_to, :priority, :parent)
     end
@@ -58,23 +62,39 @@ module Backlogs
     private
 
     def displayed_dates
-      @displayed_dates ||= ::Sprints::DisplayedDates.new(sprint)
+      @displayed_dates ||= ::Sprints::DisplayedDates.new(sprint, project)
     end
 
     def list_type
       Backlogs::Target::SprintId.new(sprint.id).list_type
     end
 
-    def show_start_sprint_action?
-      sprint.in_planning? && ::Backlogs::Sprints::StartContract.can_start?(user: current_user, sprint:, project:)
+    def in_planning_in_project?
+      sprint.status_for(project) == "in_planning"
     end
 
+    def active_in_project?
+      sprint.status_for(project) == "active"
+    end
+
+    # Leftover sprints, that the project no longer receives, cannot be started per team.
+    def startable_in_project?
+      !sprint.team_managed? || resolved_native_sprint_ids.include?(sprint.id)
+    end
+
+    def show_start_sprint_action?
+      in_planning_in_project? && startable_in_project? &&
+        ::Backlogs::Sprints::StartContract.can_start?(user: current_user, sprint:, project:)
+    end
+
+    # Completing team managed sprints is not supported yet.
     def show_finish_sprint_action?
-      sprint.active? && ::Backlogs::Sprints::StartContract.can_start_or_complete?(user: current_user, sprint:)
+      !sprint.team_managed? && sprint.active? &&
+        ::Backlogs::Sprints::StartContract.can_start_or_complete?(user: current_user, sprint:)
     end
 
     def disable_start_sprint_action?
-      sprint.in_planning? &&
+      in_planning_in_project? &&
         !(sprint.date_range_set? && !finish_date_in_past? && project_is_allowed_to_activate_sprint?)
     end
 
@@ -160,7 +180,12 @@ module Backlogs
     # - `project` (the project this component is rendered for) already shows
     #   another active sprint on its board - native or shared, as long as it's
     #   visible here, unless `project` allows multiple active sprints
+    #
+    # Team managed sprints are only blocked by another sprint of the
+    # project's sprint source being active in the project.
     def project_is_allowed_to_activate_sprint?
+      return !project_runs_another_sprint_of_source? if sprint.team_managed?
+
       !owned_sprint_blocked_by_receiving? &&
         owner_allows_another_active_sprint? && project_allows_another_active_sprint?
     end
@@ -196,11 +221,23 @@ module Backlogs
         t(".start_sprint_disabled_reason_missing_dates")
       elsif finish_date_in_past?
         t(".start_sprint_disabled_reason_finish_date_in_past")
-      elsif sprint.owned_by?(project) || project_has_another_active_visible_sprint?
+      elsif blocked_by_active_sprint_in_project?
         t(".start_sprint_disabled_reason_active_sprint")
       else
         t(".start_sprint_disabled_reason_shared_sprint")
       end
+    end
+
+    def blocked_by_active_sprint_in_project?
+      if sprint.team_managed?
+        project_runs_another_sprint_of_source?
+      else
+        sprint.owned_by?(project) || project_has_another_active_visible_sprint?
+      end
+    end
+
+    def project_runs_another_sprint_of_source?
+      (resolved_native_active_sprint_ids - [sprint.id]).any?
     end
 
     # Falls back to querying by hand when not batch-loaded by the caller (e.g.
@@ -220,12 +257,21 @@ module Backlogs
       @resolved_visible_sprint_ids ||= visible_sprint_ids || Sprint.for_project(project).pluck(:id)
     end
 
+    def resolved_native_sprint_ids
+      @resolved_native_sprint_ids ||= native_sprint_ids || Sprint.native_to_sprint_source(project).pluck(:id)
+    end
+
+    def resolved_native_active_sprint_ids
+      @resolved_native_active_sprint_ids ||=
+        native_active_sprint_ids || Sprint.native_to_sprint_source(project).active_in(project).pluck(:id)
+    end
+
     def show_task_board_link?
       sprint.task_board_for(project).present?
     end
 
     def show_burndown_link?
-      sprint.active? && !OpenProject::FeatureDecisions.sprint_reports_active? && !project.estimation_unit_none?
+      active_in_project? && !OpenProject::FeatureDecisions.sprint_reports_active? && !project.estimation_unit_none?
     end
 
     def show_report_link?

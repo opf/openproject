@@ -46,7 +46,7 @@ module Backlogs
       end
 
       def status
-        render(SprintStatusLabelComponent.new(sprint:))
+        render(SprintStatusLabelComponent.new(sprint:, project:))
       end
 
       def start_date
@@ -74,7 +74,7 @@ module Backlogs
       private
 
       def displayed_dates
-        @displayed_dates ||= ::Sprints::DisplayedDates.new(sprint)
+        @displayed_dates ||= ::Sprints::DisplayedDates.new(sprint, project)
       end
 
       def action_menu

@@ -165,5 +165,136 @@ RSpec.describe Backlogs::Sprints::StartContract do
         it_behaves_like "contract is invalid", status: :cannot_start_while_receiving_shared_sprints
       end
     end
+
+    context "when a receiving project is given while the sprints are centrally managed",
+            with_flag: { team_managed_sprints: true } do
+      let(:project) { create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS) }
+      let(:team) { create(:project, parent: project, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+
+      subject(:contract) { described_class.new(sprint, user, options: { project: team }) }
+
+      it_behaves_like "contract is valid"
+
+      context "with the permission only in the receiving project" do
+        before do
+          mock_permissions_for(user) do |mock|
+            mock.allow_in_project(*permissions, project: team)
+          end
+        end
+
+        it_behaves_like "contract user is unauthorized"
+      end
+    end
+
+    context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+      let(:owner) do
+        create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                         sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+      end
+      let(:team) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+      let(:sprint) { create(:sprint, sprint_status, project: owner) }
+      let(:project) { team }
+
+      subject(:contract) { described_class.new(sprint, user, options: { project: team }) }
+
+      it_behaves_like "contract is valid"
+
+      context "with the permission only in the owning project" do
+        before do
+          mock_permissions_for(user) do |mock|
+            mock.allow_in_project(*permissions, project: owner)
+          end
+        end
+
+        it_behaves_like "contract user is unauthorized"
+      end
+
+      context "when started by the owning project itself" do
+        let(:project) { owner }
+
+        subject(:contract) { described_class.new(sprint, user, options: { project: owner }) }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when the project already started the sprint" do
+        before { create(:sprint_execution, sprint:, project: team) }
+
+        it_behaves_like "contract is invalid", status: :must_be_in_planning
+      end
+
+      context "when the project already completed the sprint" do
+        before { create(:sprint_execution, :completed, sprint:, project: team) }
+
+        it_behaves_like "contract is invalid", status: :must_be_in_planning
+      end
+
+      context "when another project started the sprint" do
+        before { create(:sprint_execution, sprint:, project: owner) }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when the sprint is active centrally" do
+        let(:sprint_status) { :active }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when the project runs another sprint of the owner" do
+        before { create(:sprint_execution, sprint: create(:sprint, project: owner), project: team) }
+
+        it_behaves_like "contract is invalid", status: :only_one_active_sprint_allowed
+      end
+
+      context "when another project runs another sprint of the owner" do
+        before { create(:sprint_execution, sprint: create(:sprint, project: owner), project: owner) }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when another sprint of the owner is active centrally" do
+        before { create(:sprint, :active, project: owner) }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when the sprint has no dates" do
+        let(:sprint) { create(:sprint, sprint_status, project: owner, start_date: nil, finish_date: nil) }
+
+        it_behaves_like "contract is invalid", base: :dates_required
+      end
+
+      context "when the project does not receive the sprint" do
+        let(:project) { create(:project) }
+
+        subject(:contract) { described_class.new(sprint, user, options: { project: }) }
+
+        it_behaves_like "contract is invalid", status: :not_received_by_project
+      end
+    end
+  end
+
+  describe ".can_start_or_complete?" do
+    let(:owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:team) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    let(:sprint) { create(:sprint, project: owner) }
+    let(:project) { team }
+
+    context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+      it "checks the permission in the given project" do
+        expect(described_class.can_start_or_complete?(user:, sprint:, project: team)).to be(true)
+        expect(described_class.can_start_or_complete?(user:, sprint:, project: owner)).to be(false)
+      end
+    end
+
+    context "when the sprints are centrally managed", with_flag: { team_managed_sprints: false } do
+      it "checks the permission in the owning project" do
+        expect(described_class.can_start_or_complete?(user:, sprint:, project: team)).to be(false)
+      end
+    end
   end
 end

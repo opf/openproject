@@ -264,4 +264,105 @@ RSpec.describe Backlogs::Sprints::StartService do
       expect(sprint.task_board_for(receiving_project)).to be_present
     end
   end
+
+  context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+    let(:project) do
+      create(:project, types: [type_task],
+                       sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let!(:team) do
+      create(:project, parent: project, types: [type_task], sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+    end
+    let!(:other_team) do
+      create(:project, parent: project, types: [type_task], sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+    end
+    let(:instance) { described_class.new(user:, model: sprint, project: team) }
+
+    it "starts the sprint for the given project only", :aggregate_failures, :freeze_time do
+      expect(result).to be_success
+
+      sprint.reload
+      expect(sprint).to be_in_planning
+      expect(sprint.executions.map { [it.project_id, it.started_at, it.completed_at] })
+        .to contain_exactly([team.id, equal_time_without_usec(Time.zone.now), nil])
+      expect(sprint.status_for(team)).to eq("active")
+      expect(sprint.status_for(other_team)).to eq("in_planning")
+    end
+
+    it "shows the start on the given sprint without reloading it" do
+      expect(result).to be_success
+      expect(sprint.status_for(team)).to eq("active")
+    end
+
+    it "creates a task board for the given project only", :aggregate_failures do
+      expect { result }.to change(Boards::Grid, :count).by(1)
+      expect(sprint.task_board_for(team)).to be_present
+      expect(sprint.task_board_for(project)).to be_nil
+      expect(sprint.task_board_for(other_team)).to be_nil
+    end
+
+    it "locks the given project for the whole operation" do
+      allow(OpenProject::Mutex)
+        .to receive(:with_advisory_lock_transaction)
+        .and_call_original
+
+      expect(result).to be_success
+      expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction).with(team)
+      expect(OpenProject::Mutex).not_to have_received(:with_advisory_lock_transaction).with(project)
+    end
+
+    context "when a task board already exists for the project" do
+      let!(:existing_board) { create(:board_grid_with_query, project: team, linked: sprint) }
+
+      it "starts the sprint without creating another board", :aggregate_failures do
+        expect { result }.not_to change(Boards::Grid, :count)
+        expect(result).to be_success
+        expect(sprint.status_for(team)).to eq("active")
+      end
+    end
+
+    context "when the project already runs another sprint" do
+      before { create(:sprint_execution, sprint: create(:sprint, project:), project: team) }
+
+      it "fails contract validation without starting or creating a board", :aggregate_failures do
+        expect { result }.not_to change(Boards::Grid, :count)
+        expect(result).not_to be_success
+        expect(result.errors.symbols_for(:status)).to include(:only_one_active_sprint_allowed)
+        expect(sprint.executions.reload).to be_empty
+      end
+    end
+
+    context "when the execution's uniqueness check catches a race condition" do
+      before do
+        allow(instance).to receive(:persist).and_wrap_original do |original, *args|
+          create(:sprint_execution, sprint: create(:sprint, project:), project: team)
+          original.call(*args)
+        end
+      end
+
+      it "fails gracefully instead of raising", :aggregate_failures do
+        expect { result }.not_to raise_error
+
+        expect(result).not_to be_success
+        expect(result.errors.symbols_for(:status)).to include(:only_one_active_sprint_allowed)
+        expect(sprint.executions.reload).to be_empty
+      end
+    end
+
+    context "when board creation fails" do
+      let(:service) do
+        instance_double(Boards::SprintTaskBoardCreateService, call: ServiceResult.failure(message: "something went wrong"))
+      end
+
+      before do
+        allow(Boards::SprintTaskBoardCreateService).to receive(:new).with(user: User.system).and_return(service)
+      end
+
+      it "returns failure without starting the sprint", :aggregate_failures do
+        expect(result).not_to be_success
+        expect(sprint.executions.reload).to be_empty
+      end
+    end
+  end
 end

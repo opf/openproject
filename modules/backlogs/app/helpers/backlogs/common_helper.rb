@@ -77,11 +77,11 @@ module Backlogs
     end
 
     def all_sprints_for(project)
-      Sprint.assignable(project:).order_by_date
+      Sprint.assignable(project:).order_by_date_in(project)
     end
 
     def filtered_sprints_for(project)
-      relation = all_sprints_for(project).includes(:project, :task_boards, :goals)
+      relation = all_sprints_for(project).includes(:project, :task_boards, :goals, :executions)
       backlog_filters.sprint_ids.present? ? relation.where(id: backlog_filters.sprint_ids) : relation
     end
 

@@ -174,4 +174,29 @@ RSpec.describe Backlogs::SprintsComponent, type: :component do
       end
     end
   end
+
+  describe "with team managed sprints", with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    let(:running) { create(:sprint, project: owner, name: "Running") }
+    let(:planned) { create(:sprint, project: owner, name: "Planned") }
+    let(:sprints) { [running, planned] }
+
+    before do
+      create(:sprint_execution, sprint: running, project:)
+      allow(Backlogs::SprintComponent).to receive(:new).and_call_original
+
+      render_component
+    end
+
+    it "passes the project's sprint source state to every sprint once loaded" do
+      expect(Backlogs::SprintComponent).to have_received(:new)
+        .with(hash_including(native_sprint_ids: contain_exactly(running.id, planned.id),
+                             native_active_sprint_ids: [running.id]))
+        .twice
+    end
+  end
 end

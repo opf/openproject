@@ -43,7 +43,7 @@ class Backlogs::WorkPackages::DestinationAvailability
   end
 
   def candidate_sprints
-    @candidate_sprints ||= Sprint.assignable(project:, user:).order_by_date.to_a
+    @candidate_sprints ||= Sprint.assignable(project:, user:).order_by_date_in(project).to_a
   end
 
   def candidate_buckets

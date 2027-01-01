@@ -71,6 +71,39 @@ RSpec.describe "Work packages bulk edit: sprint and backlog bucket", :skip_csrf,
       expect(rendered_order).to eq [sprint_soon.name, sprint_later.name, sprint_latest.name]
     end
 
+    context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+      let(:owner) do
+        create(:project, enabled_module_names: enabled_modules,
+                         sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                         sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+      end
+      let(:receiver) do
+        create(:project, parent: owner, enabled_module_names: enabled_modules,
+                         sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+      end
+      let!(:planned_first) do
+        create(:sprint, project: owner, name: "Planned first",
+                        start_date: Time.zone.today + 7.days, finish_date: Time.zone.today + 20.days)
+      end
+      let!(:started_second) do
+        create(:sprint, project: owner, name: "Started second",
+                        start_date: Time.zone.today + 30.days, finish_date: Time.zone.today + 44.days)
+      end
+      let(:project) { receiver }
+
+      before { create(:sprint_execution, sprint: started_second, project: receiver) }
+
+      it "orders the assignable sprints by the project's state" do
+        get edit_work_packages_bulk_path(ids: [work_package1.id, work_package2.id])
+
+        rendered_order = page.all("select[name='work_package[sprint_id]'] option")
+                             .map { |option| option.text.strip }
+                             .intersection([planned_first.name, started_second.name])
+
+        expect(rendered_order).to eq [started_second.name, planned_first.name]
+      end
+    end
+
     context "without the manage_sprint_items permission" do
       let(:permissions) { %i[view_work_packages edit_work_packages view_sprints] }
 

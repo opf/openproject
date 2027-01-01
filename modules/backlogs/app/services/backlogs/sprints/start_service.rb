@@ -28,43 +28,49 @@
 #++
 
 class Backlogs::Sprints::StartService < BaseServices::BaseContracted
-  def initialize(user:, model:, contract_class: ::Backlogs::Sprints::StartContract)
-    super(user:, contract_class:)
+  # +project+ is the project starting the sprint. It only matters for team managed
+  # sprints, which every project starts on its own.
+  def initialize(user:, model:, project: model.project, contract_class: ::Backlogs::Sprints::StartContract)
+    super(user:, contract_class:, contract_options: { project: })
     self.model = model
+    @project = ::Backlogs::Sprints::StartContract.acting_project(sprint: model, project:)
   end
 
   private
+
+  attr_reader :project
 
   def service_context(send_notifications:, &)
     # Lock on the project rather than the sprint, so that concurrent attempts to start
     # different sprints within the same project are serialized. A database constraint
     # can't be used here, because the uniqueness check is conditioned on the project's
     # allow_multiple_active_sprints setting.
-    in_context(model.project, send_notifications:, &)
+    in_context(project, send_notifications:, &)
   end
 
   def persist(service_call)
     ensure_task_boards(service_call)
     return service_call if service_call.failure?
 
-    unless model.update(started_at: Time.zone.now)
+    started = model.team_managed? ? SprintExecution.new(sprint: model, project:) : model
+    unless started.update(started_at: Time.zone.now)
       service_call.success = false
-      service_call.errors = model.errors
+      service_call.errors = started.errors
     end
 
     service_call
   end
 
   def ensure_task_boards(service_call)
-    projects = Sprint.receiving_projects(model)
+    projects = model.team_managed? ? [project] : Sprint.receiving_projects(model)
 
-    projects.each do |project|
-      next if model.task_board_for(project).present?
+    projects.each do |board_project|
+      next if model.task_board_for(board_project).present?
 
       service_call.add_dependent!(
         Boards::SprintTaskBoardCreateService
           .new(user: User.system)
-          .call(project:, sprint: model, name: board_name)
+          .call(project: board_project, sprint: model, name: board_name)
       )
     end
   end

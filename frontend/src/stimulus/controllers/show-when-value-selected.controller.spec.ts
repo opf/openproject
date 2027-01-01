@@ -113,6 +113,53 @@ describe('OpShowWhenValueSelectedController', () => {
     });
   });
 
+  describe('data-values matching', () => {
+    it('shows effect when select matches any of the listed values', async () => {
+      await ctx.mount(`
+        <div data-controller="show-when-value-selected">
+          <select data-show-when-value-selected-target="cause"
+                  data-target-name="sharing"
+                  aria-label="Sharing">
+            <option value="none">None</option>
+            <option value="all">All</option>
+            <option value="children">Children</option>
+          </select>
+          <input type="text"
+                 data-show-when-value-selected-target="effect"
+                 data-target-name="sharing"
+                 data-values="all children"
+                 hidden
+                 disabled
+                 aria-label="Sharing options">
+        </div>
+      `);
+
+      const select = ctx.container.querySelector<HTMLSelectElement>('select[aria-label="Sharing"]')!;
+      const effect = ctx.container.querySelector<HTMLInputElement>('input[aria-label="Sharing options"]')!;
+
+      select.value = 'all';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      await ctx.nextFrame();
+
+      expect(effect.hidden).toBe(false);
+      expect(effect).toBeEnabled();
+
+      select.value = 'children';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      await ctx.nextFrame();
+
+      expect(effect.hidden).toBe(false);
+      expect(effect).toBeEnabled();
+
+      select.value = 'none';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      await ctx.nextFrame();
+
+      expect(effect.hidden).toBe(true);
+      expect(effect).toBeDisabled();
+    });
+  });
+
   describe('data-not-value matching', () => {
     it('hides effect when select matches not-value', async () => {
       await ctx.mount(`
