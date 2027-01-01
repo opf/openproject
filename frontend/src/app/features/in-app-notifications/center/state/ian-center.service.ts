@@ -126,14 +126,6 @@ export class IanCenterService extends UntilDestroyedMixin {
       distinctUntilChanged(),
     );
 
-  hasNotifications$ = this
-    .notifications$
-    .pipe(
-      distinctUntilChanged(),
-      map((items) => items.length > 0),
-      distinctUntilChanged(),
-    );
-
   hasMoreThanPageSize$ = this
     .notLoaded$
     .pipe(

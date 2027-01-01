@@ -25,7 +25,6 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import {
@@ -71,7 +70,6 @@ import { InAppNotificationStatusComponent } from './entry/status/in-app-notifica
     OpenprojectPrincipalRenderingModule,
     OpenprojectWorkPackagesModule,
     OpenprojectContentLoaderModule,
-    ScrollingModule,
     OpTooltipDirective,
   ],
   providers: [

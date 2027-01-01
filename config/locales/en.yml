@@ -5844,6 +5844,14 @@ en:
       short: "Short name"
       weight: "Weight"
   op_primer:
+    virtual_list_component:
+      first: "First"
+      middle: "Middle"
+      last: "Last"
+      unit: "cards in DOM"
+      initial: "%{size} cards rendered on the server"
+      error: "Could not load cards."
+      retry: "Retry"
     work_package_card_component:
       drag_handle:
         label: "Drag to reorder"

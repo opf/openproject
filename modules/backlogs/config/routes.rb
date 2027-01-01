@@ -62,7 +62,9 @@ Rails.application.routes.draw do
         to: redirect { |params, request| backlogs_redirect.call(params, request, "sprints/#{params[:sprint_id]}/burndown_chart") }
 
     namespace :backlogs do
-      resource :backlog, controller: :backlog, only: :show
+      resource :backlog, controller: :backlog, only: :show do
+        get :inbox
+      end
       resource :filters, controller: :filters, only: %i[show]
       get "backlog/details/:work_package_id(/:tab)",
           to: "backlog#details",

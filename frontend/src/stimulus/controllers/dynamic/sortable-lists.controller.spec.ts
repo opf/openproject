@@ -3101,6 +3101,39 @@ describe('Sortable lists controller', () => {
       return { toasts, stop: () => window.removeEventListener('op:toasters:add', onToast) };
     }
 
+    it('blocks a mixed drag and keeps offscreen members in the destination menu scope', async () => {
+      const { root, sourceList, items } = renderSelectableRoot();
+      sourceList.dataset.sortableListsSelectionType = 'work_package';
+      sourceList.dataset.virtualKeys = JSON.stringify(['1', '2', '3']);
+      await ctx.nextFrame();
+      const controller = ctx.application.getControllerForElementAndIdentifier(root, 'sortable-lists') as SortableListsControllerType;
+      click(items[3]);
+      click(items[0], { ctrlKey: true });
+      items[0].remove();
+      await ctx.nextFrame();
+
+      expect(controller.beginDrag(items[3]).refused).toBe(true);
+      expect(controller.selectForAction(items[3])).toMatchObject({ kind: 'indexed', ids: ['1', '4'] });
+      expect(controller.beginDrag(items[4]).refused).toBe(false);
+    });
+
+    it('blocks oversized indexed menus even during another move', async () => {
+      const { root, sourceList, items } = renderSelectableRoot();
+      root.setAttribute('data-sortable-lists-max-batch-size-value', '2');
+      sourceList.dataset.sortableListsSelectionType = 'work_package';
+      sourceList.dataset.virtualKeys = JSON.stringify(Array.from({ length: 10000 }, (_, i) => String(i < 3 ? i + 1 : i + 3)));
+      await ctx.nextFrame();
+      const controller = ctx.application.getControllerForElementAndIdentifier(root, 'sortable-lists') as SortableListsControllerType;
+      keydown(items[0], 'a', { ctrlKey: true });
+      root.setAttribute('data-sortable-lists-busy', '');
+      const { toasts, stop } = collectToasts();
+      const scope = controller.selectForAction(items[0]);
+      stop();
+
+      expect(scope.kind).toBe('blocked');
+      expect(toasts).toEqual([{ type: 'error', message: '[batch_too_large:10000:2]' }]);
+    });
+
     it('refuses a drag whose batch exceeds the cap and shows the cap as an error toast', async () => {
       const { controller, items } = await renderOversizedBatch();
       const { toasts, stop } = collectToasts();

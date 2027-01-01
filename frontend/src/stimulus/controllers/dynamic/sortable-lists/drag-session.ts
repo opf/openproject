@@ -98,7 +98,7 @@ export class DragSession {
   }
 
   get refused():boolean {
-    return this.host.maxBatchSize > 0 && this.members.length > this.host.maxBatchSize;
+    return this.members.length === 0 || (this.host.maxBatchSize > 0 && this.members.length > this.host.maxBatchSize);
   }
 
   // The drag-start answer, which the Pragmatic payload carries for the rest

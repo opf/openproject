@@ -37,11 +37,13 @@ module Backlogs
     def initialize(buckets:,
                    work_packages_by_backlog_id:,
                    project:,
+                   inbox_ids: nil,
                    current_user: User.current)
       super()
 
       @work_packages_by_backlog_id = work_packages_by_backlog_id
       @buckets = buckets
+      @inbox_ids = inbox_ids
       @project = project
       @current_user = current_user
     end
@@ -51,9 +53,19 @@ module Backlogs
     def total
       @total ||= begin
         count = buckets.sum { |bucket| work_packages_for(bucket).count }
-        count += work_packages_for_inbox.count if backlog_filters.show_inbox?
+        count += inbox_count if backlog_filters.show_inbox?
         count
       end
+    end
+
+    def inbox_count
+      backlog_filters.virtual_inbox? ? work_packages_for_inbox.total_entries : work_packages_for_inbox.count
+    end
+
+    def inbox_toggle_path
+      options = backlog_filter_params.except(:virtual_inbox)
+      options[:virtual_inbox] = "1" unless backlog_filters.virtual_inbox?
+      project_backlogs_backlog_path(project, options)
     end
 
     def work_packages_for_inbox

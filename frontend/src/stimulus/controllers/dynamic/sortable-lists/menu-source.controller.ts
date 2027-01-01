@@ -87,14 +87,18 @@ export default class MenuSourceController extends Controller<HTMLElement> implem
     }
   }
 
-  private readonly onOpening = (menu:ActionMenuElement):void => {
+  private readonly onOpening = (menu:ActionMenuElement):boolean|void => {
     const itemElement = resolveClosestItemElement(menu, this.element);
     const root = this.root;
     if (!itemElement || !root) {
       return;
     }
 
-    const src = this.menuSrc(itemElement, root.selectForAction(itemElement).items);
+    const scope = root.selectForAction(itemElement);
+    if (scope.kind === 'blocked') return false;
+
+    const ids = scope.kind === 'indexed' ? scope.ids : scope.items.map(resolveItemId);
+    const src = this.menuSrc(itemElement, ids);
     if (src) {
       menu.setAttribute('src', src);
     }
@@ -146,13 +150,13 @@ export default class MenuSourceController extends Controller<HTMLElement> implem
 
   // A refused scope (a fixed or non-orderable card, or selection disabled)
   // still loads the invoker's own menu.
-  private menuSrc(invoker:HTMLElement, scope:HTMLElement[]):string|null {
+  private menuSrc(invoker:HTMLElement, scope:(string|null)[]):string|null {
     const invokerId = resolveItemId(invoker);
     if (!invokerId) {
       return null;
     }
 
-    const ids = scope.length > 0 ? scope.map(resolveItemId) : [invokerId];
+    const ids = scope.length > 0 ? scope : [invokerId];
     const url = new URL(this.urlValue, window.location.href);
     ids.forEach((id) => {
       if (id) {

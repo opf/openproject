@@ -28,3 +28,4 @@
 // Global scripts previously part of the application.js
 // Avoid require.context since that crashes angular regularly
 import './globals/openproject';
+import 'core-elements/virtual-list/virtual-list-element';

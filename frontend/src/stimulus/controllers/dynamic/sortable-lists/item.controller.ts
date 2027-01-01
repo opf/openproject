@@ -67,6 +67,7 @@ import { webLinkHref } from './external-data';
 import { MenuEvents } from './menu-events';
 import { MoveMenu } from './move-menu';
 import { renderDragPreview } from './preview';
+import { indexedListFor } from './selection';
 import { RenderedMenuScope } from './rendered-menu-scope';
 
 type CleanupFn = () => void;
@@ -206,6 +207,8 @@ export default class ItemController extends Controller<HTMLElement> implements R
   }
 
   private register():void {
+    if (indexedListFor(this.element)) return;
+
     this.cleanupFn = combine(
       // A non-movable item registers no draggable but stays a drop target:
       // its movable neighbors still anchor on it. Nor does any item of a root
@@ -542,7 +545,10 @@ export default class ItemController extends Controller<HTMLElement> implements R
       return;
     }
 
-    moveMenu.gate(availability, () => root.actionScopeFor(this.element).items.length);
+    moveMenu.gate(availability, () => {
+      const scope = root.actionScopeFor(this.element);
+      return scope.kind === 'indexed' ? scope.ids.length : scope.items.length;
+    });
   }
 
   private moveMenu():MoveMenu|null {

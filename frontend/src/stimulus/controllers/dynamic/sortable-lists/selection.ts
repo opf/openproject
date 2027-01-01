@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import type { VirtualListElement } from 'core-elements/virtual-list/virtual-list-element';
 import { selectionKey, type SelectionAnchor, type SelectionItem, type SelectionKey } from 'core-common/batch-selection';
 import { attributeTokenList } from 'core-app/shared/helpers/dom-helpers';
 import {
@@ -55,7 +56,7 @@ export const itemFocusTargetSelector = '[data-sortable-lists--item-target~="focu
 // Decides only whether a range stays inside the list it started in. Derived
 // from the list's own values rather than its DOM id, so every consumer keys
 // its lists the same way.
-function listKeyOf(listElement:HTMLElement):string {
+export function listKeyOf(listElement:HTMLElement):string {
   const type = listElement.getAttribute('data-sortable-lists--list-type-value') ?? '';
   const id = listElement.getAttribute('data-sortable-lists--list-id-value') ?? '';
 
@@ -80,6 +81,66 @@ function ownerList(root:HTMLElement, itemElement:HTMLElement):HTMLElement|null {
   const list = itemElement.closest<HTMLElement>(sortableListSelector);
 
   return list && ownsElement(root, list) ? list : null;
+}
+
+const indexSelector = '[data-sortable-lists-selection-type]';
+
+interface SelectionIndex {
+  raw:string;
+  type:string;
+  ids:string[];
+  keys:Set<SelectionKey>;
+}
+
+const indexes = new WeakMap<HTMLElement, SelectionIndex>();
+
+function selectionIndex(list:HTMLElement|null):SelectionIndex|null {
+  const type = list?.dataset.sortableListsSelectionType;
+  const raw = list?.dataset.virtualKeys;
+  if (!list || !type || !raw) return null;
+
+  const cached = indexes.get(list);
+  if (cached?.type === type && cached.raw === raw) return cached;
+
+  const ids = JSON.parse(raw) as string[];
+  const keys = new Set(ids.map((id) => selectionKey({ type, id })));
+  const index = { raw, type, ids, keys };
+  indexes.set(list, index);
+  return index;
+}
+
+export function indexedListFor(item:HTMLElement):boolean {
+  return item.closest(sortableListSelector)?.matches(indexSelector) ?? false;
+}
+
+export function indexedLists(root:HTMLElement) {
+  return Array.from(root.querySelectorAll<HTMLElement>(indexSelector))
+    .filter((list) => ownsElement(root, list))
+    .flatMap((list) => {
+      const index = selectionIndex(list);
+      return index ? [{ list, index }] : [];
+    });
+}
+
+export function indexedActionIds(root:HTMLElement, keys:ReadonlySet<SelectionKey>):string[]|null {
+  if (!indexedLists(root).some(({ index }) => [...keys].some((key) => index.keys.has(key)))) return null;
+
+  const ids:string[] = [];
+  root.querySelectorAll<HTMLElement>(`${indexSelector}, ${sortableItemSelector}`).forEach((element) => {
+    if (!ownsElement(root, element)) return;
+
+    const index = selectionIndex(element);
+    if (index) {
+      for (const id of index.ids) {
+        if (keys.has(selectionKey({ type: index.type, id }))) ids.push(id);
+      }
+    } else if (!indexedListFor(element)) {
+      const item = itemIdentity(element);
+      if (item && keys.has(selectionKey(item))) ids.push(item.id);
+    }
+  });
+
+  return ids;
 }
 
 function rowItem(row:Element, rowsContainer:Element, root:HTMLElement, list:HTMLElement):HTMLElement|null {
@@ -166,7 +227,38 @@ export function liveOrderableItems(root:HTMLElement):SelectionItem[] {
     .filter((item):item is SelectionItem => item !== null);
 }
 
+export function indexedFocusTarget(
+  root:HTMLElement,
+  candidate:SelectionCandidate,
+  step:1|-1|'first'|'last',
+):Promise<HTMLElement|null>|null {
+  const list = ownerList(root, candidate.itemElement);
+  const index = selectionIndex(list);
+  if (!index || !list) return null;
+
+  const current = index.ids.indexOf(candidate.id);
+  const position = typeof step === 'number' ? current + step : (step === 'first' ? 0 : index.ids.length - 1);
+  const id = index.ids[position];
+  if (!id || current === -1) return Promise.resolve(null);
+
+  const mounted = listItems(root, candidate.itemElement).find((item) => resolveItemId(item) === id);
+  if (mounted) return Promise.resolve(mounted);
+
+  const viewport = list.closest<VirtualListElement>('op-virtual-list');
+  if (!viewport?.reveal) return Promise.resolve(null);
+
+  return viewport.reveal(position).then((row) => {
+    if (!row || resolveItemId(row) !== id || ownerList(root, row) !== list) return null;
+    if (document.activeElement !== list && !candidate.itemElement.contains(document.activeElement)) return null;
+
+    return row;
+  });
+}
+
 export function liveOrderableListItems(root:HTMLElement, from:HTMLElement):SelectionItem[] {
+  const index = selectionIndex(ownerList(root, from));
+  if (index) return index.ids.map((id) => ({ type: index.type, id }));
+
   return listItems(root, from)
     .filter(isOrderableItem)
     .map((item) => itemIdentity(item))
@@ -209,6 +301,18 @@ export function resolveRangeItems(
   const list = ownerList(root, candidate.itemElement);
   if (!list || !rowsContainer) {
     return { ok: false, reason: 'unavailable' };
+  }
+
+  const index = selectionIndex(list);
+  if (index) {
+    const from = index.ids.indexOf(anchor.id);
+    const to = index.ids.indexOf(candidate.id);
+    if (from < 0 || to < 0 || index.type !== candidate.type || index.type !== anchor.type) {
+      return { ok: false, reason: 'unavailable' };
+    }
+
+    const span = index.ids.slice(Math.min(from, to), Math.max(from, to) + 1);
+    return { ok: true, items: span.map((id) => ({ type: index.type, id })) };
   }
 
   const rows = Array.from(rowsContainer.children);
@@ -279,15 +383,18 @@ export function applySelectionPresentation(
       continue;
     }
 
-    const focusHost = focusHostOf(item);
+    applyItemPresentation(item, identity !== null && keys.has(selectionKey(identity)), describedById);
+  }
+}
 
-    if (identity && keys.has(selectionKey(identity))) {
-      item.setAttribute(batchSelectedAttribute, '');
-      addDescription(focusHost, describedById);
-    } else {
-      item.removeAttribute(batchSelectedAttribute);
-      removeDescription(focusHost, describedById);
-    }
+export function applyItemPresentation(item:HTMLElement, selected:boolean, describedById:string):void {
+  const focusHost = focusHostOf(item);
+  if (selected) {
+    item.setAttribute(batchSelectedAttribute, '');
+    addDescription(focusHost, describedById);
+  } else {
+    item.removeAttribute(batchSelectedAttribute);
+    removeDescription(focusHost, describedById);
   }
 }
 

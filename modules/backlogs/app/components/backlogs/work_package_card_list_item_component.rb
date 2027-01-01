@@ -32,6 +32,11 @@ module Backlogs
     include CommonHelper
     include Concerns::WorkPackageMovability
 
+    def initialize(drag_enabled: true, **)
+      super(**)
+      @drag_enabled = drag_enabled
+    end
+
     private
 
     def build_card
@@ -43,10 +48,8 @@ module Backlogs
       )
     end
 
-    # Every sortable card drags: a read-only one stays a drag source too, only
-    # confined to its own list (see {#mobility}).
     def draggable?
-      sortable?
+      @drag_enabled && sortable?
     end
 
     def split_url

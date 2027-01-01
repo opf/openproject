@@ -28,12 +28,13 @@
 #++
 
 module Backlogs
-  BacklogFilters = Data.define(:bucket_ids, :sprint_ids, :show_all, :filters_string) do
+  BacklogFilters = Data.define(:bucket_ids, :sprint_ids, :show_all, :virtual_inbox, :filters_string) do
     def self.from_params(params)
       new(
         bucket_ids: parse_ids(params[:bucket_ids], allow_inbox: true).presence,
         sprint_ids: parse_ids(params[:sprint_ids]).presence,
         show_all: ActiveRecord::Type::Boolean.new.cast(params[:all]) || false,
+        virtual_inbox: params[:virtual_inbox] == "1",
         filters_string: params[:filters].presence
       )
     end
@@ -64,6 +65,7 @@ module Backlogs
     def to_h
       result = show_all? ? { all: true } : {}
 
+      result[:virtual_inbox] = "1" if virtual_inbox?
       result[:bucket_ids] = ids_string(bucket_ids) if bucket_ids
       result[:sprint_ids] = ids_string(sprint_ids) if sprint_ids
       result[:filters] = filters_string if filters_string
@@ -72,6 +74,7 @@ module Backlogs
 
     alias to_hash to_h
     alias show_all? show_all
+    alias virtual_inbox? virtual_inbox
 
     private
 

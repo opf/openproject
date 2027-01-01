@@ -34,7 +34,7 @@ module OpenProject::Backlogs::Patches::PermittedParamsPatch
 
   module InstanceMethods
     def backlog_filters
-      params.permit(:all, :filters, :bucket_ids, :sprint_ids)
+      params.permit(:all, :virtual_inbox, :filters, :bucket_ids, :sprint_ids)
     end
   end
 end
