@@ -26,7 +26,7 @@
 //++
 
 import '@openproject/primer-view-components/app/components/primer/alpha/action_menu/action_menu_element.js';
-import { fireEvent } from '@testing-library/dom';
+import { fireEvent, within } from '@testing-library/dom';
 import {
   createEnvironmentInjector, DestroyRef, EnvironmentInjector, EventEmitter, Injector, Provider, Type,
 } from '@angular/core';
@@ -228,6 +228,8 @@ export interface TableHarness {
   headerRow():HTMLTableRowElement;
   /** The header cells in column order, ending with the configuration cell; requires `productionMarkup`. */
   headerCells():HTMLTableCellElement[];
+  /** The header cell with the given accessible name; requires `productionMarkup`. */
+  headerCell(name:string):HTMLTableCellElement;
   /** The totals row; requires `productionMarkup`. */
   totalsRow():HTMLTableRowElement;
   timelineRow(workPackageId:string):HTMLElement;
@@ -380,6 +382,8 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
 
   let fixtures = options.workPackages;
   let destroyed = false;
+  const headerRow = () => productionMarkupElement<HTMLTableRowElement>(dom.wrapper, 'thead tr');
+
   const totalsRow = () => {
     const row = totalsRowOf(table);
     if (!row) {
@@ -493,12 +497,14 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
       return row;
     },
 
-    headerRow() {
-      return productionMarkupElement<HTMLTableRowElement>(dom.wrapper, 'thead tr');
+    headerRow,
+
+    headerCell(name) {
+      return within(headerRow()).getByRole<HTMLTableCellElement>('columnheader', { name });
     },
 
     headerCells() {
-      return Array.from(productionMarkupElement(dom.wrapper, 'thead tr').querySelectorAll<HTMLTableCellElement>('th'));
+      return Array.from(headerRow().querySelectorAll<HTMLTableCellElement>('th'));
     },
 
     totalsRow,
@@ -820,12 +826,12 @@ function fillProductionMarkup(wrapper:HTMLElement, query:QueryResource, configur
   const navigable = ' wp-table--navigable-cell';
   const columns = query.columns as unknown as { id:string, name:string, sortable?:boolean }[];
   const headerCells = columns.map(({ id, name, sortable }) => `
-    <th class="table-header-cell wp-table--table-header${navigable}">
+    <th scope="col" class="table-header-cell wp-table--table-header${navigable}">
       <span class="table-header-cell--content table-header-cell--content_no-padding"><button type="button" id="${id}" class="wp-table--column-menu-button table-header-cell--action"${tabindex}${sortable === false ? ' data-sortable="false"' : ''}>${name}</button></span>
     </th>`).join('');
   const hasConfigurationCell = configuration.columnMenuEnabled || configuration.actionsColumnEnabled;
   const configurationCell = !hasConfigurationCell ? '' : `
-    <th class="wp-table--configuration-modal--trigger wp-table--context-menu-th${navigable}">
+    <th scope="col" class="wp-table--configuration-modal--trigger wp-table--context-menu-th${navigable}"${configuration.columnMenuEnabled ? ' aria-label="Configure view"' : ''}>
       ${configuration.columnMenuEnabled ? `<button type="button" aria-label="Configure view"${tabindex}></button>` : ''}
     </th>`;
 

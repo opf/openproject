@@ -35,7 +35,7 @@ module Components
       include RSpec::Matchers
 
       def expect_active
-        expect(page).to have_css(".wp-table--baseline-th")
+        expect(page).to have_selector(:columnheader, "Comparison status")
       end
 
       def expect_legends
@@ -57,7 +57,7 @@ module Components
       end
 
       def expect_inactive
-        expect(page).to have_no_css(".wp-table--baseline-th")
+        expect(page).to have_no_selector(:columnheader, "Comparison status")
         expect(page).to have_no_css(".op-table-baseline--column-cell")
       end
 

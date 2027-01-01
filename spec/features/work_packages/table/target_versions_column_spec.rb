@@ -67,7 +67,7 @@ RSpec.describe "Work package table target versions column", :js do
       wp_table.visit_query query
       wp_table.expect_work_package_listed work_package
 
-      expect(page).to have_css(".wp-table--table-header", text: "TARGET VERSIONS")
+      expect(page).to have_selector(:columnheader, "Target versions")
 
       field = wp_table.edit_field(work_package, :targetVersions)
       field.expect_text version_one.name
@@ -110,7 +110,7 @@ RSpec.describe "Work package table target versions column", :js do
         wp_table.visit_query query
         wp_table.expect_work_package_listed work_package
 
-        expect(page).to have_css(".wp-table--table-header", text: "TARGET VERSIONS")
+        expect(page).to have_selector(:columnheader, "Target versions")
 
         field = wp_table.edit_field(work_package, :targetVersions)
         field.expect_text version_one.name
@@ -134,7 +134,7 @@ RSpec.describe "Work package table target versions column", :js do
       wp_table.visit_query query
       wp_table.expect_work_package_listed work_package
 
-      expect(page).to have_css(".wp-table--table-header", text: "VERSION")
+      expect(page).to have_selector(:columnheader, "Version", exact: true)
 
       field = wp_table.edit_field(work_package, :version)
       field.expect_text version_one.name
@@ -158,7 +158,7 @@ RSpec.describe "Work package table target versions column", :js do
         wp_table.visit_query query
         wp_table.expect_work_package_listed work_package
 
-        expect(page).to have_css(".wp-table--table-header", text: "VERSION")
+        expect(page).to have_selector(:columnheader, "Version", exact: true)
 
         field = wp_table.edit_field(work_package, :version)
         field.expect_text version_one.name

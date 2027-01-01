@@ -56,7 +56,7 @@ See COPYRIGHT and LICENSE files for more details.
           <tr>
             <%= render OpPrimer::TableHeaderCellComponent.new(caption: Category.model_name.human) %>
             <%= render OpPrimer::TableHeaderCellComponent.new(caption: Category.human_attribute_name(:assigned_to)) %>
-            <th><div class="generic-table--empty-header"></div></th>
+            <th scope="col"><div class="generic-table--empty-header"></div></th>
           </tr>
         </thead>
         <tbody>

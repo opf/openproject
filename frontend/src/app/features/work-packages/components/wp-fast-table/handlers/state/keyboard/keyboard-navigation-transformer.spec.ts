@@ -621,11 +621,12 @@ describe('KeyboardNavigationTransformer', () => {
 
   it('Enter on a header cell clicks its menu button; on the configuration cell clicks the button', async () => {
     const table = await mount({ configuration: { columnMenuEnabled: true } });
-    const [idHeader, , configurationHeader] = table.headerCells();
+    const idHeader = table.headerCell('id');
+    const configurationHeader = table.headerCell('Configure view');
     const menuClicked = vi.fn();
     const buttonClicked = vi.fn();
-    idHeader.querySelector('button')!.addEventListener('click', menuClicked);
-    configurationHeader.querySelector('button')!.addEventListener('click', buttonClicked);
+    within(idHeader).getByRole('button').addEventListener('click', menuClicked);
+    within(configurationHeader).getByRole('button').addEventListener('click', buttonClicked);
 
     idHeader.focus();
     expect(pressActive('Enter')).toBe(false);
@@ -638,8 +639,8 @@ describe('KeyboardNavigationTransformer', () => {
 
   it('Enter on a non-sortable column header still clicks its menu button', async () => {
     const table = await mount({ columns: ['id', { id: 'subject', sortable: false }] });
-    const [, subjectHeader] = table.headerCells();
-    const button = subjectHeader.querySelector('button')!;
+    const subjectHeader = table.headerCell('subject');
+    const button = within(subjectHeader).getByRole('button');
     const clicked = vi.fn();
     button.addEventListener('click', clicked);
 
@@ -721,7 +722,7 @@ describe('KeyboardNavigationTransformer', () => {
       showHierarchies: true,
       columns: ['id', 'subject'],
     });
-    const subjectHeader = table.headerCells()[1];
+    const subjectHeader = table.headerCell('subject');
 
     focusFromOutside(within(subjectHeader).getByRole('button'));
 
@@ -1118,8 +1119,7 @@ describe('KeyboardNavigationTransformer', () => {
   describe('header cell activation', () => {
     it('activates the header cell button with Enter', async () => {
       const table = await mount({ configuration: { columnMenuEnabled: true } });
-      const th = table.headerCells()[1];
-      const button = th.querySelector('button')!;
+      const button = within(table.headerCell('subject')).getByRole('button');
       const click = vi.fn();
       button.addEventListener('click', click);
       navigation(table).focusPosition({ key: headerRowKey, cell: 1, desiredColumn: 1 });

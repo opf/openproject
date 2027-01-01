@@ -48,11 +48,11 @@ RSpec.describe "Work package filtering by reporter", :js do
   it "allows to show the reporter column" do
     wp_table.visit!
     wp_table.expect_work_package_listed(work_package, other_work_package, work_package_without_reporter)
-    expect(page).to have_no_css("th", text: "REPORTER")
+    expect(page).to have_no_selector(:columnheader, "Reporter")
 
     columns.add("Reporter")
 
-    expect(page).to have_css("th.wp-table--table-header", text: "REPORTER")
+    expect(page).to have_selector(:columnheader, "Reporter")
     wp_table.expect_work_package_with_attributes(work_package, reporter: reporter.name)
     wp_table.expect_work_package_with_attributes(other_work_package, reporter: other_reporter.name)
     wp_table.expect_work_package_with_attributes(work_package_without_reporter, reporter: "-")

@@ -33,7 +33,7 @@ RSpec.describe "Work Package table configuration modal columns spec", :js do
   let(:user) { create(:admin) }
 
   let(:project) { create(:project) }
-  let!(:wp_1) { create(:work_package, project:) }
+  let!(:other_work_package) { create(:work_package, project:) }
 
   let(:wp_table) { Pages::WorkPackagesTable.new(project) }
   let(:columns) { Components::WorkPackages::Columns.new }
@@ -51,12 +51,13 @@ RSpec.describe "Work Package table configuration modal columns spec", :js do
     login_as(user)
     wp_table.visit_query query
     wp_table.expect_work_package_listed work_package
-    expect(page).to have_css(".wp-table--table-header", text: "ID")
-    expect(page).to have_css(".wp-table--table-header", text: "SUBJECT")
   end
 
   shared_examples "add and remove columns" do
     it do
+      expect(page).to have_selector(:columnheader, "ID", exact: true)
+      expect(page).to have_selector(:columnheader, "Subject")
+
       columns.open_modal
       columns.expect_checked "ID"
       columns.expect_checked "Subject"
@@ -66,13 +67,13 @@ RSpec.describe "Work Package table configuration modal columns spec", :js do
       columns.expect_column_available "Subject"
       columns.expect_column_not_available /Project\z/
 
-      expect(page).to have_css(".wp-table--table-header", text: "ID")
-      expect(page).to have_css(".wp-table--table-header", text: "PROJECT")
-      expect(page).to have_no_css(".wp-table--table-header", text: "SUBJECT")
+      expect(page).to have_selector(:columnheader, "ID", exact: true)
+      expect(page).to have_selector(:columnheader, "Project")
+      expect(page).to have_no_selector(:columnheader, "Subject")
     end
   end
 
-  context "When seeing the table" do
+  context "when seeing the table" do
     it_behaves_like "add and remove columns"
 
     # Chrome, because reordering the columns is a native HTML5 drag: geckodriver

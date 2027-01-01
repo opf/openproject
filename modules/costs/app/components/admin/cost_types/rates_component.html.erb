@@ -44,9 +44,9 @@ See COPYRIGHT and LICENSE files for more details.
         </colgroup>
         <thead>
           <tr>
-            <th><%= Rate.human_attribute_name(:valid_from) %></th>
-            <th class="currency"><%= Rate.model_name.human %></th>
-            <th></th>
+            <th scope="col"><%= Rate.human_attribute_name(:valid_from) %></th>
+            <th scope="col" class="currency"><%= Rate.model_name.human %></th>
+            <th scope="col"></th>
           </tr>
         </thead>
         <tbody id="rates_body" class="subform-container" data-subform-target="table">

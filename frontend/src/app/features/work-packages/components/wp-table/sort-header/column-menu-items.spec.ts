@@ -54,7 +54,7 @@ describe('ColumnMenuItems', () => {
   const hierarchies = () => harness.injector.get(WorkPackageViewHierarchiesService);
 
   const column = (id:string) => columns().getColumns().find((candidate) => candidate.id === id)!;
-  const header = (id:string) => harness.headerCells()[columns().getColumns().findIndex((candidate) => candidate.id === id)];
+  const header = (id:string) => harness.headerCell(id);
   const build = (id:string) => builder.build(column(id), harness.table, header(id), host);
   const find = (items:OpContextMenuItem[], name:string) => items.find((item) => item.linkText === name)!;
   const click = (item:OpContextMenuItem) => item.onClick!(new MouseEvent('click'));

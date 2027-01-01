@@ -46,7 +46,7 @@ See COPYRIGHT and LICENSE files for more details.
       </colgroup>
       <thead class="-sticky">
         <tr>
-          <th></th>
+          <th scope="col"></th>
           <%= render OpPrimer::TableHeaderCellComponent.new(colspan: statuses.size, class: "-max") do %>
             <%=
               render(
@@ -81,9 +81,9 @@ See COPYRIGHT and LICENSE files for more details.
           <% end %>
         </tr>
         <tr>
-          <th class="-table-border-bottom  -table-border-right"></th>
+          <th scope="col" class="-table-border-bottom  -table-border-right"></th>
           <% statuses.each do |new_status| %>
-            <th class="workflow-table--current-status -table-border-top -table-border-bottom">
+            <th scope="col" class="workflow-table--current-status -table-border-top -table-border-bottom">
               <%=
                 render(
                   Primer::BaseComponent.new(

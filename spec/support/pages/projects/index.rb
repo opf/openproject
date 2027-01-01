@@ -183,7 +183,7 @@ module Pages
 
       def expect_columns(*column_names)
         column_names.each do |column_name|
-          expect(page).to have_css("th", text: column_name.upcase)
+          expect(page).to have_selector(:columnheader, column_name)
         end
       end
 
@@ -194,7 +194,7 @@ module Pages
 
       def expect_no_columns(*column_names)
         column_names.each do |column_name|
-          expect(page).to have_no_css("th", text: column_name.upcase)
+          expect(page).to have_no_selector(:columnheader, column_name)
         end
       end
 

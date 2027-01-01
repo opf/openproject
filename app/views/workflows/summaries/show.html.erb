@@ -42,7 +42,7 @@ See COPYRIGHT and LICENSE files for more details.
           </colgroup>
           <thead class="-sticky">
             <tr>
-              <th><div class="generic-table--empty-header"></div></th>
+              <th scope="col"><div class="generic-table--empty-header"></div></th>
               <% @roles.each do |role| %>
                 <%= render OpPrimer::TableHeaderCellComponent.new(caption: role.name) do %>
                   <%= content_tag(role.builtin? ? "em" : "span", h(role.name)) %>

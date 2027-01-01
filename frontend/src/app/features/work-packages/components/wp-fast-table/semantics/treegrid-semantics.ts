@@ -49,20 +49,17 @@ export function setOrRemove(element:Element, name:string, value:string|null):voi
 export function paintRowRole(
   row:HTMLTableRowElement,
   level:number,
-  cellRole:'gridcell'|'columnheader' = 'gridcell',
   nameIdPrefix:string|null = null,
 ):void {
   setOrRemove(row, 'role', 'row');
   setOrRemove(row, 'aria-level', String(level));
   let header:HTMLTableCellElement|undefined;
   Array.from(row.cells).forEach((cell) => {
-    if (cellRole === 'gridcell' && cell.matches('th[scope="row"]')) {
+    setOrRemove(cell, 'role', cell.tagName === 'TH' ? null : 'gridcell');
+    if (cell.matches('th[scope="row"]')) {
       header = cell;
-      setOrRemove(cell, 'role', null);
       setOrRemove(cell, 'aria-labelledby', null);
       setOrRemove(cell, 'aria-label', cell.dataset.rowHeaderName ?? null);
-    } else {
-      setOrRemove(cell, 'role', cellRole);
     }
   });
   const named = header && nameIdPrefix !== null ? header : null;
@@ -121,7 +118,7 @@ export class TreegridSemantics {
       return;
     }
 
-    paintRowRole(row, occurrence.level, 'gridcell', `${this.table.domId}-${occurrence.key}`);
+    paintRowRole(row, occurrence.level, `${this.table.domId}-${occurrence.key}`);
     setOrRemove(row, 'aria-expanded', this.expansionOf(occurrence, kind));
     this.paintSelected(occurrence);
   }
