@@ -148,7 +148,7 @@
     "dragula": "^3.7.3",
     "es6-slide-up-down": "^1.0.0",
     "flatpickr": "^4.6.13",
-    "glob": "^14.0.2",
+    "glob": "^15.0.14",
     "i18n-js": "^4.3.0",
     "idiomorph": "^0.8.0",
     "jquery": "^4.1.0",
