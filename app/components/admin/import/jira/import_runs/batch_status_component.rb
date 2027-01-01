@@ -45,8 +45,9 @@ module Admin::Import::Jira::ImportRuns
       { number: 8, icon: :"op-work-packages" },
       { number: 9, icon: :"arrow-both" },
       { number: 10, icon: :link },
-      { number: 11, icon: :clock },
-      { number: 12, icon: :paperclip }
+      { number: 11, icon: :history },
+      { number: 12, icon: :clock },
+      { number: 13, icon: :paperclip }
     ].freeze
 
     def initialize(batch:)

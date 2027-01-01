@@ -102,8 +102,9 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
 
         work_package = WorkPackage.find("DPPP-6")
 
-        # 16 journals replay the Jira changelog and comments, enclosed by the creation and the migration entry
-        expect(work_package.journals.count).to be 18
+        # 16 journals replay the Jira changelog and comments, plus the creation journal
+        # (migration entry is added in a later stage after relations are set)
+        expect(work_package.journals.count).to be 17
         expect(work_package.journals.where(notes: "Demo comment 1\n\n").count).to be 1
         expect(work_package.journals.where(notes: "Demo comment 2").count).to be 1
         expect(work_package.journals.where(notes: "Parampampam").count).to be 1
@@ -153,12 +154,12 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
         expect([reference.op_leg, reference.jira_leg]).to eq([WorkPackage.find("DPPP-6"), jira_issue])
       end
 
-      it "closes the activity with a migration entry" do
+      it "preserves the Jira updated_at timestamp on the work package" do
         create_work_packages
 
-        journal = WorkPackage.find("DPPP-6").journals.order(:version).last
-        expect(journal.cause).to eq("type" => "import", "migrated" => true)
-        expect(journal.created_at).to be_within(1.minute).of(Time.current)
+        work_package = WorkPackage.find("DPPP-6")
+        jira_updated_at = Time.zone.parse(jira_issue_payload["fields"]["updated"])
+        expect(work_package.updated_at).to eq(jira_updated_at)
       end
 
       describe "attachments" do
@@ -344,7 +345,8 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
           create_work_packages
 
           work_package = WorkPackage.find("DPPP-6")
-          expect(work_package.journals.count).to be 18
+          # 17 journals: 1 initial + 15 changelog entries + 1 comment (migration journal is added in a later stage)
+          expect(work_package.journals.count).to be 17
           expect(work_package.journals.where(notes: "Demo comment 2").count).to be 1
         end
       end

@@ -31,12 +31,12 @@ require "spec_helper"
 
 RSpec.describe Journal::EventConfiguration do
   describe ".with" do
-    let!(:trigger_callbacks_before) { described_class.active? }
-    let!(:proc_called_counter) { OpenStruct.new called: false, trigger_callbacks: trigger_callbacks_before } # rubocop:disable Style/OpenStructUse
+    let!(:trigger_callbacks_before) { described_class.enabled? }
+    let!(:proc_called_counter) { Struct.new(:called, :trigger_callbacks).new(false, trigger_callbacks_before) }
     let(:proc) do
       Proc.new do
         proc_called_counter.called = true
-        proc_called_counter.trigger_callbacks = described_class.active?
+        proc_called_counter.trigger_callbacks = described_class.enabled?
       end
     end
 
@@ -57,21 +57,23 @@ RSpec.describe Journal::EventConfiguration do
     it "resets the trigger_callbacks to the value before" do
       described_class.with !trigger_callbacks_before, &proc
 
-      expect(described_class.active?)
+      expect(described_class.enabled?)
         .to eql trigger_callbacks_before
     end
 
     context "when called with nil" do
       it "defaults to true for trigger_callbacks" do
         described_class.with nil, &proc
-        expect(described_class.active?)
+        expect(described_class.enabled?)
           .to be(true)
       end
     end
 
     context "with nested calls" do
+      let(:logged_messages) { [] }
+
       before do
-        allow(Rails.logger).to receive(:debug)
+        allow(Rails.logger).to receive(:debug) { |&block| logged_messages << block.call }
 
         described_class.with outer_call_value do
           described_class.with inner_call_value, &proc
@@ -93,9 +95,8 @@ RSpec.describe Journal::EventConfiguration do
         end
 
         it "logs a debug message" do
-          expect(Rails.logger).to have_received(:debug)
-            .with("Ignoring setting journal event callbacks to '#{inner_call_value}' " \
-                  "as a parent block already set it to #{outer_call_value}")
+          expect(logged_messages).to include("Ignoring setting journal event configuration to '#{inner_call_value}' " \
+                                             "as a parent block already set it to #{outer_call_value}")
         end
       end
 
@@ -104,7 +105,7 @@ RSpec.describe Journal::EventConfiguration do
         let(:inner_call_value) { outer_call_value }
 
         it "does not log any debug messages" do
-          expect(Rails.logger).not_to have_received(:debug)
+          expect(logged_messages).to be_empty
         end
       end
 
@@ -123,7 +124,7 @@ RSpec.describe Journal::EventConfiguration do
         end
 
         it "does not log any debug messages" do
-          expect(Rails.logger).not_to have_received(:debug)
+          expect(logged_messages).to be_empty
         end
       end
 
@@ -142,7 +143,7 @@ RSpec.describe Journal::EventConfiguration do
         end
 
         it "does not log any debug messages" do
-          expect(Rails.logger).not_to have_received(:debug)
+          expect(logged_messages).to be_empty
         end
       end
     end
@@ -152,11 +153,11 @@ RSpec.describe Journal::EventConfiguration do
         described_class.with true do
           inner = Thread.new do
             described_class.with false do
-              described_class.active?
+              described_class.enabled?
             end
           end
 
-          [described_class.active?, inner.value]
+          [described_class.enabled?, inner.value]
         end
       end
 
@@ -169,7 +170,7 @@ RSpec.describe Journal::EventConfiguration do
         expect { described_class.with(!trigger_callbacks_before) { raise ArgumentError } }
           .to raise_error ArgumentError
 
-        expect(described_class.active?)
+        expect(described_class.enabled?)
           .to eql trigger_callbacks_before
       end
     end

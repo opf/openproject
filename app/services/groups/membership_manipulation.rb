@@ -34,7 +34,7 @@ module Groups
     def after_validate(_call)
       with_error_handled do
         ::Group.transaction do
-          send_notifications = params.fetch(:send_notifications, Journal::NotificationConfiguration.active?)
+          send_notifications = params.fetch(:send_notifications, Journal::NotificationConfiguration.enabled?)
           exec_query!(params, send_notifications, params[:message])
         end
       end
@@ -58,7 +58,7 @@ module Groups
 
       touch_updated(affected_member_ids)
 
-      if affected_member_ids.any? && send_notifications && Journal::NotificationConfiguration.active?
+      if affected_member_ids.any? && send_notifications && Journal::NotificationConfiguration.enabled?
         send_notifications(affected_member_ids, message)
       end
     end
