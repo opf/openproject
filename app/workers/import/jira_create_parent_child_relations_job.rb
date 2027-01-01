@@ -68,9 +68,9 @@ module Import
     end
 
     def build_epic_key_map
-      Import::JiraIssue
-        .where(jira_import: @jira_import)
-        .where("payload -> 'fields' -> 'issuetype' ->> 'name' ILIKE 'epic'")
+      JiraAgileFields::Epic
+        .from_staged_fields(@jira_import)
+        .epic_issues(Import::JiraIssue.where(jira_import: @jira_import))
         .index_by { |issue| issue.payload["key"] }
     end
 
