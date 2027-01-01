@@ -33,6 +33,7 @@ RSpec.describe "MCP resources/list" do
   subject do
     header "Authorization", "Bearer #{access_token.plaintext_token}"
     header "Content-Type", "application/json"
+    header "Accept", "application/json, text/event-stream"
     post "/mcp", request_body.to_json
   end
 
@@ -85,6 +86,7 @@ RSpec.describe "MCP resources/list" do
   context "when not passing a Bearer token" do
     subject do
       header "Content-Type", "application/json"
+      header "Accept", "application/json, text/event-stream"
       post "/mcp", request_body.to_json
     end
 

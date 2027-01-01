@@ -93,6 +93,7 @@ RSpec.describe "Authentication with an API key",
       subject(:send_request) do
         header "Authorization", "Bearer #{api_key}"
         header "Content-Type", "application/json"
+        header "Accept", "application/json, text/event-stream"
         post "/mcp", mcp_request_body
       end
 
@@ -103,6 +104,7 @@ RSpec.describe "Authentication with an API key",
       subject(:send_request) do
         header "Authorization", ActionController::HttpAuthentication::Basic.encode_credentials("apikey", api_key)
         header "Content-Type", "application/json"
+        header "Accept", "application/json, text/event-stream"
         post "/mcp", mcp_request_body
       end
 

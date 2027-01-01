@@ -33,6 +33,7 @@ RSpec.describe McpResources::Type do
   subject(:mcp_request) do
     header "Authorization", "Bearer #{access_token.plaintext_token}"
     header "Content-Type", "application/json"
+    header "Accept", "application/json, text/event-stream"
     post "/mcp", request_body.to_json
   end
 

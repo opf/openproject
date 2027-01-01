@@ -33,6 +33,7 @@ RSpec.describe "MCP tools/list" do
   subject do
     header "Authorization", "Bearer #{access_token.plaintext_token}"
     header "Content-Type", "application/json"
+    header "Accept", "application/json, text/event-stream"
     post "/mcp", request_body.to_json
   end
 
@@ -69,6 +70,7 @@ RSpec.describe "MCP tools/list" do
   context "when not passing a token" do
     subject do
       header "Content-Type", "application/json"
+      header "Accept", "application/json, text/event-stream"
       post "/mcp", request_body.to_json
     end
 
@@ -79,6 +81,7 @@ RSpec.describe "MCP tools/list" do
     subject do
       header "Authorization", "Basic #{Base64.encode64("apikey:#{apikey.plain_value}")}"
       header "Content-Type", "application/json"
+      header "Accept", "application/json, text/event-stream"
       post "/mcp", request_body.to_json
     end
 
