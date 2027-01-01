@@ -33,8 +33,10 @@ class ApplyWorkingDaysChangeJobBase < ApplicationJob
 
   queue_with_priority :above_normal
 
-  good_job_control_concurrency_with(
-    total_limit: 1
+  good_job_concurrency_rule(
+    total_limit: 1,
+    label: name,
+    apply_label: true
   )
 
   attr_reader :previous_working_days, :previous_non_working_days

@@ -37,9 +37,11 @@ module Cron::QuarterHourScheduleJob
     # also a single job being performed at the same time we end up having
     # up to two jobs that are not yet finished.
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       enqueue_limit: 1,
-      perform_limit: 1
+      perform_limit: 1,
+      label: name,
+      apply_label: true
     )
 
     # The job is scheduled to run every 15 minutes. If the job before takes longer

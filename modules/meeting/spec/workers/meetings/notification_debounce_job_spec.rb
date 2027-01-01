@@ -60,7 +60,7 @@ RSpec.describe Meetings::NotificationDebounceJob do
       it "writes the job to the GoodJob::Job table with the correct concurrency key" do
         described_class.debounce(meeting)
 
-        job = GoodJob::Job.where(concurrency_key: described_class.unique_key_for(meeting.id)).first
+        job = GoodJob::Job.where("labels && ARRAY[?]::text[]", described_class.unique_key_for(meeting.id)).first
         expect(job).not_to be_nil
         expect(job.serialized_params.dig("arguments", 0)).to eq(meeting.id)
       end
@@ -68,7 +68,7 @@ RSpec.describe Meetings::NotificationDebounceJob do
       it "passes nil since_journal_id when meeting journal has no predecessor" do
         described_class.debounce(meeting)
 
-        job = GoodJob::Job.where(concurrency_key: described_class.unique_key_for(meeting.id)).first
+        job = GoodJob::Job.where("labels && ARRAY[?]::text[]", described_class.unique_key_for(meeting.id)).first
         expect(job.serialized_params.dig("arguments", 1)).to be_nil
       end
 
@@ -78,19 +78,21 @@ RSpec.describe Meetings::NotificationDebounceJob do
         it "leaves only one pending job" do
           described_class.debounce(meeting)
 
-          count = GoodJob::Job.where(finished_at: nil, concurrency_key: described_class.unique_key_for(meeting.id)).count
+          count = GoodJob::Job.where("labels && ARRAY[?]::text[]", described_class.unique_key_for(meeting.id))
+                              .where(finished_at: nil).count
           expect(count).to eq(1)
         end
 
         it "preserves the since_journal_id from the first call" do
-          first_since_id = GoodJob::Job.where(concurrency_key: described_class.unique_key_for(meeting.id))
+          first_since_id = GoodJob::Job.where("labels && ARRAY[?]::text[]", described_class.unique_key_for(meeting.id))
                                        .first
                                        .serialized_params
                                        .dig("arguments", 1)
 
           described_class.debounce(meeting)
 
-          job = GoodJob::Job.where(finished_at: nil, concurrency_key: described_class.unique_key_for(meeting.id)).first
+          job = GoodJob::Job.where("labels && ARRAY[?]::text[]", described_class.unique_key_for(meeting.id))
+                            .where(finished_at: nil).first
           expect(job.serialized_params.dig("arguments", 1)).to eq(first_since_id)
         end
 
@@ -98,7 +100,8 @@ RSpec.describe Meetings::NotificationDebounceJob do
           described_class.debounce(meeting, since_attributes: { "title" => "Initial title" })
           described_class.debounce(meeting, since_attributes: { "title" => "Later title" })
 
-          job = GoodJob::Job.where(finished_at: nil, concurrency_key: described_class.unique_key_for(meeting.id)).first
+          job = GoodJob::Job.where("labels && ARRAY[?]::text[]", described_class.unique_key_for(meeting.id))
+                            .where(finished_at: nil).first
           expect(job.serialized_params.dig("arguments", 3, "title")).to eq("Initial title")
         end
       end
@@ -114,7 +117,8 @@ RSpec.describe Meetings::NotificationDebounceJob do
       expect do
         described_class.cancel_pending(meeting)
       end.to change {
-        GoodJob::Job.where(finished_at: nil, concurrency_key: described_class.unique_key_for(meeting.id)).count
+        GoodJob::Job.where("labels && ARRAY[?]::text[]", described_class.unique_key_for(meeting.id))
+                    .where(finished_at: nil).count
       }.from(1).to(0)
     end
   end

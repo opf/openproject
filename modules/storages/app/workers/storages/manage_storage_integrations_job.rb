@@ -30,20 +30,20 @@
 module Storages
   class ManageStorageIntegrationsJob < ApplicationJob
     include GoodJob::ActiveJobExtensions::Concurrency
-    extend ::DebounceableJob
 
     queue_as :long_running
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       total_limit: 2,
       enqueue_limit: 1,
-      perform_limit: 1
+      perform_limit: 1,
+      label: self.class.name,
+      apply_label: true
     )
 
     retry_on GoodJob::ActiveJobExtensions::Concurrency::ConcurrencyExceededError,
              wait: 5,
              attempts: 20
 
-    KEY = :manage_nextcloud_integration_job_debounce_happened_at
     CRON_JOB_KEY = :"Storages::ManageStorageIntegrationsJob"
 
     queue_with_priority :above_normal
@@ -56,8 +56,6 @@ module Storages
           GoodJob::Setting.cron_key_disable(CRON_JOB_KEY)
         end
       end
-
-      def key = KEY
     end
 
     def perform

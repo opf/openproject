@@ -38,41 +38,26 @@ RSpec.describe JobConcurrency do
         "JobConcurrencyTestJob"
       end
 
-      good_job_control_concurrency_with(total_limit: 1)
+      good_job_concurrency_rule(total_limit: 1, label: name)
 
       def perform; end
     end
   end
 
-  let(:concurrency_key) { "JobConcurrencyTestJob" }
-  let(:relation) { double("GoodJob::Job::ActiveRecord_Relation") } # rubocop:disable RSpec/VerifiedDoubles
-  let(:unfinished) { double("unfinished relation") } # rubocop:disable RSpec/VerifiedDoubles
-
-  before do
-    allow(GoodJob::Job).to receive(:where).with(concurrency_key:).and_return(relation)
-    allow(relation).to receive(:unfinished).and_return(unfinished)
-  end
+  let(:concurrency_key) { job_class.name }
+  let(:good_job_concurrency_rule) { job_class.good_job_concurrency_rules.first }
 
   describe "#check_concurrency" do
-    subject(:check) do
-      called = false
-      job = job_class.new
-      allow(job).to receive(:good_job_concurrency_key).and_return(concurrency_key)
-      job.check_concurrency { called = true }
-      called
-    end
+    let(:job_instance) { job_class.new }
 
     it "counts all unfinished jobs including ones currently performing" do
-      expect(unfinished).to receive(:count).and_return(1)
-      expect(unfinished).not_to receive(:advisory_unlocked)
-
-      expect(check).to be true
+      allow(good_job_concurrency_rule).to receive(:evaluate).and_return(:limit)
+      expect { job_instance.check_concurrency(&it) }.to yield_control
     end
 
     it "does not yield when below the limit" do
-      expect(unfinished).to receive(:count).and_return(0)
-
-      expect(check).to be false
+      allow(good_job_concurrency_rule).to receive(:evaluate).and_return(nil)
+      expect { job_instance.check_concurrency(&it) }.not_to yield_control
     end
   end
 end

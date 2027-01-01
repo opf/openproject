@@ -90,14 +90,15 @@ RSpec.describe PushSubscriptions::NotifyJob,
     end
 
     it "limits concurrent enqueues to one per user" do
-      expect(described_class.good_job_concurrency_config[:enqueue_limit]).to eq(1)
+      rule = described_class.good_job_concurrency_rules.detect { it.enqueue_limited? && it.apply_label }
+      expect(rule.enqueue_limit).to eq(1)
     end
 
     it "keys a retry apart from a fresh wake-up so a waiting retry does not block it" do
       fresh = described_class.new(user.id)
       retry_job = described_class.new(user.id, [1, 2], 2)
 
-      expect(retry_job.good_job_concurrency_key).not_to eq(fresh.good_job_concurrency_key)
+      expect(retry_job.good_job_labels.first).not_to eq(fresh.good_job_labels.first)
     end
   end
 

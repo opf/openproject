@@ -38,8 +38,8 @@ RSpec.describe SemanticIndexes::ToggleAutomaticIndexingService,
   subject(:result) { described_class.new(user:, model: semantic_index).call }
 
   def index_jobs
-    GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name,
-                       concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(semantic_index.id))
+    GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)
+                .where("labels && ARRAY[?]::text[]", [Llm::IndexWorkPackagesJob.concurrency_key(semantic_index.id)])
   end
 
   context "when automatic updates are enabled" do
@@ -69,6 +69,7 @@ RSpec.describe SemanticIndexes::ToggleAutomaticIndexingService,
     it "enables them and schedules an indexing job for the index" do
       expect(result).to be_success
       expect(semantic_index.reload.automatic_updates).to be(true)
+
       expect(index_jobs.map { it.serialized_params["arguments"] }).to eq([[semantic_index.id]])
     end
   end

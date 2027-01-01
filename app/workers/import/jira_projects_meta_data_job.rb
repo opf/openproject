@@ -35,11 +35,12 @@ module Import
     include GoodJob::ActiveJobExtensions::Concurrency
     include JiraJobLogging
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       total_limit: 2,
       enqueue_limit: 1,
       perform_limit: 1,
-      key: -> { "Import::JiraProjectsMetaDataJob-#{arguments.last}" }
+      label: -> { "Import::JiraProjectsMetaDataJob-#{arguments.last}" },
+      apply_label: true
     )
 
     def text

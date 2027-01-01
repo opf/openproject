@@ -56,7 +56,7 @@ module Llm
 
     def steps
       @steps ||= providers.each_with_object({}) do |provider, steps|
-        step, = STEPS.find { |_, jobs| jobs.any? { |job| busy_keys.include?(key(job, provider)) } }
+        step, = STEPS.find { |_, jobs| jobs.any? { |job| busy_keys.intersect?(key(job, provider)) } }
         steps[provider.id] = step if step
       end
     end
@@ -65,15 +65,16 @@ module Llm
     # fetch can wait hours for its next attempt, and the health check that
     # followed it already says what went wrong.
     def busy_keys
-      @busy_keys ||= GoodJob::Job.where(concurrency_key: all_keys).unfinished.only_scheduled
-                                 .distinct.pluck(:concurrency_key).to_set
+      GoodJob::Job.where("labels && ARRAY[?]::text[]", all_keys)
+                                 .unfinished.only_scheduled
+                                 .distinct.pluck(:labels).flatten.to_set
     end
 
     def all_keys
-      providers.flat_map { |provider| STEPS.values.flatten.map { |job| key(job, provider) } }
+      providers.flat_map { |provider| STEPS.values.flatten.flat_map { |job| key(job, provider) } }
     end
 
-    def key(job, provider) = job.new(provider.id).good_job_concurrency_key
+    def key(job, provider) = job.new(provider.id).good_job_labels
 
     def latest_report_ids
       HealthReport.where(subject: providers).group(:subject_id).maximum(:id)

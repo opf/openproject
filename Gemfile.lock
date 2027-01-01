@@ -665,7 +665,7 @@ GEM
     glob (0.5.0)
     globalid (1.4.0)
       activesupport (>= 6.1)
-    good_job (4.19.4)
+    good_job (4.24.2)
       activejob (>= 6.1.0)
       activerecord (>= 6.1.0)
       concurrent-ruby (>= 1.3.1)
@@ -1625,7 +1625,7 @@ DEPENDENCIES
   fuubar (~> 2.5.0)
   git (~> 6.0.0)
   globalid (~> 1.4)
-  good_job (~> 4.19.3)
+  good_job (~> 4.24.2)
   google-apis-gmail_v1
   googleauth
   grape (~> 4.1.0)
@@ -1971,7 +1971,7 @@ CHECKSUMS
   git (6.0.0) sha256=f5e8d15b4af7fcf28f9f8aeeeb858f9681eba90c1f2dc68d9f01f3192fb3d514
   glob (0.5.0) sha256=6397ae620b2f71b00424ec6c880c92d5ddcf6c44e6035c0b610a59efe16418fd
   globalid (1.4.0) sha256=037f12fbf1d9d7a014d501c2d5c77356fd4ddd96d7a7991d6700bba96706f427
-  good_job (4.19.4) sha256=adbdf723d5b0a8fec25fedf5108628c74c91e4e9d980bb3375bafd750a132b70
+  good_job (4.24.2) sha256=a65374f4a75634d3951fc28e2ee84ffac80bc2cfe36043b2cfa6441a3021e1e6
   google-apis-core (1.4.2) sha256=f54b174a244562021ace137fb8b1aeacc74e339db966825f6d1021ed69fc187b
   google-apis-gmail_v1 (0.54.0) sha256=e30b3a098d30015042b00e899d85e417b148771198c39124ddb982b5685f6155
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a

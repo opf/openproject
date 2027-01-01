@@ -44,9 +44,10 @@ module Meetings
 
     queue_with_priority :notification
 
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       total_limit: 1,
-      key: -> { "Meetings::NotificationDebounceJob-#{arguments.first}" }
+      label: -> { "Meetings::NotificationDebounceJob-#{arguments.first}" },
+      apply_label: true
     )
 
     def self.unique_key_for(meeting_id)
@@ -58,10 +59,10 @@ module Meetings
     # They are needed so that we can know the true "previous" values at the end of the debounce window.
     def self.debounce(meeting, since_journal_id: nil, since_invited_ids: nil, since_attributes: nil)
       concurrency_key = unique_key_for(meeting.id)
-      existing = GoodJob::Job.where(finished_at: nil, concurrency_key:).first
+      existing = GoodJob::Job.where(finished_at: nil).where("labels && ARRAY[?]::text[]", concurrency_key).first
       args = preserved_job_args(existing, meeting, since_journal_id, since_invited_ids, since_attributes)
 
-      GoodJob::Job.where(finished_at: nil, concurrency_key:).delete_all
+      GoodJob::Job.where(finished_at: nil).where("labels && ARRAY[?]::text[]", concurrency_key).delete_all
       set(wait: Meeting.journal_aggregation_time_minutes.minute).perform_later(meeting.id, *args)
     end
 
@@ -82,7 +83,8 @@ module Meetings
     end
 
     def self.cancel_pending(meeting)
-      GoodJob::Job.where(finished_at: nil, concurrency_key: unique_key_for(meeting.id)).delete_all
+      GoodJob::Job.where("labels && ARRAY[?]::text[]", unique_key_for(meeting.id))
+                  .where(finished_at: nil).delete_all
     end
 
     # Extracts arguments from the existing pending job or the journal before we started the debounce

@@ -33,27 +33,6 @@ require_module_spec_helper
 RSpec.describe Storages::AutomaticallyManagedStorageSyncJob, type: :job do
   let(:managed_nextcloud) { create(:nextcloud_storage_configured, :as_automatically_managed) }
 
-  describe ".debounce" do
-    context "when has been debounced by other thread" do
-      it "does not change the number of enqueued jobs" do
-        expect(performed_jobs.count).to eq(0)
-        expect(described_class.debounce(managed_nextcloud).successfully_enqueued?).to be(true)
-        expect(described_class.debounce(managed_nextcloud)).to be(false)
-        expect(enqueued_jobs.count).to eq(1)
-
-        expect { described_class.debounce(managed_nextcloud) }.not_to change(enqueued_jobs, :count)
-      end
-    end
-
-    context "when has not been debounced by other thread" do
-      before { RequestStore.delete("sync-nextcloud-#{managed_nextcloud.id}") }
-
-      it "schedules a job" do
-        expect { described_class.debounce(managed_nextcloud) }.to change(enqueued_jobs, :count).from(0).to(1)
-      end
-    end
-  end
-
   describe ".perform" do
     subject(:job_instance) { described_class.new }
 

@@ -40,8 +40,12 @@ module Llm
 
     Failure = Data.define(:error, :reason)
 
-    good_job_control_concurrency_with(enqueue_limit: 1, perform_limit: 1,
-                                      key: -> { "#{self.class.name}-#{arguments.first}" })
+    good_job_concurrency_rule(
+      enqueue_limit: 1,
+      perform_limit: 1,
+      label: -> { "#{self.class.name}-#{arguments.first}" },
+      apply_label: true
+    )
 
     # The tenth and last attempt starts roughly 4.5 hours after the first.
     retry_on SyncFailed, wait: :polynomially_longer, attempts: 10

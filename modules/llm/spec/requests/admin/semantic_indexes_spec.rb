@@ -458,8 +458,8 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
     context "with automatic updates", with_good_job_batches: [Llm::IndexWorkPackagesJob] do
       def index_jobs
-        GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name,
-                           concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(SemanticIndex.sole.id))
+        GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)
+                    .where("labels && ARRAY[?]::text[]", Llm::IndexWorkPackagesJob.concurrency_key(SemanticIndex.sole.id))
       end
 
       it "creates the semantic index with automatic updates enabled by default and schedules an indexing job" do
@@ -598,8 +598,8 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
     describe "POST toggle_automatic_indexing", with_good_job_batches: [Llm::IndexWorkPackagesJob] do
       def index_jobs
-        GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name,
-                           concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(semantic_index.id))
+        GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)
+                    .where("labels && ARRAY[?]::text[]", Llm::IndexWorkPackagesJob.concurrency_key(semantic_index.id))
       end
 
       it "disables automatic indexing without scheduling an indexing job" do

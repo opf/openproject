@@ -31,13 +31,14 @@ class Mails::ReminderJob < Mails::DeliverJob
   include ::Notifications::WithMarkedNotifications
   include GoodJob::ActiveJobExtensions::Concurrency
 
-  good_job_control_concurrency_with(
+  good_job_concurrency_rule(
     total_limit: 1,
-    key: -> do
+    label: -> do
       id = arguments.last.respond_to?(:id) ? arguments.last.id : arguments.last
 
       "#{self.class.name}-#{id}"
-    end
+    end,
+    apply_label: true
   )
 
   private

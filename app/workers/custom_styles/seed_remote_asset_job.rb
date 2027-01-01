@@ -42,9 +42,10 @@ module CustomStyles
     # Only one asset for a given CustomStyle may be stored at a time. During seed,
     # GoodJob runs inline so jobs are mostly serial already, but retries and
     # non-inline enqueues could create a race condition for the same record/fog uploads.
-    good_job_control_concurrency_with(
+    good_job_concurrency_rule(
       perform_limit: 1,
-      key: -> { "#{self.class.name}-#{arguments.first.id}" }
+      label: -> { "#{self.class.name}-#{arguments.first.id}" },
+      apply_label: true
     )
 
     # ActiveJob matches retry_on/discard_on from bottom to top, so declare the
