@@ -182,7 +182,7 @@ hu:
         '
       label_enforced: 2FA kényszerítése
       label_remember: 2FA bejelentkezés megjegyzése
-      text_configuration: 'Megjegyzés: Ezek az értékek az alkalmazás egészére kiterjedő konfigurációt jelentik. Nem tilthatja le a konfiguráció által kényszerített beállításokat, és nem változtathatja meg a jelenlegi aktív stratégiákat, mivel azok kiszolgáló újraindítását igénylik
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: További információért tekintse meg a konfigurációs útmutatót.

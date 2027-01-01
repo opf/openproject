@@ -26,6 +26,8 @@ hu:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Az elmúlt napokban nem történt kézbesítés ehhez a webhookhoz.
         time: Kézbesítési idő
         title: Utóbbi kézbesítések
@@ -46,6 +48,7 @@ hu:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Engedélyezett események
         introduction: 'Küldjön POST-kérelmet az alábbi hasznos URL-re az előfizetésben szereplő projekt minden eseményére. A hasznos teher megfelel a módosítandó objektum APIv3 reprezentációjának.
 

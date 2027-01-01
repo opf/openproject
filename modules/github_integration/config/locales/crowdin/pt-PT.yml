@@ -62,7 +62,6 @@ pt-PT:
   label_github_webhook_secret: Segredo do webhook
   notice_deploy_target_created: Destino de implementação criado
   notice_deploy_target_destroyed: Destino de implementação eliminado
-  permission_introspection: Leia a versão do núcleo do OpenProject em execução e construa o SHA
   permission_show_github_content: Mostrar conteúdo GitHub
   plugin_openproject_github_integration:
     description: Integra o OpenProject e o GitHub para um melhor fluxo de trabalho

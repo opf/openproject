@@ -84,7 +84,6 @@ id:
     collaboration_token:
       errors:
         collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
         invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
         not_collaborative: The document does not support real-time collaboration.
     delete_dialog:
@@ -162,6 +161,10 @@ id:
   label_document_title: Judul
   label_document_type: Jenis
   label_documents: Dokumen
+  oauth:
+    scopes:
+      op:resource:documents:read: Read documents
+      op:resource:documents:write: Write documents
   permission_manage_documents: Kelola dokumen
   permission_view_documents: Lihat dokumen
   plugin_openproject_documents:

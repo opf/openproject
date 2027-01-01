@@ -28,6 +28,8 @@ ro:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Nu au fost efectuate livrări pentru acest webhook în ultimele zile.
         time: Termen de livrare
         title: Livrări recente
@@ -48,6 +50,7 @@ ro:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Evenimente activate
         introduction: 'Trimiteți o cerere POST la URL-ul de mai jos pentru orice eveniment din proiectul la care vă abonați. Payload va corespunde reprezentării APIv3 a obiectului care este modificat.
 

@@ -26,6 +26,8 @@ nl:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: Er zijn de afgelopen dagen geen leveringen voor deze webhook geleverd.
         time: Levertijd
         title: Recente leveringen
@@ -46,6 +48,7 @@ nl:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: Ingeschakelde afspraken
         introduction: 'Stuur een POST-aanvraag naar de onderstaande payload-URL voor elk evenement in het project waarop u bent geabonneerd. Payload komt overeen met de APIv3-representatie van het object dat wordt gewijzigd.
 

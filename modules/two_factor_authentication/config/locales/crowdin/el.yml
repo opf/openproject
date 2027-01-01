@@ -170,7 +170,7 @@ el:
       label_active_strategies: Ενεργές στρατηγικές 2FA
       label_enforced: Επιβολή 2FA
       label_remember: Απομνημόνευση σύνδεσης 2FA
-      text_configuration: 'Σημείωση: Αυτές οι τιμές αντιπροσωπεύουν την τρέχουσα διαμόρφωση σε όλη την εφαρμογή. Δεν μπορείτε να απενεργοποιήσετε τις ρυθμίσεις που επιβάλλονται από τη διαμόρφωση ή να αλλάξετε τις τρέχουσες ενεργές στρατηγικές, γιατί απαιτούν επανεκκίνηση του διακομιστή.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Για περισσότερες πληροφορίες, ελέγξτε τον οδηγό διαμόρφωσης.
