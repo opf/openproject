@@ -385,7 +385,6 @@ In custom fields of the formats list, hierarchy and weighted list, the **Items**
 - Feature: Uncheck &quot;Working days only&quot; for imported work packages \[[#81430](https://community.openproject.org/wp/81430)\]
 - Feature: Migrate Environment field \[[#81607](https://community.openproject.org/wp/81607)\]
 - Feature: Migrate Reporter \[[#82306](https://community.openproject.org/wp/82306)\]
-- Feature: Migrate Epic Link and Epic Name fields \[[#82471](https://community.openproject.org/wp/82471)\]
 - Feature: Move migrator&#39;s connection checks to health reports \[[#83119](https://community.openproject.org/wp/83119)\]
 - Feature: Migrate story points \[[#83335](https://community.openproject.org/wp/83335)\]
 - Feature: Add optional reporter field to work packages \[[#83609](https://community.openproject.org/wp/83609)\]
