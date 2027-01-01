@@ -270,7 +270,7 @@ sv:
       no_revisions: Inga lokala ändringar hittades
       preview: Växla förhandsgranskningsläge
       revisions: Visa lokala ändringar
-      source_code: Växla markdown-källläge
+      source_code: Växla källkodsläge för Markdown
     enumeration_activities: Aktiviteter (tidredovisning)
     enumeration_doc_categories: Dokumentkategorier
     enumeration_work_package_priorities: Arbetspaketsprioritering

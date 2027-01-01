@@ -71,7 +71,7 @@ sv:
         cost_types_project:
           attributes:
             project_ids:
-              blank: Vänligen välj ett projekt.
+              blank: Välj ett projekt.
         rate:
           attributes:
             principal:

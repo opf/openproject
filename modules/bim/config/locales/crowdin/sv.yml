@@ -158,7 +158,7 @@ sv:
   permission_view_ifc_models: Visa IFC-modeller
   permission_view_linked_issues: Visa BCF-problem
   plugin_openproject_bim:
-    description: Denna OpenProject plugin introducerar BIM och BCF funktionalitet.
+    description: Den här OpenProject-insticksmodulen introducerar BIM- och BCF-funktioner.
     name: OpenProject BIM- och BCF-funktionalitet
   project_module_bcf: BCF
   project_module_bim: BCF

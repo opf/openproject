@@ -138,7 +138,7 @@ sv:
         attribute_mapping: Konfigurera mappningen av attribut mellan OpenProject och OpenID Connect-leverantören.
         claims: Begär ytterligare anspråk för ID-token eller userinfo-svaret.
         configuration: Konfigurationsinformation för OpenID Connect-leverantören
-        configuration_metadata: Informationen har fyllts i i förväg med hjälp av den angivna identifieringsslutpunkten. I de flesta fall behöver den inte redigeras.
+        configuration_metadata: Informationen har fyllts i på förhand med hjälp av den angivna identifieringsslutpunkten. I de flesta fall behöver den inte redigeras.
         display_name: Visningsnamnet som är synligt för användarna.
         group_mapping: Mappa gruppnamn som tillhandahålls av identitetsleverantören till grupper i OpenProject.
         metadata: Fyll i konfigurationen i förväg med hjälp av en URL till en OpenID Connect-identifieringsslutpunkt

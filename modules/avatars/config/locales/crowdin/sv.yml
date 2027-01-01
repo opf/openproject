@@ -43,7 +43,7 @@ sv:
   label_current_avatar: Aktuell profilbild
   message_avatar_uploaded: Profilbild ändrades.
   plugin_openproject_avatars:
-    description: Detta plugin gör det möjligt för OpenProject-användare att ladda upp en bild som ska användas som avatar eller använda registrerade bilder från Gravatar.
+    description: Den här insticksmodulen gör det möjligt för OpenProject-användare att ladda upp en bild som ska användas som avatar eller använda registrerade bilder.
     name: Avatarer
   unable_to_delete_avatar: Avatar kunde inte raderas.
   wrong_file_format: Tillåtna format är jpg, png, gif
