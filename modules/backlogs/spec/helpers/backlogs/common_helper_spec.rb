@@ -255,4 +255,28 @@ RSpec.describe Backlogs::CommonHelper do
       end
     end
   end
+
+  describe "#all_sprints_for", with_flag: { team_managed_sprints: true } do
+    current_user { create(:admin) }
+
+    let(:owner) do
+      create(:project, enabled_module_names: %w[backlogs],
+                       sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:project) do
+      create(:project, parent: owner, enabled_module_names: %w[backlogs],
+                       sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+    end
+    let!(:planned_first) { create(:sprint, project: owner, start_date: Date.new(2025, 9, 1), finish_date: Date.new(2025, 9, 10)) }
+    let!(:started_second) do
+      create(:sprint, project: owner, start_date: Date.new(2025, 9, 11), finish_date: Date.new(2025, 9, 20))
+    end
+
+    before { create(:sprint_execution, sprint: started_second, project:) }
+
+    it "places the sprint the project started first" do
+      expect(helper.all_sprints_for(project)).to eq([started_second, planned_first])
+    end
+  end
 end

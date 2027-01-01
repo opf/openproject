@@ -28,9 +28,12 @@
 #++
 
 class Backlogs::Sprints::FinishService < BaseServices::BaseContracted
-  def initialize(user:, model:)
-    super(user:)
+  # +project+ is the project completing the sprint. It only matters for team managed
+  # sprints, which every project completes on its own.
+  def initialize(user:, model:, project: model.project)
+    super(user:, contract_options: { project: })
     self.model = model
+    @project = model.acting_project(project)
   end
 
   protected
@@ -60,7 +63,8 @@ class Backlogs::Sprints::FinishService < BaseServices::BaseContracted
   end
 
   def persist(service_call)
-    model.update!(completed_at: params[:completed_at])
+    completed = model.team_managed? ? model.execution_for(project) : model
+    completed.update!(completed_at: params[:completed_at])
     service_call
   end
 
@@ -70,8 +74,11 @@ class Backlogs::Sprints::FinishService < BaseServices::BaseContracted
 
   private
 
+  attr_reader :project
+
   def open_work_packages
-    model.work_packages.without_status_considered_closed
+    work_packages = model.team_managed? ? model.work_packages.where(project:) : model.work_packages
+    work_packages.without_status_considered_closed
   end
 
   def move_to_sprint(target_sprint)

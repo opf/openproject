@@ -101,4 +101,33 @@ RSpec.describe SprintNeighbors do
       expect(neighbors.next_sprint).to be_nil
     end
   end
+
+  context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:receiver) do
+      create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+    end
+    let!(:planned_first) do
+      create(:sprint, project: owner, name: "Planned first",
+                      start_date: Time.zone.today + 7.days, finish_date: Time.zone.today + 20.days)
+    end
+    let!(:started_second) do
+      create(:sprint, project: owner, name: "Started second",
+                      start_date: Time.zone.today + 30.days, finish_date: Time.zone.today + 44.days)
+    end
+    let(:user) { create(:user, member_with_permissions: { receiver => permissions, owner => permissions }) }
+    let(:sprint) { started_second }
+
+    before { create(:sprint_execution, sprint: started_second, project: receiver) }
+
+    subject(:neighbors) { described_class.new(sprint:, project: receiver, user:) }
+
+    it "follows the project's order, placing the sprint it started first", :aggregate_failures do
+      expect(neighbors.previous_sprint).to be_nil
+      expect(neighbors.next_sprint).to eq(planned_first)
+    end
+  end
 end

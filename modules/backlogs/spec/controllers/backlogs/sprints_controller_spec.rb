@@ -62,6 +62,28 @@ RSpec.describe Backlogs::SprintsController do
         expect(response).to be_successful
         expect(assigns(:sprint)).to be_nil
       end
+
+      context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+        let(:owner) do
+          create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                           sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+        end
+        let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+        let!(:planned_first) do
+          create(:sprint, project: owner, start_date: Date.new(2025, 9, 1), finish_date: Date.new(2025, 9, 10))
+        end
+        let!(:started_second) do
+          create(:sprint, project: owner, start_date: Date.new(2025, 9, 11), finish_date: Date.new(2025, 9, 20))
+        end
+
+        before { create(:sprint_execution, sprint: started_second, project:) }
+
+        it "places the sprint the project started first" do
+          get :index, params: { project_id: project.id }
+
+          expect(assigns(:sprints)).to eq([started_second, planned_first])
+        end
+      end
     end
 
     describe "GET #new_dialog" do
@@ -363,7 +385,7 @@ RSpec.describe Backlogs::SprintsController do
       before do
         allow(Backlogs::Sprints::StartService)
           .to receive(:new)
-          .with(user:, model: sprint)
+          .with(user:, model: sprint, project:)
           .and_return(service)
       end
 
@@ -411,6 +433,31 @@ RSpec.describe Backlogs::SprintsController do
             expect(response).to have_http_status(:forbidden)
             expect(service).not_to have_received(:call)
           end
+        end
+      end
+
+      context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+        let(:owner) do
+          create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                           sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+        end
+        let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+        let!(:sprint) { create(:sprint, project: owner) }
+        let!(:board) { create(:board_grid_with_query, project:, linked: sprint) }
+
+        before do
+          allow(Backlogs::Sprints::StartService)
+            .to receive(:new)
+            .with(user:, model: sprint, project:)
+            .and_return(service)
+        end
+
+        it "starts the sprint for the project without permissions in the owning project", :aggregate_failures do
+          post :start, format: :turbo_stream, params: request_params
+
+          expect(response).to be_successful
+          expect(response).to have_turbo_stream(action: "redirect_to")
+          expect(service).to have_received(:call)
         end
       end
 
@@ -555,7 +602,7 @@ RSpec.describe Backlogs::SprintsController do
       before do
         allow(Backlogs::Sprints::FinishService)
           .to receive(:new)
-          .with(user:, model: sprint)
+          .with(user:, model: sprint, project:)
           .and_return(service)
       end
 
@@ -703,6 +750,45 @@ RSpec.describe Backlogs::SprintsController do
 
           expect(service).to have_received(:call)
             .with(hash_including(unfinished_action: "move_to_bottom_of_backlog"))
+        end
+      end
+
+      context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+        let(:owner) do
+          create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                           sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+        end
+        let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+        let!(:sprint) { create(:sprint, project: owner) }
+
+        before { create(:sprint_execution, sprint:, project:) }
+
+        it "finishes the sprint for the project without permissions in the owning project", :aggregate_failures do
+          post :finish, format: :turbo_stream, params: request_params
+
+          expect(response).to be_successful
+          expect(response).to have_turbo_stream(action: "redirect_to")
+          expect(service).to have_received(:call)
+        end
+
+        context "when the project has unfinished work packages" do
+          let!(:planned_sprint) { create(:sprint, project: owner, name: "Planned sprint") }
+          let!(:completed_sprint) { create(:sprint, project: owner, name: "Sprint completed here") }
+
+          before do
+            allow(Backlogs::Sprints::FinishService).to receive(:new).and_call_original
+            create(:sprint_execution, :completed, sprint: completed_sprint, project:,
+                                                  started_at: 2.weeks.ago, completed_at: 1.week.ago)
+            create(:work_package, project:, sprint:)
+          end
+
+          it "offers only the sprints in planning in the project to move the work to", :aggregate_failures do
+            post :finish, format: :turbo_stream, params: request_params
+
+            expect(response).to have_turbo_stream(action: "dialog")
+            expect(response.body).to include("Planned sprint")
+            expect(response.body).not_to include("Sprint completed here")
+          end
         end
       end
     end

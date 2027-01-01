@@ -44,7 +44,7 @@ module Backlogs
       private
 
       def displayed_dates
-        @displayed_dates ||= ::Sprints::DisplayedDates.new(sprint)
+        @displayed_dates ||= ::Sprints::DisplayedDates.new(sprint, sprint.project)
       end
 
       def actual_dates

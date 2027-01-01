@@ -118,4 +118,29 @@ RSpec.describe Sprints::Scopes::Assignable do
       end
     end
   end
+
+  context "with team managed sprints", with_flag: { team_managed_sprints: true } do
+    shared_let(:team_owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    shared_let(:team) { create(:project, parent: team_owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    shared_let(:in_planning_sprint) { create(:sprint, :in_planning, project: team_owner) }
+    shared_let(:active_sprint) { create(:sprint, :in_planning, project: team_owner) }
+    shared_let(:completed_sprint) { create(:sprint, :in_planning, project: team_owner) }
+    shared_let(:completed_elsewhere_sprint) { create(:sprint, :in_planning, project: team_owner) }
+
+    let(:user) { create(:user, member_with_roles: { team => role }) }
+
+    before do
+      create(:sprint_execution, sprint: active_sprint, project: team)
+      create(:sprint_execution, :completed, sprint: completed_sprint, project: team)
+      create(:sprint_execution, :completed, sprint: completed_elsewhere_sprint, project: team_owner)
+    end
+
+    it "returns the sprints the project has not completed" do
+      expect(Sprint.assignable(project: team, user:))
+        .to contain_exactly(in_planning_sprint, active_sprint, completed_elsewhere_sprint)
+    end
+  end
 end

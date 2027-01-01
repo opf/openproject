@@ -37,7 +37,7 @@ module Sprints::Scopes::Assignable
     def assignable(project:, user: User.current)
       return none unless user.allowed_in_project?(:view_sprints, project)
 
-      for_project(project).not_completed
+      for_project(project).not_completed_in(project)
     end
   end
 end

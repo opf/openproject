@@ -188,6 +188,47 @@ RSpec.describe Backlogs::Projects::BacklogSettingsContract, type: :model, with_e
       end
     end
 
+    describe "#sprint_management", with_flag: { team_managed_sprints: true } do
+      it do
+        expect(subject)
+          .to validate_inclusion_of(:sprint_management).in_array(Project::SPRINT_MANAGEMENT_MODES)
+      end
+
+      context "when team managed sprints are selected while not sharing sprints" do
+        let(:project) { build_stubbed(:project, sprint_sharing: "no_sharing", sprint_management: "team_managed") }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when the `sprint_sharing` is not part of the current EE token", with_ee: [] do
+        let(:project) do
+          build_stubbed(:project, sprint_sharing: Project::SHARE_SUBPROJECTS, sprint_management: initial_management)
+        end
+        let(:initial_management) { Project::CENTRALLY_MANAGED }
+
+        context "when switching to team managed sprints" do
+          before { project.sprint_management = Project::TEAM_MANAGED }
+
+          it_behaves_like "contract is invalid",
+                          sprint_management: { error: :enterprise_plan_required, plan_name: "basic enterprise plan" }
+        end
+
+        context "when switching back to centrally managed sprints" do
+          let(:initial_management) { Project::TEAM_MANAGED }
+
+          before { project.sprint_management = Project::CENTRALLY_MANAGED }
+
+          it_behaves_like "contract is valid"
+        end
+
+        context "when team managed sprints remain unchanged" do
+          let(:initial_management) { Project::TEAM_MANAGED }
+
+          it_behaves_like "contract is valid"
+        end
+      end
+    end
+
     describe "#allow_multiple_active_sprints" do
       context "when the `multiple_active_sprints` EE feature is not available", with_ee: [] do
         context "when enabling the setting" do

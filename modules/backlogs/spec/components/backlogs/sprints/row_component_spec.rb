@@ -278,4 +278,53 @@ RSpec.describe Backlogs::Sprints::RowComponent, type: :component do
       end
     end
   end
+
+  context "when the sprint is team managed and the project has started it",
+          with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    let(:sprint) do
+      create(:sprint, :in_planning, project: owner, start_date: Date.new(2025, 1, 15), finish_date: Date.new(2025, 1, 29))
+    end
+
+    before { create(:sprint_execution, sprint:, project:, started_at: Time.utc(2025, 1, 16, 9, 30)) }
+
+    it "shows the project's status" do
+      expect(rendered_component).to have_css(".status", text: "Active")
+    end
+
+    it "links to the project's sprint task board" do
+      allow(sprint).to receive(:task_board_for).with(project).and_return(build_stubbed(:board_grid, project:, linked: sprint))
+
+      expect(rendered_component).to have_link(sprint.name, href: project_backlogs_sprint_taskboard_path(project, sprint))
+    end
+
+    it "shows the project's actual start and the planned finish" do
+      expect(rendered_component).to have_element(:time, datetime: "2025-01-16T09:30:00Z", title: true)
+      expect(rendered_component).to have_css(".finish_date", text: "(planned)")
+      expect(rendered_component).to have_no_css(".start_date", text: "(planned)")
+    end
+  end
+
+  context "when the sprint is team managed and only another project has started it",
+          with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:project) { create(:project, parent: owner, sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED) }
+    let(:sprint) { create(:sprint, :in_planning, project: owner) }
+
+    before { create(:sprint_execution, sprint:, project: owner) }
+
+    it "links to the backlog filtered by sprint" do
+      expect(rendered_component).to have_link(
+        sprint.name,
+        href: project_backlogs_backlog_path(project, sprint_ids: [sprint.id.to_s].to_json)
+      )
+    end
+  end
 end

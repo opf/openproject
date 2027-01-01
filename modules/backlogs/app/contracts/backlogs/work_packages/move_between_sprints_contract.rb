@@ -40,11 +40,18 @@ module Backlogs::WorkPackages
     private
 
     def active_sprint_in_sharer_project
-      unless Sprint
-               .native_to_sprint_source(Sprint.find_by(id: model.sprint_id_was).project)
-               .in_planning
-               .exists?(id: model.sprint_id)
-        errors.add(:sprint, :not_eligible_for_moving)
+      return if eligible_sprints.exists?(id: model.sprint_id)
+
+      errors.add(:sprint, :not_eligible_for_moving)
+    end
+
+    def eligible_sprints
+      finished_sprint = Sprint.find_by(id: model.sprint_id_was)
+
+      if finished_sprint.team_managed?
+        Sprint.native_to_sprint_source(model.project).in_planning_in(model.project)
+      else
+        Sprint.native_to_sprint_source(finished_sprint.project).in_planning
       end
     end
   end

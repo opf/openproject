@@ -131,6 +131,40 @@ RSpec.describe Backlogs::WorkPackages::DestinationAvailability, type: :model do
     expect(result.sprints).to eq [later_sprint]
   end
 
+  context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, types: [type], enabled_module_names: %i[backlogs work_package_tracking],
+                       sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:receiver) do
+      create(:project, parent: owner, types: [type], enabled_module_names: %i[backlogs work_package_tracking],
+                       sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+    end
+    let!(:planned_first) do
+      create(:sprint, project: owner, name: "Planned first",
+                      start_date: Time.zone.today + 7.days, finish_date: Time.zone.today + 20.days)
+    end
+    let!(:started_second) do
+      create(:sprint, project: owner, name: "Started second",
+                      start_date: Time.zone.today + 30.days, finish_date: Time.zone.today + 44.days)
+    end
+    let(:receiver_user) do
+      create(:user, member_with_permissions: {
+               receiver => %i[view_work_packages view_sprints manage_sprint_items]
+             })
+    end
+
+    before { create(:sprint_execution, sprint: started_second, project: receiver) }
+
+    it "orders the candidate sprints by the project's state" do
+      member = create(:work_package, project: receiver, type:)
+      result = described_class.new(project: receiver, user: receiver_user, work_packages: [member])
+
+      expect(result.candidate_sprints).to eq [started_second, planned_first]
+    end
+  end
+
   it "checks management permission once while offering both destination kinds" do
     member = create(:work_package, project:, type:)
     result = availability([member])

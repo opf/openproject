@@ -32,12 +32,20 @@ module Sprints::Scopes::OrderByActivity
 
   class_methods do
     def order_by_activity
-      order(
-        Arel::Nodes::Case.new
-          .when(arel_table[:completed_at].not_eq(nil)).then(2)
-          .when(arel_table[:started_at].not_eq(nil)).then(0)
-          .else(1).asc
-      ).order_by_date
+      order(activity(arel_table[:started_at], arel_table[:completed_at]).asc).order_by_date
+    end
+
+    def order_by_activity_in(project)
+      order(activity(*started_and_completed_at_in(project)).asc).order_by_date_in(project)
+    end
+
+    private
+
+    def activity(started_at, completed_at)
+      Arel::Nodes::Case.new
+        .when(completed_at.not_eq(nil)).then(2)
+        .when(started_at.not_eq(nil)).then(0)
+        .else(1)
     end
   end
 end

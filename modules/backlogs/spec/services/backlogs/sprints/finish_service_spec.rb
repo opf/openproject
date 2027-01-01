@@ -417,4 +417,93 @@ RSpec.describe Backlogs::Sprints::FinishService do
       expect(sprint.reload).to be_active
     end
   end
+
+  context "when the sprints are team managed", with_flag: { team_managed_sprints: true } do
+    let(:owner) do
+      create(:project, enabled_module_names: %w[backlogs work_package_tracking],
+                       backlog_considered_closed_statuses: [closed_status],
+                       sprint_sharing: Projects::SprintSettings::SHARE_SUBPROJECTS,
+                       sprint_management: Projects::SprintSettings::TEAM_MANAGED)
+    end
+    let(:team) do
+      create(:project, parent: owner, enabled_module_names: %w[backlogs work_package_tracking],
+                       backlog_considered_closed_statuses: [closed_status],
+                       sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+    end
+    let(:other_team) do
+      create(:project, parent: owner, enabled_module_names: %w[backlogs work_package_tracking],
+                       backlog_considered_closed_statuses: [closed_status],
+                       sprint_sharing: Projects::SprintSettings::RECEIVE_SHARED)
+    end
+    let(:user) do
+      create(:user, member_with_permissions: {
+               team => %i[view_work_packages view_sprints manage_sprint_items start_complete_sprint]
+             })
+    end
+    let(:sprint) { create(:sprint, :in_planning, project: owner) }
+    let(:instance) { described_class.new(user:, model: sprint, project: team) }
+    let!(:team_execution) { create(:sprint_execution, sprint:, project: team) }
+    let!(:other_team_execution) { create(:sprint_execution, sprint:, project: other_team) }
+
+    it "completes the sprint for the given project only", :aggregate_failures, :freeze_time do
+      expect(result).to be_success
+      expect(team_execution.reload.completed_at).to equal_time_without_usec(Time.zone.now)
+      expect(other_team_execution.reload.completed_at).to be_nil
+      expect(sprint.reload.completed_at).to be_nil
+    end
+
+    context "when the project and another project have unfinished work packages" do
+      let!(:team_wp) { create(:work_package, project: team, sprint:, status: to_do_status) }
+      let!(:other_team_wp) { create(:work_package, project: other_team, sprint:, status: to_do_status) }
+
+      context "when moving to the top of the backlog" do
+        let(:call_params) { { unfinished_action: "move_to_top_of_backlog" } }
+
+        it "moves only the project's work packages", :aggregate_failures do
+          expect(result).to be_success
+          expect(team_wp.reload.sprint).to be_nil
+          expect(other_team_wp.reload.sprint).to eq(sprint)
+        end
+      end
+
+      context "when moving to another sprint" do
+        let(:target_sprint) { create(:sprint, :in_planning, project: owner) }
+        let(:call_params) { { unfinished_action: "move_to_sprint", move_to_sprint_id: target_sprint.id } }
+
+        it "moves only the project's work packages", :aggregate_failures do
+          expect(result).to be_success
+          expect(team_wp.reload.sprint).to eq(target_sprint)
+          expect(other_team_wp.reload.sprint).to eq(sprint)
+        end
+
+        it "records the project's completion before the work leaves the sprint" do
+          expect(result).to be_success
+
+          expect(team_execution.reload.completed_at).to be < team_wp.reload.journals.last.created_at
+        end
+
+        context "when only another project has started the target sprint" do
+          before { create(:sprint_execution, :completed, sprint: target_sprint, project: other_team) }
+
+          it "moves the project's work packages" do
+            expect(result).to be_success
+            expect(team_wp.reload.sprint).to eq(target_sprint)
+          end
+        end
+
+        context "when the project has already completed the target sprint" do
+          before do
+            create(:sprint_execution, sprint: target_sprint, project: team,
+                                      started_at: 2.weeks.ago, completed_at: 1.week.ago)
+          end
+
+          it "fails and leaves the sprint active for the project", :aggregate_failures do
+            expect(result).not_to be_success
+            expect(team_wp.reload.sprint).to eq(sprint)
+            expect(team_execution.reload.completed_at).to be_nil
+          end
+        end
+      end
+    end
+  end
 end

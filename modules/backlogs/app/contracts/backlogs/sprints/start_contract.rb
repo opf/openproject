@@ -28,25 +28,29 @@
 #++
 
 module Backlogs::Sprints
+  # Team managed sprints are started per project, so the acting project is
+  # passed as +options[:project]+. Centrally managed sprints are started for
+  # every project at once and are checked against their owning project.
   class StartContract < ::BaseContract
     validate :validate_permission
+    validate :validate_received_by_project, if: -> { model.team_managed? }
     validate :validate_status_in_planning
 
     # The in_planning status is already validated. If it's not in_planning,
     # stop running the rest of validations in order to avoid stacking error messages.
-    with_options if: -> { model.in_planning? } do
+    with_options if: -> { in_planning? } do
       validate :validate_dates_present
       validate :validate_finish_date_not_in_past
       validate :validate_only_one_active_sprint, unless: -> { model.allow_multiple_active_sprints? }
       validate :validate_not_receiving_shared_sprints
     end
 
-    def self.can_start_or_complete?(user:, sprint:)
-      user.allowed_in_project?(:start_complete_sprint, sprint.project)
+    def self.can_start_or_complete?(user:, sprint:, project: sprint.project)
+      user.allowed_in_project?(:start_complete_sprint, sprint.acting_project(project))
     end
 
     def self.can_start?(user:, sprint:, project:)
-      can_start_or_complete?(user:, sprint:) &&
+      can_start_or_complete?(user:, sprint:, project:) &&
         user.allowed_in_project?(:show_board_views, project)
     end
 
@@ -56,14 +60,29 @@ module Backlogs::Sprints
 
     private
 
+    def project
+      @project ||= model.acting_project(options[:project] || model.project)
+    end
+
+    def in_planning?
+      model.status_for(project) == "in_planning"
+    end
+
     def validate_permission
-      return if self.class.can_start_or_complete?(user:, sprint: model)
+      return if self.class.can_start_or_complete?(user:, sprint: model, project:)
 
       errors.add :base, :error_unauthorized
     end
 
+    # Leftover sprints, that the project no longer receives, cannot be started.
+    def validate_received_by_project
+      return if Sprint.native_to_sprint_source(project).exists?(id: model.id)
+
+      errors.add :status, :not_received_by_project
+    end
+
     def validate_status_in_planning
-      return if model.in_planning?
+      return if in_planning?
 
       errors.add :status, :must_be_in_planning
     end
@@ -81,9 +100,21 @@ module Backlogs::Sprints
     end
 
     def validate_only_one_active_sprint
-      return if Sprint.for_project(model.project).active.where.not(id: model.id).none?
+      return if other_active_sprints.none?
 
       errors.add :status, :only_one_active_sprint_allowed
+    end
+
+    def other_active_sprints
+      active_sprints.where.not(id: model.id)
+    end
+
+    def active_sprints
+      if model.team_managed?
+        Sprint.native_to_sprint_source(project).active_in(project)
+      else
+        Sprint.for_project(model.project).active
+      end
     end
 
     # A project's own sprints shouldn't be started if the project is set to receive sprints.
