@@ -372,32 +372,18 @@ describe('createSortableRoot', () => {
       return input;
     }
 
-    it('suspends dragging of the item while its text field has focus', () => {
+    it('suspends dragging of the item for a press in its text field', () => {
       const { rows } = setup();
       const input = textFieldIn(rows[0]);
 
-      fireEvent.focusIn(input);
+      fireEvent.pointerDown(input);
 
       expect(rows[0]).toHaveAttribute('draggable', 'false');
       expect(rows[1]).toHaveAttribute('draggable', 'true');
 
-      fireEvent.focusOut(input, { relatedTarget: null });
+      fireEvent.pointerDown(rows[0]);
 
       expect(rows[0]).toHaveAttribute('draggable', 'true');
-    });
-
-    it('registers an item whose text field is already focused as suspended', () => {
-      const { root, rows } = buildList(['a']);
-      const input = textFieldIn(rows[0]);
-      input.focus();
-      expect(input).toHaveFocus();
-
-      const sortableRoot = createSortableRoot({ element: root, onDrop: () => undefined });
-      cleanupFns.push(() => sortableRoot.destroy());
-      sortableRoot.registerList({ element: root, listId: 'l1' });
-      sortableRoot.registerItem({ element: rows[0], itemId: 'a', listId: 'l1' });
-
-      expect(rows[0]).toHaveAttribute('draggable', 'false');
     });
 
     it('does not restore the draggable attribute after unregister', () => {
@@ -408,7 +394,6 @@ describe('createSortableRoot', () => {
       sortableRoot.registerList({ element: root, listId: 'l1' });
       const unregister = sortableRoot.registerItem({ element: rows[0], itemId: 'a', listId: 'l1' });
 
-      fireEvent.focusIn(input);
       unregister();
       fireEvent.pointerDown(input);
 
