@@ -391,7 +391,6 @@ es:
       label_pending: Pendiente
       no_report: No hay informes disponibles
       no_report_description: Ejecute ahora las comprobaciones para obtener un informe completo del estado de salud de este almacén de archivos.
-      open_report: Abrir informe completo de salud
       project_folders:
         subtitle: Carpetas de proyecto gestionadas automáticamente
       since: desde %{datetime}
@@ -526,6 +525,7 @@ es:
       project_settings:
         edit: Edite el archivo de almacenamiento a este proyecto
         members_connection_status: Estado de conexión de los miembros
+        members_connection_status_for_storage: 'Members connection status: %{storage}'
         new: Añadir un almacenamiento de archivos a este proyecto
       project_storage_members:
         subtitle_html: Comprueba el estado de la conexión del almacenamiento %{storage_name_link} de todos los miembros del proyecto.

@@ -57,7 +57,6 @@ ms:
   label_github_webhook_secret: Webhook secret
   notice_deploy_target_created: Sasaran penyerahan dicipta
   notice_deploy_target_destroyed: Sasaran penyerahan dipadam
-  permission_introspection: Baca versi teras OpenProject yang aktif dan bangunkan SHA
   permission_show_github_content: Paparkan kandungan GitHub
   plugin_openproject_github_integration:
     description: Mengintegrasikan OpenProject dan GitHub untuk aliran kerja yang lebih baik

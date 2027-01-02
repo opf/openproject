@@ -40,6 +40,7 @@ vi:
         origin_source: Origin source
         origin_url: Origin URL
         sharing: Chia sẻ
+        started_at: Start time
         statuses:
           active: Đang hoạt động
           completed: Đã hoàn thành

@@ -40,6 +40,7 @@ de:
         origin_source: Ursprung
         origin_url: Ursprungs-URL
         sharing: Teilen
+        started_at: Startzeit
         statuses:
           active: Aktiv
           completed: Abgeschlossen
@@ -322,7 +323,7 @@ de:
                 one: "%{epic}: %{resolved} von %{count} Arbeitspaket abgeschlossen"
                 other: "%{epic}: %{resolved} von %{count} Arbeitspakete abgeschlossen"
             work_package_completed: "(%{percentage})"
-          title: Epic-Fortrschritt
+          title: Epic-Fortschritt
         velocity_chart:
           average:
             one: 'Durchschnitt des vorherigen Sprints:'

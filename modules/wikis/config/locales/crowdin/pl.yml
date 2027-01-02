@@ -107,9 +107,6 @@ pl:
         show_redirect_uri: Pokaż identyfikator URI przekierowania
       side_panel:
         health_status_component:
-          last_check: 'Ostatnio sprawdzono: %{datetime}'
-          open_report: Otwórz pełny raport o stanie
-          run_checks: Uruchom sprawdzanie teraz
           title: Raport o stanie
       wiki_provider_list_component:
         label_creation_time: Utworzono

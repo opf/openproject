@@ -24,6 +24,8 @@ zh-CN:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: 在过去几天内，此 Webhook 尚未进行任何传送。
         time: 传送时间
         title: 最近传送
@@ -44,6 +46,7 @@ zh-CN:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: 已启用事件
         introduction: '请将 POST 请求发送到下方的载荷 URL ，用于处理您订阅的项目中的任何事件。载荷将与被修改对象的 API v3 表示形式相对应。
 

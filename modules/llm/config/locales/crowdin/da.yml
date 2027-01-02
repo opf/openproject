@@ -109,34 +109,31 @@ da:
         none: Ingen
         stored: Gemt
       box:
-        empty_description: Tilføj en inferensudbyder for at forbinde OpenProject med en LLM-server.
-        empty_title: Ingen inferensudbyder endnu
-        new: Ny udbyder
+        empty_description: Tilføj en inferensudbyder for at tage dens LLM-funktioner i brug.
+        empty_title: Der er ikke konfigureret nogen udbyder
+        new: Udbyder
+        new_label: Tilføj udbyder
         title: Inferensudbydere
-      delete_api_key:
-        description: OpenProject holder op med at sende en API-nøgle til denne server. Funktionerne virker kun fortsat, hvis serveren ikke kræver godkendelse. Du kan til enhver tid angive en ny nøgle.
-        heading: Vil du fjerne den gemte API-nøgle?
-        menu_label: Fjern API-nøgle
-        success: API-nøglen er fjernet.
-        title: Fjern API-nøgle
       destroy:
         description: Udbyderens gemte indstillinger, herunder API-nøglen, og dens modelliste fjernes. Det kan ikke fortrydes.
         heading: Vil du slette %{title}?
         title: Slet inferensudbyder
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: Rediger "%{title}"
-        new_title: Ny inferensudbyder
+      edit:
+        description: Skift visningsnavn, API-format eller nøgle. Opret en ny udbyder for at bruge en anden server.
       form:
         api_format_caption: Det API, som serveren bruger. Vælg OpenAI for de fleste gateways og selvhostede servere.
         api_format_caption_stored: Det API, som serveren bruger. Opdater modellisten på fanen Modeller, når du har ændret det.
         api_key_caption: Den nøgle, som OpenProject godkender sig med. Lad feltet stå tomt, hvis serveren ikke kræver godkendelse.
         api_key_caption_discarded: Den nøgle, som du angav, blev ikke gemt og vises ikke igen. Angiv den igen for at gemme den.
-        api_key_remove: Fjern nøgle
+        api_key_caption_stored: Hvis du vil ændre den gemte API-nøgle, så ryd feltet for at fjerne den, eller angiv en ny for at erstatte den.
         base_url_caption: Serverens basis-URL, fx https://example.com/v1.
         base_url_caption_locked: Opret en ny udbyder for at bruge en anden server.
+        save_anyway: Gem alligevel
         server_description: Forbind OpenProject med en server, der bruger API'et %{api_format}, så AI-funktionerne kan bruge den. Værtens URL nedenfor afgør, hvilken server det er.
         title_caption: Lad feltet stå tomt for at bruge et standardnavn for serveren.
+        unverified_warning: "%{reason} Udbyderen bruges ikke af noget endnu, så du kan gemme den alligevel. Kontrollen af driftsstatus viser, hvad serveren svarer."
+        validate_and_save: Kontrollér og gem
       health:
         caption: Driftsstatus
         checking_models: Kontrollerer modeller …
@@ -153,6 +150,9 @@ da:
         delete: Slet
         results: Resultater
         run_health_check: Kør kontrol af driftsstatus
+      new:
+        description: Tilføj endnu en LLM-server, som AI-funktionerne kan bruge.
+        title: Ny inferensudbyder
     semantic_indexes:
       activate:
         body_html: Semantisk søgning bruger <b>%{title}</b> med det samme.
@@ -220,16 +220,24 @@ da:
         llm_disabled_button: Gå til LLM-indstillinger
         llm_disabled_warning: "[LLM-indstillingerne](llm_settings_url) er slået fra. Slå LLM'er til for denne installation, så semantisk søgning virker."
     llm_connections:
+      disable_dialog:
+        description: Alle AI-funktioner, der bygger på LLM'er, holder op med at virke. Inferensudbyderne, deres modeller og de semantiske indekser bevares og kommer tilbage, når LLM'er slås til igen.
+        heading: Vil du slå LLM'er fra for denne installation?
+        title: Slå LLM'er fra
+      disabled:
+        description: Slå LLM'er til for denne installation, så alle AI-funktioner, der bygger på LLM'er, bliver aktiveret. De tidligere forbindelsesindstillinger gendannes.
+        title: LLM'er er slået fra for denne installation
       disabled_notice: LLM-funktioner skal være slået til og forbundet med en inferensudbyder. Konfigurer det her først.
       form:
         env_applied: Miljøvariablerne blev anvendt %{time}. Næste gang startdata indlæses i databasen, anvendes de igen.
         env_changed: Miljøvariablerne er ændret, siden de blev anvendt %{time}. De nye værdier træder i kraft, næste gang startdata indlæses i databasen.
         env_pending: Miljøvariabler konfigurerer en inferensudbyder, men er ikke anvendt endnu. De anvendes, næste gang startdata indlæses i databasen.
         label_connecting: Kontakter LLM-serveren…
-        llm_features_enabled_caption: Når indstillingen er slået fra, holder alle AI-funktioner, der bygger på LLM'er, op med at virke. Inferensudbyderne bevares.
         llm_features_enabled_caption_env: Kontakten forbliver låst, så længe miljøet angiver den.
-        server_group: Server
       header_description: Forbind OpenProject til en LLM-server, og se de modeller, den tilbyder.
+      switch:
+        disable: Slå LLM'er fra
+        enable: Slå LLM'er til
       tabs:
         connection: Inferensudbydere
         models: Modeller
@@ -343,6 +351,7 @@ da:
       new:
         description: Angiv navnet på en model, som serveren kan bruge, men ikke annoncerer, og beskriv, hvad den kan.
         title: Tilføj en model
+      no_provider: Modeller hører til en inferensudbyder. Tilføj en udbyder for at se de modeller, den tilbyder.
       refresh:
         failure: Modellisten kunne ikke opdateres. Tjek, at LLM-serveren stadig kan nås.
         success: Modellisten er opdateret.

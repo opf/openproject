@@ -26,6 +26,8 @@ da:
   webhooks:
     outgoing:
       deliveries:
+        body: Brødtekst
+        headers: Headere
         no_results_table: Der er ikke foretaget nogen leveringer for denne webhook de seneste dage.
         time: Leveringstidspunkt
         title: Seneste leveringer
@@ -46,6 +48,7 @@ da:
 
             '
         events:
+          description: Vælg de hændelser, der udløser webhooken.
           title: Aktiverede hændelser
         introduction: 'Send en POST-forespørgsel til payload-URL''en nedenfor ved enhver hændelse i det projekt, som du abonnerer på. Payloaden svarer til APIv3-repræsentationen af det objekt, der ændres.
 

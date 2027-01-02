@@ -170,7 +170,7 @@ nl:
       label_active_strategies: Actieve 2FA strategieën
       label_enforced: Forceer 2FA
       label_remember: Bewaar 2FA logingegevens
-      text_configuration: 'Opmerking: Deze waarden vertegenwoordigen de huidige applicatie-brede configuratie. U kunt instellingen die worden afgedwongen door de configuratie niet uitschakelen of de huidige actieve strategieën wijzigen, aangezien ze een herstart van de server vereisen.
+      text_configuration: 'These values represent the current application-wide configuration. You cannot disable settings enforced by the configuration or change the current active strategies, since they require a server restart.
 
         '
       text_configuration_guide: Voor meer informatie, check de configuratiegids.

@@ -107,9 +107,6 @@ ru:
         show_redirect_uri: Показать URI переадресации
       side_panel:
         health_status_component:
-          last_check: 'Последняя проверка: %{datetime}'
-          open_report: Открыть полный отчёт о состоянии
-          run_checks: Выполнить проверку
           title: Отчет о состоянии здоровья
       wiki_provider_list_component:
         label_creation_time: Создан

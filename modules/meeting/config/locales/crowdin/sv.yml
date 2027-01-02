@@ -127,8 +127,8 @@ sv:
         one: Schemalagt möte
         other: Schemalagda möten
       token/ical_meeting:
-        one: iCal-mötesprenumeration
-        other: iCal-mötesprenumeration
+        one: Kalenderprenumeration via iCal
+        other: Kalenderprenumerationer via iCal
   activity:
     filter:
       meeting: Möten

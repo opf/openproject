@@ -24,6 +24,8 @@ ko:
   webhooks:
     outgoing:
       deliveries:
+        body: Body
+        headers: Headers
         no_results_table: 지난 며칠 동안 이 Webhook에 대한 배달이 진행되지 않았습니다.
         time: 배달 시간
         title: 최근 배달
@@ -44,6 +46,7 @@ ko:
 
             '
         events:
+          description: Select the events that trigger this webhook.
           title: 활성화된 이벤트
         introduction: '구독하는 프로젝트의 모든 이벤트에 대해 아래의 페이로드 URL에 POST 요청을 보내세요. 페이로드는 수정될 개체의 APIv3 표현에 해당합니다.
 
