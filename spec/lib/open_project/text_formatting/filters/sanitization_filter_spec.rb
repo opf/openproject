@@ -192,4 +192,31 @@ RSpec.describe OpenProject::TextFormatting::Filters::SanitizationFilter do
       end
     end
   end
+
+  describe "text styles" do
+    it "keeps underlined text" do
+      html = "<p>a <u>b</u> c</p>"
+      expect(sanitize(html)).to eq html
+    end
+
+    it "keeps the colour of a span" do
+      expect(sanitize('<p><span style="color:rgb(226, 54, 54)">a</span></p>'))
+        .to eq '<p><span style="color: rgb(226, 54, 54)">a</span></p>'
+    end
+
+    it "keeps only the colour when a span carries other styles" do
+      output = sanitize('<p><span style="font-size:90px;color:#123456;position:fixed;float:left">a</span></p>')
+      expect(output).to eq '<p><span style="color: #123456">a</span></p>'
+    end
+
+    it "removes the style when it holds no plain colour" do
+      output = sanitize('<p><span style="color:url(https://example.com/x)">a</span> ' \
+                        '<span style="color:expression(alert(1))">b</span> <span style="font-size:90px">c</span></p>')
+      expect(output).to eq "<p><span>a</span> <span>b</span> <span>c</span></p>"
+    end
+
+    it "keeps no other attributes on underline elements" do
+      expect(sanitize('<p><u style="font-size:90px" onclick="x()">a</u></p>')).to eq "<p><u>a</u></p>"
+    end
+  end
 end
