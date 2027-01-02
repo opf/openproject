@@ -213,7 +213,8 @@ We support the latest two [openDesk minor releases](https://gitlab.opencode.de/b
 
 #### Nextcloud Server
 
-- [Nextcloud 33](https://nextcloud.com/changelog/#latest33)
+OpenProject supports the two most recent stable major releases of Nextcloud Server.
+
 - [Nextcloud 34](https://nextcloud.com/changelog/#latest34)
 - [Nextcloud 35](https://nextcloud.com/changelog/#latest35)
 
@@ -230,7 +231,7 @@ We support the latest two [openDesk minor releases](https://gitlab.opencode.de/b
 
 ##### OpenProject integration
 
-- [OpenProject Integration 3.3.0](https://github.com/nextcloud/integration_openproject/releases/tag/v3.3.0) — Nextcloud 33, 34 or 35
+- [OpenProject Integration 3.3.0](https://github.com/nextcloud/integration_openproject/releases/tag/v3.3.0) — Nextcloud 34 or 35
 
 ##### Team folders
 
