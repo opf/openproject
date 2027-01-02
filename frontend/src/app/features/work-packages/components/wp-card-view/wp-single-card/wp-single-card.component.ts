@@ -165,6 +165,8 @@ export class WorkPackageSingleCardComponent extends UntilDestroyedMixin implemen
     baseLineIconRemoved: this.I18n.t('js.baseline.icon_tooltip.removed'),
     assigneeAlt:(assignee:string) =>
       this.I18n.t('js.label_assignee_alt_text', { name: assignee }),
+    type: this.I18n.t('js.work_packages.properties.type'),
+    assignee: this.I18n.t('js.work_packages.properties.assignee'),
   };
 
   public isNewResource = isNewResource;

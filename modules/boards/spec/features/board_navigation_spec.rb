@@ -87,7 +87,7 @@ RSpec.describe "Work Package boards spec",
     expect(wp.subject).to eq "Task 1"
     # Double click leads to the full view
     page
-      .find_test_selector("op-wp-single-card--content-type")
+      .find_test_selector("op-wp-single-card--content-subject")
       .double_click
 
     expect(page).to have_current_path project_work_package_path(project, wp, "activity")

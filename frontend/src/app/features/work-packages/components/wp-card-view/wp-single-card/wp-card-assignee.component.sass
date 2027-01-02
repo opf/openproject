@@ -1,0 +1,23 @@
+.op-wp-card-assignee--button
+  appearance: none
+  background: none
+  border: 0
+  padding: 0
+  font: inherit
+  color: inherit
+  line-height: inherit
+  cursor: pointer
+  &:focus-visible
+    border-radius: 2px
+    outline-offset: 1px
+
+.op-wp-card-assignee--placeholder
+  color: var(--fgColor-muted)
+  opacity: 0.6
+  .op-wp-card-assignee--button:hover &,
+  .op-wp-card-assignee--button:focus-visible &
+    opacity: 1
+
+.op-wp-card-assignee--autocompleter
+  display: block
+  width: 100%

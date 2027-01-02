@@ -224,3 +224,37 @@
       border: none
       box-shadow: none
       padding: 15px
+
+.op-wp-single-card--quick-edit
+  display: inline
+
+// While choosing an assignee, the autocompleter takes the whole bottom row of the card
+.op-wp-card-assignee
+  display: block
+  justify-self: start
+  &.op-wp-card-assignee_editing
+    grid-column: 1 / -1
+    justify-self: stretch
+    max-width: none
+    margin-right: 0
+
+.op-wp-single-card--quick-edit-trigger
+  appearance: none
+  background: none
+  border: 0
+  padding: 0
+  font: inherit
+  color: inherit
+  line-height: inherit
+  cursor: pointer
+  &:hover,
+  &:focus-visible
+    text-decoration: underline
+    border-radius: 2px
+    outline-offset: 1px
+
+.op-wp-single-card--quick-edit-placeholder
+  color: var(--fgColor-muted)
+  opacity: 0.6
+  &:hover
+    opacity: 1
