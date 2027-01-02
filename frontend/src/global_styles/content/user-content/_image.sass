@@ -1,6 +1,8 @@
 .op-uc-image
   max-width: 100%
   max-height: 100%
+  // CKEditor stores resized images with a height, sometimes as an inline style
+  height: auto !important
 
   // Needed to override built-in ckeditor-augmented-textarea styles
   @at-root .op-uc-container .image &
