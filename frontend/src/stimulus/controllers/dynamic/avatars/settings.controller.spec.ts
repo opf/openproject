@@ -25,7 +25,19 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { ApplicationRef, Injector } from '@angular/core';
+import { createCustomElement } from '@angular/elements';
+import { TestBed } from '@angular/core/testing';
+import { vi, type Mock } from 'vitest';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
+import { withAttributeInputs } from 'core-turbo/openproject-custom-element';
+import { I18nService } from 'core-app/core/i18n/i18n.service';
+import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
+import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
+import { TimezoneService } from 'core-app/core/datetime/timezone.service';
+import { PrincipalsResourceService } from 'core-app/core/state/principals/principals.service';
+import { OpPrincipalComponent } from 'core-app/shared/components/principal/principal.component';
+import { PrincipalRendererService } from 'core-app/shared/components/principal/principal-renderer.service';
 import AvatarSettingsController from './settings.controller';
 
 describe('AvatarSettingsController text validation', () => {
@@ -94,5 +106,72 @@ describe('AvatarSettingsController text validation', () => {
 
     input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '本田技' }));
     expect(input.validity.customError).toBe(true);
+  });
+});
+
+describe('AvatarSettingsController preview', () => {
+  let ctx:StimulusTestContext;
+  let render:Mock<PrincipalRendererService['render']>;
+
+  const stabilize = () => TestBed.inject(ApplicationRef).whenStable();
+  const renderedImageUrl = () => render.mock.lastCall?.[3]?.imageUrl;
+
+  beforeEach(async () => {
+    render = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: I18nService, useValue: {} },
+        { provide: PathHelperService, useValue: {} },
+        { provide: ApiV3Service, useValue: {} },
+        { provide: TimezoneService, useValue: {} },
+        { provide: PrincipalsResourceService, useValue: {} },
+        { provide: PrincipalRendererService, useValue: { render } },
+      ],
+    });
+    customElements.define(
+      'opce-principal',
+      withAttributeInputs(createCustomElement(OpPrincipalComponent, { injector: TestBed.inject(Injector) })),
+    );
+
+    ctx = await setupStimulusTest({ controllers: { 'avatars--settings': AvatarSettingsController } });
+    await ctx.mount(`
+      <div data-controller="avatars--settings"
+           data-avatars--settings-initials-value="AN"
+           data-avatars--settings-color-value="#336699"
+           data-avatars--settings-gravatar-value="https://gravatar.example/ann.png"
+           data-avatars--settings-svg-template-value='<svg xmlns="http://www.w3.org/2000/svg"><rect/><text/></svg>'
+           data-avatars--settings-max-length-value="2">
+        <input type="radio" name="type" value="initials" checked aria-label="Initials"
+               data-avatars--settings-target="type" data-action="avatars--settings#update">
+        <input type="radio" name="type" value="gravatar" aria-label="Gravatar"
+               data-avatars--settings-target="type" data-action="avatars--settings#update">
+        <input data-avatars--settings-target="text">
+        <input data-avatars--settings-target="color">
+        <button data-avatars--settings-target="submit">Save</button>
+        <div data-avatars--settings-target="preview">
+          <opce-principal principal='{"name":"Ann","href":"/api/v3/users/1","id":1}' link="false"
+                          avatar-image-url="/avatars/ann.png"></opce-principal>
+        </div>
+      </div>
+    `);
+    await stabilize();
+  });
+
+  afterEach(() => ctx?.dispose());
+
+  it('keeps the edited image when the preview is re-inserted after Angular Elements destroyed it', async () => {
+    ctx.screen.getByRole('radio', { name: 'Gravatar' }).click();
+    await stabilize();
+    expect(renderedImageUrl()).toBe('https://gravatar.example/ann.png');
+
+    const preview = ctx.container.querySelector('opce-principal')!;
+    const row = preview.parentElement!;
+    preview.remove();
+    await new Promise((resolve) => { setTimeout(resolve, 20); });
+    render.mockClear();
+    row.append(preview);
+    await stabilize();
+
+    expect(renderedImageUrl()).toBe('https://gravatar.example/ann.png');
   });
 });

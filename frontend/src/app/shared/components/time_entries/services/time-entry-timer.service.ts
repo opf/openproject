@@ -48,10 +48,12 @@ import { octiconElement } from 'core-app/shared/helpers/op-icon-builder';
 import { clockIconData } from '@openproject/octicons-angular';
 import { DialogCloseDetail } from 'core-turbo/dialog-stream-action';
 import { OngoingTimer } from 'core-app/shared/components/time_entries/services/ongoing-timer';
+import { ATTRIBUTE_INPUTS_RECREATED_EVENT } from 'core-turbo/openproject-custom-element';
 
 export const TIMER_CHANGED_EVENT = 'op-dispatched:time-entries:timer-changed';
 const TIMER_FRAME_ID = 'my_timers';
 const AVATAR_ELEMENT = 'opce-principal';
+const AVATAR_SELECTOR = '.op-top-menu-user-avatar';
 
 @Injectable()
 export class TimeEntryTimerService {
@@ -74,6 +76,7 @@ export class TimeEntryTimerService {
 
   private closeDialogHandler:EventListener = this.handleTimeEntryDialogClose.bind(this);
   private frameLoadHandler:EventListener = this.handleFrameLoad.bind(this);
+  private avatarRecreatedHandler:EventListener = this.handleAvatarRecreated.bind(this);
   private shouldStartTimerFor:WorkPackageResource|null = null;
   private initialized = false;
 
@@ -82,6 +85,7 @@ export class TimeEntryTimerService {
       this.initialized = true;
       document.addEventListener('dialog:close', this.closeDialogHandler);
       document.addEventListener('turbo:frame-load', this.frameLoadHandler);
+      document.addEventListener(ATTRIBUTE_INPUTS_RECREATED_EVENT, this.avatarRecreatedHandler);
 
       this
         .activeTimer$
@@ -177,7 +181,7 @@ export class TimeEntryTimerService {
     timerElement.classList.add('op-principal--timer');
     timerElement.appendChild(icon);
 
-    const avatar = document.querySelector<HTMLElement>('.op-top-menu-user-avatar');
+    const avatar = document.querySelector<HTMLElement>(AVATAR_SELECTOR);
     avatar?.appendChild(timerElement);
   }
 
@@ -225,6 +229,12 @@ export class TimeEntryTimerService {
   private handleFrameLoad(event:Event):void {
     if ((event.target as HTMLElement).id === TIMER_FRAME_ID) {
       this.timer$.next(this.readState());
+    }
+  }
+
+  private handleAvatarRecreated(event:Event):void {
+    if ((event.target as Element).matches(AVATAR_SELECTOR)) {
+      void this.syncBadge();
     }
   }
 

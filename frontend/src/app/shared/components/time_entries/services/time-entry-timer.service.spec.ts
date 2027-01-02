@@ -35,6 +35,7 @@ import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { OpModalService } from 'core-app/shared/components/modal/modal.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { OngoingTimer } from 'core-app/shared/components/time_entries/services/ongoing-timer';
+import { ATTRIBUTE_INPUTS_RECREATED_EVENT } from 'core-turbo/openproject-custom-element';
 import {
   TIMER_CHANGED_EVENT,
   TimeEntryTimerService,
@@ -129,6 +130,19 @@ describe('TimeEntryTimerService', () => {
     expect(addEventListener.mock.calls.filter(([name]) => name === 'turbo:frame-load')).toHaveLength(1);
     expect(badgeCount()).toBe(1);
     addEventListener.mockRestore();
+  });
+
+  it('redraws the badge when the avatar component is recreated', async () => {
+    renderPage(timer);
+    service.initialize();
+    await settle();
+    const avatar = fixture.querySelector('.op-top-menu-user-avatar')!;
+    avatar.replaceChildren();
+
+    avatar.dispatchEvent(new Event(ATTRIBUTE_INPUTS_RECREATED_EVENT, { bubbles: true }));
+    await settle();
+
+    expect(badgeCount()).toBe(1);
   });
 
   it('re-reads the state when the menu frame reloads', async () => {

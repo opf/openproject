@@ -45,7 +45,7 @@ RSpec.describe WorkPackageWatchersTab::WatcherRowComponent, type: :component do
   it "renders the watcher's name" do
     render_component
 
-    principal = JSON.parse(page.find("opce-principal")["data-principal"])
+    principal = JSON.parse(page.find("opce-principal")["principal"])
     expect(principal["name"]).to eq(watcher.name)
   end
 

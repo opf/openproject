@@ -29,13 +29,14 @@ import 'reflect-metadata';
 import { Type } from '@angular/core';
 import { debugLog } from 'core-app/shared/helpers/debug_output';
 import { createCustomElement, NgElementConfig } from '@angular/elements';
+import { withAttributeInputs } from 'core-turbo/openproject-custom-element';
 
-export function registerCustomElement(name:string, component:Type<unknown>, config:NgElementConfig) {
+export function registerCustomElement(name:string, component:Type<unknown>, config:NgElementConfig, options:{ attributeInputs?:boolean } = {}) {
   const wrappedElement = createCustomElement(component, config);
   if (customElements.get(name)) {
     debugLog(`${name} custom element already registered.`);
     return;
   }
 
-  customElements.define(name, wrappedElement);
+  customElements.define(name, options.attributeInputs ? withAttributeInputs(wrappedElement) : wrappedElement);
 }
