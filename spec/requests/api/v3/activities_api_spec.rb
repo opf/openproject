@@ -138,7 +138,7 @@ RSpec.describe API::V3::Activities::ActivitiesAPI, content_type: :json do
 
     context "for a internal journal" do
       let(:activity) do
-        work_package.add_journal(user: current_user, notes: "need to know basis", internal: true)
+        work_package.add_journal(user: current_user, notes: "need to know basis", audience: :internal)
         work_package.save(validate: false)
         work_package.journals.last
       end
@@ -256,7 +256,7 @@ RSpec.describe API::V3::Activities::ActivitiesAPI, content_type: :json do
 
       context "for a internal journal" do
         let(:activity) do
-          work_package.add_journal(user: current_user, notes: "need to know basis", internal: true)
+          work_package.add_journal(user: current_user, notes: "need to know basis", audience: :internal)
           work_package.save(validate: false)
           work_package.journals.last
         end

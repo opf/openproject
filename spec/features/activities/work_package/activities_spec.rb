@@ -233,13 +233,13 @@ RSpec.describe "Work package activity", :js, :with_cuprite, with_ee: %i[internal
         create(:work_package_journal,
                user: admin,
                notes: "Second comment by admin",
-               internal: true,
+               audience: :internal,
                journable: work_package,
                version: 3)
         create(:work_package_journal,
                user: admin,
                notes: "Third comment by admin",
-               internal: true,
+               audience: :internal,
                journable: work_package,
                version: 4)
 

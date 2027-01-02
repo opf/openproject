@@ -75,7 +75,7 @@ RSpec.describe "API V3 attachments on another user's work package comment", cont
   let(:uploaded_file) { mock_uploaded_file(name: "added.txt", content: "added") }
 
   def add_comment(user:, notes:, internal: false)
-    work_package.add_journal(user:, notes:, internal:)
+    work_package.add_journal(user:, notes:, audience: Journal.audience_for(internal:))
     work_package.save(validate: false)
     work_package.journals.reload.last
   end

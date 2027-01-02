@@ -42,8 +42,6 @@ module WorkPackages
 
       def highlight = :internal
 
-      def posted?(journal) = journal.internal?
-
       def help_url = ::OpenProject::Static::Links.url_for(:enterprise_features, :internal_comments)
 
       def available?(work_package:, user:)

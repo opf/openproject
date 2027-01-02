@@ -373,7 +373,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator,
                user:,
                notes: "Internal comment",
                journable: work_package,
-               internal: true,
+               audience: :internal,
                version: 2)
       end
       let!(:public_journal) do
@@ -381,7 +381,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator,
                user:,
                notes: "Public comment",
                journable: work_package,
-               internal: false,
+               audience: :regular,
                version: 3)
       end
 

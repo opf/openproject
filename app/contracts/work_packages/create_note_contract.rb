@@ -38,24 +38,34 @@ module WorkPackages
       errors.add(:journal_notes, :blank) if model.journal_notes.blank?
     end
 
-    attribute :journal_internal do
-      next unless model.journal_internal
+    attribute :journal_audience do
+      audience = WorkPackages::CommentAudiences.resolve(model.journal_audience)
 
-      unless EnterpriseToken.allows_to?(:internal_comments)
-        plan_name = I18n.t("ee.upsell.plan_name", plan: OpenProject::Token.lowest_plan_for(:internal_comments)&.capitalize)
-        errors.add(:journal_internal, :enterprise_plan_required, plan_name:)
-      end
-
-      unless model.project.enabled_internal_comments
-        errors.add(:journal_internal, :feature_disabled_for_project)
-      end
-
-      unless allowed_in_project?(:add_internal_comments)
-        errors.add(:journal_internal, :error_unauthorized)
+      if audience.nil?
+        errors.add(:journal_audience, :inclusion)
+      elsif audience.internal?
+        validate_internal_comment
+      elsif !audience.available?(work_package: model, user:)
+        errors.add(:journal_audience, :error_unauthorized)
       end
     end
 
     private
+
+    def validate_internal_comment
+      unless EnterpriseToken.allows_to?(:internal_comments)
+        plan_name = I18n.t("ee.upsell.plan_name", plan: OpenProject::Token.lowest_plan_for(:internal_comments)&.capitalize)
+        errors.add(:journal_audience, :enterprise_plan_required, plan_name:)
+      end
+
+      unless model.project.enabled_internal_comments
+        errors.add(:journal_audience, :feature_disabled_for_project)
+      end
+
+      unless allowed_in_project?(:add_internal_comments)
+        errors.add(:journal_audience, :error_unauthorized)
+      end
+    end
 
     def adding_notes_allowed?
       allowed_in_work_package?(:add_work_package_comments) || allowed_in_work_package?(:edit_work_packages)

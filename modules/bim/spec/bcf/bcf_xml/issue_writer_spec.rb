@@ -176,7 +176,7 @@ RSpec.describe OpenProject::Bim::BcfXml::IssueWriter do
     it "creates additional BCF comments for all non-internal comments that were created within OP." do
       work_package.add_journal(notes: "Some note created in OP.")
       work_package.save!
-      work_package.add_journal(notes: "I won't get exported.", internal: true)
+      work_package.add_journal(notes: "I won't get exported.", audience: :internal)
       work_package.save!
 
       expect(subject.at("/Markup/Comment[2]/Comment").content).to eql("Some note created in OP.")

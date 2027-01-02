@@ -43,7 +43,7 @@ module WorkPackages
       def add
         AddWorkPackageNoteService
           .new(user:, work_package:)
-          .call(note_body(internal:), send_notifications:, internal:)
+          .call(note_body(internal:), send_notifications:, audience: journal_params[:audience])
           .on_success { deliver(it.result) }
       end
 
@@ -66,7 +66,7 @@ module WorkPackages
       end
 
       def internal
-        audience.internal?
+        audience&.internal?
       end
 
       def deliver(journal)
@@ -76,7 +76,7 @@ module WorkPackages
       end
 
       def audience
-        @audience ||= CommentAudiences.find(journal_params[:audience]) || CommentAudiences.default
+        @audience ||= CommentAudiences.resolve(journal_params[:audience])
       end
 
       def send_notifications

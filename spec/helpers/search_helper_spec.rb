@@ -209,7 +209,7 @@ RSpec.describe "search/index" do
       let(:tokens) { %w(secret) }
       let(:public_note) { build_stubbed(:work_package_journal, notes: "A public secret", version: 2) }
       let(:hidden_internal_note) do
-        build_stubbed(:work_package_journal, notes: "An internal secret", internal: true, version: 3)
+        build_stubbed(:work_package_journal, notes: "An internal secret", audience: :internal, version: 3)
       end
 
       before do
@@ -228,7 +228,7 @@ RSpec.describe "search/index" do
     let(:tokens) { %w(secret) }
     let(:public_note) { build_stubbed(:work_package_journal, notes: "A public secret", version: 2) }
     let(:hidden_internal_note) do
-      build_stubbed(:work_package_journal, notes: "An internal secret", internal: true, version: 3)
+      build_stubbed(:work_package_journal, notes: "An internal secret", audience: :internal, version: 3)
     end
     let(:event) do
       instance_double(WorkPackage,

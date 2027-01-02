@@ -125,7 +125,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
     context "with an internal comment" do
       let(:journal) do
-        create(:work_package_journal, journable: work_package, user:, notes: "Internal comment", internal: true, version: 2)
+        create(:work_package_journal, journable: work_package, user:, notes: "Internal comment", audience: :internal, version: 2)
       end
 
       let(:notification) { nil }

@@ -43,7 +43,7 @@ RSpec.describe "Work package internal comments",
   shared_let(:work_package) { create(:work_package, project:, author: admin) }
   shared_let(:first_comment) do
     create(:work_package_journal, user: admin, notes: "A (internal) comment by admin",
-                                  journable: work_package, version: 2, internal: true)
+                                  journable: work_package, version: 2, audience: :internal)
   end
 
   let(:wp_page) { Pages::FullWorkPackage.new(work_package, project) }
@@ -175,7 +175,7 @@ RSpec.describe "Work package internal comments",
     let(:external_comment) do
       create(:work_package_journal,
              user: project_admin, notes: "An external comment by member",
-             journable: work_package, version: (work_package.journals.reload.last.version + 1), internal: false)
+             journable: work_package, version: (work_package.journals.reload.last.version + 1), audience: :regular)
     end
 
     before do

@@ -81,7 +81,7 @@ RSpec.describe WorkPackages::CreateNoteContract do
       end
     end
 
-    describe "journal_internal", with_ee: [:internal_comments] do
+    describe "journal_audience", with_ee: [:internal_comments] do
       before do
         # Setting the journal_notes to not trigger a :blank error
         work_package.journal_notes = "blubs"
@@ -89,9 +89,9 @@ RSpec.describe WorkPackages::CreateNoteContract do
         allow(project).to receive(:enabled_internal_comments).and_return(true)
       end
 
-      context "and journal_internal is true" do
+      context "with an internal comment" do
         before do
-          work_package.journal_internal = true
+          work_package.journal_audience = "internal"
         end
 
         it_behaves_like "contract is valid"
@@ -101,7 +101,7 @@ RSpec.describe WorkPackages::CreateNoteContract do
             expect(contract.validate).to be(false)
 
             expect(contract.errors.full_messages)
-              .to eq(["Internal Journal requires at least the Professional enterprise plan."])
+              .to eq(["Comment audience requires at least the Professional enterprise plan."])
           end
         end
 
@@ -110,36 +110,64 @@ RSpec.describe WorkPackages::CreateNoteContract do
             allow(project).to receive(:enabled_internal_comments).and_return(false)
           end
 
-          it_behaves_like "contract is invalid", journal_internal: :feature_disabled_for_project
+          it_behaves_like "contract is invalid", journal_audience: :feature_disabled_for_project
         end
       end
 
-      context "and journal_internal is false" do
+      context "with a regular comment" do
         before do
-          work_package.journal_internal = false
+          work_package.journal_audience = "regular"
         end
 
         it_behaves_like "contract is valid"
       end
 
-      context "with journal_internal is true, but lacking permissions" do
+      context "with an internal comment, but lacking permissions" do
         let(:permissions) { super() - [:add_internal_comments] }
 
         before do
-          work_package.journal_internal = true
+          work_package.journal_audience = "internal"
         end
 
-        it_behaves_like "contract is invalid", journal_internal: :error_unauthorized
+        it_behaves_like "contract is invalid", journal_audience: :error_unauthorized
       end
 
-      context "with journal_internal is false and lacking permissions" do
+      context "with a regular comment and lacking permissions" do
         let(:permissions) { super() - [:add_internal_comments] }
 
         before do
-          work_package.journal_internal = false
+          work_package.journal_audience = "regular"
         end
 
         it_behaves_like "contract is valid"
+      end
+    end
+
+    describe "journal_audience for an audience outside of OpenProject" do
+      let(:letter) { instance_double(WorkPackages::CommentAudience, key: "letter", internal?: false, available?: available) }
+      let(:available) { true }
+
+      before do
+        work_package.journal_notes = "blubs"
+        work_package.journal_audience = "letter"
+        allow(WorkPackages::CommentAudiences).to receive(:find).and_call_original
+        allow(WorkPackages::CommentAudiences).to receive(:find).with("letter").and_return(letter)
+      end
+
+      it_behaves_like "contract is valid"
+
+      context "when the audience is not available for the work package and the user" do
+        let(:available) { false }
+
+        it_behaves_like "contract is invalid", journal_audience: :error_unauthorized
+      end
+
+      context "when the audience is not registered" do
+        before do
+          work_package.journal_audience = "pigeon"
+        end
+
+        it_behaves_like "contract is invalid", journal_audience: :inclusion
       end
     end
 

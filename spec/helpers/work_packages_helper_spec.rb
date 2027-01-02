@@ -248,7 +248,9 @@ RSpec.describe WorkPackagesHelper do
       end
 
       def add_work_package_note(internal: false)
-        work_package.add_journal(user:, notes: "This is the last #{internal ? 'INTERNAL' : 'PUBLIC'} note", internal:)
+        work_package.add_journal(user:,
+                                 notes: "This is the last #{internal ? 'INTERNAL' : 'PUBLIC'} note",
+                                 audience: Journal.audience_for(internal:))
         work_package.save(validate: false)
       end
     end

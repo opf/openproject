@@ -82,7 +82,7 @@ RSpec.describe JournalsController do
 
       describe "with a restricted/internal journal" do
         before do
-          work_package.last_journal.update_columns(restricted: true)
+          work_package.last_journal.update_columns(audience: "internal")
         end
 
         describe "with a user having :view_work_packages but no :view_internal_comments" do

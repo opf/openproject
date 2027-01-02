@@ -56,7 +56,7 @@ RSpec.describe "Activity comment attachments" do
       end
 
       let(:activity) do
-        work_package.add_journal(user: current_user, notes: "Need to know!", internal: true)
+        work_package.add_journal(user: current_user, notes: "Need to know!", audience: :internal)
         work_package.save(validate: false)
         work_package.journals.last
       end

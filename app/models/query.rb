@@ -442,7 +442,8 @@ class Query < ApplicationRecord
   #       evaluate whether we want to maintain the journals atom export or not.
   def work_package_journals(options = {}) # rubocop:disable Metrics/AbcSize
     Journal.includes(:user)
-           .where(journable_type: WorkPackage.to_s, restricted: false)
+           .where(journable_type: WorkPackage.to_s)
+           .unrestricted
            .without_meeting_causes
            .joins("INNER JOIN work_packages ON work_packages.id = journals.journable_id")
            .joins("INNER JOIN projects ON work_packages.project_id = projects.id")

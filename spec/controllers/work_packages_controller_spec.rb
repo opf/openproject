@@ -392,7 +392,7 @@ RSpec.describe WorkPackagesController do
                journable: work_package,
                user: admin,
                notes: "internal comment",
-               internal: true,
+               audience: :internal,
                version: 2)
       end
 
