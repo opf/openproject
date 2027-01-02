@@ -12,10 +12,10 @@ sv:
         storage: Lagring
       storages/nextcloud_storage:
         authentication_methods:
-          oauth2_sso: Single-Sign-On via OpenID Connect Identitetsleverantör
-          oauth2_sso_with_two_way_oauth2_fallback: Single-Sign-On med tvåvägs OAuth 2.0 som reserv
-          two_way_oauth2: Flöde för tvåvägs OAuth 2.0 auktoriseringskod
-        storage_audience: Målgrupp för lagring
+          oauth2_sso: Enkel inloggning via OpenID Connect-identitetsleverantör
+          oauth2_sso_with_two_way_oauth2_fallback: Enkel inloggning med dubbelriktad OAuth 2.0 som reserv
+          two_way_oauth2: Flöde för auktoriseringskod med dubbelriktad OAuth 2.0
+        storage_audience: Lagringens målgrupp
         token_exchange_scope: Lagringens omfattning
       storages/project_storage:
         project_folder: Projektmapp
@@ -40,12 +40,12 @@ sv:
         provider_type: Typ av leverantör
         storage: Lagring
         storage_url: Lagrings-URL
-        tenant: Katalog (hyresgäst) ID
+        tenant: Katalog-ID (klientorganisation)
       work_package:
         file_links: Fillänkar
     errors:
       messages:
-        invalid_host_url: är inte ett giltigt URL.
+        invalid_host_url: är inte en giltig URL.
         invalid_sharepoint_url: är inte en giltig SharePoint-webbplats, bibliotek eller dokument-URL.
         not_linked_to_project: är inte kopplat till projekt.
       models:
@@ -125,17 +125,17 @@ sv:
     attributes:
       nextcloud_sync_service:
         add_user_to_group: 'Lägg till användare till grupp:'
-        create_folder: 'Skapad av hanterad projektmapp:'
+        create_folder: 'Skapa hanterad projektmapp:'
         ensure_root_folder_permissions: 'Ange grundläggande mappbehörigheter:'
-        hide_inactive_folders: 'Dölj inaktiva mappsteg:'
+        hide_inactive_folders: 'Dölj inaktiva mappar:'
         remote_folders: 'Läs innehållet i teammappen:'
         remove_user_from_group: 'Ta bort användare från grupp:'
         rename_project_folder: 'Döp om hanterad projektmapp:'
         set_folder_permission: 'Ange behörigheter för hanterad projektmapp:'
       one_drive_sync_service:
-        create_folder: 'Skapad av hanterad projektmapp:'
+        create_folder: 'Skapa hanterad projektmapp:'
         ensure_root_folder_permissions: 'Ange grundläggande mappbehörigheter:'
-        hide_inactive_folders: 'Dölj inaktiva mappsteg:'
+        hide_inactive_folders: 'Dölj inaktiva mappar:'
         remote_folders: 'Läs innehållet i enhetens rotmapp:'
         rename_project_folder: 'Döp om hanterad projektmapp:'
         set_folder_permission: 'Ange behörigheter för hanterad projektmapp:'
@@ -163,8 +163,8 @@ sv:
         nextcloud_sync_service:
           attributes:
             add_user_to_group:
-              conflict: 'Användaren %{user} kunde inte läggas till i gruppen %{group} av följande anledning: %{reason}'
-              failed_to_add: 'Användaren %{user} kunde inte läggas till i gruppen %{group} av följande anledning: %{reason}'
+              conflict: 'Användaren %{user} kunde inte läggas till i gruppen %{group} av följande skäl: %{reason}'
+              failed_to_add: 'Användaren %{user} kunde inte läggas till i gruppen %{group} av följande skäl: %{reason}'
             create_folder:
               conflict: Mappen %{folder_name} finns redan på %{parent_location}.
               not_found: "%{parent_location} hittades inte."
@@ -250,7 +250,7 @@ sv:
         one_drive: Tillåt OpenProject att komma åt Azure-data med OAuth för att ansluta OneDrive.
         sharepoint: Tillåt OpenProject att få tillgång till SharePoint-data med hjälp av OAuth.
       redirect_uri_incomplete:
-        one_drive: Slutför installationen med rätt URI omdirigering.
+        one_drive: Slutför konfigurationen med rätt omdirigerings-URI.
         sharepoint: Slutför installationen med rätt URI omdirigering.
     confirm_replace_oauth_application: Den här åtgärden kommer att återställa de nuvarande OAuth-uppgifterna. Efter att du har bekräftat att du måste ange inloggningsuppgifterna på lagringsleverantören och alla fjärranvändare måste auktorisera mot OpenProject igen. Är du säker du vill fortsätta?
     confirm_replace_oauth_client: Den här åtgärden kommer att återställa de nuvarande OAuth-uppgifterna. När du har bekräftat att du måste ange nya uppgifter från lagringsleverantören och alla användare måste godkänna %{provider_type} igen. Är du säker du vill fortsätta?
@@ -267,7 +267,7 @@ sv:
         group_folders_app: Teammappar
         integration_app: Integration OpenProject
     enabled_in_projects:
-      setup_incomplete_description: Den här lagringen har en ofullständig inställning. Var god och slutföra installationen innan du aktiverar den i flera projekt.
+      setup_incomplete_description: Lagringen är inte färdigkonfigurerad. Slutför konfigurationen innan du aktiverar den.
       setup_incomplete_header: Lagringskonfigurationen är ofullständig
     error_invalid_provider_type: Välj en giltig lagringsleverantör.
     file_storage_view:
@@ -282,7 +282,7 @@ sv:
       access_management_section: Åtkomst och projektmappar
       automatically_managed_folders: Automatiskt hanterade mappar
       general_information: Allmän information
-      oauth_configuration: OAuth konfiguration
+      oauth_configuration: OAuth-konfiguration
       one_drive:
         access_management:
           automatic_management: Aktivera automatisk hantering av åtkomst och mappar
@@ -294,7 +294,7 @@ sv:
       project_folders: Projektmappar
       redirect_uri: Omdirigerings-URI
       sharepoint_oauth: Azure OAuth
-      storage_audience_blank: Ingen publik har konfigurerats.
+      storage_audience_blank: Ingen målgrupp har konfigurerats.
       storage_audience_description: Utbyte av tokens för publik "%{audience}".
       storage_audience_idp: Använda åtkomsttoken som erhållits av identitetsleverantör under inloggning, oavsett målgrupp.
       storage_oauth: Lagring OAuth
@@ -308,8 +308,8 @@ sv:
       checked: 'Senaste kontroll: %{datetime}'
       checks:
         ampf_configuration:
-          client_folder_creation: Automatiskt skapande av mapp
-          client_folder_removal: Radering av mapp automatiskt
+          client_folder_creation: Automatiskt skapande av mappar
+          client_folder_removal: Automatisk radering av mappar
           drive_contents: Diskinnehåll
           files_request: Hämtar filer i teammappen
           header: Automatiskt hanterade projektmappar
@@ -322,8 +322,8 @@ sv:
         authentication:
           existing_token: Användartoken
           header: Autentisering
-          non_provisioned_user: Användaren provisionerad av IDP
-          offline_access: Konfigurerat OIDC-scope offline_access
+          non_provisioned_user: IDP har etablerat användaren
+          offline_access: Konfigurerad OIDC-behörighet för offline_access
           provider_capabilities: Leverantörsfunktioner
           provisioned_user_provider: Användaren provisionerad av OIDC
           token_negotiable: Funktioner för användartoken
@@ -387,7 +387,7 @@ sv:
           sp_unexpected_content: Oväntat innehåll hittades i SharePoint-dokumentbiblioteket.
           unknown_error: Anslutningen kunde inte valideras. Ett okänt fel inträffade. Mer information finns i serverloggarna.
       label_error: Fel
-      label_healthy: Friska
+      label_healthy: Fungerar
       label_pending: Väntande
       no_report: Ingen rapport tillgänglig
       no_report_description: Kör kontrollerna nu för en fullständig hälsostatusrapport för denna fillagring.
@@ -407,7 +407,7 @@ sv:
       project_folder_bulk: Projektmappen är standardmappen för filuppladdningar för alla valda projekt. Du kan ändra detta individuellt i varje projektinställningar. Användare kan ändå ladda upp filer till andra platser.
     instructions:
       all_available_storages_already_added: Alla tillgängliga lagringsplatser har redan lagts till i projektet.
-      authentication_method: Det sätt som förfrågningar mellan OpenProject och Lagringen är autentiserade.
+      authentication_method: Hur begäranden mellan OpenProject och lagringen autentiseras.
       automatic_folder: Detta kommer automatiskt att skapa en rotmapp för detta projekt och hantera åtkomstbehörigheter för varje projektmedlem.
       empty_project_folder_validation: Det är obligatoriskt att välja en mapp.
       existing_manual_folder: Du kan ange en befintlig mapp som rotmapp för det här projektet. Behörigheterna hanteras dock inte automatiskt, administratören måste manuellt se till att relevanta användare har åtkomst. Den valda mappen kan användas av flera projekt.
@@ -513,7 +513,7 @@ sv:
         link_text: hälsostatus för fillagringskonfigurationen
         subtitle: OpenProject kunde inte ge dig åtkomst till projektmappen inom den förväntade tiden. Försök igen.<br><br>Kontakta OpenProjects administratör om problemet kvarstår, så att hen kan kontrollera %{storages_health_link}.
       waiting:
-        subtitle: Ett ögonblick, det här kan ta en stund...
+        subtitle: Ett ögonblick, det här kan ta en stund …
         title: Vi konfigurerar dina behörigheter för projektmappen.
     page_titles:
       file_storages:
@@ -546,7 +546,7 @@ sv:
         label_oauth_client_id: Azure OAuth-program-ID (klient)
         label_oauth_client_secret: Värde för Azure OAuth-klienthemlighet
         name: OneDrive
-        name_placeholder: t. ex. OneDrive
+        name_placeholder: t.ex. OneDrive
       sharepoint:
         drive_description: Dokumentbibliotek med OpenProject-hanterad åtkomst
         label_oauth_client_id: Azure OAuth-program-ID (klient)

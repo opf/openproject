@@ -96,7 +96,7 @@ sv:
         none: "-"
         yesterday: igår
       from: Från
-      header_description: Markera ändringar som gjorts i listan sedan någon tidpunkt i det förflutna.
+      header_description: Markera ändringar som gjorts i listan sedan en vald tidpunkt.
       help_description: Referenstidszon för baslinjen.
       icon_tooltip:
         added: Tillagd att visa inom jämförelseperioden

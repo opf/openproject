@@ -3502,7 +3502,7 @@ sv:
 
         '
       baseline_comparison:
-        description: Markera ändringar som gjorts i listan sedan någon tidpunkt i det förflutna.
+        description: Markera ändringar som gjorts i listan sedan en vald tidpunkt.
       benefits:
         description: Vilka är fördelarna med Enterprise On-Premises Edition?
         high_security: Säkerhetsfunktioner
@@ -6103,7 +6103,7 @@ sv:
     templated_hint: Genereras automatiskt genom typen %{type}
   plugin_openproject_auth_plugins:
     description: Integrering av OmniAuth-strategileverantörer för autentisering i OpenProject.
-    name: OpenProject-insticksmoduler för autentisering
+    name: OpenProjects insticksmoduler för autentisering
   plugin_openproject_auth_saml:
     description: Lägger till OmniAuth SAML-leverantören till OpenProject
     name: OmniAuth SAML / Single-Sign On
@@ -7248,7 +7248,7 @@ sv:
           closed: Arbete som har slutförts.
           in_progress: Arbete som pågår.
           to_do: Arbete som ännu inte har påbörjats.
-      status_color_text: 'Klicka för att tilldela eller ändra färgen för den här statusen.\nDen visas i statusknappen och kan användas för att markera arbetspaket i tabellen.
+      status_color_text: 'Klicka för att ange eller ändra statusens färg.\nDen visas i statusknappen och kan användas för att markera arbetspaket i tabellen.
 
         '
       status_default_text: Nya arbetspaket får den här statusen som standard. De kan inte vara skrivskyddade.

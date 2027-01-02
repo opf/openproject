@@ -110,7 +110,7 @@ sv:
         other: Engångsmöten
       meeting_agenda_item:
         one: Punkt på dagordningen
-        other: Punkter på dagordningen
+        other: Dagordningspunkter
       meeting_outcome:
         one: Resultat
         other: Resultat
@@ -529,7 +529,7 @@ sv:
       one_time: Engångsmöte
       recurring: Återkommande
       recurring_text: Skapa mötesserier med en dynamisk mall för varje mötestillfälle.
-      structured_text: Organisera ditt möte som en dynamisk lista med punkter på dagordningen, och koppla dem eventuellt till ett arbetspaket.
+      structured_text: Organisera ditt möte som en dynamisk lista med punkter på dagordningen, och vid behov koppla dem till ett arbetspaket.
       structured_text_copy: När du kopierar ett möte kopieras för närvarande bara mötesuppgifterna, inte de tillhörande dagordningspunkterna
     widgets:
       blankslate:
@@ -676,7 +676,7 @@ sv:
       infoline: Mötet ingår i en återkommande mötesserie.
     open:
       blankslate:
-        desc: Du kan öppna ett planerat möte manuellt genom att klicka på "Öppna" knappen nedan
+        desc: Du kan öppna ett planerat möte manuellt genom att klicka på knappen ”Öppna” nedan
         title: Inga öppna möten just nu
       subtitle: 'Öppna möten har dagordningar som kan redigeras och dyka upp i enskilda användares sektion ”Mina möten”. Ändringar i mötesseriemallen påverkar inte redan öppna mötestillfällen.
 

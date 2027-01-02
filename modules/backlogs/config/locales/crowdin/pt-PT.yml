@@ -241,7 +241,7 @@ pt-PT:
               description: O gráfico de burndown será apresentado aqui quando o sprint contiver pacotes de trabalho abertos com tempo estimado.
               heading: Sem trabalho para mostrar
             no_story_points:
-              description: O gráfico de burndown será apresentado aqui quando o sprint contiver pacotes de trabalho abertos com pontos da história estimados.
+              description: O gráfico de burndown será apresentado aqui quando o sprint contiver pacotes de trabalho abertos com pontos de história estimados.
               heading: Sem trabalho para mostrar
             not_started:
               description: O gráfico de burndown será apresentado aqui após o sprint começar.
@@ -250,7 +250,7 @@ pt-PT:
               description: O gráfico de burndown será apresentado aqui depois de o sprint começar, quando o sprint contiver pacotes de trabalho abertos com tempo estimado.
               heading: Sem trabalho para mostrar
             not_started_without_story_points:
-              description: O gráfico de burndown será apresentado aqui após o início do sprint, quando o sprint contiver pacotes de trabalho abertos com pontos da história estimados.
+              description: O gráfico de burndown será apresentado aqui após o início do sprint, quando o sprint contiver pacotes de trabalho abertos com pontos de história estimados.
               heading: Sem trabalho para mostrar
             too_long:
               description: A duração do sprint excedeu o limite de 1 ano do intervalo de tempo do gráfico de burndown.
@@ -270,7 +270,7 @@ pt-PT:
               description: O gráfico de burnup será apresentado aqui quando o sprint contiver pacotes de trabalho com tempo estimado.
               heading: Sem trabalho para mostrar
             no_story_points:
-              description: O gráfico de burnup será apresentado aqui quando o sprint contiver pacotes de trabalho com pontos da história estimados.
+              description: O gráfico de burnup será apresentado aqui quando o sprint contiver pacotes de trabalho com pontos de história estimados.
               heading: Sem trabalho para mostrar
             not_started:
               description: O gráfico de burnup será apresentado aqui após o sprint começar.
@@ -279,7 +279,7 @@ pt-PT:
               description: O gráfico de burnup será apresentado aqui depois de o sprint começar, quando o sprint contiver pacotes de trabalho com tempo estimado.
               heading: Sem trabalho para mostrar
             not_started_without_story_points:
-              description: O gráfico de burnup será apresentado aqui após o início do sprint, quando o sprint contiver pacotes de trabalho com pontos da história estimados.
+              description: O gráfico de burnup será apresentado aqui após o início do sprint, quando o sprint contiver pacotes de trabalho com pontos de história estimados.
               heading: Sem trabalho para mostrar
             too_long:
               description: A duração do sprint excedeu o limite de 1 ano do intervalo de tempo do gráfico de burnup.
