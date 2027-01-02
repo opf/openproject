@@ -82,6 +82,7 @@ module WorkPackageTypes
     end
 
     def deletion_dialog
+      return render_403 if @type.status_report?
       return refuse_deletion_via_turbo_stream if @type.work_packages.exists?
 
       respond_with_dialog Types::TypeDeletionDialogComponent.new(type: @type)

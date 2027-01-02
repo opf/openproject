@@ -219,7 +219,7 @@ module API
 
           schema :readonly,
                  type: "Boolean",
-                 show_if: ->(*) { Status.can_readonly? },
+                 show_if: ->(*) { Status.can_readonly? || represented.work_package&.status_report? },
                  required: false,
                  has_default: true
 
@@ -234,11 +234,10 @@ module API
                  location: :link,
                  writable: false
 
-          schema :reporter,
-                 type: "User",
-                 location: :link,
-                 required: false,
-                 writable: false
+          schema_with_allowed_link :reporter,
+                                   type: "User",
+                                   required: false,
+                                   href_callback: ->(*) { reporter_user_autocompleter }
 
           schema_with_allowed_link :project,
                                    type: "Project",
@@ -512,6 +511,16 @@ module API
             elsif work_package&.project
               api_v3_paths.available_assignees_in_workspace(represented.project_id)
             end
+          end
+
+          def reporter_user_autocompleter
+            return unless represented.work_package&.status_report?
+
+            path = assignee_user_autocompleter
+            return unless path
+
+            filters = [{ type: { operator: "=", values: ["User"] } }]
+            "#{path}?#{Rack::Utils.build_query(filters: filters.to_json)}"
           end
         end
       end

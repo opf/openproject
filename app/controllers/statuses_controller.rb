@@ -73,11 +73,11 @@ class StatusesController < ApplicationController
   end
 
   def destroy
-    status = Status.find(params[:id])
+    status = Status.find(params.expect(:id))
     if status.is_default?
       flash[:error] = I18n.t(:error_unable_delete_default_status)
     else
-      status.destroy
+      status.destroy!
       flash[:notice] = I18n.t(:notice_successful_delete)
     end
     redirect_to action: "index", status: :see_other

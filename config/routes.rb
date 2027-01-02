@@ -946,7 +946,29 @@ Rails.application.routes.draw do
     end
   end
 
+  get "projects/:project_id/status_reporting",
+      to: "status_reporting/reports#index",
+      as: :project_status_reporting
+
+  post "projects/:project_id/settings/status_reporting/provision",
+       to: "status_reporting/project_provisions#create",
+       as: :provision_status_reporting_project
+
+  namespace :status_reporting do
+    resources :deliveries, only: :show
+  end
+
+  get "status_reporting/oauth/callback", to: "status_reporting/oauth_connections#callback",
+                                         as: :status_reporting_oauth_callback
+  get "status_reporting/oauth/:id/authorize", to: "status_reporting/oauth_connections#authorize",
+                                              as: :status_reporting_oauth_authorize
+
   namespace :admin do
+    resources :status_reporting_connections, except: :show do
+      post :check, on: :member
+      get :deletion_dialog, on: :member, defaults: { format: :turbo_stream }
+    end
+
     namespace :settings do
       resource :general, controller: "/admin/settings/general_settings", only: %i[show update]
       resource :languages, controller: "/admin/settings/languages_settings", only: %i[show update]
@@ -1321,6 +1343,7 @@ Rails.application.routes.draw do
 
     get "generate_pdf_dialog" => "work_packages#generate_pdf_dialog", on: :member
     post "generate_pdf" => "work_packages#generate_pdf", on: :member
+    get "status_report_json" => "work_packages#status_report_json", on: :member
 
     post "assign_to_me" => "work_packages#assign_to_me", on: :member
 

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -81,6 +83,7 @@ module API
       mount ::API::V3::Roles::RolesAPI
       mount ::API::V3::Shares::SharesAPI
       mount ::API::V3::Statuses::StatusesAPI
+      mount ::API::V3::StatusReporting::StatusReportingAPI
       mount ::API::V3::StringObjects::StringObjectsAPI
       mount ::API::V3::Types::TypesAPI
       mount ::API::V3::Users::UsersAPI

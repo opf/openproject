@@ -41,6 +41,7 @@ module Automations
     attribute :actions do
       live_actions = model.actions.reject(&:marked_for_destruction?)
       errors.add(:actions, :empty) if live_actions.empty?
+      errors.add(:actions, :manual_only) if model.status_report_receive_trigger? && model.sends_status_report?
       live_actions.each { |action| action.validate(errors) }
     end
 

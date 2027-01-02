@@ -29,6 +29,8 @@
 
 class Type < ApplicationRecord
   DESCRIPTION_MAX_LENGTH = 1000
+  STATUS_REPORT_KEY = "status_report"
+  STATUS_REPORT_NAME = "Status Report"
 
   include ::Scopes::Scoped
 
@@ -55,6 +57,7 @@ class Type < ApplicationRecord
             uniqueness: { case_sensitive: false },
             length: { maximum: 255 }
   validates :description, length: { maximum: DESCRIPTION_MAX_LENGTH }
+  validate :preserve_system_identity
 
   scopes :milestone
 
@@ -93,6 +96,10 @@ class Type < ApplicationRecord
     name <=> other.name
   end
 
+  def status_report? = system_key == STATUS_REPORT_KEY
+
+  def self.status_report = find_by(system_key: STATUS_REPORT_KEY)
+
   # The types the given project(s) use.
   #
   # Resolved as a subquery rather than a join so a type used by several projects yields one
@@ -104,6 +111,13 @@ class Type < ApplicationRecord
 
   private
 
+  def preserve_system_identity
+    return unless system_key_in_database == STATUS_REPORT_KEY
+
+    errors.add(:name, :built_in_type) if will_save_change_to_name?
+    errors.add(:system_key, :invalid) if will_save_change_to_system_key?
+  end
+
   def ensure_base_variant
     return if variants.any?(&:is_default_variant?)
 
@@ -114,6 +128,11 @@ class Type < ApplicationRecord
   end
 
   def check_integrity
+    if status_report?
+      errors.add(:base, :built_in_type)
+      throw :abort
+    end
+
     throw :abort if WorkPackage.exists?(type_id: id)
 
     true

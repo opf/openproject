@@ -1,0 +1,54 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<% html_title t(:project_module_status_reporting) %>
+
+<%=
+  render(Primer::OpenProject::PageHeader.new) do |header|
+    header.with_title { t(:project_module_status_reporting) }
+    header.with_breadcrumbs(
+      [{ href: project_overview_path(@project), text: @project.name }, t(:project_module_status_reporting)]
+    )
+  end
+%>
+
+<%=
+  render(OpPrimer::QuickFilter::SubHeader.new(query: @query, output_format: "json")) do |subheader|
+    subheader.with_quick_filter(display: :flex, classes: "gap-2") do
+      filter_labels = { status_id: t(:label_status), reporter_id: t("attributes.reporter") }
+      filters = filter_labels.map do |key, name|
+        render(
+          OpPrimer::QuickFilter::SelectPanelComponent.new(
+            name:,
+            query: @query,
+            filter_key: key,
+            path_args: [@project, :status_reporting]
+          )
+        ) do |panel|
+          @query.filter_for(key).allowed_values.each { |label, value| panel.with_item(label:, value:) }
+        end
+      end
+      safe_join(filters)
+    end
+
+    if current_user.allowed_in_project?(:add_work_packages, @project) && @project.project_types.exists?(type: @report_type)
+      subheader.with_action_button(
+        scheme: :primary,
+        leading_icon: :plus,
+        label: @report_type.name,
+        tag: :a,
+        href: new_project_work_packages_path(project_id: @project.identifier, type: @report_type.id)
+      ) { @report_type.name }
+    end
+  end
+%>
+
+<%= render(StatusReporting::ReportTableComponent.new(rows: @reports)) %>
