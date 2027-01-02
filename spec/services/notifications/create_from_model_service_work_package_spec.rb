@@ -1357,6 +1357,44 @@ RSpec.describe Notifications::CreateFromModelService,
 
       it_behaves_like "mentioned"
     end
+
+    describe "in a long text custom field" do
+      let(:custom_field) { create(:text_wp_custom_field, is_for_all: true, types: [work_package.type]) }
+      let(:journal) { journal_2_with_custom_field }
+      let(:journal_2_with_custom_field) do
+        work_package.custom_field_values = { custom_field.id => note }
+        work_package.save(validate: false)
+        work_package.journals.last
+      end
+
+      it_behaves_like "mentioned"
+    end
+
+    describe "in an admin-only long text custom field" do
+      let(:custom_field) do
+        create(:text_wp_custom_field, admin_only: true, is_for_all: true, types: [work_package.type])
+      end
+      let(:journal) { journal_2_with_custom_field }
+      let(:journal_2_with_custom_field) do
+        work_package.custom_field_values = { custom_field.id => "Hello user##{recipient.id}" }
+        work_package.save(validate: false)
+        work_package.journals.last
+      end
+
+      it_behaves_like "creates no notification"
+    end
+
+    describe "in a string custom field" do
+      let(:custom_field) { create(:string_wp_custom_field, is_for_all: true, types: [work_package.type]) }
+      let(:journal) { journal_2_with_custom_field }
+      let(:journal_2_with_custom_field) do
+        work_package.custom_field_values = { custom_field.id => "Hello user##{recipient.id}" }
+        work_package.save(validate: false)
+        work_package.journals.last
+      end
+
+      it_behaves_like "creates no notification"
+    end
   end
 
   context "when on aggregating the journal, sending of notifications is prevented" do
