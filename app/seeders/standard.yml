@@ -227,6 +227,7 @@ projects:
         duration: 10
     modules:
       - work_package_tracking
+      - status_reporting
       - news
       - gantt
       - board_view
@@ -246,6 +247,7 @@ projects:
       - :default_type_task
       - :default_type_milestone
       - :default_type_summary_task
+      - :default_type_status_report
     t_categories:
       - Category 1 (to be changed in Project settings)
     queries:
@@ -395,6 +397,17 @@ projects:
     # * start: 4 references Friday
     # * start: -1 references the last Sunday
     work_packages:
+      - start: 0
+        duration: 20
+        t_subject: Project status report
+        t_description: The conference preparations are on schedule.
+        status: :default_status_report_draft
+        type: :default_type_status_report
+        reporter: :openproject_admin
+        schedule_manually: true
+        relations:
+          - type: relates
+            to: :organize_open_source_conference
       - start: -1
         t_subject: Start of project
         description:

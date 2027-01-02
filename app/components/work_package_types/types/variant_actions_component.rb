@@ -73,7 +73,7 @@ module WorkPackageTypes
       # A new project cannot start on a variant a project owns: it would be a configuration only
       # that project can see.
       def default_action(menu)
-        return if variant.project_owned?
+        return if variant.project_owned? || variant.type.status_report?
 
         if variant.enabled_in_new_projects?
           remove_default_action(menu)

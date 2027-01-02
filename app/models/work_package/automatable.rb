@@ -32,11 +32,11 @@ module WorkPackage::Automatable
 
   included do
     def automations(user)
-      @automations = Automation
-                     .available_conditions
-                     .inject(Automation.all) do |scope, condition|
-        scope.merge(condition.automation_scope(self, user))
+      buttons = Automation.with_button_trigger.includes(:actions)
+      scope = Automation.available_conditions.inject(buttons) do |relation, condition|
+        relation.merge(condition.automation_scope(self, user))
       end
+      scope.select { |automation| automation.actions_available?(self, user) }
     end
 
     # API compatibility for /api/v3/custom_actions

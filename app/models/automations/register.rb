@@ -43,13 +43,16 @@ module Automations::Register
         Automations::Actions::EstimatedHours,
         Automations::Actions::StartDate,
         Automations::Actions::DueDate,
-        Automations::Actions::Date
+        Automations::Actions::Date,
+        Automations::Actions::SendStatusReport
       ]
     end
 
     def triggers
       [
-        Automations::Triggers::Button
+        Automations::Triggers::Button,
+        Automations::Triggers::StatusReportReceived,
+        Automations::Triggers::StatusReportUpdated
       ]
     end
 

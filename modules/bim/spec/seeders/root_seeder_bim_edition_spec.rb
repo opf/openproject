@@ -57,16 +57,16 @@ RSpec.describe RootSeeder,
       expect(Wiki.count).to eq 0
       expect(Query.count).to eq 29
       expect(Group.count).to eq 8
-      expect(Type.count).to eq 7
-      expect(Status.count).to eq 4
+      expect(Type.count).to eq 8
+      expect(Status.count).to eq 7
       expect(IssuePriority.count).to eq 4
       expect(Bim::IfcModels::IfcModel.count).to eq 3
       expect(Grids::Overview.count).to eq 4
       expect(Boards::Grid.count).to eq 2
     end
 
-    it "starts new projects with every seeded type" do
-      expect(TypeVariant.enabled_in_new_projects.count).to eq 7
+    it "starts new projects with the default types for the BIM edition" do
+      expect(TypeVariant.enabled_in_new_projects.map(&:type)).to match_array(Type.where(system_key: nil))
     end
 
     it "adds the BIM module to the default_projects_modules setting" do
@@ -110,9 +110,9 @@ RSpec.describe RootSeeder,
     include_examples "it creates records", model: Color, expected_count: 148
     include_examples "it creates records", model: DocumentType, expected_count: 6
     include_examples "it creates records", model: IssuePriority, expected_count: 4
-    include_examples "it creates records", model: Status, expected_count: 4
+    include_examples "it creates records", model: Status, expected_count: 7
     include_examples "it creates records", model: TimeEntryActivity, expected_count: 3
-    include_examples "it creates records", model: Workflows::StatusTransition, expected_count: 273
+    include_examples "it creates records", model: Workflows::StatusTransition, expected_count: 283
     include_examples "it creates records", model: AI::TextAction, expected_count: 11
     include_examples "it is compatible with the automatic scheduling mode"
   end
@@ -145,8 +145,8 @@ RSpec.describe RootSeeder,
         expect(Wiki.count).to eq 0
         expect(Query.count).to eq 29
         expect(Group.count).to eq 8
-        expect(Type.count).to eq 7
-        expect(Status.count).to eq 4
+        expect(Type.count).to eq 8
+        expect(Status.count).to eq 7
         expect(IssuePriority.count).to eq 4
         expect(Bim::IfcModels::IfcModel.count).to eq 3
         expect(Grids::Overview.count).to eq 4
@@ -274,7 +274,7 @@ RSpec.describe RootSeeder,
     end
 
     it "creates 2 additional types for development" do
-      expect(Type.count).to eq 9
+      expect(Type.count).to eq 10
     end
 
     include_examples "no email deliveries"

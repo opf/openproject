@@ -1,0 +1,5 @@
+---
+name: Status Reporting
+description: |-
+  Transfer project configuration and OpenReport documents between OpenProject installations.
+  Writes require an access token issued by the receiving OpenProject installation for an OAuth user.
