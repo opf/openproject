@@ -63,7 +63,9 @@ const jqueryInjectionPlugin:Plugin = {
       const modulePath = args.path === 'tablesorter'
         ? path.join(workingDir, 'node_modules', 'tablesorter', 'dist', 'js', 'jquery.tablesorter.combined.js')
         : path.join(workingDir, 'src', 'vendor', 'enjoyhint.js');
-      const contents = await fs.promises.readFile(modulePath, 'utf8');
+      // tablesorter's UMD header requires jquery's CJS entry, bundling a second copy.
+      const contents = (await fs.promises.readFile(modulePath, 'utf8'))
+        .replace(/require\(\s*(['"])jquery\1\s*\)/g, 'window.jQuery');
 
       // Wrap with jQuery import
       const wrappedCode = `
