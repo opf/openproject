@@ -113,6 +113,28 @@ RSpec.describe OpenProject::TextFormatting::Filters::SanitizationFilter do
     end
   end
 
+  describe "highlights" do
+    it "keeps the highlight classes on mark elements" do
+      html = '<p><mark class="marker-yellow">a</mark> <mark class="pen-red">b</mark></p>'
+      expect(sanitize(html)).to eq html
+    end
+
+    it "removes other classes from mark elements" do
+      output = sanitize('<p><mark class="marker-green op-uc-overlay">a</mark></p>')
+      expect(output).to eq '<p><mark class="marker-green">a</mark></p>'
+    end
+
+    it "removes the class attribute when no highlight class is left" do
+      output = sanitize('<p><mark class="op-uc-overlay">a</mark></p>')
+      expect(output).to eq "<p><mark>a</mark></p>"
+    end
+
+    it "keeps no other attributes on mark elements" do
+      output = sanitize('<p><mark class="marker-blue" style="position:fixed" onclick="x()">a</mark></p>')
+      expect(output).to eq '<p><mark class="marker-blue">a</mark></p>'
+    end
+  end
+
   describe "CSS injection prevention" do
     context "when trying an overlay via position:fixed" do
       it "strips position and z-index from figure elements" do

@@ -127,7 +127,8 @@ module OpenProject::TextFormatting
             "table" => ["style"],
             "th" => ["style"],
             "tr" => ["style"],
-            "td" => ["style"]
+            "td" => ["style"],
+            "mark" => %w[class]
           ),
 
           # Add rel attribute to prevent tabnabbing and SEO spam
@@ -168,8 +169,19 @@ module OpenProject::TextFormatting
           fragment_id_prefix_transformer,
           fragment_link_rewrite_transformer,
           todo_list_transformer,
-          code_block_transformer
+          code_block_transformer,
+          highlight_class_transformer
         ]
+      end
+
+      def highlight_class_transformer
+        lambda { |env|
+          node = env[:node]
+          next unless env[:node_name] == "mark" && node["class"]
+
+          classes = node["class"].split.grep(/\A(?:marker|pen)-[a-z]+\z/)
+          classes.empty? ? node.remove_attribute("class") : node["class"] = classes.join(" ")
+        }
       end
 
       # Prefix all id and name attributes so they cannot clobber document/window.
