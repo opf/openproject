@@ -78,7 +78,7 @@ describe('card selection occurrences', () => {
     TestBed.inject(IsolatedQuerySpace).tableRendered.putValue(rows);
     TestBed.inject(States).workPackages.get('2').putValue({ id: '2', displayId: '2' } as WorkPackageResource);
     card = {
-      itemClicked: new EventEmitter(), showInfoButton: false,
+      itemClicked: new EventEmitter(), showInfoButton: false, cardDragDrop: { canMoveToEdge: () => false },
     } as unknown as WorkPackageCardViewComponent;
   });
 
