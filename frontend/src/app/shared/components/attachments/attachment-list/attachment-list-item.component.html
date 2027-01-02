@@ -95,7 +95,17 @@
           }
         }
 
-        <span [textContent]="attachment.fileName"></span>
+        <span class="op-file-list--item-names">
+          <span [textContent]="attachment.fileName"></span>
+          @if (attachment.description?.raw) {
+            <span
+              class="op-file-list--item-description"
+              data-test-selector="op-files-tab--file-list-item-description"
+              [title]="attachment.description.raw"
+              [textContent]="attachment.description.raw"
+            ></span>
+          }
+        </span>
       </div>
 
       @if (showTimestamp) {
@@ -114,6 +124,17 @@
         >
           <svg download-icon size="small" class="octicon"></svg>
         </a>
+      }
+      @if (canEdit) {
+        <button
+          type="button"
+          class="spot-link"
+          opTooltip
+          [label]="editIconTitle"
+          (click)="openEditModal()"
+        >
+          <svg pencil-icon size="small" class="octicon"></svg>
+        </button>
       }
       @if (showDelete && !!attachment._links.delete) {
         <button

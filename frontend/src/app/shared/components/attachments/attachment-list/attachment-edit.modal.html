@@ -1,0 +1,57 @@
+<form
+  class="spot-modal op-attachment-edit-modal"
+  data-test-selector="op-attachment-edit-modal"
+  [formGroup]="form"
+  (submit)="save($event)"
+>
+  <div id="spotModalTitle" class="spot-modal--header">{{ text.title }}</div>
+
+  <div class="spot-divider"></div>
+
+  <div class="spot-modal--body spot-container">
+    <spot-form-field [label]="text.name" [required]="true">
+      <spot-text-field
+        slot="input"
+        formControlName="name"
+        name="name"
+        [showClearButton]="false"
+        opAutofocus
+      >
+        @if (extension) {
+          <span
+            slot="after"
+            class="op-attachment-edit-modal--extension"
+            data-test-selector="op-attachment-edit-modal--extension"
+          >{{ extension }}</span>
+        }
+      </spot-text-field>
+    </spot-form-field>
+
+    <spot-form-field [label]="text.description">
+      <spot-text-field
+        slot="input"
+        formControlName="description"
+        name="description"
+        [placeholder]="text.descriptionPlaceholder"
+      />
+    </spot-form-field>
+  </div>
+
+  <div class="spot-action-bar">
+    <div class="spot-action-bar--right">
+      <button
+        type="button"
+        class="button button_no-margin spot-modal--cancel-button spot-action-bar--action"
+        [textContent]="text.buttonCancel"
+        (click)="closeMe($event)"
+      ></button>
+      <button
+        type="submit"
+        class="button button_no-margin -primary spot-action-bar--action"
+        data-test-selector="op-attachment-edit-modal--submit"
+        [textContent]="text.buttonSave"
+        [disabled]="isBusy || form.invalid"
+      ></button>
+    </div>
+  </div>
+</form>

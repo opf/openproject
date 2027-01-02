@@ -49,6 +49,19 @@
       align-items: center
       padding-right: $spot-spacing-0_5
 
+    &-names
+      display: flex
+      flex-direction: column
+      min-width: 0
+
+    &-description
+      @include spot-caption()
+
+      color: var(--fgColor-muted)
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+
     &-text
       @include spot-caption()
 
@@ -107,3 +120,10 @@
   & &--item &--item-action
     padding-left: 0
     padding-right: 0
+
+.op-attachment-edit-modal
+  &--extension
+    @include spot-body-small()
+
+    padding: 0 $spot-spacing-0_5
+    color: var(--fgColor-muted)

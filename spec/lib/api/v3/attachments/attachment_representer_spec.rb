@@ -168,6 +168,25 @@ RSpec.describe API::V3::Attachments::AttachmentRepresenter do
       let(:title) { attachment.author.name }
     end
 
+    describe "updateImmediately link" do
+      it_behaves_like "has an untitled link" do
+        let(:link) { "updateImmediately" }
+        let(:href) { api_v3_paths.attachment(attachment.id) }
+      end
+
+      it "has the PATCH method" do
+        expect(subject).to be_json_eql("patch".to_json).at_path("_links/updateImmediately/method")
+      end
+
+      context "when the user is not allowed to edit the container" do
+        let(:permissions) { all_permissions - [:edit_work_packages] }
+
+        it_behaves_like "has no link" do
+          let(:link) { "updateImmediately" }
+        end
+      end
+    end
+
     describe "delete link" do
       it_behaves_like "has an untitled link" do
         let(:link) { "delete" }

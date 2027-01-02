@@ -889,6 +889,8 @@ components:
       $ref: "./components/schemas/attachment_model.yml"
     AttachmentPrepareUploadWriteModel:
       $ref: "./components/schemas/attachment_prepare_upload_write_model.yml"
+    AttachmentUpdateWriteModel:
+      $ref: "./components/schemas/attachment_update_write_model.yml"
     AttachmentUploadModel:
       $ref: "./components/schemas/attachment_upload_model.yml"
     Attachments_Model:

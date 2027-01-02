@@ -35,6 +35,7 @@ import {
 
 export interface IAttachmentHalResourceLinks extends IHalResourceLinks {
   self:IHalResourceLink;
+  updateImmediately?:IHalMethodResourceLink;
   delete:IHalResourceLink;
   container:IHalResourceLink;
   author:IHalResourceLink;
@@ -63,6 +64,11 @@ export interface IAttachment {
   digest:string;
   createdAt:string;
   _links:IAttachmentHalResourceLinks;
+}
+
+export interface IAttachmentChanges {
+  fileName?:string;
+  description?:{ raw:string };
 }
 
 export interface IAttachmentUpload {

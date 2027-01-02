@@ -19,7 +19,8 @@ properties:
     minimum: 1
   fileName:
     type: string
-    description: The name of the uploaded file
+    description: |-
+      The name of the file. It is the name of the uploaded file unless the attachment has been renamed.
   fileSize:
     type: integer
     description: The size of the uploaded file in Bytes
@@ -66,6 +67,15 @@ properties:
       - author
       - downloadLocation
     properties:
+      updateImmediately:
+        allOf:
+          - $ref: "./link.yml"
+          - description: |-
+              Changes the file name or the description of this attachment
+
+              # Conditions
+
+              **Permission**: edit on attachment container or being the author for attachments without container
       delete:
         allOf:
           - $ref: "./link.yml"

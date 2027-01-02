@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Injector, Input, OnInit, Output, ViewChild, inject } from '@angular/core';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -41,6 +41,8 @@ import { ConfirmDialogOptions } from 'core-app/shared/components/modals/confirm-
 import { getIconForMimeType } from 'core-app/shared/components/storages/functions/storages.functions';
 import { IFileIcon } from 'core-app/shared/components/storages/icons.mapping';
 import SpotDropAlignmentOption from 'core-app/spot/drop-alignment-options';
+import { OpModalService } from 'core-app/shared/components/modal/modal.service';
+import { OpAttachmentEditModalComponent } from './attachment-edit.modal';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -56,6 +58,8 @@ export class OpAttachmentListItemComponent extends UntilDestroyedMixin implement
   private readonly confirmDialogService = inject(ConfirmDialogService);
   private readonly principalsResourceService = inject(PrincipalsResourceService);
   private readonly principalRendererService = inject(PrincipalRendererService);
+  private readonly modalService = inject(OpModalService);
+  private readonly injector = inject(Injector);
 
   @Input() public attachment:IAttachment;
 
@@ -79,10 +83,19 @@ export class OpAttachmentListItemComponent extends UntilDestroyedMixin implement
     deleteTitle: this.I18n.t('js.attachments.delete'),
     deleteConfirmation: this.I18n.t('js.attachments.delete_confirmation'),
     removeFile: (arg:object):string => this.I18n.t('js.label_remove_file', arg),
+    editFile: (arg:object):string => this.I18n.t('js.attachments.edit.button', arg),
   };
 
   public get deleteIconTitle():string {
     return this.text.removeFile({ fileName: this.attachment.fileName });
+  }
+
+  public get editIconTitle():string {
+    return this.text.editFile({ fileName: this.attachment.fileName });
+  }
+
+  public get canEdit():boolean {
+    return this.showDelete && !!this.attachment._links.updateImmediately;
   }
 
   public get hasTooltip():boolean {
@@ -187,6 +200,10 @@ export class OpAttachmentListItemComponent extends UntilDestroyedMixin implement
       default:
         return '';
     }
+  }
+
+  public openEditModal():void {
+    this.modalService.show(OpAttachmentEditModalComponent, this.injector, { attachment: this.attachment });
   }
 
   public confirmRemoveAttachment():void {

@@ -57,6 +57,90 @@ delete:
   description: Permanently deletes the specified attachment.
   operationId: delete_attachment
   summary: Delete attachment
+patch:
+  parameters:
+    - description: Attachment id
+      example: 1
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas/attachment_update_write_model.yml"
+  responses:
+    '200':
+      content:
+        application/hal+json:
+          schema:
+            $ref: "../components/schemas/attachment_model.yml"
+      description: OK
+    '400':
+      $ref: "../components/responses/invalid_request_body.yml"
+    '403':
+      content:
+        application/hal+json:
+          schema:
+            $ref: "../components/schemas/error_response.yml"
+          example:
+            _type: Error
+            errorIdentifier: urn:openproject-org:api:v3:errors:MissingPermission
+            message: You are not allowed to update this attachment.
+      description: |-
+        Returned if the client does not have sufficient permissions.
+
+        **Required permission:** edit permission for the container of the attachment or being the author for attachments without container
+
+        *Note that you will only receive this error, if you are at least allowed to see the attachment.*
+    '404':
+      content:
+        application/hal+json:
+          schema:
+            $ref: "../components/schemas/error_response.yml"
+          example:
+            _type: Error
+            errorIdentifier: urn:openproject-org:api:v3:errors:NotFound
+            message: The specified attachment does not exist.
+      description: |-
+        Returned if the attachment does not exist or the client does not have sufficient permissions
+        to see it.
+
+        **Required permission:** view permission for the container of the attachment or being the author for attachments without container
+    '406':
+      $ref: "../components/responses/missing_content_type.yml"
+    '415':
+      $ref: "../components/responses/unsupported_media_type.yml"
+    '422':
+      content:
+        application/hal+json:
+          schema:
+            $ref: "../components/schemas/error_response.yml"
+          example:
+            _embedded:
+              details:
+                attribute: displayName
+            _type: Error
+            errorIdentifier: urn:openproject-org:api:v3:errors:PropertyConstraintViolation
+            message: File name must keep the extension of the uploaded file.
+      description: |-
+        Returned if:
+
+        * the client tries to modify a read-only property (`PropertyIsReadOnly`)
+
+        * a constraint for a property was violated (`PropertyConstraintViolation`), e.g. a new file name with
+          a different extension
+  tags:
+    - Attachments
+  description: |-
+    Renames the attachment or changes its description.
+
+    The new file name is sanitized like the name of an uploaded file and has to keep the extension of the
+    uploaded file. The stored file itself is not renamed.
+  operationId: update_attachment
+  summary: Update attachment
 get:
   parameters:
     - description: Attachment id
