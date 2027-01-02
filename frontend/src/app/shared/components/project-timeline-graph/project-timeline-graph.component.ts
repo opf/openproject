@@ -39,11 +39,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { OpenprojectContentLoaderModule } from 'core-app/shared/components/op-content-loader/openproject-content-loader.module';
+import moment from 'moment';
 import { DataSet } from 'vis-data';
-import { Timeline } from 'vis-timeline/standalone';
-import type { DataItem } from 'vis-timeline/standalone';
+import { Timeline } from 'vis-timeline';
+import type { DataItem } from 'vis-timeline';
 import {
   GROUP_GATES,
   ProjectTimelineItemBuilder,
@@ -86,6 +88,7 @@ export class ProjectTimelineGraphComponent {
     () => this.itemBuilder.buildAccessibleItems(this.phases(), this.milestones(), this.sprints()),
   );
 
+  private readonly i18n = inject(I18nService);
   private readonly pathHelper = inject(PathHelperService);
   private readonly itemBuilder = inject(ProjectTimelineItemBuilder);
   private readonly tooltip = inject(ProjectTimelineTooltipBuilder);
@@ -117,6 +120,9 @@ export class ProjectTimelineGraphComponent {
   private initTimeline(phases:ProjectPhaseData[], milestones:ProjectMilestoneData[], sprints:ProjectSprintData[]):void {
     const { items, groups } = this.itemBuilder.buildData(phases, milestones, sprints);
     this.itemsDataset = new DataSet(items);
+
+    // vis-timeline sets moment's global locale to the browser language when it loads.
+    moment.locale(this.i18n.locale);
 
     this.timeline = new Timeline(
       this.containerRef().nativeElement,

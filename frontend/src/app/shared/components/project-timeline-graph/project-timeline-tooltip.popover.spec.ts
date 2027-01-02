@@ -27,7 +27,7 @@
 
 import '@openproject/primer-view-components/app/components/primer/anchored_position';
 import { html } from 'lit-html';
-import type { Timeline } from 'vis-timeline/standalone';
+import type { Timeline } from 'vis-timeline';
 import { ProjectTimelineTooltipPopover } from './project-timeline-tooltip.popover';
 import type { ProjectTimelineTooltipBuilder, TooltipView } from './project-timeline-tooltip.builder';
 
