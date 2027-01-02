@@ -121,7 +121,7 @@ module Pages
     end
 
     def select_meeting(meeting)
-      fill_in("meeting_agenda_item_meeting_id", with: meeting.title)
+      fill_in("meeting_agenda_item_meeting_id", with: meeting.title, visible: :all)
       wait_for_turbo_stream do
         page.find(".ng-option-marked", text: meeting.title).click
       end

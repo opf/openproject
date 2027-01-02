@@ -450,7 +450,7 @@ RSpec.describe "LLM connection administration",
 
       select_autocomplete(default_chat_provider_picker, query: provider.title, select_text: provider.title)
 
-      expect(default_chat_model_picker).to have_css("input:focus")
+      expect(default_chat_model_picker).to have_css("input:focus", visible: :all)
       expect(page).to be_axe_clean
 
       select_autocomplete(default_chat_model_picker, query: "qwen", select_text: "qwen3.6-27b")

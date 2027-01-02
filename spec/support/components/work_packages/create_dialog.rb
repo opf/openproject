@@ -44,7 +44,7 @@ module Components
 
       def select_type(value)
         in_dialog do
-          select_combo_box_option value, from: "Type"
+          select_combo_box_option value, from: "Type", visible: :all
         end
 
         wait_for_network_idle # form is updated

@@ -340,7 +340,7 @@ class EditField
   end
 
   def autocomplete_selector
-    field_container.find(".ng-input input")
+    field_container.find(".ng-input input", visible: :all)
   end
 
   def derive_field_type
@@ -349,7 +349,7 @@ class EditField
       "version-autocompleter"
     when :assignee, :responsible, :user
       "op-user-autocompleter"
-    when :priority, :status, :type, :category, :workPackage, :parent, :projectPhase
+    when :priority, :status, :type, :category, :workPackage, :parent, :projectPhase, :budget
       "create-autocompleter"
     when :targetVersions, :categories
       "ng-select"

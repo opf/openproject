@@ -113,9 +113,9 @@ module Components
     def shows_field(field, visible)
       within modal_container do
         if visible
-          expect(page).to have_field "time_entry_#{field}"
+          expect(page).to have_field "time_entry_#{field}", visible: :all
         else
-          expect(page).to have_no_field "time_entry_#{field}"
+          expect(page).to have_no_field "time_entry_#{field}", visible: :all
         end
       end
     end
@@ -133,7 +133,7 @@ module Components
 
     def update_field(field_name, value)
       if field_name.in?(%w[entity_id user_id activity_id])
-        select_autocomplete modal_container.find("#time_entry_#{field_name}"),
+        select_autocomplete modal_container.find("#time_entry_#{field_name}", visible: :all),
                             query: value,
                             select_text: value,
                             results_selector: "#time-entry-dialog",

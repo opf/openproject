@@ -188,6 +188,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
         click_on I18n.t(:button_create)
       end
 
+      expect(page).to have_current_path(%r{/workflows/\d+/edit})
       expect(variant.reload.workflow.status_transitions.pluck(:old_status_id, :new_status_id))
         .to contain_exactly([status_a.id, status_b.id])
     end

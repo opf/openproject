@@ -111,7 +111,9 @@ RSpec.describe "Work package meeting outcomes", :js do
           end
 
           expect(page).to have_test_selector("op-agenda-item-outcome-wp-autocomplete")
-          page.find_test_selector("op-agenda-item-outcome-wp-autocomplete").find(".ng-input input").send_keys(:escape)
+          page.find_test_selector("op-agenda-item-outcome-wp-autocomplete")
+              .find(".ng-input input", visible: :all)
+              .send_keys(:escape)
 
           click_on "Cancel"
 
