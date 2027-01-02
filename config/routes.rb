@@ -522,6 +522,7 @@ Rails.application.routes.draw do
         post :cancel
       end
     end
+    resource :subject_suggestion, only: %i[show create]
   end
 
   namespace :projects do

@@ -26,6 +26,7 @@
 //++
 
 import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { fireEvent, screen } from '@testing-library/dom';
@@ -48,6 +49,9 @@ import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { EditFieldHandler } from 'core-app/shared/components/fields/edit/editing-portal/edit-field-handler';
 import type { Mock } from 'vitest';
 
+@Component({ selector: 'op-wp-subject-suggestion', template: '' })
+class SubjectSuggestionStubComponent {}
+
 describe('WorkPackageSubjectComponent', () => {
   let activate:Mock<(fieldName:string) => Promise<void>>;
   let activeFields:Record<string, EditFieldHandler>;
@@ -69,7 +73,7 @@ describe('WorkPackageSubjectComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [CommonModule],
+      imports: [CommonModule, SubjectSuggestionStubComponent],
       declarations: [WorkPackageSubjectComponent, EditableAttributeFieldComponent],
       providers: [
         { provide: ApiV3Service, useValue: {} },
