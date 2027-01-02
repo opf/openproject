@@ -74,13 +74,12 @@ See COPYRIGHT and LICENSE files for more details.
 %>
 
 <% if params[:filter] == "work_packages" %>
-  <%= angular_component_tag "opce-global-search-work-packages",
-                            inputs: {
-                              searchTerm: @question,
-                              scope: search_params[:scope],
-                              semanticSearchAvailable: Llm::WorkPackages::SemanticSearch.available?,
-                              keywordSearch: User.current.pref.search_mode == "keyword"
-                            } %>
+  <%= custom_element_tag.opce_global_search_work_packages(
+        search_term: @question,
+        scope: search_params[:scope],
+        semantic_search_available: Llm::WorkPackages::SemanticSearch.available?,
+        keyword_search: User.current.pref.search_mode == "keyword"
+      ) %>
 
 <% else %>
   <h3><%= t(:label_result_plural) %> (<%= @results_count&.values&.sum || 0 %>)</h3>
