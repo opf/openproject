@@ -48,7 +48,7 @@ sv:
     models:
       budget:
         one: Budget
-        other: Budgetar
+        other: Budget
       labor_budget_item:
         one: Planerad arbetskostnad
         other: Planerade arbetskostnader

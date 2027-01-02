@@ -40,7 +40,7 @@ sv:
         provider_type: Typ av leverantör
         storage: Lagring
         storage_url: Lagrings-URL
-        tenant: Katalog (hyresgäst) ID
+        tenant: Katalog-ID (klientorganisation)
       work_package:
         file_links: Fillänkar
     errors:
