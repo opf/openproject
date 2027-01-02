@@ -37,10 +37,10 @@ module Storages
       logger.tagged(*tag, &)
     end
 
-    # @param error [SimpleError] an instance of SimpleError
+    # @param simple_error [SimpleError] an instance of SimpleError
     # @param context [Hash{Symbol => Object}] extra metadata that will be appended to the logs
-    def log_adapter_error(error, context = {})
-      payload = error.payload
+    def log_adapter_error(simple_error, context = {})
+      payload = simple_error.payload
       data =
         case payload
         in { status: Integer }
@@ -49,23 +49,7 @@ module Storages
           payload.to_s
         end
 
-      error_message = context.merge({ error_code: error.code, data: })
-      error error_message
-    end
-
-    # @param storage_error [Storages::StorageError] an instance of Storages::StorageError
-    # @param context [Hash{Symbol => Object}] extra metadata that will be appended to the logs
-    def log_storage_error(storage_error, context = {})
-      payload = storage_error.data&.payload
-      data =
-        case payload
-        in { status: Integer }
-          { status: payload&.status, body: payload&.body.to_s }
-        else
-          payload.to_s
-        end
-
-      error_message = context.merge({ error_code: storage_error.code, message: storage_error.log_message, data: })
+      error_message = context.merge({ error_code: simple_error.code, data: })
       error error_message
     end
 
@@ -75,8 +59,6 @@ module Storages
       error context.merge({ validation_message: validation_result.errors.to_h })
     end
 
-    def logger
-      Rails.logger
-    end
+    delegate :logger, to: :Rails
   end
 end

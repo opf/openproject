@@ -61,7 +61,7 @@ module Storages
 
     def apply_permissions_to_folders
       info "Setting permissions to project folders"
-      remote_admins = admin_remote_identities.pluck(:origin_user_id)
+      remote_admins = admin_remote_identities.map(&:first)
 
       @project_storages.active.automatic.with_project_folder.order(:project_folder_id).find_each do |project_storage|
         set_folder_permissions(remote_admins, project_storage)
@@ -70,14 +70,16 @@ module Storages
       Success(:folder_permissions)
     end
 
+    # rubocop:disable-next Metrics/AbcSize
     def add_remove_users_to_group
       info "Updating user access on automatically managed project folders"
       remote_users = remote_group_users.value_or { return Failure() }
 
-      local_users = remote_identities.order(:id).pluck(:origin_user_id)
+      local_admins = RemoteIdentity.where(user_id: User.admin.active).pluck(:origin_user_id)
+      local_users = remote_identifier_permissions_query(nil, public: true).map(&:first)
 
-      remove_users_from_remote_group(remote_users - local_users - [username])
-      add_users_to_remote_group(local_users - remote_users - [username])
+      remove_users_from_remote_group(remote_users - local_users - local_admins - [username])
+      add_users_to_remote_group(local_admins + local_users - remote_users - [username])
     end
 
     def add_users_to_remote_group(users_to_add)
@@ -105,7 +107,7 @@ module Storages
       end
     end
 
-    # rubocop:disable Metrics/AbcSize
+    # rubocop:disable-next Metrics/AbcSize
     def set_folder_permissions(remote_admins, project_storage)
       project_folder_id = project_storage.project_folder_id
 
@@ -116,9 +118,8 @@ module Storages
       admin_permissions = remote_admins.to_set.map { |username| { user_id: username, permissions: FILE_PERMISSIONS } }
       base_permissions = base_remote_permissions(admin_permissions)
 
-      users_permissions = project_remote_identities(project_storage).map do |identity|
-        { user_id: identity.origin_user_id,
-          permissions: identity.user.all_permissions_for(project_storage.project) & FILE_PERMISSIONS }
+      users_permissions = project_remote_identities(project_storage).map do |(user_id, permissions)|
+        { user_id:, permissions: }
       end
 
       permissions = base_permissions + users_permissions
@@ -131,7 +132,6 @@ module Storages
         add_error(:set_folder_permission, error, options: { folder: project_folder_id })
       end
     end
-    # rubocop:enable Metrics/AbcSize
 
     def base_remote_permissions(admin_permissions)
       [{ user_id: @storage.username, permissions: FILE_PERMISSIONS },
@@ -139,12 +139,10 @@ module Storages
     end
 
     def project_remote_identities(project_storage)
-      user_remote_identities = remote_identities.where.not(id: admin_remote_identities).order(:id)
-
       if project_storage.project.public? && ProjectRole.non_member.permissions.intersect?(FILE_PERMISSIONS)
-        user_remote_identities
+        remote_identifier_permissions_query(project_storage, public: true)
       else
-        user_remote_identities.where(user: project_storage.project.users)
+        remote_identifier_permissions_query(project_storage)
       end
     end
 
@@ -178,12 +176,19 @@ module Storages
 
     ### Model Scopes
 
-    def remote_identities
-      RemoteIdentity.includes(:user).where(integration: @storage)
+    # @return [Array<string, Array<string>] A list of tuples of origin_user_id and a list of permissions
+    def remote_identifier_permissions_query(project_storage, public: false, instance_admin: false)
+      instance = if project_storage
+                   Adapters::RemoteIdentifierPermissionsQuery.new(project_storage:)
+                 else
+                   Adapters::RemoteIdentifierPermissionsQuery.new(storage: @storage)
+                 end
+
+      instance.call(public:, instance_admins_only: instance_admin)
     end
 
     def admin_remote_identities
-      remote_identities.where(user: User.admin.active)
+      remote_identifier_permissions_query(nil, instance_admin: true)
     end
 
     def auth_strategy

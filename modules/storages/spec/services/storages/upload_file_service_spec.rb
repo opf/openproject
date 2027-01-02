@@ -31,18 +31,9 @@ require "spec_helper"
 require_module_spec_helper
 
 module Storages
-  FakeProject = Data.define(:id, :name)
-
-  class TestIdentifier < Adapters::Providers::Nextcloud::ManagedFolderIdentifier
-    def initialize(project_storage)
-      super
-      @project = FakeProject.new(-273, project_storage.project.name)
-    end
-  end
-
   RSpec.describe UploadFileService, :disable_ssrf_filter, :webmock, type: :model do
     before do
-      Adapters::Registry.stub("nextcloud.models.managed_folder_identifier", TestIdentifier)
+      Adapters::Registry.stub("nextcloud.models.managed_folder_identifier", ManagedFolderIdentifierHelper::NextcloudTestIdentifier)
     end
 
     let(:user) { create(:admin) }

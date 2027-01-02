@@ -55,7 +55,14 @@ module Storages
         .active
         .where(storage: Storage.automatic_management_enabled)
     end
+
     scope :with_project_folder, -> { where.not(project_folder_id: [nil, ""]) }
+
+    def project_folder_id_duplicated?
+      return false if project_folder_id.blank?
+
+      self.class.where(storage_id:, project_folder_id:).where.not(id:).exists?
+    end
 
     def project_folder_mode_possible?(project_folder_mode)
       storage.present? && storage.available_project_folder_modes&.include?(project_folder_mode)
@@ -75,6 +82,10 @@ module Storages
 
     def project_folder_path_escaped
       UrlBuilder.path(managed_project_folder_path)
+    end
+
+    def managed?
+      project_folder_automatic? && storage&.automatic_management_enabled?
     end
 
     def file_inside_project_folder?(escaped_file_path)
