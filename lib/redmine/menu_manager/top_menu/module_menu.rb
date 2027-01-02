@@ -28,6 +28,8 @@
 #++
 
 module Redmine::MenuManager::TopMenu::ModuleMenu
+  include OpenProject::Common::MenuItemBuilder
+
   def render_module_top_menu_node(item_groups = module_top_menu_item_groups)
     unless item_groups.empty? && module_top_menu_partial_entries.empty?
       render Primer::Alpha::Dialog.new(classes: "op-app-menu--item",
@@ -79,27 +81,9 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
 
   def render_action_list_items(list, entries)
     entries.each do |entry|
-      item = entry.node
-      content_arguments = {}
-      content_arguments[:data] = item.html_options[:data] if item.html_options[:data].present?
-
-      list.with_item(
-        href: entry.href,
-        label: module_item_label(item),
-        test_selector: "op-menu--item-action",
-        content_arguments:
-      ) do |menu_item|
-        menu_item.with_leading_visual_icon(icon: item.icon) if item.icon
-      end
+      presentation = OpenProject::Menu::ItemPresentation.new(entry)
+      add_list_item(list, **presentation.arguments) { presentation.add_trailing_visual(it) }
     end
-  end
-
-  def module_item_label(item)
-    item.enterprise_feature_missing? ? h(item.caption) + upsell_icon : item.caption
-  end
-
-  def upsell_icon
-    render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", classes: "upsell-colored", ml: 2))
   end
 
   def module_top_menu_item_groups

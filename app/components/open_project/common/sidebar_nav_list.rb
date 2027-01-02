@@ -54,15 +54,8 @@ module OpenProject
         [selected ? SELECTED_ID : :unselected]
       end
 
-      module ItemBuilder
-        def add_sidebar_item(list, href:, selected:, label:, icon: nil, **arguments)
-          list.with_item(href:, selected_by_ids: SidebarNavList.selected_by_ids(selected), truncate_label: :truncate,
-                         size: ITEM_SIZE, **label.item_arguments, **arguments) do |item|
-            item.with_leading_visual_icon(icon:) if icon.present?
-            yield item if block_given?
-            render(label)
-          end
-        end
+      def self.item_arguments(selected:)
+        { selected_by_ids: selected_by_ids(selected), truncate_label: :truncate, size: ITEM_SIZE }
       end
     end
   end
