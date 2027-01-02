@@ -92,7 +92,7 @@ RSpec.describe "Upload attachment to wiki page", :js, :selenium do
     attachments_list.expect_attached("image.png", count: 2)
 
     # Both images rendered referring to the api endpoint
-    expect(page).to have_css('img[src^="/api/v3/attachments/"]', count: 2)
+    expect(page.find(".wiki-content")).to have_css('img[src^="/api/v3/attachments/"]', count: 2)
 
     # The first image is resized using width:yypx style
     expect(page).to have_css 'figure.op-uc-figure img[style*="width:"]'

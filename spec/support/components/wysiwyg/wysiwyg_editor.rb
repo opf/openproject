@@ -178,7 +178,7 @@ module Components
 
         attachments.drag_and_drop_file(editor_element, image_fixture, :bottom, scroll:)
 
-        expect(page)
+        expect(editor_element)
             .to have_css('img[src^="/api/v3/attachments/"]', count: image_count + 1, wait: 10)
 
         wait_until_upload_progress_toaster_cleared
@@ -189,7 +189,7 @@ module Components
         last_id = Attachment.last.id
 
         retry_block do
-          image = find("img[src^=\"/api/v3/attachments/#{last_id}\"]")
+          image = editor_element.find("img[src^=\"/api/v3/attachments/#{last_id}\"]")
           figure = image.find(:xpath, "../..")
 
           # Toggle caption with button since newer version of ckeditor
