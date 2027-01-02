@@ -44,9 +44,10 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
     expect(audience).to have_attributes(
       key: "email_reply",
       label: "Reply to recipients",
-      description: "Add a regular comment that will also trigger an email to the requester and recipients of this work package.",
+      description: a_string_ending_with("recipients of this work package. It can't be edited once posted."),
       icon: :"op-mail-sent",
       internal?: false,
+      editable?: false,
       highlight: :external,
       confirmation: have_attributes(
         title: "Email this comment to the recipients?",
@@ -69,16 +70,26 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
   end
 
   describe "#deliver" do
-    let(:send_service) { instance_double(ITSM::OutboundEmails::SendReplyService, call: ServiceResult.success) }
+    let(:service) { instance_double(ITSM::OutboundEmails::QueueReplyService, call: ServiceResult.new(success: queued)) }
+    let(:queued) { true }
 
-    before do
-      allow(ITSM::OutboundEmails::SendReplyService).to receive(:new).and_return(send_service)
-    end
+    before { allow(ITSM::OutboundEmails::QueueReplyService).to receive(:new).and_return(service) }
 
-    it "sends the comment as a reply" do
+    it "stores the reply as queued and sends it in the background" do
       audience.deliver(journal)
 
-      expect(send_service).to have_received(:call).with(journal:)
+      expect(service).to have_received(:call).with(journal:)
+      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
+    end
+
+    context "when the reply could not be stored" do
+      let(:queued) { false }
+
+      it "sends nothing" do
+        audience.deliver(journal)
+
+        expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
+      end
     end
   end
 end

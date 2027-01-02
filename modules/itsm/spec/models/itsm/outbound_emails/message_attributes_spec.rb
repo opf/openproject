@@ -42,6 +42,7 @@ RSpec.describe ITSM::OutboundEmails::MessageAttributes do
   it "builds a queued outbound email from the mailbox to the requester and the recipients", :classic_identifiers do
     expect(attributes).to include(direction: :outbound,
                                   status: :queued,
+                                  error_code: nil,
                                   error_message: nil,
                                   from_address: "support@example.com",
                                   from_name: "Support",

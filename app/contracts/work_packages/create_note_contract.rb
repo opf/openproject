@@ -46,7 +46,7 @@ module WorkPackages
       elsif audience.internal?
         validate_internal_comment
       elsif !audience.available?(work_package: model, user:)
-        errors.add(:journal_audience, :error_unauthorized)
+        errors.add(:journal_audience, :feature_disabled)
       end
     end
 

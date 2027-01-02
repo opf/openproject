@@ -50,6 +50,8 @@ module WorkPackages
 
     def available?(**) = false
 
+    def editable? = true
+
     # Errors are logged, the comment stays in any case.
     def deliver(_journal) = nil
   end

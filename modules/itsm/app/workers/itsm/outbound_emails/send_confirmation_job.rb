@@ -29,45 +29,16 @@
 
 module ITSM
   module OutboundEmails
-    class SendConfirmationJob < ApplicationJob
-      include GoodJob::ActiveJobExtensions::Concurrency
-
-      class DeliveryFailed < StandardError; end
-
-      DELIVERY_ERROR_CODES = %i[delivery_failed unreachable].freeze
-
-      queue_with_priority :notification
-
-      good_job_control_concurrency_with(
-        perform_limit: 1,
-        key: -> { "#{self.class.name}-#{arguments.first.id}" }
-      )
-
-      retry_on DeliveryFailed, wait: :polynomially_longer, attempts: 10 do |job, _error|
-        Rails.logger.warn { "Confirmation for email thread #{job.arguments.first.id} not sent after #{job.executions} attempts" }
-      end
-
+    class SendConfirmationJob < SendEmailJob
       retry_on ActiveJob::DeserializationError, attempts: 3
 
-      def perform(thread)
-        Rails.logger.tagged("ITSM", "email thread #{thread.id}") do
-          SendConfirmationService.new.call(thread:).on_failure { not_sent(it) }
-        end
-      end
+      def email_name = "Confirmation"
+
+      def log_subject(thread) = "email thread #{thread.id}"
 
       private
 
-      def not_sent(result)
-        codes = result.errors.symbols_for(:base)
-        reason = ["Confirmation not sent (#{codes.join(', ')})", server_message(result.result)].compact.join(": ")
-        raise DeliveryFailed, reason if codes.intersect?(DELIVERY_ERROR_CODES)
-
-        Rails.logger.warn { reason }
-      end
-
-      def server_message(record)
-        record.error_message if record.is_a?(EmailMessage)
-      end
+      def send_email(thread, retry_later:) = SendConfirmationService.new.call(thread:, retry_later:)
     end
   end
 end
