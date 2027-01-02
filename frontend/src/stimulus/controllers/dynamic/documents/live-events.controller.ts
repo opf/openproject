@@ -34,10 +34,9 @@ interface LiveUser {id:string, name:string, avatarUrl:string}
 
 export default class extends ApplicationController {
   static debounces = ['triggerUpdateUsersUI'];
-  static targets = ['users', 'popover'];
+  static targets = ['list'];
 
-  declare readonly usersTarget:HTMLElement;
-  declare readonly popoverTarget:HTMLElement;
+  declare readonly listTarget:HTMLElement;
 
   private provider:HocuspocusProvider|null = null;
   private readyCallback:((provider:HocuspocusProvider) => void) | null = null;
@@ -46,6 +45,8 @@ export default class extends ApplicationController {
   private renderedUserIds:string|null = null;
 
   connect() {
+    this.renderedUserIds = this.toParams(JSON.parse(this.listTarget.dataset.userIds!) as number[]);
+
     this.readyCallback = (provider:HocuspocusProvider) => {
       this.provider = provider;
       this.provider.on('awarenessUpdate', this.onAwarenessUpdate);
@@ -73,26 +74,12 @@ export default class extends ApplicationController {
     this.provider = null;
   }
 
-  togglePopover() {
-    this.popoverTarget.classList.toggle('d-none');
-  }
-
-  closePopover() {
-    this.popoverTarget.classList.add('d-none');
-  }
-
-  closeOnClickOutside(event:MouseEvent) {
-    if (!this.element.contains(event.target as Node)) {
-      this.closePopover();
-    }
-  }
-
   private onAwarenessUpdate = (data:onAwarenessUpdateParameters) => {
-    const awarenessStates = data.states;
+    const users = data.states.flatMap((state) => (state.user ? [state.user as LiveUser] : []));
 
-    if (awarenessStates.length === 0) return;
+    if (users.length === 0) return;
 
-    this.latestUserIds = this.userIdsParams(awarenessStates);
+    this.latestUserIds = this.toParams([...new Set(users.map((user) => user.id))]);
 
     if (this.latestUserIds !== this.renderedUserIds && this.latestUserIds !== this.requestedUserIds) {
       this.requestedUserIds = this.latestUserIds;
@@ -108,16 +95,8 @@ export default class extends ApplicationController {
     }
   };
 
-  private userIdsParams(states:onAwarenessUpdateParameters['states']) {
-    const params = new URLSearchParams();
-
-    states.forEach((state) => {
-      if (state.user) {
-        params.append('user_ids[]', (state.user as LiveUser).id);
-      }
-    });
-
-    return params.toString();
+  private toParams(userIds:(string|number)[]) {
+    return new URLSearchParams(userIds.map((id) => ['user_ids[]', String(id)])).toString();
   }
 
   private triggerUpdateUsersUI() {
@@ -132,7 +111,8 @@ export default class extends ApplicationController {
         Turbo.renderStreamMessage(html);
         this.renderedUserIds = userIds;
       })
-      .catch(() => {
+      .catch(() => undefined)
+      .finally(() => {
         if (userIds === this.requestedUserIds) {
           this.requestedUserIds = null;
         }

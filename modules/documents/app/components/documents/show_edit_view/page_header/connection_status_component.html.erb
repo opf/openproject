@@ -35,7 +35,7 @@ See COPYRIGHT and LICENSE files for more details.
               "documents:connection-recovery@window->documents--connection-status#showRecovered"
     }
   ) do
-    flex_layout(align_items: :center) do |flex|
+    flex_layout(align_items: :center, flex_wrap: :wrap) do |flex|
       flex.with_column(mr: 3, data: { "documents--connection-status-target": "live" }) do
         render(Documents::ShowEditView::PageHeader::LiveUsersComponent.new)
       end
