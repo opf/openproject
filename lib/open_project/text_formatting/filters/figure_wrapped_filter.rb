@@ -35,6 +35,8 @@ module OpenProject::TextFormatting
 
       def call
         doc.search("table", "img").each do |element|
+          next if element.ancestors.any? { it.name == "span" && it.key?("data-task") }
+
           case element.name
           when "img", "table"
             wrap_element(element)

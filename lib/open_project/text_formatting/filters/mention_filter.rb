@@ -133,7 +133,7 @@ module OpenProject::TextFormatting
         return work_package_static_macro(work_package, detailed:) if context[:static_html]
 
         ApplicationController.helpers.content_tag "opce-macro-wp-quickinfo",
-                                                  "",
+                                                  work_package.formatted_id,
                                                   data: { id: work_package.id,
                                                           display_id: work_package.display_id,
                                                           detailed: }
