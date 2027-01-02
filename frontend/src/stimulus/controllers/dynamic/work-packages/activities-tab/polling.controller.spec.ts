@@ -39,8 +39,14 @@ describe('Activities tab polling controller', () => {
   let resolveContext:(context:unknown) => void;
   let originalOpenProject:typeof window.OpenProject;
 
+  let activeFeatureFlags:string[];
+
   const pluginContext = () => ({
-    services: { turboRequests: { request }, apiV3Service: {} },
+    services: {
+      turboRequests: { request },
+      apiV3Service: {},
+      configurationService: { get activeFeatureFlags() { return activeFeatureFlags; } },
+    },
   });
 
   beforeAll(async () => {
@@ -51,6 +57,7 @@ describe('Activities tab polling controller', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
 
     request = vi.fn().mockResolvedValue({ html: '', headers: new Headers() });
+    activeFeatureFlags = [];
     originalOpenProject = window.OpenProject;
     // The outlets must be stubbed before the context resolves, so resolution
     // stays manual in every test. One shared promise serves all accesses.
@@ -173,6 +180,63 @@ describe('Activities tab polling controller', () => {
 
       expect(request).toHaveBeenCalledTimes(2);
       expect(consoleError).toHaveBeenCalledWith('Error updating activities list:', networkError);
+    });
+  });
+  describe('another user changed the work package while a field is open', () => {
+    interface FormUpdates {
+      safeUpdateWorkPackageForms():void;
+      showConflictFlashMessage():void;
+      updateWorkPackageForms():void;
+    }
+
+    let singleView:HTMLElement;
+
+    beforeEach(() => {
+      singleView = document.createElement('wp-single-view');
+      singleView.innerHTML = '<div class="inline-edit--active-field"></div>';
+      document.body.appendChild(singleView);
+    });
+
+    afterEach(() => {
+      singleView.remove();
+    });
+
+    async function connectedController() {
+      const controller = await renderPolling();
+      resolveContext(pluginContext());
+      await controller.services;
+      const updates = controller as unknown as FormUpdates;
+      const flash = vi.spyOn(updates, 'showConflictFlashMessage').mockImplementation(() => undefined);
+      const refresh = vi.spyOn(updates, 'updateWorkPackageForms').mockImplementation(() => undefined);
+      return { updates, flash, refresh };
+    }
+
+    it('shows the conflict message without the concurrent edit merge', async () => {
+      const { updates, flash, refresh } = await connectedController();
+
+      updates.safeUpdateWorkPackageForms();
+
+      expect(flash).toHaveBeenCalledTimes(1);
+      expect(refresh).not.toHaveBeenCalled();
+    });
+
+    it('refreshes once editing ends with the concurrent edit merge', async () => {
+      activeFeatureFlags = ['workPackageConcurrentEditMerge'];
+      const { updates, flash, refresh } = await connectedController();
+
+      updates.safeUpdateWorkPackageForms();
+      updates.safeUpdateWorkPackageForms();
+      await vi.advanceTimersByTimeAsync(4000);
+
+      expect(flash).not.toHaveBeenCalled();
+      expect(refresh).not.toHaveBeenCalled();
+
+      singleView.innerHTML = '';
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(refresh).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(10000);
+      expect(refresh).toHaveBeenCalledTimes(1);
     });
   });
 });
