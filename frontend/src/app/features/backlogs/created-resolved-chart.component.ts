@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { ChartOptions } from 'chart.js';
 import { NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
 import { GraphIconComponent } from '@openproject/octicons-angular';
@@ -79,7 +79,6 @@ function paleGreen():string {
   templateUrl: './created-resolved-chart.component.html',
   imports: [BaseChartDirective, ChartDescriptionDirective, NoResultsComponent],
   providers: [provideCharts(withDefaultRegisterables())],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreatedResolvedComponent extends SeriesChartComponent<SeriesKey> {
   protected readonly noResultsIcon = GraphIconComponent;
