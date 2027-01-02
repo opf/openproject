@@ -98,27 +98,14 @@ function addClickEventToAllErrorMessages() {
       if (!href?.startsWith('#')) return;
 
       const id = href.substring(1);
-      let field = document.getElementById(id);
-
-      if (!field) {
-        // Try with `_id` suffix (needed for select boxes)
-        field = document.getElementById(id + '_id');
-      }
+      // Try with `_id` suffix (needed for select boxes)
+      const field = document.getElementById(id) ?? document.getElementById(`${id}_id`);
 
       if (field) {
         field.focus();
       }
     }, { once: true });
   });
-}
-
-export function initMainMenuExpandStatus() {
-  const wrapper = document.querySelector('#wrapper')!;
-  const upToggle = document.querySelector<HTMLAnchorElement>('ul.menu_root.closed li.open a.arrow-left-to-project');
-
-  if (upToggle && wrapper.classList.contains('hidden-navigation')) {
-    upToggle.click();
-  }
 }
 
 function activateFlash(selector:string) {

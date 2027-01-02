@@ -37,8 +37,8 @@ module Meetings
 
     def menu_items
       [
-        OpenProject::Menu::MenuGroup.new(header: nil, children: top_level_menu_items),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t(:label_meeting_series), children: meeting_series_menu_items),
+        OpenProject::Menu::SubmenuGroup.new(header: nil, children: top_level_menu_items),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t(:label_meeting_series), children: meeting_series_menu_items),
         involvement_group
       ].compact
     end
@@ -96,9 +96,9 @@ module Meetings
 
     def meeting_series_menu_items # rubocop:disable Metrics/AbcSize
       all_series = RecurringMeeting
-        .visible
-        .includes(:project)
-        .reorder("LOWER(title)")
+                   .visible
+                   .includes(:project)
+                   .reorder("LOWER(title)")
 
       if project
         all_series = all_series.where(project_id: project.id)
@@ -109,9 +109,9 @@ module Meetings
 
       all_series.all.map do |series|
         href = project_recurring_meeting_path(series.project, series)
-        OpenProject::Menu::MenuItem.new(title: series.title,
-                                        selected: select_status(href, current_href, current_recurring_meeting_id),
-                                        href:)
+        OpenProject::Menu::SubmenuItem.new(title: series.title,
+                                           selected: select_status(href, current_href, current_recurring_meeting_id),
+                                           href:)
       end
     end
 
@@ -152,7 +152,7 @@ module Meetings
     def involvement_group
       return unless User.current.logged?
 
-      OpenProject::Menu::MenuGroup.new(header: I18n.t(:label_involvement), children: involvement_sidebar_menu_items)
+      OpenProject::Menu::SubmenuGroup.new(header: I18n.t(:label_involvement), children: involvement_sidebar_menu_items)
     end
 
     def involvement_sidebar_menu_items

@@ -44,7 +44,7 @@ module ResourceManagement
     end
 
     def staffing_item
-      OpenProject::Menu::MenuItem.new(
+      OpenProject::Menu::SubmenuItem.new(
         title: I18n.t("resource_management.staffing.menu_item"),
         href: staffing_path(project),
         selected: params[:origin_controller] == "resource_management/staffing"

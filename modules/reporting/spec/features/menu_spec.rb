@@ -66,7 +66,7 @@ RSpec.describe "project menu" do
         end
 
         it "leads to cost reports" do
-          find("#main-menu .costs-menu-item", text: "Time and costs").click
+          find("#main-menu .costs-menu-item", text: "Time and costs", visible: :all).click
 
           expect(page).to have_current_path("/projects/#{project.identifier}/reporting/cost_reports")
         end

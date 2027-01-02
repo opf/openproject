@@ -53,7 +53,7 @@ RSpec.describe "Meeting index menu",
     it "shows all meetings and involvements" do
       request
 
-      expect(page).to have_css(".op-submenu--item-action.selected", text: "My meetings")
+      expect(page).to have_link("My meetings", current: "page")
       expect(page).to have_text "All meetings"
       expect(page).to have_text "Involvement"
       expect(page).to have_text "Created by me"
@@ -77,7 +77,7 @@ RSpec.describe "Meeting index menu",
       it "shows all meetings, but no involvements" do
         request
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "All meetings")
+        expect(page).to have_link("All meetings", current: "page")
         expect(page).to have_no_text "My meetings"
         expect(page).to have_no_text "Involvement"
         expect(page).to have_no_text "Created by me"
@@ -101,8 +101,8 @@ RSpec.describe "Meeting index menu",
       it "keeps 'All meetings' selected instead of falling back to 'My meetings'" do
         request
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "All meetings")
-        expect(page).to have_no_css(".op-submenu--item-action.selected", text: "My meetings")
+        expect(page).to have_link("All meetings", current: "page")
+        expect(page).to have_no_link("My meetings", current: "page")
       end
     end
 
@@ -118,8 +118,8 @@ RSpec.describe "Meeting index menu",
       it "keeps 'Recurring meetings' selected instead of falling back to 'My meetings'" do
         request
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "Recurring meetings")
-        expect(page).to have_no_css(".op-submenu--item-action.selected", text: "My meetings")
+        expect(page).to have_link("Recurring meetings", current: "page")
+        expect(page).to have_no_link("My meetings", current: "page")
       end
     end
   end
@@ -137,7 +137,7 @@ RSpec.describe "Meeting index menu",
       it "does not select the 'Recurring meetings' option" do
         request
 
-        expect(page).to have_no_css(".op-submenu--item-action.selected", text: "Recurring meetings")
+        expect(page).to have_no_link("Recurring meetings", current: "page")
       end
     end
 
@@ -157,8 +157,8 @@ RSpec.describe "Meeting index menu",
       it "selects neither 'My meetings' nor 'Recurring meetings'" do
         request
 
-        expect(page).to have_no_css(".op-submenu--item-action.selected", text: "My meetings")
-        expect(page).to have_no_css(".op-submenu--item-action.selected", text: "Recurring meetings")
+        expect(page).to have_no_link("My meetings", current: "page")
+        expect(page).to have_no_link("Recurring meetings", current: "page")
       end
     end
   end
@@ -176,7 +176,7 @@ RSpec.describe "Meeting index menu",
       it "selects 'My meetings'" do
         request
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "My meetings")
+        expect(page).to have_link("My meetings", current: "page")
       end
     end
   end

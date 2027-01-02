@@ -45,7 +45,7 @@ RSpec.describe "Work package query summary item", :js do
   end
 
   it "allows users to visit the summary page" do
-    find(".op-submenu--item-action", text: "Summary", wait: 10).click
+    find(:role, "group", accessible_name: "Submenu", wait: 10).click_link("Summary")
     expect(page).to have_test_selector("summary-page-header-title", text: "Summary")
     expect(page).to have_css("td", text: work_package.type.name)
   end

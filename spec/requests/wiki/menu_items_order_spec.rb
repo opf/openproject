@@ -47,7 +47,7 @@ RSpec.describe "Menu items order",
   end
 
   it "orders the main menu items by title ascending" do
-    items = page.all(".wiki-menu--main-item").map { |x| x.text.strip }
+    items = page.all("a.wiki-menu--main-item", visible: :all).map { it.text(:all).strip }
     expect(items).to eq ["1. Management", "2. New chapter", "3. FAQ", "Wiki"]
   end
 end

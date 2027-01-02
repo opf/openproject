@@ -35,11 +35,12 @@ module OpenProject
       def initialize(expanded:, **system_arguments)
         super()
 
-        @system_arguments = system_arguments
+        @system_arguments = system_arguments.except(:scheme, :icon, :size, :id)
         @system_arguments[:scheme] = :invisible
         @system_arguments[:icon] = expanded ? :"sidebar-expand" : :"sidebar-collapse"
         @system_arguments[:size] = expanded ? :medium : :small
         @system_arguments[:id]   = "menu-toggle--#{expanded ? 'collapse-button' : 'expand-button'}"
+        @system_arguments[:tooltip_direction] = :se if expanded
         @system_arguments[:data] = merge_data(
           @system_arguments,
           data: { action: "click->menus--main-toggle#toggleNavigation" }

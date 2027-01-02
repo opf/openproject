@@ -33,14 +33,14 @@ RSpec.describe "layouts/admin" do
   shared_let(:admin) { create(:admin) }
 
   include Redmine::MenuManager::MenuHelper
+
   helper Redmine::MenuManager::MenuHelper
 
   before do
     without_partial_double_verification do
-
       parent_menu_item = Object.new
       allow(parent_menu_item).to receive(:name).and_return :root
-      allow(view).to receive_messages(current_menu_item: "overview", current_user: admin,
+      allow(view).to receive_messages(current_menu_item: :authentication_settings, current_user: admin,
                                       admin_first_level_menu_entry: parent_menu_item)
 
       allow(controller).to receive(:default_search_scope)
@@ -48,6 +48,19 @@ RSpec.describe "layouts/admin" do
     end
 
     allow(User).to receive(:current).and_return admin
+  end
+
+  describe "sidebar landmarks" do
+    before { render }
+
+    it "wraps the sidebar lists in one named navigation landmark" do
+      sidebar = Capybara.string(rendered).find(:navigation, "Side Menu", id: "main-menu")
+      expect(sidebar).to have_no_element(:nav, visible: :all)
+      expect(sidebar).to have_element(:div, role: "group", class: "op-sidebar-nav-list", minimum: 1, visible: :all) { |list|
+        list["aria-labelledby"].present?
+      }
+      expect(sidebar).to have_no_css("div[aria-label]", visible: :all)
+    end
   end
 
   # All password-based authentication is to be hidden and disabled when password login is `none`.
@@ -60,7 +73,7 @@ RSpec.describe "layouts/admin" do
       end
 
       it "is shown" do
-        expect(rendered).to have_css("a", text: I18n.t(:label_ldap_auth_source_plural))
+        expect(rendered).to have_link("LDAP connections")
       end
     end
 
@@ -71,7 +84,8 @@ RSpec.describe "layouts/admin" do
       end
 
       it "is hidden" do
-        expect(rendered).to have_no_css("a", text: I18n.t(:label_ldap_auth_source_plural))
+        expect(rendered).to have_link("Login and registration")
+        expect(rendered).to have_no_link("LDAP connections", visible: :all)
       end
     end
   end

@@ -107,7 +107,7 @@ RSpec.describe "Query selection" do
     it "updates the page upon query switching", :js do
       wp_page.expect_title query.name, editable: false
 
-      find(".op-submenu--item-action", text: query2.name).click
+      within(:role, "group", accessible_name: "Submenu") { click_link query2.name }
     end
   end
 end

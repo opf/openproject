@@ -37,18 +37,18 @@ module Members
 
     def menu_items
       [
-        OpenProject::Menu::MenuGroup.new(header: nil, children: user_status_options),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("members.menu.project_roles"), children: project_roles_entries),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("members.menu.wp_shares"), children: permission_menu_entries),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("members.menu.groups"), children: project_group_entries)
+        OpenProject::Menu::SubmenuGroup.new(header: nil, children: user_status_options),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("members.menu.project_roles"), children: project_roles_entries),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("members.menu.wp_shares"), children: permission_menu_entries),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("members.menu.groups"), children: project_group_entries)
       ]
     end
 
     def user_status_options
       [
-        OpenProject::Menu::MenuItem.new(title: I18n.t("members.menu.all"),
-                                        href: project_members_path(project),
-                                        selected: active_filter_count == 0),
+        OpenProject::Menu::SubmenuItem.new(title: I18n.t("members.menu.all"),
+                                           href: project_members_path(project),
+                                           selected: active_filter_count == 0),
         menu_item(title: I18n.t("members.menu.locked"), query_params: { status: :locked }),
         menu_item(title: I18n.t("members.menu.invited"), query_params: { status: :invited })
       ]

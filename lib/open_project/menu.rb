@@ -29,8 +29,8 @@
 
 module OpenProject
   module Menu
-    MenuGroup = Data.define(:header, :children)
-    MenuItem = Data.define(:title, :href, :selected, :favorited, :icon, :count, :show_enterprise_icon) do
+    SubmenuGroup = Data.define(:header, :children)
+    SubmenuItem = Data.define(:title, :href, :selected, :favorited, :icon, :count, :show_enterprise_icon) do
       def initialize(title:, href:, selected:, favorited: false, icon: nil, count: nil, show_enterprise_icon: false)
         super
       end

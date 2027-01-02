@@ -153,13 +153,13 @@ RSpec.describe "Workflows index", :js do
     visit admin_settings_work_packages_general_path
 
     within "#menu-sidebar" do
-      click_link_or_button I18n.t(:label_workflow_plural)
+      click_link "Workflows"
     end
 
     expect(page).to have_current_path(workflows_path)
-    expect(page).to have_css(".PageHeader-title", text: I18n.t(:label_workflow_plural))
+    expect(page).to have_css(".PageHeader-title", text: "Workflows")
     within("#menu-sidebar") do
-      expect(page).to have_css(".selected", text: I18n.t(:label_workflow_plural))
+      expect(page).to have_link("Workflows", current: "page")
     end
   end
 

@@ -28,7 +28,9 @@
 #++
 
 module Redmine::MenuManager::TopMenu::HelpMenu
-  def render_help_top_menu_node(item = help_menu_item)
+  def render_help_top_menu_node(entry = help_menu_entry)
+    return if entry.nil? && OpenProject::Static::Links.help_link_overridden?
+
     cache_key = ["help_top_menu_node",
                  OpenProject::Static::Links.cache_key,
                  I18n.locale,
@@ -36,25 +38,31 @@ module Redmine::MenuManager::TopMenu::HelpMenu
                  EnterpriseToken.active?]
     OpenProject::Cache.fetch(cache_key) do
       if OpenProject::Static::Links.help_link_overridden?
-        render(Primer::Beta::IconButton.new(icon: item.icon,
-                                            tag: :a,
-                                            href: url_for(item.url),
-                                            classes: "op-app-header--primer-button",
-                                            scheme: :invisible,
-                                            pl: 1,
-                                            test_selector: "header-help-button",
-                                            aria: { label: I18n.t(:label_help) },
-                                            accesskey: accesskey(:help),
-                                            data: { allow_external_link: true },
-                                            **item.html_options))
+        render_help_link(entry)
       else
         render_help_dropdown
       end
     end
   end
 
-  def help_menu_item
-    split_top_menu_into_main_or_more_menus[:help]
+  def help_menu_entry
+    split_top_menu_into_main_or_more_menus.fetch(:help, nil)
+  end
+
+  def render_help_link(entry)
+    item = entry.node
+
+    render(Primer::Beta::IconButton.new(icon: item.icon,
+                                        tag: :a,
+                                        href: entry.href,
+                                        classes: "op-app-header--primer-button",
+                                        scheme: :invisible,
+                                        pl: 1,
+                                        test_selector: "header-help-button",
+                                        aria: { label: I18n.t(:label_help) },
+                                        accesskey: accesskey(:help),
+                                        data: { allow_external_link: true },
+                                        **item.html_options))
   end
 
   def render_help_dropdown

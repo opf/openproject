@@ -502,17 +502,17 @@ RSpec.describe "Meetings", "Index", :js do
       it "shows the correct selected menu item and breadcrumb each time" do
         meetings_page.visit!
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "My meetings")
+        expect(page).to have_link("My meetings", current: "page")
         expect(page).to have_css("li.breadcrumb-item-selected", text: "My meetings")
 
         meetings_page.set_sidebar_filter("Recurring meetings")
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "Recurring meetings")
+        expect(page).to have_link("Recurring meetings", current: "page")
         expect(page).to have_css("li.breadcrumb-item-selected", text: "Recurring meetings")
 
         meetings_page.set_sidebar_filter("All meetings")
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "All meetings")
+        expect(page).to have_link("All meetings", current: "page")
         expect(page).to have_css("li.breadcrumb-item-selected", text: "All meetings")
       end
     end
@@ -531,18 +531,18 @@ RSpec.describe "Meetings", "Index", :js do
         meetings_page.visit!
 
         # with no filter
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "All meetings")
+        expect(page).to have_link("All meetings", current: "page")
         expect(page).to have_css("li.breadcrumb-item-selected", text: "All meetings")
 
         meetings_page.set_sidebar_filter("Recurring meetings")
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "Recurring meetings")
+        expect(page).to have_link("Recurring meetings", current: "page")
         expect(page).to have_css("li.breadcrumb-item-selected", text: "Recurring meetings")
 
         # with an explicitly selected filter
         meetings_page.set_sidebar_filter("All meetings")
 
-        expect(page).to have_css(".op-submenu--item-action.selected", text: "All meetings")
+        expect(page).to have_link("All meetings", current: "page")
         expect(page).to have_css("li.breadcrumb-item-selected", text: "All meetings")
       end
     end

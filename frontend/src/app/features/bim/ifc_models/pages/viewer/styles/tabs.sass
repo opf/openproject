@@ -1,7 +1,16 @@
 // -------------------------- GENERIC --------------------------
 .op-ifc-viewer--tree-panel
-  padding: 0 15px
+  padding-inline-start: calc(var(--main-menu-list-indent) + var(--base-size-4))
   color: var(--main-menu-font-color)
+
+  .xeokit-tabs .xeokit-tab-btn
+    padding: 0 var(--base-size-4) !important
+
+  .xeokit-tabs .xeokit-tab-content
+    padding: 1.5em 0 1.5em var(--main-menu-list-indent)
+
+  .xeokit-modelsTab .xeokit-form-check
+    padding-left: var(--base-size-8)
 
 // -------------------------- XEOKIT specific rules for TABS --------------------------
 .xeokit-tabs

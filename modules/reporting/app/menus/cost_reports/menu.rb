@@ -40,23 +40,23 @@ module CostReports
 
     def menu_items
       [
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("label_public_report_plural"), children: global_queries),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("label_private_report_plural"), children: custom_queries)
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("label_public_report_plural"), children: global_queries),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("label_private_report_plural"), children: custom_queries)
       ]
     end
 
     def global_queries
       CostReport.public_in(project)
-        .pluck(:id, :name)
-        .map { |id, name| menu_item(title: name, query_params: query_params(id)) }
-        .sort_by { |item| item.title.downcase }
+                .pluck(:id, :name)
+                .map { |id, name| menu_item(title: name, query_params: query_params(id)) }
+                .sort_by { |item| item.title.downcase }
     end
 
     def custom_queries
       CostReport.private_in(project, User.current)
-        .pluck(:id, :name)
-        .map { |id, name| menu_item(title: name, query_params: query_params(id)) }
-        .sort_by { |item| item.title.downcase }
+                .pluck(:id, :name)
+                .map { |id, name| menu_item(title: name, query_params: query_params(id)) }
+                .sort_by { |item| item.title.downcase }
     end
 
     def selected?(query_params)

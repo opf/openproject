@@ -47,17 +47,19 @@ RSpec.describe "menu permissions", :js do
     end
 
     it "I can see all menu entries" do
-      expect(page).to have_css("#menu-sidebar .op-menu--item-title", text: "Versions")
-      expect(page).to have_css("#menu-sidebar .op-menu--item-title", text: "Information")
-      expect(page).to have_css("#menu-sidebar .op-menu--item-title", text: "Modules")
+      within("#menu-sidebar") do
+        expect(page).to have_link("Versions", exact: true)
+        expect(page).to have_link("Information", exact: true)
+        expect(page).to have_link("Modules", exact: true)
+      end
     end
 
     specify "the parent node directs to the general settings page" do
       # The settings menu item exists
-      expect(page).to have_css("#menu-sidebar .main-item-wrapper", text: "Project settings", visible: :all)
+      within("#menu-sidebar") { expect(page).to have_link("Project settings", visible: :all) }
 
       # Clicking the menu parent item leads to the version page
-      find(".main-menu--parent-node", text: "Project settings").click
+      within("#menu-sidebar") { click_link "Project settings" }
       expect(page).to have_current_path "/projects/#{project.identifier}/settings/general"
     end
   end
@@ -71,17 +73,19 @@ RSpec.describe "menu permissions", :js do
     end
 
     it "I can only see the version settings page" do
-      expect(page).to have_css("#menu-sidebar .op-menu--item-title", text: "Versions")
-      expect(page).to have_no_css("#menu-sidebar .op-menu--item-title", text: "Information")
-      expect(page).to have_no_css("#menu-sidebar .op-menu--item-title", text: "Modules")
+      within("#menu-sidebar") do
+        expect(page).to have_link("Versions", exact: true)
+        expect(page).to have_no_link("Information", visible: :all)
+        expect(page).to have_no_link("Modules", visible: :all)
+      end
     end
 
     specify "the parent node directs to the only visible children page" do
       # The settings menu item exists
-      expect(page).to have_css("#menu-sidebar .main-item-wrapper", text: "Project settings", visible: :all)
+      within("#menu-sidebar") { expect(page).to have_link("Project settings", visible: :all) }
 
       # Clicking the menu parent item leads to the version page
-      find(".main-menu--parent-node", text: "Project settings").click
+      within("#menu-sidebar") { click_link "Project settings" }
       expect(page).to have_current_path(project_settings_versions_path(project))
     end
   end
