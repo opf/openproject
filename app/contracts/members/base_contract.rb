@@ -76,8 +76,17 @@ module Members
     end
 
     def role_grantable?(role)
-      role.builtin == Role::NON_BUILTIN &&
-        ((model.project && role.instance_of?(ProjectRole)) || (!model.project && role.instance_of?(GlobalRole)))
+      case model.entity_type.presence
+      when "WorkPackage"
+        role.instance_of?(WorkPackageRole)
+      when "ProjectQuery"
+        role.instance_of?(ProjectQueryRole)
+      when nil
+        role.builtin == Role::NON_BUILTIN &&
+          ((model.project && role.instance_of?(ProjectRole)) || (!model.project && role.instance_of?(GlobalRole)))
+      else
+        false
+      end
     end
 
     def user_allowed_to_manage? # rubocop:disable Metrics/AbcSize, Metrics/PerceivedComplexity
