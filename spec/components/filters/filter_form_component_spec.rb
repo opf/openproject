@@ -292,8 +292,9 @@ RSpec.describe Filters::FilterFormComponent, type: :component do
   describe "dialog_id:" do
     let!(:date_field) { create(:user_custom_field, field_format: "date") }
 
-    # The overlay targets arrive at the angular components as JSON-encoded data
-    # attributes (`angular_component_tag` json-encodes its `inputs:` hash).
+    # The autocompleters get their overlay target as a JSON-encoded data
+    # attribute (`angular_component_tag` json-encodes its `inputs:` hash),
+    # the date pickers as a plain `in-dialog` attribute.
     def append_to_value_in(filter_name)
       page.find(:element,
                 "data-filter-name": filter_name,
@@ -308,8 +309,8 @@ RSpec.describe Filters::FilterFormComponent, type: :component do
                 "data-filter--filters-form-target": /filterValueContainer/,
                 "data-filter-name": filter_name,
                 visible: :all)
-          .all(:element, "data-in-dialog": /.*/, visible: :all)
-          .map { |picker| JSON.parse(picker["data-in-dialog"]) }
+          .all(:element, "in-dialog": /.*/, visible: :all)
+          .pluck("in-dialog")
     end
 
     it "forwards the dialog selector into the autocomplete options of ListForm filters" do

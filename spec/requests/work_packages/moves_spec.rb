@@ -185,8 +185,8 @@ RSpec.describe "Work package moves", :webmock, type: :rails_request do
           .and include(%(option selected="selected" value="#{priority.id}"))
           .and include(%(option selected="selected" value="#{assignee.id}"))
           .and include(%(option selected="selected" value="none"))
-          .and include(%(data-value="&quot;2026-07-01&quot;"))
-          .and include(%(data-value="&quot;2026-07-15&quot;"))
+          .and include(%(value="2026-07-01"))
+          .and include(%(value="2026-07-15"))
           .and match(/name="custom_field_values\[#{custom_field.id}\]"[^>]+value="Keep me"/)
       end
     end
