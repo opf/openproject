@@ -74,6 +74,10 @@
     height: 100%
     overflow: hidden
 
+    // An open editor's toolbar sticks to the scroll container; with hidden overflow that is this box
+    &:has(.document-editor)
+      overflow: visible
+
     p
       font-size: $form-label-fontsize
       word-wrap: break-word
